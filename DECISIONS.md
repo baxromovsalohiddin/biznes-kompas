@@ -1,0 +1,30 @@
+# Decisions
+
+Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
+
+## 2026-12-18 · Shared private repo for the team
+- **Decision:** Move the project into this private GitHub repo so teammates and their Claude sessions work from one copy, with CLAUDE.md as shared memory.
+- **Why:** Two people (each with Claude) work on Biznes Kompas from the hackathon on 19 Dec 2026.
+- **Who:** Zareph.
+- Started from the laptop repo at commit 286e049 (code refactor, data checks, BK-012). Earlier local history is not carried over.
+- The GitHub Pages workflow was left out: Pages does not run on a private repo on a free plan, and hosting has not been approved.
+
+## 2026-12-18 · Bo'sh Joy on hold
+- **Decision:** Don't work on the backup idea Bo'sh Joy for now; it is not in this repo.
+- **Who:** Zareph.
+
+## 2026-12-18 · Rules: software only, facts only
+- **Decision:** The solution must be software only, and the problem must be real and backed by sourced facts, not hypotheses or invented numbers.
+- **Who:** Zareph.
+
+## 2026-12-11 · Keep the idea private
+- **Decision:** Don't leak the project idea in public questions or materials before the hackathon.
+- **Who:** Zareph.
+
+## 2026-11-28 · Static page, no backend
+- **Decision:** Python scripts build one static page with the data baked in. No server, accounts or company lookup.
+- **Why:** Enough for an explainer; free to host later.
+
+## 2026-11-28 · Public change log with a status on every entry
+- **Decision:** Every definition, rule or data-quality change goes in `data/definition-log.json` marked confirmed, reported, observed or data-quality, with its source.
+- **Why:** SIAT does not explain its breaks (e.g. March 2023), so readers misread the numbers.

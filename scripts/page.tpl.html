@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biznes Kompas: firm counts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: newsroom graphics desk explaining a statistical trap to journalists; calm, exact.
+   IDEA: a register ledger — every registered firm is either operating or flagged inactive; the bar is the ledger.
+   PICTURE: stacked yearly bars, operating + inactive = registered, with rule-change markers from the log.
+   COLOUR and TYPE: brand navy #15313b ground for the header band, teal for operating, brand orange for inactive; Inter Tight + Inter.
+   LAYOUT: navy band with finding + 4 key figures, then chart full width, regional table, how-to-read, change log, sources. */
+
+/* ---- Tokens: colours for light and dark ---- */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f2128);--ink:light-dark(#15313b,#e6eef0);--mute:light-dark(#5a6b71,#9db0b6);--rule:light-dark(#dde4e6,#24414b);--band:light-dark(#15313b,#0a181d);--bandink:#eef4f5;--op:light-dark(#00739a,#2a9fc4);--in:light-dark(#e2532d,#ee6a40);--soft:light-dark(#f3f6f7,#132a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* ---- Base: page, type, layout bands, controls ---- */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin-bottom:8px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{background:var(--soft)}
+.note{color:var(--mute);font-size:14px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:36px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 14px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+select:focus-visible,button:focus-visible,th button:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+a{color:var(--op)}
+footer{color:var(--mute);font-size:14px}
+
+/* ---- Header band: brand, finding, key figures ---- */
+.top{background:var(--band);color:var(--bandink)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:22px;font-size:15px}
+.brand svg{width:34px;height:34px}
+.dek{max-width:62ch;color:#c4d3d7;margin:14px 0 0;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;background:#2b4a55;margin-top:30px;border:1px solid #2b4a55}
+.kpi{background:var(--band);padding:16px 18px}
+.kpi b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.kpi span{color:#c4d3d7;font-size:14px}
+.kpi i{font-style:normal;display:block;font-size:13px;color:#9fb6bc;margin-top:4px}
+
+/* ---- Charts: legend, SVG figure, tooltip ---- */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.s{min-height:260px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:6px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
+
+/* ---- Tables: regions, districts, series; sort buttons, bars, Show all ---- */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:13px;color:var(--mute);vertical-align:bottom;white-space:normal}
+th button{all:unset;cursor:pointer;min-height:32px}
+th button[aria-pressed=true]{color:var(--ink)}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr.sel{background:var(--soft)}
+td .bar{display:inline-block;height:8px;border-radius:0 4px 4px 0;background:var(--in);vertical-align:middle;margin-left:8px}
+.scroll{overflow-x:auto}
+.more{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;margin:14px 0 4px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+#dtbl tbody tr{cursor:default}
+
+/* ---- Change log ---- */
+.log{list-style:none;padding:0;margin:18px 0 0}
+.log li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.log time{font-weight:600;white-space:nowrap}
+.log .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--rule);color:var(--mute);margin-left:6px}
+.log .tag.observed,.log .tag.data-quality{border-color:var(--in);color:var(--in)}
+.log p{margin:4px 0}
+
+/* ---- Responsive and motion ---- */
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .log li{grid-template-columns:minmax(0,1fr);gap:4px}
+ table{font-size:13px}
+ .hide-s{display:none}
+ #dtbl td:first-child{white-space:normal;min-width:7.5em}
+ #dtbl th,#dtbl td{padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style></head><body>
+<header class="band top"><div class="wrap">
+ <div class="brand">__MARK__ Biznes Kompas</div>
+ <h1>Uzbekistan's count of operating firms fell 28% in two years. Most of them were reclassified, not closed.</h1>
+ <p class="dek">From 1 January 2023 to 1 January 2025, "operating" enterprises fell from 592,371 to 424,840 while registered enterprises kept rising. The gap is firms flagged inactive in the state register. The registered stock fell only once, after a 2025 rule let the state strike long-inactive firms off.</p>
+ <div class="kpis" id="kpis"></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+ <h2>Registered = operating + inactive</h2>
+ <p class="note">Each bar is the full register on 1 January, excluding farms and dehkan farms. Numbered markers point to entries in the change log below.</p>
+ <div class="ctl"><label for="reg" class="note">Region</label><select id="reg"></select>
+  <div class="legend"><span style="--c:var(--op)">Operating</span><span style="--c:var(--in)">Inactive</span></div></div>
+ <div class="fig" id="stack"><svg></svg><div class="tip"></div></div>
+
+ <div class="grid2">
+  <div>
+   <h2>New firms and liquidations, per year</h2>
+   <p class="note">Flows over January to December. The 2025 liquidation spike follows Cabinet Resolution No. 170 (log BK-007).</p>
+   <div class="legend" style="margin:8px 0"><span style="--c:var(--op)">Newly created</span><span style="--c:var(--in)">Liquidated</span></div>
+   <div class="fig s" id="flow"><svg></svg><div class="tip"></div></div>
+  </div>
+  <div>
+   <h2>How to read these numbers</h2>
+   <p>The source is the Unified State Register of Enterprises and Organizations. It counts legal units, not workplaces, and it is not an activity survey.</p>
+   <p><b>Inactive</b> is a status set from tax and register data. When the rules for setting it change, the operating count moves even though no firm opened or closed.</p>
+   <p>In this data, registered equals operating plus inactive exactly in every year. Registered plus new minus liquidated comes within 1,400 firms of the next year's registered stock in most years.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+ <h2>Regions compared</h2>
+ <p class="note">Select a row to redraw the charts above. Sort by any column. Liquidation rate is 2025 liquidations per 100 firms registered on 1 January 2025.</p>
+ <div class="scroll"><table id="tbl"><thead><tr>
+  <th><button data-k="name">Region</button></th>
+  <th><button data-k="op">Operating, 1 Jan 2026</button></th>
+  <th><button data-k="chg">Change since 1 Jan 2023</button></th>
+  <th><button data-k="ish">Inactive share, 2026</button></th>
+  <th><button data-k="liq">Liquidation rate, 2025</button></th>
+  <th class="hide-s"><button data-k="nw">New firms, 2025</button></th>
+ </tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Districts and cities</h2>
+ <p class="note" id="dnote">Business entities only (narrower than enterprises and organizations above), excluding farms. Districts and cities from SIAT series 2044, 2046 and 2049.</p>
+ <p class="note" id="dscope" aria-live="polite"></p>
+ <div class="scroll"><table id="dtbl"><thead><tr>
+  <th><button data-k="name">District or city</button></th>
+  <th><button data-k="op">Operating, 1 Jan 2026</button></th>
+  <th><button data-k="chg">Change since 1 Jan 2023</button></th>
+  <th><button data-k="opr">Operating per registered, 2026</button></th>
+  <th class="hide-s"><button data-k="nw">New firms, 2025</button></th>
+ </tr></thead><tbody></tbody></table></div>
+ <button type="button" class="more" id="dmore" hidden>Show all</button>
+ <p class="note">Asaka city and Asaka district were merged in 2011 (log BK-001). District boundaries are as published by SIAT for each year.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Change log: definitions, rules and data quirks</h2>
+ <p class="note">Every break we know of in these series, with what it does to the numbers. "Observed" means we see it in the data but the publisher has not explained it. "Reported" means the legal act is not public and we rely on a secondary source.</p>
+ <ol class="log" id="log"></ol>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+ <h2>Series used</h2>
+ <div class="scroll"><table><thead><tr><th>Series</th><th>SIAT id</th><th>Code</th><th>Reference</th><th>Years</th></tr></thead><tbody id="ser"></tbody></table></div>
+ <p class="note">Numbers such as 2202, 2129 and 3375 that appear in SIAT links are indicator ids, not counts.</p>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Source: Statistics Agency under the President of the Republic of Uzbekistan, SIAT open data (<a href="https://siat.stat.uz/">siat.stat.uz</a>), CC BY 4.0. Pulled 28 November 2026. All series exclude farms and dehkan farms. Biznes Kompas is an independent explainer and does not look up individual companies.</div></footer>
+
+<script>
+{
+// Data injected by scripts/build_page.py.
+const D=__DATA__, LOG=__LOG__, CAT=__CAT__, DIST=__DIST__;
+
+/* ---- Helpers: formatting and escaping ---- */
+const REPUBLIC='1700';
+const fmt=n=>n==null?'–':Math.round(n).toLocaleString('en-US');
+const fmtPct=v=>v==null?'–':(v>0?'+':'')+v.toFixed(1)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---- Data access ---- */
+// Regions in published order; the first row is the republic.
+const regions=D['256'].rows.map(r=>({code:r[0],name:r[1]}));
+// One annual series for one region as {year: value}.
+function series(id,code){
+ const block=D[id],row=block.rows.find(x=>x[0]===code),out={};
+ block.years.forEach((y,i)=>out[y]=row[i+2]);
+ return out;
+}
+// One district series value for a unit and year, or null.
+function distValue(name,unit,year){
+ const i=DIST.years.indexOf(year),arr=DIST.series[name][unit];
+ return arr&&i>=0?arr[i]:null;
+}
+// The region currently selected (republic by default).
+let cur=REPUBLIC;
+
+/* ---- KPI header: four key figures for the republic ---- */
+function drawKpis(){
+ const O=series('256',REPUBLIC),I=series('3370',REPUBLIC),R=series('257',REPUBLIC),L=series('3371',REPUBLIC),N=series('259',REPUBLIC);
+ const pct=(a,b)=>((a/b-1)*100).toFixed(1);
+ const opChange=pct(O[2026],O[2025]);
+ const kpis=[
+  [fmt(O[2026]),'operating firms, 1 Jan 2026',`${opChange>0?'+':''}${opChange}% on a year earlier`],
+  [fmt(I[2026]),'flagged inactive, 1 Jan 2026',`${(I[2026]/R[2026]*100).toFixed(1)}% of registered (5.6% in 2023)`],
+  [fmt(L[2025]),'liquidated in 2025',`${(L[2025]/L[2024]).toFixed(1)}× the 2024 figure`],
+  [fmt(N[2025]),'new firms in 2025',`+${pct(N[2025],N[2024])}% on 2024`]
+ ];
+ $('kpis').innerHTML=kpis.map(([value,label,sub])=>`<div class="kpi"><span>${label}</span><b>${value}</b><i>${sub}</i></div>`).join('');
+}
+
+/* ---- Shared chart helpers: tooltip, axis scale, gridlines ---- */
+function showTip(box,html,x,y){
+ const t=box.querySelector('.tip');
+ t.innerHTML=html;t.style.opacity=1;
+ const w=box.clientWidth,tw=t.offsetWidth;
+ t.style.left=Math.min(Math.max(x-tw/2,0),w-tw)+'px';
+ t.style.top=Math.max(y-t.offsetHeight-10,0)+'px';
+}
+function hideTip(box){box.querySelector('.tip').style.opacity=0}
+// Round an axis maximum up to 1, 2, 2.5, 5 or 10 times a power of ten.
+function niceMax(m){const p=10**Math.floor(Math.log10(m)),f=m/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+// Five horizontal gridlines, with "k" labels on wide screens.
+function gridLines(m,W,mx,Y,small){
+ let s='';
+ for(let k=0;k<=4;k++){
+  const v=mx*k/4,yy=Y(v);
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/>`;
+  if(!small)s+=`<text x="${m.l-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v>=1000?Math.round(v/1000)+'k':v}</text>`;
+ }
+ return s;
+}
+
+/* ---- Stacked chart: registered = operating + inactive ---- */
+const stackBox=$('stack'),stackSvg=stackBox.querySelector('svg');
+// Change-log markers drawn above the bars.
+const MARKERS=[{y:'2024',id:'BK-004'},{y:'2026',id:'BK-007'}];
+function drawStack(){
+ const W=stackBox.clientWidth,H=stackBox.clientHeight,small=W<520;
+ const O=series('256',cur),I=series('3370',cur),ys=D['256'].years;
+ const m={l:small?8:56,r:8,t:28,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const mx=niceMax(Math.max(...ys.map(y=>O[y]+I[y]))),bw=iw/ys.length,gap=Math.max(2,bw*.22);
+ const Y=v=>m.t+ih-v/mx*ih;
+ let s=gridLines(m,W,mx,Y,small);
+ ys.forEach((y,i)=>{
+  const x=m.l+i*bw+gap/2,w=bw-gap,ho=O[y]/mx*ih,hi=I[y]/mx*ih,base=m.t+ih;
+  s+=`<rect x="${x}" y="${base-ho}" width="${w}" height="${Math.max(ho,0)}" fill="var(--op)"/>`;
+  s+=`<rect x="${x}" y="${base-ho-hi}" width="${w}" height="${Math.max(hi-2,0)}" rx="${Math.min(3,w/4)}" fill="var(--in)"/>`;
+  if(!small||i%4===0||i===ys.length-1)s+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${small?"'"+y.slice(2):y}</text>`;
+  const mk=MARKERS.find(q=>q.y===y);
+  if(mk&&!small)s+=`<text x="${x+w/2}" y="${base-ho-hi-8}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${mk.id}</text>`;
+  s+=`<rect class="hit" data-i="${i}" x="${m.l+i*bw}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent"/>`;
+ });
+ stackSvg.innerHTML=s;
+ stackSvg.querySelectorAll('.hit').forEach(r=>{
+  const show=()=>{
+   const y=ys[+r.dataset.i],tot=O[y]+I[y];
+   showTip(stackBox,`<b>1 Jan ${y}</b><br>Registered ${fmt(tot)}<br>Operating ${fmt(O[y])}<br>Inactive ${fmt(I[y])} (${(I[y]/tot*100).toFixed(1)}%)`,+r.getAttribute('x')+bw/2,Y(tot));
+  };
+  r.addEventListener('pointerenter',show);
+  r.addEventListener('pointerleave',()=>hideTip(stackBox));
+ });
+}
+
+/* ---- Flow chart: new firms and liquidations per year ---- */
+const flowBox=$('flow'),flowSvg=flowBox.querySelector('svg');
+function drawFlow(){
+ const W=flowBox.clientWidth,H=flowBox.clientHeight,small=W<520;
+ const N=series('259',cur),L=series('3371',cur),ys=D['259'].years,last=ys.length-1;
+ const m={l:small?8:52,r:12,t:16,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b,mx=niceMax(Math.max(...ys.flatMap(y=>[N[y],L[y]])));
+ const X=i=>m.l+i/last*iw,Y=v=>m.t+ih-v/mx*ih;
+ let s=gridLines(m,W,mx,Y,small);
+ ys.forEach((y,i)=>{if(i%3===0||i===last)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="${i===last?'end':'middle'}" font-size="12" fill="var(--mute)">${small?"'"+y.slice(2):y}</text>`});
+ for(const [vals,colour] of [[N,'var(--op)'],[L,'var(--in)']]){
+  s+=`<polyline fill="none" stroke="${colour}" stroke-width="2" stroke-linejoin="round" points="${ys.map((y,i)=>X(i)+','+Y(vals[y])).join(' ')}"/>`;
+  s+=`<circle cx="${X(last)}" cy="${Y(vals[ys[last]])}" r="4" fill="${colour}" stroke="var(--bg)" stroke-width="2"/>`;
+ }
+ s+=`<line id="xh" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mute)" stroke-dasharray="3 3" opacity="0"/><rect id="fh" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+ flowSvg.innerHTML=s;
+ const hit=flowSvg.querySelector('#fh'),cross=flowSvg.querySelector('#xh');
+ hit.addEventListener('pointermove',e=>{
+  const bx=flowSvg.getBoundingClientRect(),i=Math.round((e.clientX-bx.left-m.l)/iw*last);
+  const j=Math.max(0,Math.min(last,i)),y=ys[j];
+  cross.setAttribute('x1',X(j));cross.setAttribute('x2',X(j));cross.setAttribute('opacity',1);
+  showTip(flowBox,`<b>${y}</b><br>New ${fmt(N[y])}<br>Liquidated ${fmt(L[y])}`,X(j),Y(Math.max(N[y],L[y])));
+ });
+ hit.addEventListener('pointerleave',()=>{hideTip(flowBox);cross.setAttribute('opacity',0)});
+}
+
+/* ---- Sortable tables: shared sort state and header buttons ---- */
+// Clicking the active column flips direction; a new column sorts names A–Z and numbers high to low.
+function bindSort(tableId,state,redraw){
+ document.querySelectorAll(`#${tableId} th button`).forEach(b=>b.addEventListener('click',()=>{
+  if(state.key===b.dataset.k)state.dir=-state.dir;
+  else{state.key=b.dataset.k;state.dir=state.key==='name'?1:-1}
+  redraw();
+ }));
+}
+function markSorted(tableId,state){
+ document.querySelectorAll(`#${tableId} th button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===state.key));
+}
+
+/* ---- Region table ---- */
+const regionRows=regions.map(r=>{
+ const O=series('256',r.code),I=series('3370',r.code),R=series('257',r.code),L=series('3371',r.code),N=series('259',r.code);
+ return {code:r.code,name:r.name,op:O[2026],chg:(O[2026]/O[2023]-1)*100,ish:I[2026]/R[2026]*100,liq:L[2025]/R[2025]*100,nw:N[2025]};
+});
+const regionSort={key:'op',dir:-1};
+const regionBody=document.querySelector('#tbl tbody');
+function drawRegions(){
+ const {key,dir}=regionSort;
+ const republic=regionRows[0];
+ const rest=regionRows.slice(1).sort((a,b)=>key==='name'?dir*a.name.localeCompare(b.name):dir*(a[key]-b[key]));
+ const maxLiq=Math.max(...regionRows.map(r=>r.liq));
+ regionBody.innerHTML=[republic,...rest].map(r=>`<tr data-c="${esc(r.code)}" class="${r.code===cur?'sel':''}" tabindex="0"><td>${r.code===REPUBLIC?'<b>'+esc(r.name)+'</b>':esc(r.name)}</td><td>${fmt(r.op)}</td><td>${r.chg>0?'+':''}${r.chg.toFixed(1)}%</td><td>${r.ish.toFixed(1)}%</td><td>${r.liq.toFixed(1)}<span class="bar" style="width:${(r.liq/maxLiq*60).toFixed(0)}px"></span></td><td class="hide-s">${fmt(r.nw)}</td></tr>`).join('');
+ markSorted('tbl',regionSort);
+}
+
+/* ---- District table: top 25 for the republic, all units for a region ---- */
+const DISTRICT_LIMIT=25;
+const districtRows=DIST.units.map(([u,rc,name])=>{
+ const op=distValue('operating',u,2026),op23=distValue('operating',u,2023),reg=distValue('registered',u,2026);
+ return {u,rc,name,op,chg:op!=null&&op23?(op/op23-1)*100:null,opr:op!=null&&reg?op/reg*100:null,nw:distValue('new',u,2025)};
+});
+const districtSort={key:'op',dir:-1};
+let showAllDistricts=false;
+const districtBody=document.querySelector('#dtbl tbody'),moreBtn=$('dmore'),scopeNote=$('dscope');
+// Missing values always sort last.
+function compareDistricts(a,b){
+ const {key,dir}=districtSort;
+ if(key==='name')return dir*a.name.localeCompare(b.name);
+ const x=a[key],y=b[key];
+ if(x==null)return 1;
+ if(y==null)return -1;
+ return dir*(x-y);
+}
+function drawDistricts(){
+ const list=districtRows.filter(r=>cur===REPUBLIC||r.rc===cur).sort(compareDistricts);
+ const cut=cur===REPUBLIC&&!showAllDistricts&&list.length>DISTRICT_LIMIT,shown=cut?list.slice(0,DISTRICT_LIMIT):list;
+ districtBody.innerHTML=shown.map(r=>`<tr><td>${esc(r.name)}</td><td>${fmt(r.op)}</td><td>${fmtPct(r.chg)}</td><td>${r.opr==null?'–':r.opr.toFixed(1)}</td><td class="hide-s">${fmt(r.nw)}</td></tr>`).join('');
+ moreBtn.hidden=!cut;
+ moreBtn.textContent=`Show all ${list.length}`;
+ const regionName=(regions.find(r=>r.code===cur)||{}).name||'';
+ scopeNote.textContent=cur===REPUBLIC
+  ?(cut?`Showing ${DISTRICT_LIMIT} of ${list.length} districts and cities.`:`Showing all ${list.length} districts and cities.`)
+  :`${list.length} districts and cities in ${regionName}.`;
+ markSorted('dtbl',districtSort);
+}
+
+/* ---- Change log ---- */
+function drawLog(){
+ $('log').innerHTML=LOG.entries.slice().sort((a,b)=>a.effective.localeCompare(b.effective)).map(e=>`<li id="${esc(e.id)}"><div><time>${esc(e.effective==='n/a'?'All years':e.effective)}</time><br><span class="note">${esc(e.id)}</span></div><div><b>${esc(e.type[0].toUpperCase()+e.type.slice(1))}</b><span class="tag ${esc(e.status)}">${esc(e.status)}</span><p>${esc(e.summary)}</p><p><b>What it does to the numbers:</b> ${esc(e.effect)}</p><p class="note">Source: ${esc(e.source)}</p></div></li>`).join('');
+}
+
+/* ---- Series table ---- */
+function drawSeries(){
+ $('ser').innerHTML=CAT.series.map(s=>`<tr><td style="white-space:normal">${esc(s.key.replace(/_/g,' '))}</td><td><a href="${esc(s.url)}">${esc(s.siat_id)}</a></td><td>${esc(s.code)}</td><td style="white-space:normal">${esc(s.reference)}</td><td style="white-space:normal">${esc(s.periods)}</td></tr>`).join('');
+}
+
+/* ---- Wiring and init ---- */
+const regionSelect=$('reg');
+// Select a region everywhere; the district list collapses back to the top 25.
+function pick(code){
+ cur=code;regionSelect.value=code;showAllDistricts=false;
+ drawStack();drawFlow();drawRegions();drawDistricts();
+}
+function rowCode(e){const tr=e.target.closest('tr');return tr&&tr.dataset.c}
+
+regionSelect.innerHTML=regions.map(r=>`<option value="${esc(r.code)}">${esc(r.name)}</option>`).join('');
+regionSelect.addEventListener('change',()=>pick(regionSelect.value));
+regionBody.addEventListener('click',e=>{const c=rowCode(e);if(c)pick(c)});
+regionBody.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=rowCode(e);if(c)pick(c)}});
+bindSort('tbl',regionSort,drawRegions);
+bindSort('dtbl',districtSort,drawDistricts);
+moreBtn.addEventListener('click',()=>{showAllDistricts=true;drawDistricts()});
+$('dnote').textContent=`Business entities only (narrower than enterprises and organizations above), excluding farms. ${districtRows.length} districts and cities, from SIAT series 2044, 2046 and 2049.`;
+
+drawKpis();
+drawLog();
+drawSeries();
+// The charts draw on first observation and redraw on resize.
+new ResizeObserver(drawStack).observe(stackBox);
+new ResizeObserver(drawFlow).observe(flowBox);
+drawRegions();
+drawDistricts();
+}
+</script></body></html>

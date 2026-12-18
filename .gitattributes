@@ -1,0 +1,4 @@
+# Keep line endings stable between Windows and Mac/Linux machines.
+* text=auto eol=lf
+# CSVs are written by Python's csv module with CRLF; store them exactly as written.
+*.csv -text

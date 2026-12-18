@@ -1,0 +1,77 @@
+# CLAUDE.md: shared memory for Biznes Kompas
+
+Every person and every Claude working on this repo reads this file first. It is the team's shared memory. When something here becomes wrong, fix it in the same commit as the change that made it wrong.
+
+## Project goal
+
+Biznes Kompas is a software tool that explains Uzbekistan's official business-register statistics (how many firms are registered, operating, inactive, new and liquidated) by region and district. It puts the numbers next to a public log of the definition and rule changes behind them, so readers can tell a real change from a reclassification. It has no company lookup.
+
+Data source: SIAT, the open statistics portal of the Statistics Agency (https://siat.stat.uz, API https://api.siat.stat.uz), licence CC BY 4.0.
+
+## The real problem (facts with sources)
+
+1. **The same "operating businesses" figure was reported three different ways within 2026, with no explanation of definitions.**
+   - 474,899 on 1 Jan 2026: [IntelliNews](https://www.intellinews.com/uzbekistan-moving-towards-half-a-million-operating-enterprises-419845). This matches SIAT series 2138 (operating, excluding farms and dehkan farms).
+   - 601,276 on 1 Aug 2026: [Trend](https://www.trend.az/casia/uzbekistan/4216422.html). This matches SIAT series 2148 (operating, including farms) for 2026-M08.
+   - 678,323 on 1 Dec 2026: [UzDaily](https://www.uzdaily.uz/en/uzbekistans-active-businesses-rise-to-678300-in-a-year/). Not yet matched to a SIAT series in our snapshot (our snapshot ends at 1 Nov 2026).
+   - None of the three articles says which definition it uses (farms in or out) or that the rules changed.
+2. **March 2023 reclassification (observed, cause unconfirmed).** Operating firms fell 76,325 in one month (572,021 on 1 Feb 2023 to 495,696 on 1 Mar 2023) while registered firms kept rising. Between 1 Jan 2023 and 1 Jan 2024 the inactive share of registered firms rose from 5.6% to 29.5%. SIAT gives no explanation. Log entry BK-004.
+3. **Resolution 170 (18 Mar 2025, reported).** Cabinet of Ministers Resolution No. 170 set a simplified procedure to remove entities inactive for more than a year. It is not published on lex.uz; source is [buxgalter.uz, 30 Sep 2025](https://buxgalter.uz/publish/doc/text210820_pochemu_s_1_sentyabrya_okazalis_likvidirovannymi_nerabotayushchie_hozsubekty). Liquidations in 2025 were 142,811 against 37,708 in 2024. This is a register clean-up, not a wave of failures. Log entry BK-007.
+4. **Resolution 709 (10 Nov 2025, reported).** Defines "inactive": no bank account within 3 months of registration, or no transactions within 6 months of opening one; after a year inactive the entity may be removed. Text: [lex.uz/docs/7820237](https://lex.uz/docs/7820237). Log entry BK-008.
+5. On 1 Dec 2026 the Statistics Committee chair [wrote in yuz.uz](https://yuz.uz/uz/news/biznesni-rixatga-olis-iurtimiz-iqtisodietining-aqiqii-ma) that register records don't show how businesses actually operate.
+
+**Still not proven, so never present as fact:** that anyone made a bad decision because of these numbers; that users want this tool (no interviews or survey yet); why ~76,000 firms were re-flagged in March 2023; the causes of BK-006 (2021 liquidations) and BK-011 (Nov 2026 jump).
+
+Full log with status for each entry: `data/definition-log.md` (machine copy `data/definition-log.json`).
+
+## Rules
+
+- **Software only.** The solution is software. No field services, advisors or offline operations in scope.
+- **Facts and sources only.** Every number in code, the page, a pitch or a commit message must trace to a SIAT series id or a cited source. Mark each claim as confirmed, reported, observed or data-quality, as the log does.
+- **No invented numbers.** No estimates, placeholders or "about X" figures presented as data. If a number is unknown, say it is unknown.
+- **Correlation is not cause.** Do not claim why firms close unless a source says so.
+- **Keep the repo private** and don't share the idea outside the team.
+- **Bo'sh Joy** (the backup site-finder idea) is on hold and is not in this repo. Don't add it unless Zareph says so.
+- Python 3.9+, standard library only, for the data pipeline.
+
+## Current status (18 Dec 2026)
+
+- Data snapshot from 28 Nov 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-11), plus districts (series 2044/2046/2049, 206 districts and cities).
+- Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region.
+- `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-012).
+- No backend, no hosting. The page is opened locally from `site/index.html`.
+- `fetch_siat.py` has been run from Zareph's laptop; cloud sandboxes may not reach api.siat.stat.uz.
+- Open next steps: match the 678,323 figure to a SIAT series; add sector series (697, 3374, 3375); confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem.
+
+## How to rebuild
+
+```
+python scripts/fetch_siat.py      # optional: pull a new dated snapshot into data/siat/snapshot-YYYY-MM-DD/
+python scripts/build_all.py       # snapshot -> CSVs + definition-log.md, run checks, build site/index.html
+```
+
+- `scripts/siat_config.py`: single source of truth for series ids, codes and file names.
+- `scripts/build.py`: snapshot to tidy CSVs and the Markdown log.
+- `scripts/check_data.py`: integrity checks; exits non-zero on failure. Never commit a page built from failing checks.
+- `scripts/build_page.py` + `scripts/page.tpl.html`: build `site/index.html`.
+- Edit the change log in `data/definition-log.json`, then rebuild; `definition-log.md` is generated.
+
+## Layout
+
+```
+CLAUDE.md          this file (shared memory)
+DECISIONS.md       decisions log, newest first
+README.md          short project readme
+data/              SIAT catalog, snapshots, tidy CSVs, definition log
+scripts/           fetch, build, checks, page template
+site/              built static page
+logos/final/       final logo files (SVG)
+```
+
+## Working together
+
+- **Pull before you start:** `git pull` every time, before any edit.
+- **Small commits** with a clear message saying what changed and why. Push often so the other person's Claude sees it.
+- **Record decisions in `DECISIONS.md`** (date, decision, why, who). If it changes a rule or the status above, update this file too.
+- Work on a branch for anything bigger than a small fix, and open a pull request.
+- If you find a new data break or rule change, add it to `data/definition-log.json` with its status and source.
