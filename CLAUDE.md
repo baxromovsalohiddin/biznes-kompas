@@ -32,14 +32,21 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 - **Correlation is not cause.** Do not claim why firms close unless a source says so.
 - **Keep the repo private** and don't share the idea outside the team.
 - **Bo'sh Joy** (the backup site-finder idea) is on hold and is not in this repo. Don't add it unless Zareph says so.
-- Python 3.9+, standard library only, for the data pipeline.
+- Python 3.9+, standard library only, for the data pipeline in `scripts/`.
+
+## Tech stack (decided 18 Dec 2026)
+
+- **Frontend:** React.
+- **Backend:** Django (Python).
+- Neither app exists yet. Until they do, keep `site/index.html` and the scripts in `scripts/` working as they are; they are the current product and the data source.
+- Planned layout when they are created: `frontend/` (React) and `backend/` (Django). Record the setup choices (build tool, database, how Django loads the SIAT data) in DECISIONS.md when they are made.
 
 ## Current status (18 Dec 2026)
 
 - Data snapshot from 28 Nov 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-11), plus districts (series 2044/2046/2049, 206 districts and cities).
 - Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region.
 - `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-012).
-- No backend, no hosting. The page is opened locally from `site/index.html`.
+- No backend or hosting yet; the React + Django apps are decided but not started. The page is opened locally from `site/index.html`.
 - `fetch_siat.py` has been run from Zareph's laptop; cloud sandboxes may not reach api.siat.stat.uz.
 - Open next steps: match the 678,323 figure to a SIAT series; add sector series (697, 3374, 3375); confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem.
 

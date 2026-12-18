@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-18 · Tech stack: React frontend, Django backend
+- **Decision:** The team will build the frontend in React and the backend in Django.
+- **Who:** Zareph.
+- Not started yet. The static page (`site/`) and data scripts (`scripts/`) stay as they are until the new apps replace them.
+
 ## 2026-12-18 · Shared private repo for the team
 - **Decision:** Move the project into this private GitHub repo so teammates and their Claude sessions work from one copy, with CLAUDE.md as shared memory.
 - **Why:** Two people (each with Claude) work on Biznes Kompas from the hackathon on 19 Dec 2026.
