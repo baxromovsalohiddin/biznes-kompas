@@ -13,11 +13,12 @@ Data source: SIAT, the open statistics portal of the Statistics Agency (https://
 1. **The same "operating businesses" figure was reported three different ways within 2026, with no explanation of definitions.**
    - 474,899 on 1 Jan 2026: [IntelliNews](https://www.intellinews.com/uzbekistan-moving-towards-half-a-million-operating-enterprises-419845). This matches SIAT series 2138 (operating, excluding farms and dehkan farms).
    - 601,276 on 1 Aug 2026: [Trend](https://www.trend.az/casia/uzbekistan/4216422.html). This matches SIAT series 2148 (operating, including farms) for 2026-M08.
-   - 678,323 on 1 Dec 2026: [UzDaily](https://www.uzdaily.uz/en/uzbekistans-active-businesses-rise-to-678300-in-a-year/). Not yet matched to a SIAT series in our snapshot (our snapshot ends at 1 Nov 2026).
+   - 678,323 on 1 Dec 2026: [UzDaily](https://www.uzdaily.uz/en/uzbekistans-active-businesses-rise-to-678300-in-a-year/). This matches SIAT series 2148 for 2026-M12 (read live on 19 Dec 2026) and the Statistics Committee's [1 Dec 2026 press release](https://stat.uz/img/press-relizlar/registr_press_reliz_01_12_26_uz_lotin_p62560.pdf) (farms included).
    - None of the three articles says which definition it uses (farms in or out) or that the rules changed.
+   - The official press releases themselves switched basis (confirmed): up to 1 Jan 2026 they say farms are excluded; from 1 Feb 2026 they are formed with farms. No release mentions the change. Log entry BK-013.
 2. **March 2023 reclassification (observed, cause unconfirmed).** Operating firms fell 76,325 in one month (572,021 on 1 Feb 2023 to 495,696 on 1 Mar 2023) while registered firms kept rising. Between 1 Jan 2023 and 1 Jan 2024 the inactive share of registered firms rose from 5.6% to 29.5%. SIAT gives no explanation. Log entry BK-004.
-3. **Resolution 170 (18 Mar 2025, reported).** Cabinet of Ministers Resolution No. 170 set a simplified procedure to remove entities inactive for more than a year. It is not published on lex.uz; source is [buxgalter.uz, 30 Sep 2025](https://buxgalter.uz/publish/doc/text210820_pochemu_s_1_sentyabrya_okazalis_likvidirovannymi_nerabotayushchie_hozsubekty). Liquidations in 2025 were 142,811 against 37,708 in 2024. This is a register clean-up, not a wave of failures. Log entry BK-007.
-4. **Resolution 709 (10 Nov 2025, reported).** Defines "inactive": no bank account within 3 months of registration, or no transactions within 6 months of opening one; after a year inactive the entity may be removed. Text: [lex.uz/docs/7820237](https://lex.uz/docs/7820237). Log entry BK-008.
+3. **Resolution 170 (18 Mar 2025, reported).** Cabinet of Ministers Resolution No. 170 set a simplified procedure to remove entities inactive for more than a year. It is not published on lex.uz (a lex.uz search on 19 Dec 2026 lists only Cabinet resolutions Nos. 166 and 168 for that date); source is [buxgalter.uz, 30 Sep 2025](https://buxgalter.uz/publish/doc/text210820_pochemu_s_1_sentyabrya_okazalis_likvidirovannymi_nerabotayushchie_hozsubekty). Liquidations in 2025 were 142,811 against 37,708 in 2024. This is a register clean-up, not a wave of failures. Log entry BK-007.
+4. **Resolution 709 (dated 7 Nov 2025, in force 10 Nov 2025, confirmed).** Defines "inactive": no bank account within 3 months of registration, or no transactions within 6 months of opening one; after a year inactive the entity may be removed. Text: [lex.uz/docs/7820237](https://lex.uz/docs/7820237) (Uzbek: [lex.uz/docs/7820191](https://lex.uz/docs/7820191)). Log entry BK-008.
 5. On 1 Dec 2026 the Statistics Committee chair [wrote in yuz.uz](https://yuz.uz/uz/news/biznesni-rixatga-olis-iurtimiz-iqtisodietining-aqiqii-ma) that register records don't show how businesses actually operate.
 
 **Still not proven, so never present as fact:** that anyone made a bad decision because of these numbers; that users want this tool (no interviews or survey yet); why ~76,000 firms were re-flagged in March 2023; the causes of BK-006 (2021 liquidations) and BK-011 (Nov 2026 jump).
@@ -41,14 +42,15 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 - Neither app exists yet. Until they do, keep `site/index.html` and the scripts in `scripts/` working as they are; they are the current product and the data source.
 - Planned layout when they are created: `frontend/` (React) and `backend/` (Django). Record the setup choices (build tool, database, how Django loads the SIAT data) in DECISIONS.md when they are made.
 
-## Current status (18 Dec 2026)
+## Current status (19 Dec 2026)
 
 - Data snapshot from 28 Nov 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-11), plus districts (series 2044/2046/2049, 206 districts and cities).
 - Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region.
-- `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-012).
+- `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-014).
 - No backend or hosting yet; the React + Django apps are decided but not started. The page is opened locally from `site/index.html`.
 - `fetch_siat.py` has been run from Zareph's laptop; cloud sandboxes may not reach api.siat.stat.uz.
-- Open next steps: match the 678,323 figure to a SIAT series; add sector series (697, 3374, 3375); confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem.
+- SIAT now publishes the monthly operating series to 2026-M12; our snapshot still ends at 2026-M11 until `fetch_siat.py` is run again.
+- Open next steps: add sector series (697, 3374, 3375); confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem.
 
 ## How to rebuild
 
