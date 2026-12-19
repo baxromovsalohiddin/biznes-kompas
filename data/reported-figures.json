@@ -1,0 +1,67 @@
+[
+  {
+    "value": 474899,
+    "as_of": "2026-01-01",
+    "outlet": "IntelliNews",
+    "url": "https://www.intellinews.com/uzbekistan-moving-towards-half-a-million-operating-enterprises-419845",
+    "matched_series": 2138,
+    "match_note": "operating, excluding farms and dehkan farms; equals SIAT 2138 for 2026-M01",
+    "definition_stated_in_article": true,
+    "definition_quote": "The figure excludes farms and dehkan farms",
+    "kind": "press",
+    "status": "confirmed",
+    "checked": "2026-12-19"
+  },
+  {
+    "value": 474899,
+    "as_of": "2026-01-01",
+    "outlet": "National Statistics Committee (register release, 1 Jan 2026)",
+    "url": "https://stat.uz/img/news/registr-press-reliz-01_01_26-eng-_p76397.pdf",
+    "matched_series": 2138,
+    "match_note": "official headline 474.9 thousand, subtitled 'excluding farms and dehkan farms'; last release with the farms-excluded headline",
+    "definition_stated_in_article": true,
+    "definition_quote": "(excluding farms and dehkan farms)",
+    "kind": "official_release",
+    "status": "confirmed",
+    "checked": "2026-12-19"
+  },
+  {
+    "value": 572666,
+    "as_of": "2026-02-01",
+    "outlet": "National Statistics Committee (register release, 1 Feb 2026)",
+    "url": "https://stat.uz/img/news/registr-press-reliz-01_02_26-eng_p72363.pdf",
+    "matched_series": 2148,
+    "match_note": "official headline 572.7 thousand (table 572,666) equals SIAT 2148 (including farms) for 2026-M02; first release with the farms-included headline; the release gives no note of the change",
+    "definition_stated_in_article": false,
+    "definition_quote": null,
+    "kind": "official_release",
+    "status": "observed",
+    "checked": "2026-12-19"
+  },
+  {
+    "value": 601276,
+    "as_of": "2026-08-01",
+    "outlet": "Trend",
+    "url": "https://www.trend.az/casia/uzbekistan/4216422.html",
+    "matched_series": 2148,
+    "match_note": "operating, including farms; equals SIAT 2148 for 2026-M08",
+    "definition_stated_in_article": false,
+    "definition_quote": null,
+    "kind": "press",
+    "status": "observed",
+    "checked": "2026-12-19"
+  },
+  {
+    "value": 678323,
+    "as_of": "2026-12-01",
+    "outlet": "UzDaily",
+    "url": "https://www.uzdaily.uz/en/uzbekistans-active-businesses-rise-to-678300-in-a-year/",
+    "matched_series": null,
+    "match_note": "not matched: our snapshot ends at 1 Nov 2026. The article says farms are included (series 2148 definition), and its year-ago figures match 2148",
+    "definition_stated_in_article": true,
+    "definition_quote": "including farms and household plots",
+    "kind": "press",
+    "status": "reported",
+    "checked": "2026-12-19"
+  }
+]
