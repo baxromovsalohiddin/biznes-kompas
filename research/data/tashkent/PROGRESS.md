@@ -2,6 +2,12 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, 2027 draft budget law
+
+- Added 5 draft rows from the 2027 State Budget Law draft (not adopted): main tax rates unchanged; minimum state-lease rents up 6% (non-residential Tashkent 50,880 soum per m² a month); excise up 5% from 1 Apr 2027; single alcohol permit fee 10% of BHM; automatic VAT refund. `government_measures.csv` now 76 rows.
+- Conflict flagged: VAT refund deadline is 7 days (buxgalter.uz), 3 days (PF-95, lex.uz) or unstated (kun.uz). Rows from drafts must carry the draft label on the page.
+- Withdrawn from the draft per kun.uz: abolishing the 1% cashback, mandatory social tax for the self-employed.
+
 ## 19 Dec 2026, interest compensation
 
 - Confirmed on lex.uz: PQ-322 (31 Oct 2025, amended by PF-240): soum loans get the part of the rate above base + 4 pp compensated, up to 10 pp (above 18% at base 14%, derived), on up to 5 bn soum for project loans and 3 bn for working capital; "2+3" rule; loans issued 10 Dec 2025 to 31 Dec 2030; all entities regardless of rating.
