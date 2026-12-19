@@ -75,6 +75,14 @@ SECTOR_AVG_WAGE = {
 # Same SIAT caveat: excludes small and agricultural entities.
 TASHKENT_AVG_WAGE = {"value": 12_300_801.3, "source": "SIAT 522, 2026-Q3 (YTD), Tashkent city; matches Statistics Committee release"}
 
+# Advertised salaries on hh.uz (job offers, not wages paid), soum/month. Reference only.
+JOB_OFFER_SALARY = {
+    "seller_consultant_cashier": {"value": 6_600_000, "source": "hh.uz Jan 2026 via Kursiv.media 16 Mar 2026 (reported)"},
+    "sales_manager": {"value": 10_500_000, "source": "hh.uz Jan 2026 via Kursiv.media 16 Mar 2026 (reported)"},
+    "call_centre_operator": {"value": 7_000_000, "source": "hh.uz Jan 2026 via Kursiv.media 16 Mar 2026 (reported)"},
+    "hospitality_catering_all_roles": {"value": 2_650_000, "source": "hh.uz Jul-Sep 2025 via Spot.uz, national (reported, weak)"},
+}
+
 # Working-time norm used to turn opening hours into staff numbers.
 WORK_HOURS_PER_WEEK = {"value": 40, "status": "reported",
                        "source": "Labour Code (lex.uz/docs/-6257288): normal working time 40 h/week, per buxgalter.uz/oz/question/12015"}
@@ -225,7 +233,8 @@ def salary_benchmarks(sector: str) -> dict:
     return {"label": "reference (sourced averages, not a job wage)",
             "minimum_wage": {"value": rate("minimum_wage"), "source": RATES["minimum_wage"]["source"]},
             "sector_average_national": SECTOR_AVG_WAGE[sector],
-            "all_activities_tashkent": TASHKENT_AVG_WAGE}
+            "all_activities_tashkent": TASHKENT_AVG_WAGE,
+            "job_offers_hh_uz": JOB_OFFER_SALARY}
 
 
 @dataclass
