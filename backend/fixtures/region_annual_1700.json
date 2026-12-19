@@ -1,0 +1,368 @@
+{
+  "code": "1700",
+  "name_en": "Republic of Uzbekistan",
+  "series": {
+    "registered": {
+      "siat_id": 257,
+      "reference": "stock as of 1 January",
+      "points": [
+        {
+          "year": 2010,
+          "value": 229904
+        },
+        {
+          "year": 2011,
+          "value": 245504
+        },
+        {
+          "year": 2012,
+          "value": 257602
+        },
+        {
+          "year": 2013,
+          "value": 259622
+        },
+        {
+          "year": 2014,
+          "value": 266397
+        },
+        {
+          "year": 2015,
+          "value": 273627
+        },
+        {
+          "year": 2016,
+          "value": 278452
+        },
+        {
+          "year": 2017,
+          "value": 285361
+        },
+        {
+          "year": 2018,
+          "value": 300240
+        },
+        {
+          "year": 2019,
+          "value": 339034
+        },
+        {
+          "year": 2020,
+          "value": 419490
+        },
+        {
+          "year": 2021,
+          "value": 503538
+        },
+        {
+          "year": 2022,
+          "value": 557756
+        },
+        {
+          "year": 2023,
+          "value": 627475
+        },
+        {
+          "year": 2024,
+          "value": 688345
+        },
+        {
+          "year": 2025,
+          "value": 725857
+        },
+        {
+          "year": 2026,
+          "value": 671664
+        }
+      ]
+    },
+    "operating": {
+      "siat_id": 256,
+      "reference": "stock as of 1 January",
+      "points": [
+        {
+          "year": 2010,
+          "value": 200951
+        },
+        {
+          "year": 2011,
+          "value": 214084
+        },
+        {
+          "year": 2012,
+          "value": 228736
+        },
+        {
+          "year": 2013,
+          "value": 229177
+        },
+        {
+          "year": 2014,
+          "value": 241201
+        },
+        {
+          "year": 2015,
+          "value": 246687
+        },
+        {
+          "year": 2016,
+          "value": 257758
+        },
+        {
+          "year": 2017,
+          "value": 268428
+        },
+        {
+          "year": 2018,
+          "value": 285531
+        },
+        {
+          "year": 2019,
+          "value": 323517
+        },
+        {
+          "year": 2020,
+          "value": 398133
+        },
+        {
+          "year": 2021,
+          "value": 475197
+        },
+        {
+          "year": 2022,
+          "value": 528929
+        },
+        {
+          "year": 2023,
+          "value": 592371
+        },
+        {
+          "year": 2024,
+          "value": 485024
+        },
+        {
+          "year": 2025,
+          "value": 424840
+        },
+        {
+          "year": 2026,
+          "value": 474899
+        }
+      ]
+    },
+    "inactive": {
+      "siat_id": 3370,
+      "reference": "stock as of 1 January",
+      "points": [
+        {
+          "year": 2010,
+          "value": 28953
+        },
+        {
+          "year": 2011,
+          "value": 31420
+        },
+        {
+          "year": 2012,
+          "value": 28866
+        },
+        {
+          "year": 2013,
+          "value": 30445
+        },
+        {
+          "year": 2014,
+          "value": 25196
+        },
+        {
+          "year": 2015,
+          "value": 26940
+        },
+        {
+          "year": 2016,
+          "value": 20694
+        },
+        {
+          "year": 2017,
+          "value": 16933
+        },
+        {
+          "year": 2018,
+          "value": 14709
+        },
+        {
+          "year": 2019,
+          "value": 15517
+        },
+        {
+          "year": 2020,
+          "value": 21357
+        },
+        {
+          "year": 2021,
+          "value": 28341
+        },
+        {
+          "year": 2022,
+          "value": 28827
+        },
+        {
+          "year": 2023,
+          "value": 35104
+        },
+        {
+          "year": 2024,
+          "value": 203321
+        },
+        {
+          "year": 2025,
+          "value": 301017
+        },
+        {
+          "year": 2026,
+          "value": 196765
+        }
+      ]
+    },
+    "new": {
+      "siat_id": 259,
+      "reference": "flow, January-December",
+      "points": [
+        {
+          "year": 2010,
+          "value": 34326
+        },
+        {
+          "year": 2011,
+          "value": 32715
+        },
+        {
+          "year": 2012,
+          "value": 21890
+        },
+        {
+          "year": 2013,
+          "value": 27819
+        },
+        {
+          "year": 2014,
+          "value": 26933
+        },
+        {
+          "year": 2015,
+          "value": 27915
+        },
+        {
+          "year": 2016,
+          "value": 32747
+        },
+        {
+          "year": 2017,
+          "value": 41013
+        },
+        {
+          "year": 2018,
+          "value": 55011
+        },
+        {
+          "year": 2019,
+          "value": 96743
+        },
+        {
+          "year": 2020,
+          "value": 95311
+        },
+        {
+          "year": 2021,
+          "value": 102804
+        },
+        {
+          "year": 2022,
+          "value": 93611
+        },
+        {
+          "year": 2023,
+          "value": 88787
+        },
+        {
+          "year": 2024,
+          "value": 79667
+        },
+        {
+          "year": 2025,
+          "value": 87775
+        }
+      ]
+    },
+    "liquidated": {
+      "siat_id": 3371,
+      "reference": "flow, January-December",
+      "points": [
+        {
+          "year": 2010,
+          "value": 19459
+        },
+        {
+          "year": 2011,
+          "value": 20762
+        },
+        {
+          "year": 2012,
+          "value": 20025
+        },
+        {
+          "year": 2013,
+          "value": 21305
+        },
+        {
+          "year": 2014,
+          "value": 19974
+        },
+        {
+          "year": 2015,
+          "value": 23667
+        },
+        {
+          "year": 2016,
+          "value": 27220
+        },
+        {
+          "year": 2017,
+          "value": 26475
+        },
+        {
+          "year": 2018,
+          "value": 16673
+        },
+        {
+          "year": 2019,
+          "value": 16880
+        },
+        {
+          "year": 2020,
+          "value": 11547
+        },
+        {
+          "year": 2021,
+          "value": 48676
+        },
+        {
+          "year": 2022,
+          "value": 24130
+        },
+        {
+          "year": 2023,
+          "value": 31295
+        },
+        {
+          "year": 2024,
+          "value": 37708
+        },
+        {
+          "year": 2025,
+          "value": 142811
+        }
+      ]
+    }
+  }
+}
