@@ -51,6 +51,10 @@ RATES: Dict[str, dict] = {
                           "source": "CBU decision 16 Dec 2026, reported by Kun.uz"},
     "registration_fee_sole_proprietor_bhm": {"value": 1, "unit": "x BHM", "status": "confirmed",
                                              "source": "Ministry of Justice service list, gov.uz/oz/adliya/sections/view/2827"},
+    "compensation_soum_threshold_pp": {"value": 0.04, "unit": "pp above base rate where compensation starts", "status": "confirmed",
+                                       "source": "PQ-322 clause 2(b), Appendix 1 (lex.uz/en/docs/-7807664)"},
+    "compensation_soum_max_pp": {"value": 0.10, "unit": "max pp compensated", "status": "confirmed",
+                                 "source": "PQ-322 clause 2(b), Appendix 1"},
     "registration_fee_llc_bhm": {"value": 1, "unit": "x BHM", "status": "reported",
                                  "source": "Law on state duty, annex point 7(b), as amended by ZRU-619 (lex.uz/ru/docs/4818785); later amendments not checked"},
     "registration_fee_foreign_invested_bhm": {"value": 10, "unit": "x BHM", "status": "reported",
@@ -301,6 +305,31 @@ def legal_form_options(activity: str, annual_revenue: float) -> dict:
     return {"label": "derived", "forms": forms, "flags": flags}
 
 
+def interest_compensation(principal: float, annual_rate: float, years: float = 1.0,
+                          project_loan: bool = True, revenue_growth: float = 0.0) -> dict:
+    """Interest compensation under PQ-322 (soum loans), per year.
+
+    Compensated pp = min(max(rate - (base + 4 pp), 0), 10 pp), on up to 5 bn soum
+    (project loan) or 3 bn (working capital). First 2 years always; years 3-5
+    only if annual sales grow 15% or more (revenue_growth, user input).
+    Applies to loans issued 10 Dec 2025 to 31 Dec 2030. Whether a given bank
+    loan qualifies is for the bank and the Business Development Company to decide.
+    """
+    base = rate("central_bank_rate")
+    pp = min(max(annual_rate - (base + rate("compensation_soum_threshold_pp")), 0), rate("compensation_soum_max_pp"))
+    cap = 5e9 if project_loan else 3e9
+    covered = min(principal, cap)
+    per_year = covered * pp
+    paid_years = min(years, 2) + (min(max(years - 2, 0), 3) if revenue_growth >= 0.15 else 0)
+    flags = []
+    if principal > cap:
+        flags.append(f"Only the first {cap:,.0f} soum of the loan is covered.")
+    if years > 2 and revenue_growth < 0.15:
+        flags.append("Years 3-5 are compensated only if annual sales grow by 15% or more.")
+    return {"label": "derived", "compensated_pp": round(pp, 4), "per_year": round(per_year),
+            "paid_years": paid_years, "total": round(per_year * paid_years), "flags": flags}
+
+
 def startup_budget(registration: float, rent_month: float, deposit_months: float,
                    fit_out: float, equipment: float, initial_stock: float,
                    monthly_fixed: float, reserve_months: float) -> dict:
@@ -355,6 +384,7 @@ if __name__ == "__main__":
     print("utilities from usage", utilities(use["kwh"], use["gas_m3"], use["water_m3"], use["waste_m3"])["total"])
     print("affordable staff on 30m soum payroll at 4m wage", max_affordable_staff(30_000_000, 4_000_000))
     print("salary benchmarks", salary_benchmarks("accommodation_food"))
+    print("interest compensation on 100m at 24% for 4 years, no growth", interest_compensation(100_000_000, 0.24, 4))
     print("legal form", legal_form_options("hairdressing", 300_000_000))
     print("payroll", staff["employer_cost"], staff["flags"])
     print("rent", r)
