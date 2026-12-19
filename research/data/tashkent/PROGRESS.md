@@ -2,6 +2,17 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, formulas batch
+
+**Built** (`formulas.py`, `FORMULAS.md`)
+- `headcount()`: staff per post from opening hours and people needed at once, using the 40 h/week Labour Code norm (reported) and a 10% absence share (ASSUMPTION, editable).
+- `max_affordable_staff()`: how many people a payroll budget holds at a given wage plus 12% social tax.
+- `salary_benchmarks()`: minimum wage, SIAT 506 sector average, SIAT 522 Tashkent average (12,300,801 soum, 2026-Q3), all labelled reference.
+- `utility_usage()`: kWh and gas from an equipment list (rated power × hours × days × load factor 0.6 ASSUMPTION); feeds `utilities()`.
+- All assumptions sit in one `ASSUMPTIONS` dict with no source, so the page can show them as editable.
+
+**Still missing**: Labour Code article number for the 40 h week and the annual leave minimum (would replace part of the absence ASSUMPTION).
+
 ## 19 Dec 2026, batch 4 (sector rules)
 
 **Collected** (`manual_facts.csv`, now 27 rows)

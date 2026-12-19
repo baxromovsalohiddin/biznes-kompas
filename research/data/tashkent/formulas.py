@@ -67,6 +67,23 @@ SECTOR_AVG_WAGE = {
     "other_services": {"value": 6_132_374.7, "source": "SIAT 506, 2026-Q3 (YTD), national"},
 }
 
+# Average wage, all activities, Tashkent city (SIAT 522, 2026-Q3 YTD, soum/month).
+# Same SIAT caveat: excludes small and agricultural entities.
+TASHKENT_AVG_WAGE = {"value": 12_300_801.3, "source": "SIAT 522, 2026-Q3 (YTD), Tashkent city; matches Statistics Committee release"}
+
+# Working-time norm used to turn opening hours into staff numbers.
+WORK_HOURS_PER_WEEK = {"value": 40, "status": "reported",
+                       "source": "Labour Code (lex.uz/docs/-6257288): normal working time 40 h/week, per buxgalter.uz/oz/question/12015"}
+
+# Editable defaults with NO source. Shown to the user as ASSUMPTION and meant
+# to be changed. Never present these as data.
+ASSUMPTIONS: Dict[str, dict] = {
+    "absence_share": {"value": 0.10, "note": "share of paid hours lost to leave and sick days; set from your own plan"},
+    "weeks_per_month": {"value": 4.33, "note": "52 weeks / 12 months (arithmetic, not a source)"},
+    "load_factor": {"value": 0.6, "note": "average share of rated power actually drawn; check the equipment data sheet"},
+}
+
+
 # Observed commercial asking rents (HATA sample, 19 Dec 2026), USD/m2/month.
 RENT_MEDIAN_USD_M2 = {
     "Tashkent (all sampled)": 18.75, "Yakkasaray": 20.84, "Mirzo Ulugbek": 20.53,
@@ -175,6 +192,84 @@ def loan_payment(principal: float, annual_rate: float, months: int, grace_months
             "total_interest": round(principal * i * grace_months + pay * n - principal)}
 
 
+def salary_benchmarks(sector: str) -> dict:
+    """Reference wages to show beside each role. None of them is a wage for a
+    specific job: they are averages for large and medium firms (SIAT)."""
+    return {"label": "reference (sourced averages, not a job wage)",
+            "minimum_wage": {"value": rate("minimum_wage"), "source": RATES["minimum_wage"]["source"]},
+            "sector_average_national": SECTOR_AVG_WAGE[sector],
+            "all_activities_tashkent": TASHKENT_AVG_WAGE}
+
+
+@dataclass
+class Post:
+    """A post that must be covered whenever the business is open."""
+    title: str
+    people_at_once: int          # user input: how many at the same time
+    gross_wage: Optional[float] = None
+
+
+def headcount(posts: List[Post], open_hours_per_day: float, open_days_per_week: float,
+              absence_share: Optional[float] = None) -> dict:
+    """Staff needed = people_at_once x weekly open hours / (40 h x (1 - absence)), rounded up.
+
+    40 h/week is the Labour Code norm (reported). absence_share is an ASSUMPTION
+    unless the user sets it.
+    """
+    import math
+    a = ASSUMPTIONS["absence_share"]["value"] if absence_share is None else absence_share
+    weekly_open = open_hours_per_day * open_days_per_week
+    per_person = WORK_HOURS_PER_WEEK["value"] * (1 - a)
+    lines = []
+    for p in posts:
+        need = p.people_at_once * weekly_open / per_person
+        lines.append({"post": p.title, "people_at_once": p.people_at_once,
+                      "fte_exact": round(need, 2), "staff": math.ceil(need - 1e-9)})
+    return {"label": "derived", "lines": lines, "total_staff": sum(l["staff"] for l in lines),
+            "inputs": {"weekly_open_hours": weekly_open, "work_hours_per_week": WORK_HOURS_PER_WEEK,
+                       "absence_share": {"value": a, "basis": "user" if absence_share is not None else "ASSUMPTION"}},
+            "formula": "ceil(people_at_once x open_hours_per_week / (40 x (1 - absence_share)))"}
+
+
+def max_affordable_staff(monthly_payroll_budget: float, gross_wage: float) -> dict:
+    """How many people a payroll budget can hold = budget / (wage x (1 + social tax))."""
+    import math
+    cost_each = gross_wage * (1 + rate("social_tax"))
+    return {"label": "derived", "cost_per_person": round(cost_each),
+            "staff": math.floor(monthly_payroll_budget / cost_each)}
+
+
+@dataclass
+class Appliance:
+    name: str
+    count: int
+    kw: float = 0.0              # rated electric power, kW (data sheet)
+    gas_m3_per_hour: float = 0.0  # rated gas use (data sheet)
+    hours_per_day: float = 0.0
+    load_factor: Optional[float] = None
+
+
+def utility_usage(appliances: List[Appliance], days_per_month: float,
+                  water_m3_per_day: float = 0.0, waste_m3_per_month: float = 0.0) -> dict:
+    """Monthly usage from an equipment list.
+
+    kWh = sum(count x kW x hours x days x load factor); gas m3 likewise.
+    Rated power comes from the user's equipment data sheets; the load factor
+    is an ASSUMPTION unless set. Water and waste are user inputs (no source
+    gives typical use by business type). Feed the result into utilities().
+    """
+    lines, kwh, gas = [], 0.0, 0.0
+    for ap in appliances:
+        lf = ASSUMPTIONS["load_factor"]["value"] if ap.load_factor is None else ap.load_factor
+        e = ap.count * ap.kw * ap.hours_per_day * days_per_month * lf
+        g = ap.count * ap.gas_m3_per_hour * ap.hours_per_day * days_per_month * lf
+        kwh += e; gas += g
+        lines.append({"item": ap.name, "kwh": round(e, 1), "gas_m3": round(g, 1),
+                      "load_factor": lf, "load_basis": "user" if ap.load_factor is not None else "ASSUMPTION"})
+    return {"label": "derived", "lines": lines, "kwh": round(kwh, 1), "gas_m3": round(gas, 1),
+            "water_m3": round(water_m3_per_day * days_per_month, 1), "waste_m3": waste_m3_per_month}
+
+
 def startup_budget(registration: float, rent_month: float, deposit_months: float,
                    fit_out: float, equipment: float, initial_stock: float,
                    monthly_fixed: float, reserve_months: float) -> dict:
@@ -219,6 +314,16 @@ if __name__ == "__main__":
     b = startup_budget(reg, r["soum"], 2, 150_000_000, 120_000_000, 30_000_000, fixed, 3)
     t = monthly_tax(90_000_000, "sole_proprietor")
     loan = loan_payment(100_000_000, rate("central_bank_rate") + 0.04, 84, 12)
+    hc = headcount([Post("cook", 1), Post("waiter", 2), Post("cashier", 1)], 12, 7)
+    use = utility_usage([Appliance("fridge", 2, kw=0.4, hours_per_day=24),
+                         Appliance("oven", 1, kw=6, hours_per_day=8),
+                         Appliance("stove", 1, gas_m3_per_hour=1.2, hours_per_day=8)], 30,
+                        water_m3_per_day=2, waste_m3_per_month=4)
+    print("headcount", hc["total_staff"], [(l["post"], l["staff"]) for l in hc["lines"]])
+    print("usage", {k: use[k] for k in ("kwh", "gas_m3", "water_m3", "waste_m3")})
+    print("utilities from usage", utilities(use["kwh"], use["gas_m3"], use["water_m3"], use["waste_m3"])["total"])
+    print("affordable staff on 30m soum payroll at 4m wage", max_affordable_staff(30_000_000, 4_000_000))
+    print("salary benchmarks", salary_benchmarks("accommodation_food"))
     print("payroll", staff["employer_cost"], staff["flags"])
     print("rent", r)
     print("utilities", u)
