@@ -4,7 +4,7 @@
 - `biznes-kompas-taqdimot.pdf`: PDF copy (rendered with LibreOffice).
 - `screenshots/`: real screenshots of the idea-to-report site from PR 24 (branch `claude/project-thread-jqa5u2`), run locally on 19 Dec 2026 with Django + Vite, page language Uzbek, query "Chilonzorda kafe". Slides 5's inputs (90 mn soum sales, 60% margin, 150 mn fit-out, 120 mn equipment, 30 mn stock, 3 months reserve, 1,200 kWh, 170 m³ gas, 60 m³ water, 4 m³ waste) are example inputs, not data about a real business.
 - `screenshots/10-*` to `13-*`: from PR 24 commit a4d52a1 (rent average, mobile view in Uzbek, Pro district comparison, Plans), taken 19 Dec 2026. They show Yakkasaray and English page text; the mobile shot is Uzbek.
-- Colours and logo follow the site (ink `#0e0e10`, bone `#f4f1ea`, gold `#c9a86a`) and the redrawn logo in `logos/final` (19 Dec 2026). Slide text stays Arial/Calibri so the .pptx looks the same on any laptop.
+- Colours and logo follow the site (ink `#0e0e10`, bone `#f4f1ea`, gold `#c9a86a`) and the redrawn logo in `logos/final` (19 Dec 2026). Slide text stays Arial/Calibri so the .pptx looks the same on any laptop. Site screenshots updated for the new logo: `01-report-search.png` retaken; in `10`–`13` only the header mark changed, so the new mark (`frontend/src/assets/bk-mark-reversed.svg`, rendered at the same size) was placed over the old one; the other screenshots have no header.
 - `build_deck.js`: rebuilds the deck. Chart values are read from `data/siat/*.csv`. Run from the repo root with `pptxgenjs` installed: `node pitch/build_deck.js`.
 
 ## Structure
