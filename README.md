@@ -13,6 +13,16 @@ python backend/manage.py generate_fixtures     # one real response per endpoint 
 ```
 The API reads `data/` into memory at startup (no database): `/api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/regions/<code>/districts?year=2026`, `/api/national/monthly`, `/api/changelog`, `/api/reported-figures`. Contract in `PLAN.md` section 2.
 
+### Frontend web app (React + Vite)
+```
+cd frontend
+npm install
+npm run dev                            # http://127.0.0.1:5173, proxies /api to 127.0.0.1:8000
+npm run build
+npm run lint
+```
+Start the backend first. The app supports Uzbek / Russian / English, shows the headline operating counts, reported figures, regional annual and flow charts, and the full change log. Details in `frontend/README.md`.
+
 ### Static page and data scripts
 ```
 python scripts/fetch_siat.py           # optional: pull a new dated snapshot from api.siat.stat.uz
