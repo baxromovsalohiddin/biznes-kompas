@@ -2,6 +2,10 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, catering and alcohol shop rules
+
+- Alcohol shop: sales hall at least 25 m² in cities with a separate entrance, started by a notice to the tax inspectorate (Cabinet Res. 75, lex.uz, confirmed). Catering rules in Annex 2 of the same resolution and Cabinet Res. 589 (food waste, 2025) and 650 (alcohol and tobacco tracking, 2025) could not be read: unknown. `manual_facts.csv` 58 rows.
+
 ## 19 Dec 2026, startup costs and competitor counts
 
 - Startup cost by business type: no sourced figures exist. The only Uzbek article found (yuz.uz, 21 May 2026) is advertising and gives no soum amounts, only a "3 to 6 months of costs" rule of thumb with no basis. Fit-out, equipment and stock stay user inputs; the report must not offer defaults. Russian cafe guides are in roubles for another market and were not used.
