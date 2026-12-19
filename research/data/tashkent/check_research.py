@@ -1,0 +1,39 @@
+"""Checks for the Tashkent research files (standard library only).
+
+Run: python research/data/tashkent/check_research.py
+Exits non-zero if a file is malformed or a row breaks the labelling rules.
+"""
+import csv
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATUSES = {"confirmed", "reported", "observed", "derived", "unknown", "data-quality"}
+FILES = {
+    "government_measures.csv": {"cols": 10, "status": 7, "source": 8},
+    "manual_facts.csv": {"cols": 8, "status": 5, "source": 6},
+}
+
+
+def main() -> int:
+    errors = []
+    for name, spec in FILES.items():
+        with open(os.path.join(HERE, name), newline="", encoding="utf-8") as f:
+            rows = list(csv.reader(f))
+        for i, row in enumerate(rows[1:], start=2):
+            if len(row) != spec["cols"]:
+                errors.append(f"{name}:{i}: {len(row)} fields, expected {spec['cols']}")
+                continue
+            if row[spec["status"]] not in STATUSES:
+                errors.append(f"{name}:{i}: status '{row[spec['status']]}' not in {sorted(STATUSES)}")
+            if row[spec["status"]] != "unknown" and not row[spec["source"]].startswith("https://"):
+                errors.append(f"{name}:{i}: missing https source")
+        print(f"{name}: {len(rows) - 1} rows")
+    for e in errors:
+        print("FAIL", e)
+    print("OK" if not errors else f"{len(errors)} problem(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
