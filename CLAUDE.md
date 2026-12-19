@@ -30,6 +30,7 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 - **Facts and sources only.** Every number in code, the page, a pitch or a commit message must trace to a SIAT series id or a cited source. Mark each claim as confirmed, reported, observed or data-quality, as the log does.
 - **No invented numbers.** No estimates, placeholders or "about X" figures presented as data. If a number is unknown, say it is unknown.
 - **Correlation is not cause.** Do not claim why firms close unless a source says so.
+- **Test the team's ideas, don't just agree.** Zareph asked (19 Dec 2026) that every hypothesis they put forward be researched and checked against data before it is accepted, and that Claude say plainly when the evidence contradicts it. Example: the idea that most firms were Russian-owned and closed after the 2022 war was tested and is contradicted (Russian-capital firms were about 0.7% of operating firms and their number rose after Feb 2022); see `research/reports/Liquidation causes and Russian exits.md` in the project files.
 - **Keep the repo private** and don't share the idea outside the team.
 - **Bo'sh Joy** (the backup site-finder idea) is on hold and is not in this repo. Don't add it unless Zareph says so.
 - Python 3.9+, standard library only, for the data pipeline in `scripts/`.
