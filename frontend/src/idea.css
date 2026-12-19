@@ -201,3 +201,4 @@
   .ir-layout { display: block; }
   .ir-section { break-inside: avoid-page; border-color: #ccc; }
 }
+.ir-srclang { font-size: 0.66rem; color: var(--muted-on-dark-soft); border: 1px dotted var(--hairline); border-radius: 3px; padding: 0 5px; }

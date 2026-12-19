@@ -44,3 +44,17 @@ class IdeaReportTests(SimpleTestCase):
         bad = self.client.post("/api/idea/report", {"query": "cafe in Chilanzar", "inputs": {"area_m2": -1}}, content_type="application/json")
         self.assertEqual(bad.status_code, 400)
         self.assertEqual(self.client.get("/api/idea/options").status_code, 200)
+
+
+class IdeaReportLanguageTests(SimpleTestCase):
+    def test_uz_and_ru(self):
+        for lang, title in (("uz", "Ijara"), ("ru", "Аренда")):
+            r = build_report("coffee shop in Chilanzar", lang=lang)
+            self.assertEqual(r["lang"], lang)
+            self.assertIn(title, [s["title"] for s in r["sections"]])
+            rent = next(s for s in r["sections"] if s["id"] == "rent")
+            self.assertNotIn("Rent per month", [i["label"] for i in rent["items"]])
+        en = build_report("coffee shop in Chilanzar")
+        ru = build_report("кофейня в Чиланзаре", lang="ru")
+        # numbers do not change with language
+        self.assertEqual(en["headline"], ru["headline"])

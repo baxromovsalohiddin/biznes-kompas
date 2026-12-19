@@ -225,7 +225,8 @@ def idea_report_view(request):
         return _error("type a business idea", 400, "invalid_query")
     try:
         result = build_report(query.strip(), type_key if isinstance(type_key, str) else None,
-                              district if isinstance(district, str) else None, inputs)
+                              district if isinstance(district, str) else None, inputs,
+                              payload.get("lang") if payload.get("lang") in ("en", "uz", "ru") else "en")
     except ValueError as exc:
         return _error(f"invalid input: {exc}", 400, "invalid_inputs")
     return JsonResponse(result)

@@ -104,7 +104,7 @@ DISTRICTS = {
     "1726277": {"en": "Shaykhantakhur", "uz": "Shayxontohur", "ru": "Шайхантахурский район", "keys": ["shayxontoxur", "shayxontohur", "shaykhantakhur", "shayhontohur", "шайхантахур"]},
     "1726280": {"en": "Almazar", "uz": "Olmazor", "ru": "Алмазарский район", "keys": ["olmazor", "almazar", "алмазар"]},
     "1726283": {"en": "Sergeli", "uz": "Sergeli", "ru": "Сергелийский район", "keys": ["sergeli", "sirgali", "сергел"]},
-    "1726287": {"en": "Yakkasaray", "uz": "Yakkasaroy", "ru": "Яккасарайский район", "keys": ["yakkasaroy", "yakkasaray", "яккасарай"]},
+    "1726287": {"en": "Yakkasaray", "uz": "Yakkasaroy", "ru": "Яккасарайский район", "keys": ["yakkasaroy", "yakkasaray", "яккасара"]},
     "1726290": {"en": "Yashnabad", "uz": "Yashnobod", "ru": "Яшнабадский район", "keys": ["yashnobod", "yashnabad", "яшнабад"]},
     "1726292": {"en": "Yangikhayot", "uz": "Yangihayot", "ru": "Янгихаётский район", "keys": ["yangihayot", "yangikhayot", "янгихаёт", "янгихает"]},
     "1726294": {"en": "Chilanzar", "uz": "Chilonzor", "ru": "Чиланзарский район", "keys": ["chilonzor", "chilanzar", "чиланзар"]},
@@ -115,7 +115,7 @@ DISTRICTS = {
 # pf50: activity removed from the self-employed list from 2026 (PF-50).
 TYPES = {
     "cafe": {
-        "en": "Cafe or coffee shop", "uz": "Kafe yoki qahvaxona", "nace": "I", "measures": ["catering"],
+        "ru": "Кафе или кофейня", "en": "Cafe or coffee shop", "uz": "Kafe yoki qahvaxona", "nace": "I", "measures": ["catering"],
         "keys": ["cafe", "kafe", "кафе", "coffee", "кофе", "kofe", "qahva", "кофейн", "choyxona", "чайхан", "teahouse",
                  "fast food", "fastfood", "фастфуд", "lavash", "лаваш", "burger", "бургер", "pizza", "пицц", "shawarma", "шаурм", "donar"],
         "area": 50, "posts": [("Barista / cook", 1), ("Cashier / server", 1)], "hours": 12, "days": 7,
@@ -123,28 +123,28 @@ TYPES = {
         "pf50": True, "jobs": ["hospitality_catering_all_roles", "seller_consultant_cashier"],
     },
     "restaurant": {
-        "en": "Restaurant or canteen", "uz": "Restoran yoki oshxona", "nace": "I", "measures": ["catering"],
+        "ru": "Ресторан или столовая", "en": "Restaurant or canteen", "uz": "Restoran yoki oshxona", "nace": "I", "measures": ["catering"],
         "keys": ["restaurant", "restoran", "ресторан", "oshxona", "столов", "canteen", "plov", "палов", "milliy taom", "dining"],
         "area": 150, "posts": [("Cook", 2), ("Waiter", 2), ("Cashier", 1), ("Dishwasher", 1)], "hours": 12, "days": 7,
         "rent_use": "catering", "fact_layers": ["sector_catering"], "licence_items": ["Catering (cafe)", "Retail sale of alcohol"],
         "pf50": True, "jobs": ["hospitality_catering_all_roles"],
     },
     "bakery": {
-        "en": "Bakery or confectionery", "uz": "Novvoyxona yoki qandolatchilik", "nace": "C", "measures": ["manufacturing", "retail"],
+        "ru": "Пекарня или кондитерская", "en": "Bakery or confectionery", "uz": "Novvoyxona yoki qandolatchilik", "nace": "C", "measures": ["manufacturing", "retail"],
         "keys": ["bakery", "novvoy", "non ", "пекарн", "хлеб", "tandir", "тандыр", "confection", "кондитер", "qandolat", "tort", "торт", "cake", "shirinlik"],
         "area": 60, "posts": [("Baker", 1), ("Seller", 1)], "hours": 12, "days": 7,
         "rent_use": "production", "fact_layers": ["sector_grocery"], "licence_items": [],
         "pf50": True, "jobs": ["seller_consultant_cashier"],
     },
     "grocery": {
-        "en": "Grocery or mini-market", "uz": "Oziq-ovqat do'koni", "nace": "G", "measures": ["retail"],
+        "ru": "Продуктовый магазин", "en": "Grocery or mini-market", "uz": "Oziq-ovqat do'koni", "nace": "G", "measures": ["retail"],
         "keys": ["grocery", "oziq", "продукт", "minimarket", "mini market", "мини маркет", "минимаркет", "supermarket", "супермаркет", "magazin", "магазин", "dokon", "do'kon", "shop", "store"],
         "area": 40, "posts": [("Seller / cashier", 1)], "hours": 14, "days": 7,
         "rent_use": "trade", "fact_layers": ["sector_grocery", "sector_retail"], "licence_items": ["general retail", "Retail sale of alcohol"],
         "pf50": True, "jobs": ["seller_consultant_cashier"],
     },
     "retail": {
-        "en": "Clothing, phone or other non-food shop", "uz": "Kiyim, telefon yoki boshqa nooziq-ovqat do'koni", "nace": "G", "measures": ["retail"],
+        "ru": "Магазин одежды, телефонов и др. непродовольственных товаров", "en": "Clothing, phone or other non-food shop", "uz": "Kiyim, telefon yoki boshqa nooziq-ovqat do'koni", "nace": "G", "measures": ["retail"],
         "keys": ["clothes", "clothing", "kiyim", "одежд", "shoes", "poyabzal", "обув", "phone", "telefon", "телефон", "electronics", "элетрон", "электрон",
                  "gift", "sovg", "подар", "flower", "florist", "gul", "цвет", "cosmetics shop", "kosmetika", "косметик", "boutique", "бутик", "books", "kitob"],
         "area": 40, "posts": [("Seller / cashier", 1)], "hours": 11, "days": 7,
@@ -152,56 +152,56 @@ TYPES = {
         "pf50": True, "jobs": ["seller_consultant_cashier", "sales_manager"],
     },
     "pharmacy": {
-        "en": "Pharmacy", "uz": "Dorixona", "nace": "G", "measures": ["retail"],
+        "ru": "Аптека", "en": "Pharmacy", "uz": "Dorixona", "nace": "G", "measures": ["retail"],
         "keys": ["pharmacy", "dorixona", "аптек", "apteka", "drugstore"],
         "area": 40, "posts": [("Pharmacist", 1)], "hours": 12, "days": 7,
         "rent_use": "trade", "fact_layers": ["sector_pharmacy"], "licence_items": ["Pharmaceutical", "retail sale of medicines"],
         "pf50": False, "jobs": ["seller_consultant_cashier"],
     },
     "beauty": {
-        "en": "Barbershop or beauty salon", "uz": "Sartaroshxona yoki go'zallik saloni", "nace": "S", "measures": ["services"],
+        "ru": "Парикмахерская или салон красоты", "en": "Barbershop or beauty salon", "uz": "Sartaroshxona yoki go'zallik saloni", "nace": "S", "measures": ["services"],
         "keys": ["barber", "sartarosh", "парикмах", "барбер", "salon", "салон", "gozallik", "go'zallik", "красот", "beauty", "nail", "manikyur", "маникюр", "cosmetolog", "косметолог", "hair"],
         "area": 40, "posts": [("Hairdresser / master", 2)], "hours": 10, "days": 7,
         "rent_use": "services", "fact_layers": ["sector_beauty"], "licence_items": ["hairdressing"],
         "pf50": True, "jobs": [],
     },
     "it": {
-        "en": "IT or software company", "uz": "IT yoki dasturiy ta'minot kompaniyasi", "nace": "J", "measures": ["it", "startup"],
+        "ru": "IT-компания", "en": "IT or software company", "uz": "IT yoki dasturiy ta'minot kompaniyasi", "nace": "J", "measures": ["it", "startup"],
         "keys": ["it company", "it kompaniya", "software", "dastur", "программ", "web studio", "veb", "app", "ilova", "приложен", "saas", "outsourc", "аутсорс", "it ", "айти", "digital agency", "startup"],
         "area": 40, "posts": [("Developer", 3)], "hours": 8, "days": 5,
         "rent_use": "office", "fact_layers": [], "licence_items": ["IT services"],
         "pf50": False, "jobs": [],
     },
     "education": {
-        "en": "Training or tutoring centre", "uz": "O'quv markazi", "nace": "P", "measures": ["education"],
+        "ru": "Учебный центр", "en": "Training or tutoring centre", "uz": "O'quv markazi", "nace": "P", "measures": ["education"],
         "keys": ["oquv", "o'quv", "учебн", "tutor", "repetitor", "репетитор", "курс", "course", "language school", "til markaz", "english", "ingliz", "school", "maktab", "школ", "kids club", "academy", "akademiya"],
         "area": 80, "posts": [("Teacher", 2), ("Administrator", 1)], "hours": 10, "days": 6,
         "rent_use": "services", "fact_layers": ["sector_education"], "licence_items": ["educational"],
         "pf50": True, "jobs": [],
     },
     "clinic": {
-        "en": "Private clinic or dental office", "uz": "Xususiy klinika yoki stomatologiya", "nace": "Q", "measures": [],
+        "ru": "Частная клиника или стоматология", "en": "Private clinic or dental office", "uz": "Xususiy klinika yoki stomatologiya", "nace": "Q", "measures": [],
         "keys": ["clinic", "klinika", "клиник", "dental", "stomatolog", "стоматолог", "медицин", "doctor", "shifokor", "врач", "laborator", "лаборатор"],
         "area": 100, "posts": [("Doctor", 2), ("Nurse", 1), ("Administrator", 1)], "hours": 10, "days": 6,
         "rent_use": "services", "fact_layers": ["sector_clinic"], "licence_items": ["Medical activities"],
         "pf50": False, "jobs": [],
     },
     "hotel": {
-        "en": "Hotel, hostel or guesthouse", "uz": "Mehmonxona yoki hostel", "nace": "I", "measures": ["tourism"],
+        "ru": "Гостиница, хостел или гостевой дом", "en": "Hotel, hostel or guesthouse", "uz": "Mehmonxona yoki hostel", "nace": "I", "measures": ["tourism"],
         "keys": ["hotel", "mehmonxona", "гостиниц", "отель", "hostel", "хостел", "guest house", "guesthouse", "mini hotel"],
         "area": 200, "posts": [("Receptionist", 1)], "hours": 24, "days": 7,
         "rent_use": "other", "fact_layers": [], "licence_items": [],
         "pf50": False, "jobs": ["hospitality_catering_all_roles"],
     },
     "auto": {
-        "en": "Car repair or car wash", "uz": "Avtoservis yoki avtomoyka", "nace": "G", "measures": ["services"],
+        "ru": "Автосервис или автомойка", "en": "Car repair or car wash", "uz": "Avtoservis yoki avtomoyka", "nace": "G", "measures": ["services"],
         "keys": ["car repair", "avtoservis", "автосервис", "сто", "avto ustaxona", "shinomontaj", "шиномонтаж", "car wash", "moyka", "мойк", "автомойк", "garage"],
         "area": 100, "posts": [("Mechanic / washer", 2)], "hours": 10, "days": 7,
         "rent_use": "services", "fact_layers": [], "licence_items": [],
         "pf50": True, "jobs": [],
     },
     "workshop": {
-        "en": "Sewing, furniture or other small workshop", "uz": "Tikuv, mebel yoki boshqa kichik ustaxona", "nace": "C", "measures": ["manufacturing"],
+        "ru": "Швейный, мебельный или другой небольшой цех", "en": "Sewing, furniture or other small workshop", "uz": "Tikuv, mebel yoki boshqa kichik ustaxona", "nace": "C", "measures": ["manufacturing"],
         "keys": ["sewing", "tikuv", "швейн", "textile", "tekstil", "текстил", "furniture", "mebel", "мебел", "workshop", "ustaxona", "цех", "ishlab chiqarish", "производ", "factory"],
         "area": 150, "posts": [("Machine operator", 4)], "hours": 8, "days": 6,
         "rent_use": "production", "fact_layers": [], "licence_items": [],
@@ -643,7 +643,7 @@ def _registration_section(t, inp) -> dict:
                           url="https://lex.uz/en/docs/8237126"))
     fee = bhm
     return {"id": "registration", "title": "Registration steps and fees", "items": items,
-            "summary": f"Registering as a {'sole proprietor' if legal == 'sole_proprietor' else 'LLC'} costs {fee:,.0f} soum in state fee (1 × BHM)."}
+            "summary": f"Registering as {'a sole proprietor' if legal == 'sole_proprietor' else 'an LLC'} costs {fee:,.0f} soum in state fee (1 × BHM)."}
 
 
 def _licence_section(t) -> dict:
@@ -798,17 +798,32 @@ def _warnings_section(t, all_sections) -> dict:
 # ---------------------------------------------------------------------------
 def options() -> dict:
     return {
-        "types": [{"key": k, "en": v["en"], "uz": v["uz"], "nace": v["nace"],
+        "types": [{"key": k, "en": v["en"], "uz": v["uz"], "ru": v["ru"], "nace": v["nace"],
                    "defaults": {"area_m2": v["area"], "open_hours": v["hours"], "open_days": v["days"],
                                 "posts": [{"title": a, "at_once": b} for a, b in v["posts"]]}} for k, v in TYPES.items()],
-        "districts": [{"code": c, "en": d["en"], "uz": d["uz"]} for c, d in DISTRICTS.items()],
+        "districts": [{"code": c, "en": d["en"], "uz": d["uz"], "ru": d["ru"]} for c, d in DISTRICTS.items()],
         "usd_to_soum": USD_TO_SOUM,
         "examples": ["Coffee shop in Chilanzar", "Barbershop in Yunusabad", "Pharmacy in Mirzo Ulugbek", "Grocery store in Yakkasaray",
                      "IT company in Mirabad", "English courses in Sergeli"],
     }
 
 
-def build_report(query: str, type_key: str | None = None, district: str | None = None, raw_inputs: dict | None = None) -> dict:
+def build_report(query: str, type_key: str | None = None, district: str | None = None, raw_inputs: dict | None = None,
+                 lang: str = "en") -> dict:
+    from .idea_i18n import TERMS, translate_report
+    r = _build_report(query, type_key, district, raw_inputs)
+    r["lang"] = lang if lang in ("en", "uz", "ru") else "en"
+    if lang in ("uz", "ru"):
+        i = 0 if lang == "uz" else 1
+        for p in (r.get("defaults") or {}).get("posts", []):
+            p["title"] = TERMS.get(p["title"], (p["title"], p["title"]))[i]
+        translate_report(r, lang)
+        if isinstance(r.get("type"), dict):
+            r["type"]["sector"] = TERMS.get(r["type"]["sector"], (r["type"]["sector"],) * 2)[i]
+    return r
+
+
+def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
     parsed = parse_idea(query or "")
     tkey = type_key if type_key in TYPES else parsed["type"]
     dcode = district if district in DISTRICTS else parsed["district"]
@@ -844,8 +859,8 @@ def build_report(query: str, type_key: str | None = None, district: str | None =
         "status": "ok",
         "query": query,
         "parsed": parsed,
-        "type": {"key": tkey, "en": t["en"], "uz": t["uz"], "nace": t["nace"], "sector": NACE_NAMES.get(t["nace"])},
-        "district": {"code": dcode, "en": DISTRICTS[dcode]["en"], "uz": DISTRICTS[dcode]["uz"]},
+        "type": {"key": tkey, "en": t["en"], "uz": t["uz"], "ru": t["ru"], "nace": t["nace"], "sector": NACE_NAMES.get(t["nace"])},
+        "district": {"code": dcode, "en": DISTRICTS[dcode]["en"], "uz": DISTRICTS[dcode]["uz"], "ru": DISTRICTS[dcode]["ru"]},
         "inputs": inp,
         "defaults": {"area_m2": t["area"], "open_hours": t["hours"], "open_days": t["days"],
                      "posts": [{"title": a, "at_once": b} for a, b in t["posts"]], "deposit_months": 2,

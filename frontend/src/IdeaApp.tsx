@@ -28,6 +28,7 @@ type Item = {
   status?: string;
   note?: string;
   url?: string;
+  source_lang?: string;
 };
 type Section = {
   id: string;
@@ -40,14 +41,14 @@ type Section = {
 };
 type Post = { title: string; at_once: number; wage?: number | null };
 type Inputs = Record<string, number | string | Post[] | undefined>;
-type Option = { key: string; en: string; uz: string };
-type District = { code: string; en: string; uz: string };
+type Option = { key: string; en: string; uz: string; ru: string };
+type District = { code: string; en: string; uz: string; ru: string };
 type Report = {
   status: "ok" | "need_type" | "need_district";
   query: string;
   message?: string;
-  type?: { key: string; en: string; uz: string; sector: string } | string;
-  district?: { code: string; en: string; uz: string };
+  type?: { key: string; en: string; uz: string; ru: string; sector: string } | string;
+  district?: { code: string; en: string; uz: string; ru: string };
   inputs?: Inputs;
   defaults?: {
     area_m2: number;
@@ -72,7 +73,7 @@ type Report = {
   generated?: string;
   options?: { types: Option[]; districts: District[]; examples: string[] };
 };
-type Lang = "en" | "uz";
+type Lang = "en" | "uz" | "ru";
 
 /* ---------- Copy ---------- */
 const T = {
@@ -154,54 +155,100 @@ const T = {
     print: "PDF saqlash",
     disclaimer: "Moliyaviy yoki yuridik maslahat emas. To'lash yoki imzolashdan oldin idorada tekshiring.",
   },
+  ru: {
+    kicker: "Ташкент · данные на 19 декабря 2026",
+    title: "Напишите бизнес. Получите полный отчёт.",
+    lede: "Район, конкуренты, аренда, коммунальные, персонал, стартовый бюджет, налоги, регистрация, лицензии и меры поддержки. У каждого числа указан источник, а неизвестное остаётся пустым.",
+    placeholder: "например: кофейня в Чиланзаре",
+    go: "Отчёт",
+    try: "Примеры",
+    legend: "Что значат метки",
+    tags: {
+      cited: "Из названного источника",
+      derived: "Посчитано из источников и ваших чисел",
+      assumption: "Начальное значение, не данные: измените",
+      user: "Введено вами",
+      unknown: "Источника нет: оставлено пустым",
+    },
+    pickType: "Какой это бизнес?",
+    pickDistrict: "Какой район Ташкента?",
+    monthly: "Расходы в месяц, которые можно посчитать",
+    monthlyNoUtil: "без коммунальных",
+    startup: "Стартовый бюджет",
+    startupPartial: "только известные части",
+    breakEven: "Безубыточность, продажи в месяц",
+    breakEvenNeed: "введите маржу",
+    measures: "Подходящие меры поддержки",
+    unknowns: "Неизвестных значений",
+    yourNumbers: "Ваши числа",
+    yourNumbersHint: "Пустые поля берут отмеченные начальные значения или остаются неизвестными. Суммы в сумах.",
+    update: "Обновить отчёт",
+    reset: "Очистить мои числа",
+    showAll: "Показать все",
+    showLess: "Свернуть",
+    source: "Источник",
+    loading: "Готовим отчёт…",
+    error: "Не удалось связаться с сервисом отчётов. Бэкенд запущен?",
+    nav: { report: "Отчёт", it: "IT-планировщик", stats: "Статистика реестра" },
+    contents: "Содержание",
+    print: "Сохранить PDF",
+    disclaimer: "Не финансовая и не юридическая консультация. Проверяйте правила в ведомстве до оплаты или подписания.",
+  },
 } as const;
 
-const SECTION_UZ: Record<string, string> = {
-  district: "Tuman profili",
-  rivals: "Raqobatchilar va firmalar",
-  rent: "Ijara",
-  utilities: "Kommunal xizmatlar",
-  staff: "Xodimlar va ish haqi",
-  budget: "Boshlang'ich budjet va zaxira",
-  tax: "Soliq va tashkiliy shakl",
-  registration: "Ro'yxatdan o'tish va yig'imlar",
-  licences: "Litsenziya va qoidalar",
-  support: "Mos davlat yordami",
-  next: "Keyingi qadamlar",
-  warnings: "Ma'lumot ogohlantirishlari",
+const STATUS: Record<Lang, Record<string, string>> = {
+  en: {},
+  uz: { confirmed: "tasdiqlangan", reported: "xabar qilingan", observed: "kuzatilgan", draft: "loyiha", unknown: "noma'lum", derived: "hisoblangan" },
+  ru: { confirmed: "подтверждено", reported: "по сообщениям", observed: "наблюдение", draft: "проект", unknown: "неизвестно", derived: "расчёт" },
 };
 
-const FIELDS: { key: string; en: string; uz: string; step?: string; group: string }[] = [
-  { key: "area_m2", en: "Floor area, m²", uz: "Maydon, m²", group: "place" },
-  { key: "rent_usd_m2", en: "Rent quote, USD per m²", uz: "Ijara, USD/m²", step: "0.1", group: "place" },
-  { key: "rent_zone", en: "Land-tax zone (1–5)", uz: "Yer solig'i zonasi (1–5)", group: "place" },
-  { key: "deposit_months", en: "Rent deposit, months", uz: "Depozit, oy", group: "place" },
-  { key: "usd_to_soum", en: "Soum per USD", uz: "1 USD = so'm", step: "0.01", group: "place" },
-  { key: "open_hours", en: "Open hours a day", uz: "Kunlik ish soati", group: "staff" },
-  { key: "open_days", en: "Open days a week", uz: "Haftalik ish kuni", group: "staff" },
-  { key: "monthly_revenue", en: "Expected sales a month", uz: "Oylik savdo", group: "money" },
-  { key: "gross_margin", en: "Gross margin (0–1)", uz: "Yalpi marja (0–1)", step: "0.01", group: "money" },
-  { key: "cash", en: "Cash you have", uz: "Mavjud mablag'", group: "money" },
-  { key: "fit_out", en: "Fit-out and repairs", uz: "Ta'mir", group: "money" },
-  { key: "equipment", en: "Equipment", uz: "Jihozlar", group: "money" },
-  { key: "initial_stock", en: "First stock", uz: "Boshlang'ich tovar", group: "money" },
-  { key: "reserve_months", en: "Cash reserve, months", uz: "Zaxira, oy", group: "money" },
-  { key: "kwh", en: "Electricity, kWh a month", uz: "Elektr, kVt·soat/oy", group: "util" },
-  { key: "gas_m3", en: "Gas, m³ a month", uz: "Gaz, m³/oy", group: "util" },
-  { key: "water_m3", en: "Water, m³ a month", uz: "Suv, m³/oy", group: "util" },
-  { key: "waste_m3", en: "Solid waste, m³ a month", uz: "Chiqindi, m³/oy", group: "util" },
+const W = {
+  en: { unknown: "unknown", soum: "soum", bn: "bn", mn: "mn", srcEn: "source text in English", activity: "SIAT activity", fit: "fit Tashkent",
+        notGuessed: "not guessed", left: "Left unknown in this report", legal: "Legal form", spStart: "Sole proprietor (starting value)",
+        sp: "Sole proprietor", llc: "LLC", post: "Post", atOnce: "At once", wage: "Gross wage", addPost: "Add post", staff: "Staff",
+        tag: { cited: "cited", derived: "derived", assumption: "assumption", user: "you", unknown: "unknown" } },
+  uz: { unknown: "noma'lum", soum: "so'm", bn: "mlrd", mn: "mln", srcEn: "manba matni inglizcha", activity: "SIAT faoliyat turi", fit: "Toshkentga mos",
+        notGuessed: "taxmin qilinmagan", left: "Hisobotda noma'lum qoldirilgan", legal: "Tashkiliy shakl", spStart: "YaTT (boshlang'ich)",
+        sp: "YaTT", llc: "MChJ", post: "Lavozim", atOnce: "Bir vaqtda", wage: "Ish haqi", addPost: "Lavozim qo'shish", staff: "Xodim",
+        tag: { cited: "manba", derived: "hisob", assumption: "taxmin", user: "siz", unknown: "noma'lum" } },
+  ru: { unknown: "неизвестно", soum: "сум", bn: "млрд", mn: "млн", srcEn: "текст источника на английском", activity: "Вид деятельности SIAT", fit: "подходят Ташкенту",
+        notGuessed: "не угаданы", left: "Оставлено неизвестным в отчёте", legal: "Правовая форма", spStart: "ИП (начальное значение)",
+        sp: "ИП", llc: "ООО", post: "Должность", atOnce: "Одновременно", wage: "Зарплата брутто", addPost: "Добавить должность", staff: "Сотрудник",
+        tag: { cited: "источник", derived: "расчёт", assumption: "допущение", user: "вы", unknown: "неизвестно" } },
+} as const;
+
+
+const FIELDS: { key: string; en: string; uz: string; ru: string; step?: string; group: string }[] = [
+  { key: "area_m2", en: "Floor area, m²", uz: "Maydon, m²", ru: "Площадь, м²", group: "place" },
+  { key: "rent_usd_m2", en: "Rent quote, USD per m²", uz: "Ijara, USD/m²", ru: "Аренда, USD за м²", step: "0.1", group: "place" },
+  { key: "rent_zone", en: "Land-tax zone (1–5)", uz: "Yer solig'i zonasi (1–5)", ru: "Зона земельного налога (1–5)", group: "place" },
+  { key: "deposit_months", en: "Rent deposit, months", uz: "Depozit, oy", ru: "Депозит, мес.", group: "place" },
+  { key: "usd_to_soum", en: "Soum per USD", uz: "1 USD = so'm", ru: "Сумов за 1 USD", step: "0.01", group: "place" },
+  { key: "open_hours", en: "Open hours a day", uz: "Kunlik ish soati", ru: "Часов работы в день", group: "staff" },
+  { key: "open_days", en: "Open days a week", uz: "Haftalik ish kuni", ru: "Дней работы в неделю", group: "staff" },
+  { key: "monthly_revenue", en: "Expected sales a month", uz: "Oylik savdo", ru: "Ожидаемые продажи в месяц", group: "money" },
+  { key: "gross_margin", en: "Gross margin (0–1)", uz: "Yalpi marja (0–1)", ru: "Валовая маржа (0–1)", step: "0.01", group: "money" },
+  { key: "cash", en: "Cash you have", uz: "Mavjud mablag'", ru: "Ваши деньги", group: "money" },
+  { key: "fit_out", en: "Fit-out and repairs", uz: "Ta'mir", ru: "Ремонт и отделка", group: "money" },
+  { key: "equipment", en: "Equipment", uz: "Jihozlar", ru: "Оборудование", group: "money" },
+  { key: "initial_stock", en: "First stock", uz: "Boshlang'ich tovar", ru: "Первый товар", group: "money" },
+  { key: "reserve_months", en: "Cash reserve, months", uz: "Zaxira, oy", ru: "Резерв, мес.", group: "money" },
+  { key: "kwh", en: "Electricity, kWh a month", uz: "Elektr, kVt·soat/oy", ru: "Электроэнергия, кВт·ч в месяц", group: "util" },
+  { key: "gas_m3", en: "Gas, m³ a month", uz: "Gaz, m³/oy", ru: "Газ, м³ в месяц", group: "util" },
+  { key: "water_m3", en: "Water, m³ a month", uz: "Suv, m³/oy", ru: "Вода, м³ в месяц", group: "util" },
+  { key: "waste_m3", en: "Solid waste, m³ a month", uz: "Chiqindi, m³/oy", ru: "Твёрдые отходы, м³ в месяц", group: "util" },
 ];
-const GROUPS: Record<string, { en: string; uz: string }> = {
-  place: { en: "Premises", uz: "Joy" },
-  staff: { en: "Hours and staff", uz: "Ish vaqti va xodimlar" },
-  money: { en: "Money", uz: "Pul" },
-  util: { en: "Utilities usage", uz: "Kommunal iste'mol" },
+const GROUPS: Record<string, { en: string; uz: string; ru: string }> = {
+  place: { en: "Premises", uz: "Joy", ru: "Помещение" },
+  staff: { en: "Hours and staff", uz: "Ish vaqti va xodimlar", ru: "Часы и персонал" },
+  money: { en: "Money", uz: "Pul", ru: "Деньги" },
+  util: { en: "Utilities usage", uz: "Kommunal iste'mol", ru: "Потребление коммунальных" },
 };
 
 /* ---------- Helpers ---------- */
 const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
-function fmtValue(it: Item): string {
-  if (it.value === null || it.value === undefined) return "unknown";
+function fmtValue(it: Item, lang: Lang): string {
+  if (it.value === null || it.value === undefined) return W[lang].unknown;
   if (typeof it.value === "number") {
     const unit = it.unit ?? "";
     if (unit === "%" || unit.startsWith("% ")) return `${nf.format(it.value)}${unit}`;
@@ -209,10 +256,10 @@ function fmtValue(it: Item): string {
   }
   return it.unit ? `${it.value} ${it.unit}` : String(it.value);
 }
-function soum(n: number | null | undefined) {
+function soum(n: number | null | undefined, lang: Lang = "en") {
   if (n === null || n === undefined) return "—";
-  if (Math.abs(n) >= 1e9) return `${(n / 1e9).toLocaleString("en-US", { maximumFractionDigits: 2 })} bn`;
-  if (Math.abs(n) >= 1e6) return `${(n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 })} mn`;
+  if (Math.abs(n) >= 1e9) return `${(n / 1e9).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${W[lang].bn}`;
+  if (Math.abs(n) >= 1e6) return `${(n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 })} ${W[lang].mn}`;
   return n.toLocaleString("en-US");
 }
 
@@ -230,7 +277,7 @@ async function fetchReport(body: object): Promise<Report> {
 function TagBadge({ tag, lang }: { tag: Tag; lang: Lang }) {
   return (
     <span className={`ir-tag ir-tag-${tag}`} title={T[lang].tags[tag]}>
-      {tag}
+      {W[lang].tag[tag]}
     </span>
   );
 }
@@ -240,12 +287,13 @@ function ItemRow({ it, lang }: { it: Item; lang: Lang }) {
     <div className={`ir-item ir-item-${it.tag}`}>
       <div className="ir-item-main">
         <div className="ir-item-label">{it.label}</div>
-        <div className="ir-item-value">{fmtValue(it)}</div>
+        <div className="ir-item-value">{fmtValue(it, lang)}</div>
       </div>
       <div className="ir-item-meta">
         <TagBadge tag={it.tag} lang={lang} />
-        {it.status && <span className={`ir-status ir-status-${it.status}`}>{it.status}</span>}
+        {it.status && <span className={`ir-status ir-status-${it.status}`}>{STATUS[lang][it.status] ?? it.status}</span>}
         {it.source && <span className="ir-source">{it.source}</span>}
+        {it.source_lang === "en" && lang !== "en" && <span className="ir-srclang">{W[lang].srcEn}</span>}
         {it.url && (
           <a className="ir-link" href={it.url} target="_blank" rel="noreferrer">
             {T[lang].source} <ExternalLink size={12} />
@@ -261,7 +309,7 @@ function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number
   const long = s.id === "support" || s.id === "warnings";
   const [open, setOpen] = useState(false);
   const shown = long && !open ? s.items.slice(0, 8) : s.items;
-  const title = lang === "uz" ? SECTION_UZ[s.id] ?? s.title : s.title;
+  const title = s.title;
   return (
     <section className="ir-section" id={`s-${s.id}`}>
       <header className="ir-section-head">
@@ -296,7 +344,7 @@ function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number
           </ul>
           {s.unknowns && s.unknowns.length > 0 && (
             <div className="ir-unknowns">
-              <h3>{lang === "uz" ? "Noma'lum qoldirilgan qiymatlar" : "Left unknown in this report"}</h3>
+              <h3>{W[lang].left}</h3>
               <ul>
                 {s.unknowns.map((u) => (
                   <li key={u}>{u}</li>
@@ -353,7 +401,7 @@ function NumbersPanel({
       deposit_months: d.deposit_months,
       usd_to_soum: d.usd_to_soum,
     };
-    return map[k] !== undefined ? String(map[k]) : lang === "uz" ? "noma'lum" : "unknown";
+    return map[k] !== undefined ? String(map[k]) : W[lang].unknown;
   };
   return (
     <form
@@ -368,11 +416,11 @@ function NumbersPanel({
       </h3>
       <p className="ir-panel-hint">{T[lang].yourNumbersHint}</p>
       <label className="ir-field">
-        <span>{lang === "uz" ? "Tashkiliy shakl" : "Legal form"}</span>
+        <span>{W[lang].legal}</span>
         <select value={(inputs.legal_form as string) ?? ""} onChange={(e) => setField("legal_form", e.target.value)}>
-          <option value="">{lang === "uz" ? "YaTT (boshlang'ich)" : "Sole proprietor (starting value)"}</option>
-          <option value="sole_proprietor">{lang === "uz" ? "YaTT" : "Sole proprietor"}</option>
-          <option value="llc">{lang === "uz" ? "MChJ" : "LLC"}</option>
+          <option value="">{W[lang].spStart}</option>
+          <option value="sole_proprietor">{W[lang].sp}</option>
+          <option value="llc">{W[lang].llc}</option>
         </select>
       </label>
       {Object.entries(GROUPS).map(([g, gl]) => (
@@ -394,9 +442,9 @@ function NumbersPanel({
           {g === "staff" && (
             <div className="ir-posts">
               <div className="ir-posts-head">
-                <span>{lang === "uz" ? "Lavozim" : "Post"}</span>
-                <span>{lang === "uz" ? "Bir vaqtda" : "At once"}</span>
-                <span>{lang === "uz" ? "Ish haqi" : "Gross wage"}</span>
+                <span>{W[lang].post}</span>
+                <span>{W[lang].atOnce}</span>
+                <span>{W[lang].wage}</span>
                 <span />
               </div>
               {posts.map((p, i) => (
@@ -431,9 +479,9 @@ function NumbersPanel({
               <button
                 type="button"
                 className="ir-add"
-                onClick={() => setPosts([...posts, { title: lang === "uz" ? "Xodim" : "Staff", at_once: 1, wage: null }])}
+                onClick={() => setPosts([...posts, { title: W[lang].staff, at_once: 1, wage: null }])}
               >
-                <Plus size={14} /> {lang === "uz" ? "Lavozim qo'shish" : "Add post"}
+                <Plus size={14} /> {W[lang].addPost}
               </button>
             </div>
           )}
@@ -477,6 +525,7 @@ export default function IdeaApp() {
   const [error, setError] = useState<string | null>(null);
   const [pick, setPick] = useState<{ type?: string; district?: string }>({});
   const reportRef = useRef<HTMLDivElement>(null);
+  const langRef = useRef<Lang>(lang);
   const [opts, setOpts] = useState<{ types: Option[]; districts: District[] }>({ types: [], districts: [] });
   const t = T[lang];
 
@@ -495,13 +544,18 @@ export default function IdeaApp() {
   useEffect(() => {
     localStorage.setItem("bk-idea-lang", lang);
     document.documentElement.lang = lang;
+    const changed = langRef.current !== lang;
+    langRef.current = lang;
+    // Re-fetch the open report in the new language.
+    if (changed && report && report.query) run(report.query, pick, inputs, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
   async function run(q: string, sel: { type?: string; district?: string }, inp: Inputs, scroll = false) {
     setBusy(true);
     setError(null);
     try {
-      const r = await fetchReport({ query: q, type: sel.type, district: sel.district, inputs: cleanInputs(inp) });
+      const r = await fetchReport({ query: q, type: sel.type, district: sel.district, inputs: cleanInputs(inp), lang: langRef.current });
       setReport(r);
       if (r.status === "ok") {
         setPick({ type: (r.type as { key: string }).key, district: r.district!.code });
@@ -538,7 +592,9 @@ export default function IdeaApp() {
   const typeObj = ok && typeof ok.type === "object" ? ok.type : null;
   const examples = useMemo(
     () =>
-      lang === "uz"
+      lang === "ru"
+        ? ["Кофейня в Чиланзаре", "Парикмахерская в Юнусабаде", "Аптека в Мирзо-Улугбеке", "Продуктовый магазин в Яккасарае", "IT-компания в Мирабаде", "Курсы английского в Сергели"]
+        : lang === "uz"
         ? ["Chilonzorda qahvaxona", "Yunusobodda sartaroshxona", "Mirzo Ulug'bekda dorixona", "Yakkasaroyda oziq-ovqat do'koni", "Mirobodda IT kompaniya", "Sergelida ingliz tili kurslari"]
         : ["Coffee shop in Chilanzar", "Barbershop in Yunusabad", "Pharmacy in Mirzo Ulugbek", "Grocery store in Yakkasaray", "IT company in Mirabad", "English courses in Sergeli"],
     [lang],
@@ -568,7 +624,7 @@ export default function IdeaApp() {
           </nav>
           <div className="header-controls">
             <div className="ir-lang" role="group" aria-label="Language">
-              {(["en", "uz"] as Lang[]).map((l) => (
+              {(["uz", "ru", "en"] as Lang[]).map((l) => (
                 <button key={l} className={l === lang ? "on" : ""} onClick={() => setLang(l)}>
                   {l.toUpperCase()}
                 </button>
@@ -679,7 +735,7 @@ export default function IdeaApp() {
                     {typeObj[lang]} · {ok.district![lang]}
                   </h2>
                   <p className="ir-sub">
-                    {lang === "uz" ? "SIAT faoliyat turi" : "SIAT activity"}: {typeObj.sector}
+                    {W[lang].activity}: {typeObj.sector}
                   </p>
                 </div>
                 <div className="ir-switch">
@@ -722,28 +778,28 @@ export default function IdeaApp() {
               <div className="ir-cards">
                 <div className="ir-card">
                   <span>{t.monthly}</span>
-                  <strong>{soum(ok.headline.monthly_known)}</strong>
-                  <em>soum{!ok.headline.monthly_includes_utilities && ` · ${t.monthlyNoUtil}`}</em>
+                  <strong>{soum(ok.headline.monthly_known, lang)}</strong>
+                  <em>{W[lang].soum}{!ok.headline.monthly_includes_utilities && ` · ${t.monthlyNoUtil}`}</em>
                 </div>
                 <div className="ir-card">
                   <span>{t.startup}</span>
-                  <strong>{soum(ok.headline.startup_known)}</strong>
-                  <em>soum{!ok.headline.startup_complete && ` · ${t.startupPartial}`}</em>
+                  <strong>{soum(ok.headline.startup_known, lang)}</strong>
+                  <em>{W[lang].soum}{!ok.headline.startup_complete && ` · ${t.startupPartial}`}</em>
                 </div>
                 <div className="ir-card">
                   <span>{t.breakEven}</span>
-                  <strong>{ok.headline.break_even ? soum(ok.headline.break_even) : "unknown"}</strong>
-                  <em>{ok.headline.break_even ? "soum" : t.breakEvenNeed}</em>
+                  <strong>{ok.headline.break_even ? soum(ok.headline.break_even, lang) : W[lang].unknown}</strong>
+                  <em>{ok.headline.break_even ? W[lang].soum : t.breakEvenNeed}</em>
                 </div>
                 <div className="ir-card">
                   <span>{t.measures}</span>
                   <strong>{ok.headline.measures}</strong>
-                  <em>{lang === "uz" ? "Toshkentga mos" : "fit Tashkent"}</em>
+                  <em>{W[lang].fit}</em>
                 </div>
                 <div className="ir-card ir-card-unknown">
                   <span>{t.unknowns}</span>
                   <strong>{ok.headline.unknowns}</strong>
-                  <em>{lang === "uz" ? "taxmin qilinmagan" : "not guessed"}</em>
+                  <em>{W[lang].notGuessed}</em>
                 </div>
               </div>
 
@@ -763,7 +819,7 @@ export default function IdeaApp() {
                     <h3>{t.contents}</h3>
                     {ok.sections!.map((s, i) => (
                       <a key={s.id} href={`#s-${s.id}`}>
-                        <span>{String(i + 1).padStart(2, "0")}</span> {lang === "uz" ? SECTION_UZ[s.id] ?? s.title : s.title}
+                        <span>{String(i + 1).padStart(2, "0")}</span> {s.title}
                       </a>
                     ))}
                   </nav>
