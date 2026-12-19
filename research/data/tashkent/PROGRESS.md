@@ -2,6 +2,12 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, clinics, education, retail
+
+- Clinic: licence applied for online (license.gov.uz), decision within 30 days; fees and minimums unknown.
+- Education: the 2025 draft licence terms (10 × BHM fee, 2,500 m² etc.) are for colleges and universities, not tutoring centres; recorded as DRAFT. Rules for small training centres unknown.
+- Retail: VMQ-393 (20 Jul 2026): wholesale cash limit 25 mn soum; QR payment duty for all trade and service entities from 1 Jul 2026. Possible conflict with the PF-175 cash cap (400 × BHM); both shown with scope. `manual_facts.csv` 35 rows, `government_measures.csv` 78 rows.
+
 ## 19 Dec 2026, rent gaps
 
 - Market stall fees in Tashkent: only percentage rises from a Feb 2025 draft hokimiyat resolution (stalls up 10–30%); no soum amounts, so nothing added.
