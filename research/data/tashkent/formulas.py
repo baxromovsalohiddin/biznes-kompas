@@ -51,6 +51,10 @@ RATES: Dict[str, dict] = {
                           "source": "CBU decision 16 Dec 2026, reported by Kun.uz"},
     "registration_fee_sole_proprietor_bhm": {"value": 1, "unit": "x BHM", "status": "confirmed",
                                              "source": "Ministry of Justice service list, gov.uz/oz/adliya/sections/view/2827"},
+    "registration_fee_llc_bhm": {"value": 1, "unit": "x BHM", "status": "reported",
+                                 "source": "Law on state duty, annex point 7(b), as amended by ZRU-619 (lex.uz/ru/docs/4818785); later amendments not checked"},
+    "registration_fee_foreign_invested_bhm": {"value": 10, "unit": "x BHM", "status": "reported",
+                                              "source": "Law on state duty, annex point 7(b), as amended by ZRU-619 (lex.uz/ru/docs/4818785)"},
 }
 
 # Average wages by activity (SIAT 506, Jan-Sep 2026, Uzbekistan, soum/month).

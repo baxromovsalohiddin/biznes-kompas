@@ -2,6 +2,20 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, evening
+
+**Collected**
+- `government_measures.csv` now 36 rows. Added PQ-279 (27 Jul 2026, Tashkent city development 2026–2027, lex.uz): Industrial Development Fund loans to buy up to 1,000 m² in multi-storey industrial buildings (7 years, up to 2 years grace, 10% in soum, bank margin 4%), infrastructure-fee exemption, vacant social-facility space for up to 5 years, free technical-school buildings for firms training 3,000+ people a year, 175 bn soum for tourist streets. Added Tashkent unsecured start-up loan limit raised to 200 mn soum (reported, headline only; no act found yet). Added LRU-1099 (in force 1 Mar 2026): fire-suppression and fire-alarm installation now need a licence; non-residents can apply via a permanent establishment.
+- `manual_facts.csv` now 19 rows. LLC registration fee found: 1 × BHM (440,000 soum, derived), foreign-invested enterprise 10 × BHM, licence for retail sale of medicines 10 × BHM (Law on state duty as amended by ZRU-619; reported because later amendments were not checked). Business census as of 1 Oct 2026 (Cabinet Res. 557), results due by 1 Sep 2027.
+- `formulas.py`: LLC and foreign-invested registration fees added to `RATES`.
+
+**Still missing**
+- PF-193 interest-compensation percentage and period: anhor.uz says only "a part" of interest; the lex.uz text has not been found.
+- Act behind the Tashkent 200 mn soum unsecured loan limit (rate, term).
+- Whether the state-duty annex was amended after 2020 (to confirm the 1 × BHM LLC fee).
+- Full current licence list (ZRU-701 Appendices 1–3 as amended).
+- Women-entrepreneur and franchise programmes; IT Park decree numbers; sector rules (catering, cosmetology, pharmacy).
+
 ## 19 Dec 2026, 16:45 Tashkent time
 
 **Collected**

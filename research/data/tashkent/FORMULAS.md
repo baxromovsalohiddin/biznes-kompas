@@ -17,7 +17,7 @@ floor area (m²); number of staff per role; wage per role (optional); expected m
 | Rent per month | area × USD/m² × soum per USD | USD/m²: HATA district median (observed) or user; exchange rate: CBU official rate on the day (user or CBU) |
 | Utilities per month | kWh × 1,100 + gas m³ × 2,000 + water m³ × (3,000 + 2,200) × 1.12 + waste m³ × 89,977.57 × 1.12 | tariffs in `utility_tariffs_tashkent_business.csv`; sewerage volume = water volume (**ASSUMPTION**) |
 | Tax on sales | Turnover regime if annual revenue ≤ 12,000 × BHM (5.28 bn soum): 4% (LLC) or 1% (sole proprietor ≤ 1 bn). Optional 6% VAT for catering, trade and services. Otherwise VAT 12% + profit tax 15% (simplified) | DP-100 (lex.uz); EY 2026; ORQ-1108 via buxgalter.uz; PwC |
-| Startup budget | registration + rent × deposit months + fit-out + equipment + stock + monthly fixed costs × reserve months | registration for a sole proprietor = 1 × BHM = 440,000 soum (Ministry of Justice list); LLC fee unknown |
+| Startup budget | registration + rent × deposit months + fit-out + equipment + stock + monthly fixed costs × reserve months | registration for a sole proprietor = 1 × BHM = 440,000 soum (Ministry of Justice list); LLC = 1 × BHM, foreign-invested enterprise = 10 × BHM (Law on state duty as amended by ZRU-619; reported, later amendments not checked) |
 | Months the money lasts | cash ÷ (monthly fixed costs − monthly gross margin) | all user inputs + the lines above |
 | Break-even revenue | monthly fixed costs ÷ (gross margin share − sales tax share) | tax share from the tax line |
 | Loan payment | interest-only during grace, then annuity: P × i ÷ (1 − (1 + i)^−n) | programme rates in `government_measures.csv`, e.g. youth loans = base 14% + 4 pp = 18% (derived) |
