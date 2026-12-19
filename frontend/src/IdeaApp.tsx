@@ -12,10 +12,18 @@ import {
   ChevronDown,
   Plus,
   Trash2,
+  Bookmark,
+  BookmarkCheck,
+  FileDown,
+  Columns3,
+  FileText,
+  Link2,
+  Check,
 } from "lucide-react";
 import { GirihField } from "./components/Girih";
 import mark from "./assets/bk-mark-reversed.svg";
 import "./idea.css";
+import { ComparePanel, Pricing, SavedList, loadSaved, removeSaved, saveReport, type Saved } from "./ProFeatures";
 
 /* ---------- Types (mirror backend/api/idea_report.py) ---------- */
 type Tag = "cited" | "derived" | "assumption" | "user" | "unknown";
@@ -29,6 +37,7 @@ type Item = {
   note?: string;
   url?: string;
   source_lang?: string;
+  average?: boolean;
 };
 type Section = {
   id: string;
@@ -62,6 +71,8 @@ type Report = {
   headline?: {
     monthly_known: number;
     monthly_includes_utilities: boolean;
+    rent_month: number;
+    rent_basis: string;
     startup_known: number;
     startup_complete: boolean;
     break_even: number | null;
@@ -203,15 +214,15 @@ const STATUS: Record<Lang, Record<string, string>> = {
 };
 
 const W = {
-  en: { unknown: "unknown", soum: "soum", bn: "bn", mn: "mn", srcEn: "source text in English", activity: "SIAT activity", fit: "fit Tashkent",
+  en: { avg: "average", skipAvg: "skip = average", rentAvg: "rent is an average", rentYours: "your rent", save: "Save", savedOk: "Saved", copyLink: "Copy link", copied: "Link copied", pdf: "PDF", tabReport: "Report", tabCompare: "Compare districts", unknown: "unknown", soum: "soum", bn: "bn", mn: "mn", srcEn: "source text in English", activity: "SIAT activity", fit: "fit Tashkent",
         notGuessed: "not guessed", left: "Left unknown in this report", legal: "Legal form", spStart: "Sole proprietor (starting value)",
         sp: "Sole proprietor", llc: "LLC", post: "Post", atOnce: "At once", wage: "Gross wage", addPost: "Add post", staff: "Staff",
         tag: { cited: "cited", derived: "derived", assumption: "assumption", user: "you", unknown: "unknown" } },
-  uz: { unknown: "noma'lum", soum: "so'm", bn: "mlrd", mn: "mln", srcEn: "manba matni inglizcha", activity: "SIAT faoliyat turi", fit: "Toshkentga mos",
+  uz: { avg: "o'rtacha", skipAvg: "bo'sh = o'rtacha", rentAvg: "ijara o'rtacha qiymat", rentYours: "sizning ijarangiz", save: "Saqlash", savedOk: "Saqlandi", copyLink: "Havolani nusxalash", copied: "Havola nusxalandi", pdf: "PDF", tabReport: "Hisobot", tabCompare: "Tumanlarni solishtirish", unknown: "noma'lum", soum: "so'm", bn: "mlrd", mn: "mln", srcEn: "manba matni inglizcha", activity: "SIAT faoliyat turi", fit: "Toshkentga mos",
         notGuessed: "taxmin qilinmagan", left: "Hisobotda noma'lum qoldirilgan", legal: "Tashkiliy shakl", spStart: "YaTT (boshlang'ich)",
         sp: "YaTT", llc: "MChJ", post: "Lavozim", atOnce: "Bir vaqtda", wage: "Ish haqi", addPost: "Lavozim qo'shish", staff: "Xodim",
         tag: { cited: "manba", derived: "hisob", assumption: "taxmin", user: "siz", unknown: "noma'lum" } },
-  ru: { unknown: "неизвестно", soum: "сум", bn: "млрд", mn: "млн", srcEn: "текст источника на английском", activity: "Вид деятельности SIAT", fit: "подходят Ташкенту",
+  ru: { avg: "среднее", skipAvg: "пусто = среднее", rentAvg: "аренда — среднее", rentYours: "ваша аренда", save: "Сохранить", savedOk: "Сохранено", copyLink: "Скопировать ссылку", copied: "Ссылка скопирована", pdf: "PDF", tabReport: "Отчёт", tabCompare: "Сравнить районы", unknown: "неизвестно", soum: "сум", bn: "млрд", mn: "млн", srcEn: "текст источника на английском", activity: "Вид деятельности SIAT", fit: "подходят Ташкенту",
         notGuessed: "не угаданы", left: "Оставлено неизвестным в отчёте", legal: "Правовая форма", spStart: "ИП (начальное значение)",
         sp: "ИП", llc: "ООО", post: "Должность", atOnce: "Одновременно", wage: "Зарплата брутто", addPost: "Добавить должность", staff: "Сотрудник",
         tag: { cited: "источник", derived: "расчёт", assumption: "допущение", user: "вы", unknown: "неизвестно" } },
@@ -220,6 +231,7 @@ const W = {
 
 const FIELDS: { key: string; en: string; uz: string; ru: string; step?: string; group: string }[] = [
   { key: "area_m2", en: "Floor area, m²", uz: "Maydon, m²", ru: "Площадь, м²", group: "place" },
+  { key: "rent_month", en: "Monthly rent, soum", uz: "Oylik ijara, so'm", ru: "Аренда в месяц, сум", group: "place" },
   { key: "rent_usd_m2", en: "Rent quote, USD per m²", uz: "Ijara, USD/m²", ru: "Аренда, USD за м²", step: "0.1", group: "place" },
   { key: "rent_zone", en: "Land-tax zone (1–5)", uz: "Yer solig'i zonasi (1–5)", ru: "Зона земельного налога (1–5)", group: "place" },
   { key: "deposit_months", en: "Rent deposit, months", uz: "Depozit, oy", ru: "Депозит, мес.", group: "place" },
@@ -284,13 +296,14 @@ function TagBadge({ tag, lang }: { tag: Tag; lang: Lang }) {
 
 function ItemRow({ it, lang }: { it: Item; lang: Lang }) {
   return (
-    <div className={`ir-item ir-item-${it.tag}`}>
+    <div className={`ir-item ir-item-${it.tag}${it.average ? " ir-item-average" : ""}`}>
       <div className="ir-item-main">
         <div className="ir-item-label">{it.label}</div>
         <div className="ir-item-value">{fmtValue(it, lang)}</div>
       </div>
       <div className="ir-item-meta">
         <TagBadge tag={it.tag} lang={lang} />
+        {it.average && <span className="ir-avg">{W[lang].avg}</span>}
         {it.status && <span className={`ir-status ir-status-${it.status}`}>{STATUS[lang][it.status] ?? it.status}</span>}
         {it.source && <span className="ir-source">{it.source}</span>}
         {it.source_lang === "en" && lang !== "en" && <span className="ir-srclang">{W[lang].srcEn}</span>}
@@ -401,6 +414,7 @@ function NumbersPanel({
       deposit_months: d.deposit_months,
       usd_to_soum: d.usd_to_soum,
     };
+    if (k === "rent_month" || k === "rent_usd_m2") return W[lang].skipAvg;
     return map[k] !== undefined ? String(map[k]) : W[lang].unknown;
   };
   return (
@@ -526,6 +540,10 @@ export default function IdeaApp() {
   const [pick, setPick] = useState<{ type?: string; district?: string }>({});
   const reportRef = useRef<HTMLDivElement>(null);
   const langRef = useRef<Lang>(lang);
+  const [view, setView] = useState<"report" | "compare">("report");
+  const [saved, setSaved] = useState<Saved[]>(() => loadSaved());
+  const [copied, setCopied] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
   const [opts, setOpts] = useState<{ types: Option[]; districts: District[] }>({ types: [], districts: [] });
   const t = T[lang];
 
@@ -561,6 +579,8 @@ export default function IdeaApp() {
         setPick({ type: (r.type as { key: string }).key, district: r.district!.code });
         const url = new URL(window.location.href);
         url.searchParams.set("q", q);
+        url.searchParams.set("type", (r.type as { key: string }).key);
+        url.searchParams.set("district", r.district!.code);
         window.history.replaceState(null, "", url);
       }
       if (scroll) setTimeout(() => reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
@@ -572,10 +592,11 @@ export default function IdeaApp() {
   }
 
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("q");
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
     if (q) {
       setQuery(q);
-      run(q, {}, {}, false);
+      run(q, { type: params.get("type") || undefined, district: params.get("district") || undefined }, {}, true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -678,6 +699,17 @@ export default function IdeaApp() {
                 </button>
               ))}
             </div>
+            <SavedList
+              items={saved}
+              lang={lang}
+              onOpen={(sv) => {
+                setQuery(sv.query);
+                setInputs(sv.inputs as Inputs);
+                setView("report");
+                run(sv.query, { type: sv.type, district: sv.district }, sv.inputs as Inputs, true);
+              }}
+              onRemove={(id) => setSaved(removeSaved(id))}
+            />
             <div className="ir-legend" aria-label={t.legend}>
               {(Object.keys(t.tags) as Tag[]).map((k) => (
                 <span key={k}>
@@ -689,7 +721,16 @@ export default function IdeaApp() {
         </section>
 
         <div ref={reportRef} className="wrap ir-body">
-          {busy && !report && <p className="ir-loading">{t.loading}</p>}
+          {busy && <div className="ir-progress" role="progressbar" aria-label={t.loading} />}
+          {busy && !ok && (
+            <div className="skeleton" aria-live="polite">
+              <p className="ir-loading">{t.loading}</p>
+              <span className="sk sk-title" />
+              <div className="sk-cards">{Array.from({ length: 5 }, (_, i) => <span key={i} className="sk sk-card" />)}</div>
+              <span className="sk sk-line" />
+              <span className="sk sk-line short" />
+            </div>
+          )}
           {error && <p className="ir-error">{error}</p>}
 
           {report && report.status !== "ok" && report.options && (
@@ -738,6 +779,43 @@ export default function IdeaApp() {
                     {W[lang].activity}: {typeObj.sector}
                   </p>
                 </div>
+                <div className="ir-actions">
+                  <button
+                    className="ir-btn ir-btn-ghost"
+                    onClick={() => {
+                      setSaved(
+                        saveReport({
+                          query: ok.query,
+                          type: pick.type,
+                          district: pick.district,
+                          inputs: cleanInputs(inputs),
+                          title: `${typeObj[lang]} · ${ok.district![lang]}`,
+                        }),
+                      );
+                      setJustSaved(true);
+                      setTimeout(() => setJustSaved(false), 1800);
+                    }}
+                  >
+                    {justSaved ? <BookmarkCheck size={15} /> : <Bookmark size={15} />} {justSaved ? W[lang].savedOk : W[lang].save}
+                  </button>
+                  <button
+                    className="ir-btn ir-btn-ghost"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(window.location.href);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 1800);
+                      } catch {
+                        window.prompt(W[lang].copyLink, window.location.href);
+                      }
+                    }}
+                  >
+                    {copied ? <Check size={15} /> : <Link2 size={15} />} {copied ? W[lang].copied : W[lang].copyLink}
+                  </button>
+                  <button className="ir-btn ir-btn-ghost" onClick={() => window.print()}>
+                    <FileDown size={15} /> {W[lang].pdf}
+                  </button>
+                </div>
                 <div className="ir-switch">
                   <select
                     value={pick.type}
@@ -779,7 +857,11 @@ export default function IdeaApp() {
                 <div className="ir-card">
                   <span>{t.monthly}</span>
                   <strong>{soum(ok.headline.monthly_known, lang)}</strong>
-                  <em>{W[lang].soum}{!ok.headline.monthly_includes_utilities && ` · ${t.monthlyNoUtil}`}</em>
+                  <em>
+                    {W[lang].soum}
+                    {!ok.headline.monthly_includes_utilities && ` · ${t.monthlyNoUtil}`}
+                    {ok.headline.rent_basis.startsWith("average") && <b className="ir-avg"> {W[lang].rentAvg}</b>}
+                  </em>
                 </div>
                 <div className="ir-card">
                   <span>{t.startup}</span>
@@ -813,7 +895,31 @@ export default function IdeaApp() {
                 )}
               </div>
 
-              <div className="ir-layout">
+              <div className="ir-tabs" role="tablist">
+                <button role="tab" aria-selected={view === "report"} className={view === "report" ? "on" : ""} onClick={() => setView("report")}>
+                  <FileText size={15} /> {W[lang].tabReport}
+                </button>
+                <button role="tab" aria-selected={view === "compare"} className={view === "compare" ? "on" : ""} onClick={() => setView("compare")}>
+                  <Columns3 size={15} /> {W[lang].tabCompare} <span className="pro-pill">PRO</span>
+                </button>
+              </div>
+
+              {view === "compare" && (
+                <ComparePanel
+                  type={pick.type!}
+                  inputs={cleanInputs(inputs)}
+                  current={pick.district!}
+                  lang={lang}
+                  onPick={(code) => {
+                    const sel = { ...pick, district: code };
+                    setPick(sel);
+                    setView("report");
+                    run(ok.query, sel, inputs, true);
+                  }}
+                />
+              )}
+
+              <div className="ir-layout" hidden={view !== "report"}>
                 <aside className="ir-aside">
                   <nav className="ir-toc" aria-label={t.contents}>
                     <h3>{t.contents}</h3>
@@ -837,14 +943,34 @@ export default function IdeaApp() {
                     <SectionCard key={s.id} s={s} lang={lang} index={i} />
                   ))}
                   <p className="ir-foot">
-                    {ok.generated} {t.disclaimer}
+                    {t.kicker}. {t.disclaimer}
                   </p>
                 </div>
               </div>
             </motion.div>
           )}
+
+          <Pricing
+            lang={lang}
+            onCompare={
+              ok
+                ? () => {
+                    setView("compare");
+                    reportRef.current?.scrollIntoView({ behavior: "smooth" });
+                  }
+                : undefined
+            }
+          />
         </div>
       </main>
+      <footer className="ir-footer">
+        <div className="wrap">
+          <p>
+            Biznes Kompas · {lang === "uz" ? "Ma'lumotlar" : lang === "ru" ? "Данные" : "Data"}: SIAT (siat.stat.uz, CC BY 4.0), lex.uz, stat.uz, buxgalter.uz, hata.uz,
+            hh.uz. {t.disclaimer}
+          </p>
+        </div>
+      </footer>
     </MotionConfig>
   );
 }

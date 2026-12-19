@@ -251,8 +251,10 @@ def parse_idea(query: str) -> dict:
 # ---------------------------------------------------------------------------
 # Item helpers
 # ---------------------------------------------------------------------------
-def item(label, value, tag, unit=None, source=None, status=None, note=None, url=None):
+def item(label, value, tag, unit=None, source=None, status=None, note=None, url=None, average=False):
     out = {"label": label, "value": value, "tag": tag}
+    if average:
+        out["average"] = True
     for k, v in (("unit", unit), ("source", source), ("status", status), ("note", note), ("url", url)):
         if v is not None:
             out[k] = v
@@ -290,7 +292,7 @@ NUM_INPUTS = {
     "area_m2": (1, 100000), "open_hours": (1, 24), "open_days": (1, 7), "monthly_revenue": (0, 1e13),
     "gross_margin": (0, 1), "fit_out": (0, 1e13), "equipment": (0, 1e13), "initial_stock": (0, 1e13),
     "deposit_months": (0, 24), "reserve_months": (0, 36), "cash": (0, 1e14), "kwh": (0, 1e8), "gas_m3": (0, 1e8),
-    "water_m3": (0, 1e8), "waste_m3": (0, 1e6), "usd_to_soum": (1000, 100000), "rent_usd_m2": (0.1, 1000),
+    "water_m3": (0, 1e8), "waste_m3": (0, 1e6), "usd_to_soum": (1000, 100000), "rent_usd_m2": (0.1, 1000), "rent_month": (1, 1e12),
     "rent_zone": (1, 5),
 }
 
@@ -433,14 +435,19 @@ def _rent_section(t, code, inp, fx) -> tuple[dict, float | None, float | None]:
     area_tag = "user" if "area_m2" in inp else "assumption"
     items = [item("Floor area", area, area_tag, "m²", note=None if area_tag == "user" else "Starting value for this business type, not data. Change it.")]
     rate, rate_tag, rate_src, rate_status, note = None, None, None, None, None
-    if "rent_usd_m2" in inp:
+    basis = "average"
+    if "rent_month" in inp:
+        basis = "user_total"
+    elif "rent_usd_m2" in inp:
         rate, rate_tag, rate_src = inp["rent_usd_m2"], "user", "your quote"
-    else:
+        basis = "user_rate"
+    if basis == "average":
         h = d["hata"].get(DISTRICTS[code]["ru"]) if code else None
         if h and int(h["listings_with_rate"]) >= 7:
             rate, rate_tag = float(h["median_usd_per_m2_month"]), "cited"
             rate_src, rate_status = f"HATA listings sample, 19 Dec 2026: median of {h['listings_with_rate']} {DISTRICTS[code]['en']} listings", "observed"
             note = f"Asking prices, not agreed rents. Range {h['min']}–{h['max']} USD/m². Mixes shops, offices and warehouses."
+            basis = "average_district"
         else:
             h = d["hata"]["Tashkent (all sampled)"]
             rate, rate_tag = float(h["median_usd_per_m2_month"]), "cited"
@@ -448,11 +455,26 @@ def _rent_section(t, code, inp, fx) -> tuple[dict, float | None, float | None]:
             have = d["hata"].get(DISTRICTS[code]["ru"]) if code else None
             note = (f"Only {have['listings_with_rate'] if have else 0} listing(s) in this district, too few for a district median, so the city median is used. "
                     "Asking prices, not agreed rents.")
-    items.append(item("Rent rate", rate, rate_tag, "USD per m² per month", rate_src, rate_status, note,
-                      url="https://hata.uz/listings/rent/commercial_root/tashkent" if rate_tag == "cited" else None))
-    items.append(item("Exchange rate", fx["value"], fx["tag"], "soum per USD", fx.get("source"), fx.get("status")))
-    rent_soum = area * rate * fx["value"]
-    items.append(item("Rent per month", round(rent_soum), "derived", "soum", f"{area:g} m² × {rate:g} USD × {fx['value']:,.2f}"))
+            basis = "average_city"
+    if basis == "user_total":
+        rent_soum = inp["rent_month"]
+        items.append(item("Your monthly rent", round(rent_soum), "user", "soum"))
+        items.append(item("Exchange rate", fx["value"], fx["tag"], "soum per USD", fx.get("source"), fx.get("status")))
+        rate = rent_soum / area / fx["value"]
+        items.append(item("Your rent per m²", round(rate, 2), "derived", "USD per m² per month", "your rent ÷ area ÷ exchange rate"))
+    else:
+        if basis.startswith("average"):
+            items.append(item("Average rent rate (you did not enter a rent)", rate, rate_tag, "USD per m² per month", rate_src, rate_status,
+                              note, url="https://hata.uz/listings/rent/commercial_root/tashkent", average=True))
+        else:
+            items.append(item("Rent rate", rate, rate_tag, "USD per m² per month", rate_src, rate_status, note))
+        items.append(item("Exchange rate", fx["value"], fx["tag"], "soum per USD", fx.get("source"), fx.get("status")))
+        rent_soum = area * rate * fx["value"]
+        if basis.startswith("average"):
+            items.append(item("Rent per month at the average rate", round(rent_soum), "derived", "soum", f"{area:g} m² × {rate:g} USD × {fx['value']:,.2f}",
+                              note="This is an average, not your rent. Enter your quote in 'Your numbers' to replace it.", average=True))
+        else:
+            items.append(item("Rent per month", round(rent_soum), "derived", "soum", f"{area:g} m² × {rate:g} USD × {fx['value']:,.2f}"))
     # Reference ranges by property type
     refs = {
         "office": ["Office rent in Tashkent, class A", "Office rent in Tashkent, class B"],
@@ -488,9 +510,15 @@ def _rent_section(t, code, inp, fx) -> tuple[dict, float | None, float | None]:
     items.append(item("Rent deposit", dep, dep_tag, "months",
                       note="Shopping centres typically ask 2–3 months (CMWP, reported); street premises vary." if dep_tag == "assumption" else None,
                       url=dep_f["source_url"] if dep_f else None))
-    return ({"id": "rent", "title": "Rent", "items": items,
-             "summary": f"{area:g} m² at {rate:g} USD/m² is about {rent_soum:,.0f} soum a month ({rate_tag if rate_tag != 'cited' else 'observed asking price'})."},
-            rent_soum, dep)
+    if basis == "user_total":
+        summary = f"You entered {rent_soum:,.0f} soum a month for {area:g} m²."
+    elif basis == "user_rate":
+        summary = f"{area:g} m² at {rate:g} USD/m² comes to {rent_soum:,.0f} soum a month (user)."
+    elif basis == "average_district":
+        summary = f"You did not enter a rent, so we used the average for {DISTRICTS[code]['en']}: {area:g} m² at {rate:g} USD/m² comes to {rent_soum:,.0f} soum a month."
+    else:
+        summary = f"You did not enter a rent, so we used the Tashkent average: {area:g} m² at {rate:g} USD/m² comes to {rent_soum:,.0f} soum a month."
+    return ({"id": "rent", "title": "Rent", "items": items, "summary": summary, "rent_basis": basis}, rent_soum, dep)
 
 
 def _utilities_section(inp) -> tuple[dict, float | None]:
@@ -566,7 +594,7 @@ def _staff_section(t, inp) -> tuple[dict, float]:
         items.append(item(f"Advertised salary on hh.uz: {j.replace('_', ' ')} (reference)", jo["value"], "cited", "soum per month", jo["source"], "reported",
                           note="Job offers, not wages paid."))
     return ({"id": "staff", "title": "Staff and wages", "items": items, "warnings": flags,
-             "summary": f"{hc['total_staff']} people to cover {hours:g} h × {days:g} days; employer cost about {payroll:,.0f} soum a month."},
+             "summary": f"{hc['total_staff']} people to cover {hours:g} h × {days:g} days; employer cost {payroll:,.0f} soum a month."},
             payroll)
 
 
@@ -768,7 +796,7 @@ GENERAL_WARNINGS = [
 def _next_steps(t, code, inp, budget_meta, utilities) -> dict:
     steps = []
     dname = DISTRICTS[code]["en"] if code else "your district"
-    if "rent_usd_m2" not in inp:
+    if "rent_usd_m2" not in inp and "rent_month" not in inp:
         steps.append(f"Get 3 rent quotes for {t['en'].lower()} premises in {dname} and enter the best rate. Ask the landlord for the land-tax zone.")
     steps.append(f"Count rivals within walking distance in {dname}: no official district count by activity exists.")
     if utilities is None:
@@ -867,6 +895,7 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
                      "usd_to_soum": USD_TO_SOUM["value"], "legal_form": "sole_proprietor"},
         "headline": {
             "monthly_known": meta["monthly_known"], "monthly_includes_utilities": util_total is not None,
+            "rent_month": round(rent_month), "rent_basis": rent_s["rent_basis"],
             "startup_known": meta["startup_known"], "startup_complete": meta["startup_complete"],
             "break_even": meta["break_even"], "measures": len([i for i in sup_s["items"] if not (i.get("note") or "").startswith("CHECK FIRST")]),
             "unknowns": counts.get("unknown", 0),
@@ -874,4 +903,49 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
         "tag_counts": counts,
         "sections": sections,
         "generated": "Data snapshot 19 Dec 2026. Not financial or legal advice.",
+    }
+
+
+def compare_districts(type_key: str, raw_inputs: dict | None = None) -> dict:
+    """Run the same idea in all 12 districts and line up the numbers that differ by district.
+
+    Uses build_report for each district, so every value has the same sources and
+    tags as in the full report. Nothing here is a ranking or a score.
+    """
+    if type_key not in TYPES:
+        raise ValueError("unknown_type")
+    rows = []
+    for code in DISTRICTS:
+        r = _build_report("", type_key, code, raw_inputs or {})
+        sec = {s["id"]: s for s in r["sections"]}
+
+        def val(section, label_start):
+            for i in sec[section]["items"]:
+                if i["label"].startswith(label_start):
+                    return i["value"]
+            return None
+
+        rent_item = next((i for i in sec["rent"]["items"] if i["label"].startswith(("Average rent rate", "Rent rate", "Your rent per m²"))), None)
+        rows.append({
+            "code": code, "en": DISTRICTS[code]["en"], "uz": DISTRICTS[code]["uz"], "ru": DISTRICTS[code]["ru"],
+            "population": val("district", "Population of"),
+            "wage": val("district", "Average monthly wage"),
+            "firms_per_1000": val("district", "Operating businesses per 1,000"),
+            "operating_firms": val("district", "Operating businesses registered"),
+            "new_firms_2025": val("district", "New businesses in 2025"),
+            "rent_usd_m2": rent_item["value"] if rent_item else None,
+            "rent_basis": r["headline"]["rent_basis"],
+            "rent_month": r["headline"]["rent_month"],
+            "monthly_known": r["headline"]["monthly_known"],
+            "startup_known": r["headline"]["startup_known"],
+        })
+    return {
+        "type": {"key": type_key, "en": TYPES[type_key]["en"], "uz": TYPES[type_key]["uz"], "ru": TYPES[type_key]["ru"]},
+        "rows": rows,
+        "sources": {
+            "population": "SIAT 246, 1 Jan 2026", "wage": "SIAT 522, Jan–Sep 2026 (excludes small businesses)",
+            "firms_per_1000": "SIAT 2044 ÷ SIAT 246 (derived)", "operating_firms": "SIAT 2044, 1 Jan 2026", "new_firms_2025": "SIAT 2049",
+            "rent_usd_m2": "HATA listings 19 Dec 2026, median asking price (observed); city median where a district has under 7 listings",
+            "monthly_known": "payroll + rent (+ utilities if entered), derived", "startup_known": "known one-off costs, derived",
+        },
     }

@@ -53,8 +53,31 @@ class IdeaReportLanguageTests(SimpleTestCase):
             self.assertEqual(r["lang"], lang)
             self.assertIn(title, [s["title"] for s in r["sections"]])
             rent = next(s for s in r["sections"] if s["id"] == "rent")
-            self.assertNotIn("Rent per month", [i["label"] for i in rent["items"]])
+            self.assertNotIn("Rent per month at the average rate", [i["label"] for i in rent["items"]])
         en = build_report("coffee shop in Chilanzar")
         ru = build_report("кофейня в Чиланзаре", lang="ru")
         # numbers do not change with language
         self.assertEqual(en["headline"], ru["headline"])
+
+
+class RentInputTests(SimpleTestCase):
+    def test_average_when_skipped_and_exact_when_given(self):
+        r = build_report("cafe in Yakkasaray")
+        self.assertEqual(r["headline"]["rent_basis"], "average_district")
+        rent = next(s for s in r["sections"] if s["id"] == "rent")
+        self.assertTrue(any(i.get("average") for i in rent["items"]))
+        self.assertEqual(build_report("cafe in Chilanzar")["headline"]["rent_basis"], "average_city")
+        r2 = build_report("cafe in Chilanzar", raw_inputs={"rent_month": 9_000_000})
+        self.assertEqual(r2["headline"]["rent_basis"], "user_total")
+        self.assertEqual(r2["headline"]["rent_month"], 9_000_000)
+
+
+class CompareTests(SimpleTestCase):
+    def test_compare_all_districts(self):
+        res = self.client.post("/api/idea/compare", {"type": "cafe"}, content_type="application/json")
+        self.assertEqual(res.status_code, 200)
+        rows = res.json()["rows"]
+        self.assertEqual(len(rows), 12)
+        yak = next(r for r in rows if r["code"] == "1726287")
+        self.assertEqual(yak["rent_basis"], "average_district")
+        self.assertEqual(self.client.post("/api/idea/compare", {"type": "nope"}, content_type="application/json").status_code, 400)

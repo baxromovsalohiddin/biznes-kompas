@@ -230,3 +230,19 @@ def idea_report_view(request):
     except ValueError as exc:
         return _error(f"invalid input: {exc}", 400, "invalid_inputs")
     return JsonResponse(result)
+
+
+def idea_compare_view(request):
+    from .idea_report import compare_districts
+    if request.method != "POST":
+        return _error("method not allowed", 405, "method_not_allowed")
+    try:
+        payload = json.loads((request.body or b"{}").decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return _error("invalid JSON body", 400, "invalid_json")
+    if not isinstance(payload, dict) or not isinstance(payload.get("inputs") or {}, dict):
+        return _error("JSON body must be an object", 400, "invalid_json")
+    try:
+        return JsonResponse(compare_districts(payload.get("type"), payload.get("inputs") or {}))
+    except ValueError as exc:
+        return _error(f"invalid input: {exc}", 400, "invalid_inputs")
