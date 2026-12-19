@@ -9,7 +9,7 @@ Newest first. Each entry: what was collected, where it is, what is still missing
 - `formulas.py`: `interest_compensation()` and its cited rates.
 - PF-193: still no lex.uz text; coverage suggests district headquarters decide case by case, so no percentage is shown.
 
-**Still missing**: pharmacy licence passport (Cabinet Res. 80, annex 29), 5th-category district list, PF-193 text.
+**Still missing**: pharmacy licence passport (Cabinet Res. 80, annex 29), 5th-category district list (one search found none), PF-193 text, daryo.uz 12 Nov 2026 article on 1% profit tax and 20-year exemptions for large urban development projects (page would not load; relevant only to big projects).
 
 ## 19 Dec 2026, Law No. 1205
 
