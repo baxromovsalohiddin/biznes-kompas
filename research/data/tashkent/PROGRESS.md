@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, batch 4 (sector rules)
+
+**Collected** (`manual_facts.csv`, now 27 rows)
+- Pharmacy: GPP certificate 8.3 mn soum (main) / 3.2 mn (branch), required for private pharmacies from 1 Jan 2026, valid 3 years, re-inspection every 9 months; fine for no licence up to 300 × BHM.
+- Beauty: cosmetology procedures need a medical licence and a doctor (Ministry of Health, no act number); no licence found for hairdressing.
+- Catering: 2026 Tashkent alcohol permit caps 600,000 soum (catering) and 1.2 mn (other), replaced by 10% of BHM from 2027; cash for alcohol allowed from 1 Jun 2026. Other catering rules were already in from DP-100.
+
+**Still missing**: pharmacy licence passport details (Cabinet Res. 80, annex 29: premises, staff, deadline); Tashkent terrace and sidewalk rules (daryo.uz page would not load); stat.uz hairdressing and beauty spending release (stat.uz blocks this fetcher; try via the browser).
+
 ## 19 Dec 2026, batch 3
 
 **Collected** (`government_measures.csv`, now 44 rows)
