@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, batch 3
+
+**Collected** (`government_measures.csv`, now 44 rows)
+- Women: PQ-96 (7 Mar 2025, lex.uz) USD 100 mn credit lines, 7 years, 3 years grace, Hamroh on-lends at base + 2 pp; PF-103 (14 Mar 2025, reported) HAMROH unsecured loans up to 100 mn soum and grants up to 50 mn soum; "Daromadli ayol" 2026 programme (announcement only).
+- Franchising: draft resolution (project 11735, discussion to 25 Dec 2026), marked DRAFT: 50% franchise-fee subsidy up to 150 × BHM, 5% profit tax for franchisors, loans up to 5 bn soum outside Tashkent.
+- IT Park reform: in Tashkent, benefits only for exporters; act number still not found.
+
+**Still missing**: end-borrower rates for women's loans; franchise act once signed; sector rules (catering, beauty, pharmacy).
+
 ## 19 Dec 2026, evening
 
 **Collected**
