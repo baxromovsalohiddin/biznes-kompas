@@ -1,0 +1,421 @@
+{
+  "series": {
+    "operating_excl_farms": 2138,
+    "operating_incl_farms": 2148
+  },
+  "points": [
+    {
+      "month": "2022-01",
+      "as_of": "2022-01-01",
+      "operating_excl_farms": 528929,
+      "operating_incl_farms": 647408,
+      "farms_gap": 118479
+    },
+    {
+      "month": "2022-02",
+      "as_of": "2022-02-01",
+      "operating_excl_farms": 533427,
+      "operating_incl_farms": 652040,
+      "farms_gap": 118613
+    },
+    {
+      "month": "2022-03",
+      "as_of": "2022-03-01",
+      "operating_excl_farms": 537394,
+      "operating_incl_farms": 656076,
+      "farms_gap": 118682
+    },
+    {
+      "month": "2022-04",
+      "as_of": "2022-04-01",
+      "operating_excl_farms": 542672,
+      "operating_incl_farms": 661418,
+      "farms_gap": 118746
+    },
+    {
+      "month": "2022-05",
+      "as_of": "2022-05-01",
+      "operating_excl_farms": 548701,
+      "operating_incl_farms": 667484,
+      "farms_gap": 118783
+    },
+    {
+      "month": "2022-06",
+      "as_of": "2022-06-01",
+      "operating_excl_farms": 554971,
+      "operating_incl_farms": 673870,
+      "farms_gap": 118899
+    },
+    {
+      "month": "2022-07",
+      "as_of": "2022-07-01",
+      "operating_excl_farms": 561386,
+      "operating_incl_farms": 680428,
+      "farms_gap": 119042
+    },
+    {
+      "month": "2022-08",
+      "as_of": "2022-08-01",
+      "operating_excl_farms": 565982,
+      "operating_incl_farms": 685208,
+      "farms_gap": 119226
+    },
+    {
+      "month": "2022-09",
+      "as_of": "2022-09-01",
+      "operating_excl_farms": 571332,
+      "operating_incl_farms": 690717,
+      "farms_gap": 119385
+    },
+    {
+      "month": "2022-10",
+      "as_of": "2022-10-01",
+      "operating_excl_farms": 577994,
+      "operating_incl_farms": 697561,
+      "farms_gap": 119567
+    },
+    {
+      "month": "2022-11",
+      "as_of": "2022-11-01",
+      "operating_excl_farms": 581046,
+      "operating_incl_farms": 700564,
+      "farms_gap": 119518
+    },
+    {
+      "month": "2022-12",
+      "as_of": "2022-12-01",
+      "operating_excl_farms": 588823,
+      "operating_incl_farms": 708925,
+      "farms_gap": 120102
+    },
+    {
+      "month": "2023-01",
+      "as_of": "2023-01-01",
+      "operating_excl_farms": 592371,
+      "operating_incl_farms": 712740,
+      "farms_gap": 120369
+    },
+    {
+      "month": "2023-02",
+      "as_of": "2023-02-01",
+      "operating_excl_farms": 572021,
+      "operating_incl_farms": 687166,
+      "farms_gap": 115145
+    },
+    {
+      "month": "2023-03",
+      "as_of": "2023-03-01",
+      "operating_excl_farms": 495696,
+      "operating_incl_farms": 587462,
+      "farms_gap": 91766
+    },
+    {
+      "month": "2023-04",
+      "as_of": "2023-04-01",
+      "operating_excl_farms": 483554,
+      "operating_incl_farms": 578085,
+      "farms_gap": 94531
+    },
+    {
+      "month": "2023-05",
+      "as_of": "2023-05-01",
+      "operating_excl_farms": 488761,
+      "operating_incl_farms": 583713,
+      "farms_gap": 94952
+    },
+    {
+      "month": "2023-06",
+      "as_of": "2023-06-01",
+      "operating_excl_farms": 480415,
+      "operating_incl_farms": 574420,
+      "farms_gap": 94005
+    },
+    {
+      "month": "2023-07",
+      "as_of": "2023-07-01",
+      "operating_excl_farms": 477722,
+      "operating_incl_farms": 570890,
+      "farms_gap": 93168
+    },
+    {
+      "month": "2023-08",
+      "as_of": "2023-08-01",
+      "operating_excl_farms": 476701,
+      "operating_incl_farms": 569733,
+      "farms_gap": 93032
+    },
+    {
+      "month": "2023-09",
+      "as_of": "2023-09-01",
+      "operating_excl_farms": 478334,
+      "operating_incl_farms": 571103,
+      "farms_gap": 92769
+    },
+    {
+      "month": "2023-10",
+      "as_of": "2023-10-01",
+      "operating_excl_farms": 486232,
+      "operating_incl_farms": 579861,
+      "farms_gap": 93629
+    },
+    {
+      "month": "2023-11",
+      "as_of": "2023-11-01",
+      "operating_excl_farms": 490356,
+      "operating_incl_farms": 584250,
+      "farms_gap": 93894
+    },
+    {
+      "month": "2023-12",
+      "as_of": "2023-12-01",
+      "operating_excl_farms": 492577,
+      "operating_incl_farms": 586371,
+      "farms_gap": 93794
+    },
+    {
+      "month": "2024-01",
+      "as_of": "2024-01-01",
+      "operating_excl_farms": 485024,
+      "operating_incl_farms": 578285,
+      "farms_gap": 93261
+    },
+    {
+      "month": "2024-02",
+      "as_of": "2024-02-01",
+      "operating_excl_farms": 483118,
+      "operating_incl_farms": 580173,
+      "farms_gap": 97055
+    },
+    {
+      "month": "2024-03",
+      "as_of": "2024-03-01",
+      "operating_excl_farms": 473320,
+      "operating_incl_farms": 567204,
+      "farms_gap": 93884
+    },
+    {
+      "month": "2024-04",
+      "as_of": "2024-04-01",
+      "operating_excl_farms": 469113,
+      "operating_incl_farms": 562541,
+      "farms_gap": 93428
+    },
+    {
+      "month": "2024-05",
+      "as_of": "2024-05-01",
+      "operating_excl_farms": 469261,
+      "operating_incl_farms": 562793,
+      "farms_gap": 93532
+    },
+    {
+      "month": "2024-06",
+      "as_of": "2024-06-01",
+      "operating_excl_farms": 463833,
+      "operating_incl_farms": 555668,
+      "farms_gap": 91835
+    },
+    {
+      "month": "2024-07",
+      "as_of": "2024-07-01",
+      "operating_excl_farms": 455609,
+      "operating_incl_farms": 547681,
+      "farms_gap": 92072
+    },
+    {
+      "month": "2024-08",
+      "as_of": "2024-08-01",
+      "operating_excl_farms": 461110,
+      "operating_incl_farms": 553134,
+      "farms_gap": 92024
+    },
+    {
+      "month": "2024-09",
+      "as_of": "2024-09-01",
+      "operating_excl_farms": 462999,
+      "operating_incl_farms": 554905,
+      "farms_gap": 91906
+    },
+    {
+      "month": "2024-10",
+      "as_of": "2024-10-01",
+      "operating_excl_farms": 466442,
+      "operating_incl_farms": 558410,
+      "farms_gap": 91968
+    },
+    {
+      "month": "2024-11",
+      "as_of": "2024-11-01",
+      "operating_excl_farms": 469409,
+      "operating_incl_farms": 561382,
+      "farms_gap": 91973
+    },
+    {
+      "month": "2024-12",
+      "as_of": "2024-12-01",
+      "operating_excl_farms": 468069,
+      "operating_incl_farms": 559978,
+      "farms_gap": 91909
+    },
+    {
+      "month": "2025-01",
+      "as_of": "2025-01-01",
+      "operating_excl_farms": 424840,
+      "operating_incl_farms": 518369,
+      "farms_gap": 93529
+    },
+    {
+      "month": "2025-02",
+      "as_of": "2025-02-01",
+      "operating_excl_farms": 431494,
+      "operating_incl_farms": 525036,
+      "farms_gap": 93542
+    },
+    {
+      "month": "2025-03",
+      "as_of": "2025-03-01",
+      "operating_excl_farms": 439043,
+      "operating_incl_farms": 532612,
+      "farms_gap": 93569
+    },
+    {
+      "month": "2025-04",
+      "as_of": "2025-04-01",
+      "operating_excl_farms": 442402,
+      "operating_incl_farms": 535893,
+      "farms_gap": 93491
+    },
+    {
+      "month": "2025-05",
+      "as_of": "2025-05-01",
+      "operating_excl_farms": 446876,
+      "operating_incl_farms": 540625,
+      "farms_gap": 93749
+    },
+    {
+      "month": "2025-06",
+      "as_of": "2025-06-01",
+      "operating_excl_farms": 454936,
+      "operating_incl_farms": 548656,
+      "farms_gap": 93720
+    },
+    {
+      "month": "2025-07",
+      "as_of": "2025-07-01",
+      "operating_excl_farms": 462957,
+      "operating_incl_farms": 556881,
+      "farms_gap": 93924
+    },
+    {
+      "month": "2025-08",
+      "as_of": "2025-08-01",
+      "operating_excl_farms": 462222,
+      "operating_incl_farms": 556019,
+      "farms_gap": 93797
+    },
+    {
+      "month": "2025-09",
+      "as_of": "2025-09-01",
+      "operating_excl_farms": 465602,
+      "operating_incl_farms": 549223,
+      "farms_gap": 83621
+    },
+    {
+      "month": "2025-10",
+      "as_of": "2025-10-01",
+      "operating_excl_farms": 460329,
+      "operating_incl_farms": 549223,
+      "farms_gap": 88894
+    },
+    {
+      "month": "2025-11",
+      "as_of": "2025-11-01",
+      "operating_excl_farms": 465944,
+      "operating_incl_farms": 554916,
+      "farms_gap": 88972
+    },
+    {
+      "month": "2025-12",
+      "as_of": "2025-12-01",
+      "operating_excl_farms": 471745,
+      "operating_incl_farms": 561165,
+      "farms_gap": 89420
+    },
+    {
+      "month": "2026-01",
+      "as_of": "2026-01-01",
+      "operating_excl_farms": 474899,
+      "operating_incl_farms": 572666,
+      "farms_gap": 97767
+    },
+    {
+      "month": "2026-02",
+      "as_of": "2026-02-01",
+      "operating_excl_farms": 482353,
+      "operating_incl_farms": 572666,
+      "farms_gap": 90313
+    },
+    {
+      "month": "2026-03",
+      "as_of": "2026-03-01",
+      "operating_excl_farms": 486448,
+      "operating_incl_farms": 576794,
+      "farms_gap": 90346
+    },
+    {
+      "month": "2026-04",
+      "as_of": "2026-04-01",
+      "operating_excl_farms": 487098,
+      "operating_incl_farms": 577206,
+      "farms_gap": 90108
+    },
+    {
+      "month": "2026-05",
+      "as_of": "2026-05-01",
+      "operating_excl_farms": 490902,
+      "operating_incl_farms": 580851,
+      "farms_gap": 89949
+    },
+    {
+      "month": "2026-06",
+      "as_of": "2026-06-01",
+      "operating_excl_farms": 496121,
+      "operating_incl_farms": 586180,
+      "farms_gap": 90059
+    },
+    {
+      "month": "2026-07",
+      "as_of": "2026-07-01",
+      "operating_excl_farms": 505425,
+      "operating_incl_farms": 596856,
+      "farms_gap": 91431
+    },
+    {
+      "month": "2026-08",
+      "as_of": "2026-08-01",
+      "operating_excl_farms": 509751,
+      "operating_incl_farms": 601276,
+      "farms_gap": 91525
+    },
+    {
+      "month": "2026-09",
+      "as_of": "2026-09-01",
+      "operating_excl_farms": 521283,
+      "operating_incl_farms": 613452,
+      "farms_gap": 92169
+    },
+    {
+      "month": "2026-10",
+      "as_of": "2026-10-01",
+      "operating_excl_farms": 528848,
+      "operating_incl_farms": 621055,
+      "farms_gap": 92207
+    },
+    {
+      "month": "2026-11",
+      "as_of": "2026-11-01",
+      "operating_excl_farms": 559291,
+      "operating_incl_farms": 660392,
+      "farms_gap": 101101
+    }
+  ]
+}

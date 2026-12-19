@@ -1,0 +1,77 @@
+[
+  {
+    "code": "1700",
+    "name_en": "Republic of Uzbekistan",
+    "level": "republic"
+  },
+  {
+    "code": "1703",
+    "name_en": "Andijan region",
+    "level": "region"
+  },
+  {
+    "code": "1706",
+    "name_en": "Bukhara region",
+    "level": "region"
+  },
+  {
+    "code": "1708",
+    "name_en": "Jizzakh region",
+    "level": "region"
+  },
+  {
+    "code": "1710",
+    "name_en": "Kashkadarya region",
+    "level": "region"
+  },
+  {
+    "code": "1712",
+    "name_en": "Navoi region",
+    "level": "region"
+  },
+  {
+    "code": "1714",
+    "name_en": "Namangan region",
+    "level": "region"
+  },
+  {
+    "code": "1718",
+    "name_en": "Samarkand region",
+    "level": "region"
+  },
+  {
+    "code": "1722",
+    "name_en": "Surkhandarya region",
+    "level": "region"
+  },
+  {
+    "code": "1724",
+    "name_en": "Syrdarya region",
+    "level": "region"
+  },
+  {
+    "code": "1726",
+    "name_en": "Tashkent city",
+    "level": "region"
+  },
+  {
+    "code": "1727",
+    "name_en": "Tashkent region",
+    "level": "region"
+  },
+  {
+    "code": "1730",
+    "name_en": "Fergana region",
+    "level": "region"
+  },
+  {
+    "code": "1733",
+    "name_en": "Khorezm region",
+    "level": "region"
+  },
+  {
+    "code": "1735",
+    "name_en": "Republic of Karakalpakstan",
+    "level": "region"
+  }
+]
