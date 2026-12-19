@@ -95,6 +95,23 @@ class RegionAnnualTests(ApiTestCase):
         data = response.json()
         self.assertEqual(data["name_en"], "Andijan region")
 
+    def test_every_region_has_all_five_series(self):
+        codes = [r["code"] for r in self.client.get("/api/regions").json()]
+        self.assertEqual(len(codes), 15)
+        for code in codes:
+            response = self.client.get(f"/api/regions/{code}/annual")
+            self.assertEqual(response.status_code, 200)
+            series = response.json()["series"]
+            self.assertEqual(
+                list(series),
+                ["registered", "operating", "inactive", "new", "liquidated"],
+            )
+            for key, block in series.items():
+                self.assertTrue(block["points"], f"{code} {key} has no points")
+                for point in block["points"]:
+                    self.assertIsInstance(point["year"], int)
+                    self.assertTrue(point["value"] is None or isinstance(point["value"], int))
+
     def test_unknown_code(self):
         response = self.client.get("/api/regions/9999/annual")
         self.assertEqual(response.status_code, 404)
@@ -158,6 +175,18 @@ class RegionDistrictsTests(ApiTestCase):
         data = response.json()
         self.assertEqual(data["year"], 2025)
         self.assertTrue(all(d["new"] is not None for d in data["districts"]))
+
+    def test_every_region_default_year(self):
+        regions = self.client.get("/api/regions").json()
+        region_codes = [r["code"] for r in regions if r["level"] == "region"]
+        self.assertEqual(len(region_codes), 14)
+        for code in region_codes:
+            response = self.client.get(f"/api/regions/{code}/districts")
+            self.assertEqual(response.status_code, 200)
+            data = response.json()
+            self.assertEqual(data["year"], 2026)
+            self.assertTrue(data["districts"])
+            self.assertTrue(all(d["soato"].startswith(code) for d in data["districts"]))
 
     def test_unknown_code(self):
         response = self.client.get("/api/regions/9999/districts")

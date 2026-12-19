@@ -40,3 +40,5 @@ USE_I18N = False
 USE_TZ = True
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+TEST_RUNNER = "biznes_kompas.test_runner.Runner"
