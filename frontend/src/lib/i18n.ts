@@ -25,7 +25,7 @@ const uz = {
   heroKicker: 'O‘zbekiston biznes reyestri',
   heroTitle: 'Bir mamlakat. Ikki xil hisob.',
   heroLede:
-    'Statistika agentligi faoliyat yuritayotgan korxonalar sonini ikki xil ta’rif bilan e’lon qiladi: fermer va dehqon xo‘jaliklarisiz hamda ular bilan. 2026-yil 1-noyabr holatiga ko‘ra farq {gap} ta.',
+    'Statistika agentligi faoliyat yuritayotgan korxonalar sonini ikki xil ta’rif bilan e’lon qiladi: fermer va dehqon xo‘jaliklarisiz hamda ular bilan. {date} holatiga ko‘ra farq {gap} ta.',
   heroExcl: 'Fermer va dehqon xo‘jaliklarisiz',
   heroIncl: 'Fermer va dehqon xo‘jaliklari bilan',
   heroGap: 'Farq',
@@ -148,7 +148,7 @@ const ru: Record<StringKey, string> = {
   heroKicker: 'Реестр бизнеса Узбекистана',
   heroTitle: 'Одна страна. Два разных счёта.',
   heroLede:
-    'Агентство статистики публикует число действующих предприятий в двух определениях: без фермерских и дехканских хозяйств и с ними. На 1 ноября 2026 года разница составляет {gap}.',
+    'Агентство статистики публикует число действующих предприятий в двух определениях: без фермерских и дехканских хозяйств и с ними. На {date} разница составляет {gap}.',
   heroExcl: 'Без фермерских и дехканских хозяйств',
   heroIncl: 'С фермерскими и дехканскими хозяйствами',
   heroGap: 'Разница',
@@ -269,7 +269,7 @@ const en: Record<StringKey, string> = {
   heroKicker: 'Uzbekistan’s business register',
   heroTitle: 'One country. Two counts.',
   heroLede:
-    'The Statistics Agency publishes the number of operating enterprises under two definitions: excluding farms and dehkan farms, and including them. As of 1 November 2026 the gap is {gap}.',
+    'The Statistics Agency publishes the number of operating enterprises under two definitions: excluding farms and dehkan farms, and including them. As of {date} the gap is {gap}.',
   heroExcl: 'Excluding farms and dehkan farms',
   heroIncl: 'Including farms and dehkan farms',
   heroGap: 'Gap',

@@ -39,7 +39,7 @@ export function Hero({
   const asOf = latest ? formatDate(latest.as_of, lang) : '—'
   const lede =
     latest?.farms_gap != null
-      ? interpolate(t.heroLede, { gap: formatNumber(latest.farms_gap, lang) })
+      ? interpolate(t.heroLede, { gap: formatNumber(latest.farms_gap, lang), date: asOf })
       : t.heroLedeShort
 
   const rise = (delay: number) =>
