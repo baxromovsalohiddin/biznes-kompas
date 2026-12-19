@@ -141,6 +141,25 @@ def rent(area_m2: float, usd_per_m2: float, usd_to_soum: float) -> dict:
             "formula": f"{area_m2} m2 x {usd_per_m2} USD/m2 x {usd_to_soum} soum/USD"}
 
 
+def _load_min_rent() -> Dict[tuple, int]:
+    import csv
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rent_minimum_tashkent_2026.csv")
+    with open(path, newline="", encoding="utf-8") as f:
+        return {(int(r["zone"]), r["use"]): int(r["min_rent_soum_per_m2_month"]) for r in csv.DictReader(f)}
+
+
+def min_rent_floor(area_m2: float, zone: int, use: str) -> dict:
+    """State minimum rent for the premises (Tashkent City Council, 2026), soum per month.
+
+    A floor, not a market rent. The zone is the land-tax zone of the address;
+    no source maps districts to zones, so the user picks the zone (unknown otherwise).
+    """
+    per_m2 = _load_min_rent()[(zone, use)]
+    return {"label": "derived", "per_m2": per_m2, "month": round(per_m2 * area_m2),
+            "source": "rent_minimum_tashkent_2026.csv (reported)"}
+
+
 def utilities(kwh: float = 0, gas_m3: float = 0, water_m3: float = 0, waste_m3: float = 0) -> dict:
     """Monthly utilities from usage the user enters (no source gives typical usage).
 
@@ -385,6 +404,7 @@ if __name__ == "__main__":
     print("affordable staff on 30m soum payroll at 4m wage", max_affordable_staff(30_000_000, 4_000_000))
     print("salary benchmarks", salary_benchmarks("accommodation_food"))
     print("interest compensation on 100m at 24% for 4 years, no growth", interest_compensation(100_000_000, 0.24, 4))
+    print("minimum rent floor, trade zone 1, 80 m2", min_rent_floor(80, 1, "trade"))
     print("legal form", legal_form_options("hairdressing", 300_000_000))
     print("payroll", staff["employer_cost"], staff["flags"])
     print("rent", r)

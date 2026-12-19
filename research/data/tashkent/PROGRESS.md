@@ -2,6 +2,14 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, rent sources
+
+- `rent_minimum_tashkent_2026.csv`: state minimum rent per m² by land-tax zone 1–5 and 8 use types (Tashkent City Council decision of 27 Dec 2025, in force 1 Jan 2026, reported via buxgalter.uz; 45 rows; base 48,000 soum inferred and cross-checked with the 2027 draft). It is a floor: trade zone 1 is 91,200 soum a month per m² against asking rents around 250,000 in the HATA sample. District-to-zone map not found.
+- Office rents (CMWP via Gazeta.uz, end 2025): class A/A+ USD 30–40, B/B+ USD 20–35 per m² per month; vacancy 16%. Offices only; no shop rent source beyond the HATA sample. `manual_facts.csv` 44 rows.
+- `formulas.py`: `min_rent_floor()`; `report.py` compares the user's rent with the floor.
+- CBU Q2 2026 real estate review has no commercial rents (apartments only).
+- Retail and warehouse: shopping centres USD 15–70 per m² a month, vacancy 18% (CMWP end 2025); central street retail USD 24–31 (billz.io, weaker source); warehouses USD 8.86 national average; typical deposit 2–3 months. `manual_facts.csv` now 49 rows.
+
 ## 19 Dec 2026, example report
 
 - Added `report.py`: builds a full sourced report for one example idea from the formulas and the measures list (staff, payroll, rent, utilities, startup budget, tax, runway, break-even, legal form, matching measures). Rural measures are excluded for Tashkent by default (Zareph, 19 Dec: Tashkent is a city). In the example the cafe loses money at 90 mn soum revenue (break-even 135 mn), and the output says so.
