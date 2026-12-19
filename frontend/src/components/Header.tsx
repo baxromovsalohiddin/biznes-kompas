@@ -59,7 +59,7 @@ export function Header({ lang, onLangChange, theme, onThemeToggle, t }: HeaderPr
   return (
     <header className="site-header">
       <div className="wrap header-row">
-        <a className="brand" href="#top" aria-label={t.brand}>
+        <a className="brand" href="./" aria-label={t.brand}>
           <img src={brandMark} alt="" className="brand-mark" width={32} height={32} />
           <span className="brand-name">{t.brand}</span>
         </a>

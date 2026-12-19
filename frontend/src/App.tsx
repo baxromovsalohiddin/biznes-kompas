@@ -201,7 +201,7 @@ function Planner() {
     <>
       <header className="site-header">
         <div className="wrap header-row">
-          <a href="#top" className="brand">
+          <a href="./" className="brand">
             <img
               className="brand-mark"
               width="32"

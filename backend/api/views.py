@@ -196,3 +196,53 @@ def it_launchpad_view(request):
     )
 
     return JsonResponse(result)
+
+
+def idea_options(request):
+    from .idea_report import options
+    return JsonResponse(options())
+
+
+def idea_report_view(request):
+    from .idea_report import build_report
+    if request.method != "POST":
+        return _error("method not allowed", 405, "method_not_allowed")
+    try:
+        payload = json.loads((request.body or b"{}").decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return _error("invalid JSON body", 400, "invalid_json")
+    if not isinstance(payload, dict):
+        return _error("JSON body must be an object", 400, "invalid_json")
+    query = payload.get("query", "")
+    if not isinstance(query, str) or len(query) > 300:
+        return _error("query must be text up to 300 characters", 400, "invalid_query")
+    type_key = payload.get("type")
+    district = payload.get("district")
+    inputs = payload.get("inputs") or {}
+    if not isinstance(inputs, dict):
+        return _error("inputs must be an object", 400, "invalid_inputs")
+    if not query.strip() and not type_key:
+        return _error("type a business idea", 400, "invalid_query")
+    try:
+        result = build_report(query.strip(), type_key if isinstance(type_key, str) else None,
+                              district if isinstance(district, str) else None, inputs,
+                              payload.get("lang") if payload.get("lang") in ("en", "uz", "ru") else "en")
+    except ValueError as exc:
+        return _error(f"invalid input: {exc}", 400, "invalid_inputs")
+    return JsonResponse(result)
+
+
+def idea_compare_view(request):
+    from .idea_report import compare_districts
+    if request.method != "POST":
+        return _error("method not allowed", 405, "method_not_allowed")
+    try:
+        payload = json.loads((request.body or b"{}").decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return _error("invalid JSON body", 400, "invalid_json")
+    if not isinstance(payload, dict) or not isinstance(payload.get("inputs") or {}, dict):
+        return _error("JSON body must be an object", 400, "invalid_json")
+    try:
+        return JsonResponse(compare_districts(payload.get("type"), payload.get("inputs") or {}))
+    except ValueError as exc:
+        return _error(f"invalid input: {exc}", 400, "invalid_inputs")

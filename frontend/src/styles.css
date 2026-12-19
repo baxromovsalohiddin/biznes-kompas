@@ -3442,3 +3442,30 @@ button {
     display: block;
   }
 }
+
+/* Metric panel (replaces the rotating rosette) */
+.metric-panel {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--gold-line);
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--lapis-lift), var(--lapis-deep));
+  box-shadow: 0 30px 80px -50px var(--accent-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px;
+}
+.metric-panel-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--hairline-soft) 1px, transparent 1px), linear-gradient(90deg, var(--hairline-soft) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.metric-panel-body { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.metric-panel .gap-value { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }

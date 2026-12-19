@@ -1,0 +1,977 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { MotionConfig, motion } from "motion/react";
+import {
+  ArrowRight,
+  Moon,
+  Sun,
+  Printer,
+  Search,
+  ExternalLink,
+  RotateCcw,
+  SlidersHorizontal,
+  ChevronDown,
+  Plus,
+  Trash2,
+  Bookmark,
+  BookmarkCheck,
+  FileDown,
+  Columns3,
+  FileText,
+  Link2,
+  Check,
+} from "lucide-react";
+import { GirihField } from "./components/Girih";
+import mark from "./assets/bk-mark-reversed.svg";
+import "./idea.css";
+import { ComparePanel, Pricing, SavedList, loadSaved, removeSaved, saveReport, type Saved } from "./ProFeatures";
+
+/* ---------- Types (mirror backend/api/idea_report.py) ---------- */
+type Tag = "cited" | "derived" | "assumption" | "user" | "unknown";
+type Item = {
+  label: string;
+  value: number | string | null;
+  tag: Tag;
+  unit?: string;
+  source?: string;
+  status?: string;
+  note?: string;
+  url?: string;
+  source_lang?: string;
+  average?: boolean;
+};
+type Section = {
+  id: string;
+  title: string;
+  summary: string;
+  items: Item[];
+  warnings?: string[];
+  unknowns?: string[];
+  note?: string;
+};
+type Post = { title: string; at_once: number; wage?: number | null };
+type Inputs = Record<string, number | string | Post[] | undefined>;
+type Option = { key: string; en: string; uz: string; ru: string };
+type District = { code: string; en: string; uz: string; ru: string };
+type Report = {
+  status: "ok" | "need_type" | "need_district";
+  query: string;
+  message?: string;
+  type?: { key: string; en: string; uz: string; ru: string; sector: string } | string;
+  district?: { code: string; en: string; uz: string; ru: string };
+  inputs?: Inputs;
+  defaults?: {
+    area_m2: number;
+    open_hours: number;
+    open_days: number;
+    posts: Post[];
+    deposit_months: number;
+    usd_to_soum: number;
+    legal_form: string;
+  };
+  headline?: {
+    monthly_known: number;
+    monthly_includes_utilities: boolean;
+    rent_month: number;
+    rent_basis: string;
+    startup_known: number;
+    startup_complete: boolean;
+    break_even: number | null;
+    measures: number;
+    unknowns: number;
+  };
+  tag_counts?: Partial<Record<Tag, number>>;
+  sections?: Section[];
+  generated?: string;
+  options?: { types: Option[]; districts: District[]; examples: string[] };
+};
+type Lang = "en" | "uz" | "ru";
+
+/* ---------- Copy ---------- */
+const T = {
+  en: {
+    kicker: "Tashkent city · data snapshot 19 Dec 2026",
+    title: "Type a business. Get the full report.",
+    lede: "District, rivals, rent, utilities, staff, startup budget, tax, registration, licences and support measures. Every number shows where it comes from, and what we don't know stays blank.",
+    placeholder: "e.g. Coffee shop in Chilanzar",
+    go: "Get report",
+    try: "Try",
+    legend: "How to read the tags",
+    tags: {
+      cited: "From a named source",
+      derived: "Calculated from sources and your numbers",
+      assumption: "Starting value, not data: change it",
+      user: "You entered it",
+      unknown: "No source: left blank",
+    },
+    pickType: "Which kind of business is it?",
+    pickDistrict: "Which Tashkent district?",
+    monthly: "Monthly costs we can count",
+    monthlyNoUtil: "utilities not yet included",
+    startup: "Startup budget",
+    startupPartial: "known parts only",
+    breakEven: "Break-even sales a month",
+    breakEvenNeed: "enter margin",
+    measures: "Support measures that fit",
+    unknowns: "Values left unknown",
+    yourNumbers: "Your numbers",
+    yourNumbersHint: "Blank fields use the tagged starting values or stay unknown. Amounts in soum.",
+    update: "Update report",
+    reset: "Clear my numbers",
+    showAll: "Show all",
+    showLess: "Show fewer",
+    source: "Source",
+    loading: "Building your report…",
+    error: "Could not reach the report service. Is the backend running?",
+    nav: { report: "Report", it: "IT planner", stats: "Register statistics" },
+    contents: "Contents",
+    print: "Save as PDF",
+    disclaimer: "Not financial or legal advice. Check rules with the agency before you sign or pay.",
+  },
+  uz: {
+    kicker: "Toshkent shahri · ma'lumotlar 2026-yil 19-dekabr holatiga",
+    title: "Biznesingizni yozing. To'liq hisobot oling.",
+    lede: "Tuman, raqobatchilar, ijara, kommunal, xodimlar, boshlang'ich budjet, soliq, ro'yxatdan o'tish, litsenziya va davlat yordami. Har bir raqam manbasini ko'rsatadi; noma'lum narsa bo'sh qoladi.",
+    placeholder: "masalan: Chilonzorda qahvaxona",
+    go: "Hisobot",
+    try: "Misollar",
+    legend: "Belgilar ma'nosi",
+    tags: {
+      cited: "Manbadan olingan",
+      derived: "Manba va sizning raqamlaringizdan hisoblangan",
+      assumption: "Boshlang'ich qiymat, ma'lumot emas: o'zgartiring",
+      user: "Siz kiritgansiz",
+      unknown: "Manba yo'q: bo'sh qoldirildi",
+    },
+    pickType: "Bu qanday biznes?",
+    pickDistrict: "Toshkentning qaysi tumani?",
+    monthly: "Hisoblangan oylik xarajat",
+    monthlyNoUtil: "kommunal hali kiritilmagan",
+    startup: "Boshlang'ich budjet",
+    startupPartial: "faqat ma'lum qismlar",
+    breakEven: "Zararsizlik nuqtasi (oylik savdo)",
+    breakEvenNeed: "marjani kiriting",
+    measures: "Mos davlat yordami",
+    unknowns: "Noma'lum qiymatlar",
+    yourNumbers: "Sizning raqamlaringiz",
+    yourNumbersHint: "Bo'sh maydonlar belgilangan boshlang'ich qiymatni oladi yoki noma'lum qoladi. Summalar so'mda.",
+    update: "Hisobotni yangilash",
+    reset: "Raqamlarni tozalash",
+    showAll: "Hammasini ko'rsatish",
+    showLess: "Kamroq",
+    source: "Manba",
+    loading: "Hisobot tayyorlanmoqda…",
+    error: "Hisobot xizmatiga ulanib bo'lmadi. Backend ishlayaptimi?",
+    nav: { report: "Hisobot", it: "IT rejalashtirish", stats: "Reestr statistikasi" },
+    contents: "Mundarija",
+    print: "PDF saqlash",
+    disclaimer: "Moliyaviy yoki yuridik maslahat emas. To'lash yoki imzolashdan oldin idorada tekshiring.",
+  },
+  ru: {
+    kicker: "Ташкент · данные на 19 декабря 2026",
+    title: "Напишите бизнес. Получите полный отчёт.",
+    lede: "Район, конкуренты, аренда, коммунальные, персонал, стартовый бюджет, налоги, регистрация, лицензии и меры поддержки. У каждого числа указан источник, а неизвестное остаётся пустым.",
+    placeholder: "например: кофейня в Чиланзаре",
+    go: "Отчёт",
+    try: "Примеры",
+    legend: "Что значат метки",
+    tags: {
+      cited: "Из названного источника",
+      derived: "Посчитано из источников и ваших чисел",
+      assumption: "Начальное значение, не данные: измените",
+      user: "Введено вами",
+      unknown: "Источника нет: оставлено пустым",
+    },
+    pickType: "Какой это бизнес?",
+    pickDistrict: "Какой район Ташкента?",
+    monthly: "Расходы в месяц, которые можно посчитать",
+    monthlyNoUtil: "без коммунальных",
+    startup: "Стартовый бюджет",
+    startupPartial: "только известные части",
+    breakEven: "Безубыточность, продажи в месяц",
+    breakEvenNeed: "введите маржу",
+    measures: "Подходящие меры поддержки",
+    unknowns: "Неизвестных значений",
+    yourNumbers: "Ваши числа",
+    yourNumbersHint: "Пустые поля берут отмеченные начальные значения или остаются неизвестными. Суммы в сумах.",
+    update: "Обновить отчёт",
+    reset: "Очистить мои числа",
+    showAll: "Показать все",
+    showLess: "Свернуть",
+    source: "Источник",
+    loading: "Готовим отчёт…",
+    error: "Не удалось связаться с сервисом отчётов. Бэкенд запущен?",
+    nav: { report: "Отчёт", it: "IT-планировщик", stats: "Статистика реестра" },
+    contents: "Содержание",
+    print: "Сохранить PDF",
+    disclaimer: "Не финансовая и не юридическая консультация. Проверяйте правила в ведомстве до оплаты или подписания.",
+  },
+} as const;
+
+const STATUS: Record<Lang, Record<string, string>> = {
+  en: {},
+  uz: { confirmed: "tasdiqlangan", reported: "xabar qilingan", observed: "kuzatilgan", draft: "loyiha", unknown: "noma'lum", derived: "hisoblangan" },
+  ru: { confirmed: "подтверждено", reported: "по сообщениям", observed: "наблюдение", draft: "проект", unknown: "неизвестно", derived: "расчёт" },
+};
+
+const W = {
+  en: { avg: "average", skipAvg: "skip = average", rentAvg: "rent is an average", rentYours: "your rent", save: "Save", savedOk: "Saved", copyLink: "Copy link", copied: "Link copied", pdf: "PDF", tabReport: "Report", tabCompare: "Compare districts", unknown: "unknown", soum: "soum", bn: "bn", mn: "mn", srcEn: "source text in English", activity: "SIAT activity", fit: "fit Tashkent",
+        notGuessed: "not guessed", left: "Left unknown in this report", legal: "Legal form", spStart: "Sole proprietor (starting value)",
+        sp: "Sole proprietor", llc: "LLC", post: "Post", atOnce: "At once", wage: "Gross wage", addPost: "Add post", staff: "Staff",
+        tag: { cited: "cited", derived: "derived", assumption: "assumption", user: "you", unknown: "unknown" } },
+  uz: { avg: "o'rtacha", skipAvg: "bo'sh = o'rtacha", rentAvg: "ijara o'rtacha qiymat", rentYours: "sizning ijarangiz", save: "Saqlash", savedOk: "Saqlandi", copyLink: "Havolani nusxalash", copied: "Havola nusxalandi", pdf: "PDF", tabReport: "Hisobot", tabCompare: "Tumanlarni solishtirish", unknown: "noma'lum", soum: "so'm", bn: "mlrd", mn: "mln", srcEn: "manba matni inglizcha", activity: "SIAT faoliyat turi", fit: "Toshkentga mos",
+        notGuessed: "taxmin qilinmagan", left: "Hisobotda noma'lum qoldirilgan", legal: "Tashkiliy shakl", spStart: "YaTT (boshlang'ich)",
+        sp: "YaTT", llc: "MChJ", post: "Lavozim", atOnce: "Bir vaqtda", wage: "Ish haqi", addPost: "Lavozim qo'shish", staff: "Xodim",
+        tag: { cited: "manba", derived: "hisob", assumption: "taxmin", user: "siz", unknown: "noma'lum" } },
+  ru: { avg: "среднее", skipAvg: "пусто = среднее", rentAvg: "аренда — среднее", rentYours: "ваша аренда", save: "Сохранить", savedOk: "Сохранено", copyLink: "Скопировать ссылку", copied: "Ссылка скопирована", pdf: "PDF", tabReport: "Отчёт", tabCompare: "Сравнить районы", unknown: "неизвестно", soum: "сум", bn: "млрд", mn: "млн", srcEn: "текст источника на английском", activity: "Вид деятельности SIAT", fit: "подходят Ташкенту",
+        notGuessed: "не угаданы", left: "Оставлено неизвестным в отчёте", legal: "Правовая форма", spStart: "ИП (начальное значение)",
+        sp: "ИП", llc: "ООО", post: "Должность", atOnce: "Одновременно", wage: "Зарплата брутто", addPost: "Добавить должность", staff: "Сотрудник",
+        tag: { cited: "источник", derived: "расчёт", assumption: "допущение", user: "вы", unknown: "неизвестно" } },
+} as const;
+
+
+const FIELDS: { key: string; en: string; uz: string; ru: string; step?: string; group: string }[] = [
+  { key: "area_m2", en: "Floor area, m²", uz: "Maydon, m²", ru: "Площадь, м²", group: "place" },
+  { key: "rent_month", en: "Monthly rent, soum", uz: "Oylik ijara, so'm", ru: "Аренда в месяц, сум", group: "place" },
+  { key: "rent_usd_m2", en: "Rent quote, USD per m²", uz: "Ijara, USD/m²", ru: "Аренда, USD за м²", step: "0.1", group: "place" },
+  { key: "rent_zone", en: "Land-tax zone (1–5)", uz: "Yer solig'i zonasi (1–5)", ru: "Зона земельного налога (1–5)", group: "place" },
+  { key: "deposit_months", en: "Rent deposit, months", uz: "Depozit, oy", ru: "Депозит, мес.", group: "place" },
+  { key: "usd_to_soum", en: "Soum per USD", uz: "1 USD = so'm", ru: "Сумов за 1 USD", step: "0.01", group: "place" },
+  { key: "open_hours", en: "Open hours a day", uz: "Kunlik ish soati", ru: "Часов работы в день", group: "staff" },
+  { key: "open_days", en: "Open days a week", uz: "Haftalik ish kuni", ru: "Дней работы в неделю", group: "staff" },
+  { key: "monthly_revenue", en: "Expected sales a month", uz: "Oylik savdo", ru: "Ожидаемые продажи в месяц", group: "money" },
+  { key: "gross_margin", en: "Gross margin (0–1)", uz: "Yalpi marja (0–1)", ru: "Валовая маржа (0–1)", step: "0.01", group: "money" },
+  { key: "cash", en: "Cash you have", uz: "Mavjud mablag'", ru: "Ваши деньги", group: "money" },
+  { key: "fit_out", en: "Fit-out and repairs", uz: "Ta'mir", ru: "Ремонт и отделка", group: "money" },
+  { key: "equipment", en: "Equipment", uz: "Jihozlar", ru: "Оборудование", group: "money" },
+  { key: "initial_stock", en: "First stock", uz: "Boshlang'ich tovar", ru: "Первый товар", group: "money" },
+  { key: "reserve_months", en: "Cash reserve, months", uz: "Zaxira, oy", ru: "Резерв, мес.", group: "money" },
+  { key: "kwh", en: "Electricity, kWh a month", uz: "Elektr, kVt·soat/oy", ru: "Электроэнергия, кВт·ч в месяц", group: "util" },
+  { key: "gas_m3", en: "Gas, m³ a month", uz: "Gaz, m³/oy", ru: "Газ, м³ в месяц", group: "util" },
+  { key: "water_m3", en: "Water, m³ a month", uz: "Suv, m³/oy", ru: "Вода, м³ в месяц", group: "util" },
+  { key: "waste_m3", en: "Solid waste, m³ a month", uz: "Chiqindi, m³/oy", ru: "Твёрдые отходы, м³ в месяц", group: "util" },
+];
+const GROUPS: Record<string, { en: string; uz: string; ru: string }> = {
+  place: { en: "Premises", uz: "Joy", ru: "Помещение" },
+  staff: { en: "Hours and staff", uz: "Ish vaqti va xodimlar", ru: "Часы и персонал" },
+  money: { en: "Money", uz: "Pul", ru: "Деньги" },
+  util: { en: "Utilities usage", uz: "Kommunal iste'mol", ru: "Потребление коммунальных" },
+};
+
+/* ---------- Helpers ---------- */
+const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+function fmtValue(it: Item, lang: Lang): string {
+  if (it.value === null || it.value === undefined) return W[lang].unknown;
+  if (typeof it.value === "number") {
+    const unit = it.unit ?? "";
+    if (unit === "%" || unit.startsWith("% ")) return `${nf.format(it.value)}${unit}`;
+    return unit ? `${nf.format(it.value)} ${unit}` : nf.format(it.value);
+  }
+  return it.unit ? `${it.value} ${it.unit}` : String(it.value);
+}
+function soum(n: number | null | undefined, lang: Lang = "en") {
+  if (n === null || n === undefined) return "—";
+  if (Math.abs(n) >= 1e9) return `${(n / 1e9).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${W[lang].bn}`;
+  if (Math.abs(n) >= 1e6) return `${(n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 })} ${W[lang].mn}`;
+  return n.toLocaleString("en-US");
+}
+
+async function fetchReport(body: object): Promise<Report> {
+  const res = await fetch("/api/idea/report", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+  return json as Report;
+}
+
+function TagBadge({ tag, lang }: { tag: Tag; lang: Lang }) {
+  return (
+    <span className={`ir-tag ir-tag-${tag}`} title={T[lang].tags[tag]}>
+      {W[lang].tag[tag]}
+    </span>
+  );
+}
+
+function ItemRow({ it, lang }: { it: Item; lang: Lang }) {
+  return (
+    <div className={`ir-item ir-item-${it.tag}${it.average ? " ir-item-average" : ""}`}>
+      <div className="ir-item-main">
+        <div className="ir-item-label">{it.label}</div>
+        <div className="ir-item-value">{fmtValue(it, lang)}</div>
+      </div>
+      <div className="ir-item-meta">
+        <TagBadge tag={it.tag} lang={lang} />
+        {it.average && <span className="ir-avg">{W[lang].avg}</span>}
+        {it.status && <span className={`ir-status ir-status-${it.status}`}>{STATUS[lang][it.status] ?? it.status}</span>}
+        {it.source && <span className="ir-source">{it.source}</span>}
+        {it.source_lang === "en" && lang !== "en" && <span className="ir-srclang">{W[lang].srcEn}</span>}
+        {it.url && (
+          <a className="ir-link" href={it.url} target="_blank" rel="noreferrer">
+            {T[lang].source} <ExternalLink size={12} />
+          </a>
+        )}
+      </div>
+      {it.note && <p className="ir-note">{it.note}</p>}
+    </div>
+  );
+}
+
+function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number }) {
+  const long = s.id === "support" || s.id === "warnings";
+  const [open, setOpen] = useState(false);
+  const shown = long && !open ? s.items.slice(0, 8) : s.items;
+  const title = s.title;
+  return (
+    <section className="ir-section" id={`s-${s.id}`}>
+      <header className="ir-section-head">
+        <span className="ir-section-index">{String(index + 1).padStart(2, "0")}</span>
+        <div>
+          <h2>{title}</h2>
+          <p className="ir-summary">{s.summary}</p>
+          {s.note && <p className="ir-section-note">{s.note}</p>}
+        </div>
+      </header>
+      {s.warnings && s.warnings.length > 0 && (
+        <ul className="ir-warnings">
+          {s.warnings.map((w) => (
+            <li key={w}>{w}</li>
+          ))}
+        </ul>
+      )}
+      {s.id === "next" ? (
+        <ol className="ir-steps">
+          {s.items.map((it) => (
+            <li key={it.label}>{String(it.value)}</li>
+          ))}
+        </ol>
+      ) : s.id === "warnings" ? (
+        <>
+          <ul className="ir-warn-list">
+            {shown.map((it) => (
+              <li key={it.label}>
+                {it.label} <span className="ir-source">({String(it.value)})</span>
+              </li>
+            ))}
+          </ul>
+          {s.unknowns && s.unknowns.length > 0 && (
+            <div className="ir-unknowns">
+              <h3>{W[lang].left}</h3>
+              <ul>
+                {s.unknowns.map((u) => (
+                  <li key={u}>{u}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="ir-items">
+          {shown.map((it, i) => (
+            <ItemRow key={it.label + i} it={it} lang={lang} />
+          ))}
+        </div>
+      )}
+      {long && s.items.length > 8 && (
+        <button className="ir-more" onClick={() => setOpen(!open)}>
+          {open ? T[lang].showLess : `${T[lang].showAll} (${s.items.length})`} <ChevronDown size={14} className={open ? "flip" : ""} />
+        </button>
+      )}
+    </section>
+  );
+}
+
+function NumbersPanel({
+  report,
+  inputs,
+  setInputs,
+  onSubmit,
+  lang,
+  busy,
+}: {
+  report: Report;
+  inputs: Inputs;
+  setInputs: (v: Inputs) => void;
+  onSubmit: (v: Inputs) => void;
+  lang: Lang;
+  busy: boolean;
+}) {
+  const d = report.defaults!;
+  const posts: Post[] = (inputs.posts as Post[] | undefined) ?? d.posts.map((p) => ({ ...p, wage: null }));
+  const setField = (k: string, v: string) => {
+    const next = { ...inputs };
+    if (v === "") delete next[k];
+    else next[k] = v;
+    setInputs(next);
+  };
+  const setPosts = (p: Post[]) => setInputs({ ...inputs, posts: p });
+  const placeholder = (k: string) => {
+    const map: Record<string, number | string | undefined> = {
+      area_m2: d.area_m2,
+      open_hours: d.open_hours,
+      open_days: d.open_days,
+      deposit_months: d.deposit_months,
+      usd_to_soum: d.usd_to_soum,
+    };
+    if (k === "rent_month" || k === "rent_usd_m2") return W[lang].skipAvg;
+    return map[k] !== undefined ? String(map[k]) : W[lang].unknown;
+  };
+  return (
+    <form
+      className="ir-panel"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit(inputs);
+      }}
+    >
+      <h3>
+        <SlidersHorizontal size={16} /> {T[lang].yourNumbers}
+      </h3>
+      <p className="ir-panel-hint">{T[lang].yourNumbersHint}</p>
+      <label className="ir-field">
+        <span>{W[lang].legal}</span>
+        <select value={(inputs.legal_form as string) ?? ""} onChange={(e) => setField("legal_form", e.target.value)}>
+          <option value="">{W[lang].spStart}</option>
+          <option value="sole_proprietor">{W[lang].sp}</option>
+          <option value="llc">{W[lang].llc}</option>
+        </select>
+      </label>
+      {Object.entries(GROUPS).map(([g, gl]) => (
+        <fieldset key={g} className="ir-group">
+          <legend>{gl[lang]}</legend>
+          {FIELDS.filter((f) => f.group === g).map((f) => (
+            <label key={f.key} className="ir-field">
+              <span>{f[lang]}</span>
+              <input
+                type="number"
+                inputMode="decimal"
+                step={f.step ?? "any"}
+                value={(inputs[f.key] as string | undefined) ?? ""}
+                placeholder={placeholder(f.key)}
+                onChange={(e) => setField(f.key, e.target.value)}
+              />
+            </label>
+          ))}
+          {g === "staff" && (
+            <div className="ir-posts">
+              <div className="ir-posts-head">
+                <span>{W[lang].post}</span>
+                <span>{W[lang].atOnce}</span>
+                <span>{W[lang].wage}</span>
+                <span />
+              </div>
+              {posts.map((p, i) => (
+                <div className="ir-post" key={i}>
+                  <input
+                    value={p.title}
+                    aria-label="Post"
+                    onChange={(e) => setPosts(posts.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))}
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    value={p.at_once}
+                    aria-label="People at once"
+                    onChange={(e) => setPosts(posts.map((x, j) => (j === i ? { ...x, at_once: Number(e.target.value) } : x)))}
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    value={p.wage ?? ""}
+                    placeholder="SIAT avg"
+                    aria-label="Gross wage"
+                    onChange={(e) =>
+                      setPosts(posts.map((x, j) => (j === i ? { ...x, wage: e.target.value === "" ? null : Number(e.target.value) } : x)))
+                    }
+                  />
+                  <button type="button" className="ir-icon" aria-label="Remove" onClick={() => setPosts(posts.filter((_, j) => j !== i))}>
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="ir-add"
+                onClick={() => setPosts([...posts, { title: W[lang].staff, at_once: 1, wage: null }])}
+              >
+                <Plus size={14} /> {W[lang].addPost}
+              </button>
+            </div>
+          )}
+        </fieldset>
+      ))}
+      <div className="ir-panel-actions">
+        <button type="submit" className="ir-btn" disabled={busy}>
+          {T[lang].update}
+        </button>
+        <button
+          type="button"
+          className="ir-btn ir-btn-ghost"
+          onClick={() => {
+            setInputs({});
+            onSubmit({});
+          }}
+        >
+          <RotateCcw size={14} /> {T[lang].reset}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function cleanInputs(inputs: Inputs) {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(inputs)) {
+    if (v === undefined || v === "") continue;
+    out[k] = v;
+  }
+  return out;
+}
+
+export default function IdeaApp() {
+  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("bk-idea-lang") as Lang) || "en");
+  const [light, setLight] = useState(() => localStorage.getItem("bk-theme") === "light");
+  const [query, setQuery] = useState("");
+  const [report, setReport] = useState<Report | null>(null);
+  const [inputs, setInputs] = useState<Inputs>({});
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pick, setPick] = useState<{ type?: string; district?: string }>({});
+  const reportRef = useRef<HTMLDivElement>(null);
+  const langRef = useRef<Lang>(lang);
+  const [view, setView] = useState<"report" | "compare">("report");
+  const [saved, setSaved] = useState<Saved[]>(() => loadSaved());
+  const [copied, setCopied] = useState(false);
+  const [justSaved, setJustSaved] = useState(false);
+  const [opts, setOpts] = useState<{ types: Option[]; districts: District[] }>({ types: [], districts: [] });
+  const t = T[lang];
+
+  useEffect(() => {
+    fetch("/api/idea/options")
+      .then((r) => r.json())
+      .then((o) => setOpts({ types: o.types, districts: o.districts }))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const theme = light ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("bk-theme", theme);
+  }, [light]);
+  useEffect(() => {
+    localStorage.setItem("bk-idea-lang", lang);
+    document.documentElement.lang = lang;
+    const changed = langRef.current !== lang;
+    langRef.current = lang;
+    // Re-fetch the open report in the new language.
+    if (changed && report && report.query) run(report.query, pick, inputs, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
+
+  async function run(q: string, sel: { type?: string; district?: string }, inp: Inputs, scroll = false) {
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await fetchReport({ query: q, type: sel.type, district: sel.district, inputs: cleanInputs(inp), lang: langRef.current });
+      setReport(r);
+      if (r.status === "ok") {
+        setPick({ type: (r.type as { key: string }).key, district: r.district!.code });
+        const url = new URL(window.location.href);
+        url.searchParams.set("q", q);
+        url.searchParams.set("type", (r.type as { key: string }).key);
+        url.searchParams.set("district", r.district!.code);
+        window.history.replaceState(null, "", url);
+      }
+      if (scroll) setTimeout(() => reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    } catch (e) {
+      setError(e instanceof Error && e.message !== "Failed to fetch" ? e.message : t.error);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q) {
+      setQuery(q);
+      run(q, { type: params.get("type") || undefined, district: params.get("district") || undefined }, {}, true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const submit = (q: string) => {
+    if (!q.trim()) return;
+    setQuery(q);
+    setInputs({});
+    setPick({});
+    run(q, {}, {}, true);
+  };
+
+  const ok = report?.status === "ok" ? report : null;
+  const typeObj = ok && typeof ok.type === "object" ? ok.type : null;
+  const examples = useMemo(
+    () =>
+      lang === "ru"
+        ? ["Кофейня в Чиланзаре", "Парикмахерская в Юнусабаде", "Аптека в Мирзо-Улугбеке", "Продуктовый магазин в Яккасарае", "IT-компания в Мирабаде", "Курсы английского в Сергели"]
+        : lang === "uz"
+        ? ["Chilonzorda qahvaxona", "Yunusobodda sartaroshxona", "Mirzo Ulug'bekda dorixona", "Yakkasaroyda oziq-ovqat do'koni", "Mirobodda IT kompaniya", "Sergelida ingliz tili kurslari"]
+        : ["Coffee shop in Chilanzar", "Barbershop in Yunusabad", "Pharmacy in Mirzo Ulugbek", "Grocery store in Yakkasaray", "IT company in Mirabad", "English courses in Sergeli"],
+    [lang],
+  );
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <header className="site-header">
+        <div className="wrap header-row">
+          <a href="./" className="brand">
+            <img className="brand-mark" width="32" height="32" src={mark} alt="" />
+            <span className="brand-name">Biznes Kompas</span>
+          </a>
+          <nav className="site-nav">
+            <a href="./" className="active">
+              <span className="nav-index">01</span>
+              {t.nav.report}
+            </a>
+            <a href="?view=it-planner">
+              <span className="nav-index">02</span>
+              {t.nav.it}
+            </a>
+            <a href="?view=stats">
+              <span className="nav-index">03</span>
+              {t.nav.stats}
+            </a>
+          </nav>
+          <div className="header-controls">
+            <div className="ir-lang" role="group" aria-label="Language">
+              {(["uz", "ru", "en"] as Lang[]).map((l) => (
+                <button key={l} className={l === lang ? "on" : ""} onClick={() => setLang(l)}>
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <button className="theme-toggle" aria-label="Theme" onClick={() => setLight(!light)}>
+              {light ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+            <button className="theme-toggle" aria-label={t.print} title={t.print} disabled={!ok} onClick={() => window.print()}>
+              <Printer size={16} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" className="ir">
+        <section className="hero ir-hero">
+          <GirihField className="hero-field" />
+          <div className="wrap ir-hero-inner">
+            <p className="hero-kicker">
+              <span className="kicker-rule" />
+              {t.kicker}
+            </p>
+            <h1 className="hero-title">{t.title}</h1>
+            <p className="hero-lede">{t.lede}</p>
+            <form
+              className="ir-search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                submit(query);
+              }}
+            >
+              <Search size={20} className="ir-search-icon" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.placeholder}
+                aria-label={t.placeholder}
+                maxLength={300}
+                autoFocus
+              />
+              <button type="submit" className="ir-btn" disabled={busy || !query.trim()}>
+                {t.go} <ArrowRight size={16} />
+              </button>
+            </form>
+            <div className="ir-examples">
+              <span>{t.try}:</span>
+              {examples.map((ex) => (
+                <button key={ex} onClick={() => submit(ex)}>
+                  {ex}
+                </button>
+              ))}
+            </div>
+            <SavedList
+              items={saved}
+              lang={lang}
+              onOpen={(sv) => {
+                setQuery(sv.query);
+                setInputs(sv.inputs as Inputs);
+                setView("report");
+                run(sv.query, { type: sv.type, district: sv.district }, sv.inputs as Inputs, true);
+              }}
+              onRemove={(id) => setSaved(removeSaved(id))}
+            />
+            <div className="ir-legend" aria-label={t.legend}>
+              {(Object.keys(t.tags) as Tag[]).map((k) => (
+                <span key={k}>
+                  <TagBadge tag={k} lang={lang} /> {t.tags[k]}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div ref={reportRef} className="wrap ir-body">
+          {busy && <div className="ir-progress" role="progressbar" aria-label={t.loading} />}
+          {busy && !ok && (
+            <div className="skeleton" aria-live="polite">
+              <p className="ir-loading">{t.loading}</p>
+              <span className="sk sk-title" />
+              <div className="sk-cards">{Array.from({ length: 5 }, (_, i) => <span key={i} className="sk sk-card" />)}</div>
+              <span className="sk sk-line" />
+              <span className="sk sk-line short" />
+            </div>
+          )}
+          {error && <p className="ir-error">{error}</p>}
+
+          {report && report.status !== "ok" && report.options && (
+            <div className="ir-pick">
+              <p className="ir-pick-msg">{report.message}</p>
+              <h3>{report.status === "need_type" ? t.pickType : t.pickDistrict}</h3>
+              <div className="ir-chips">
+                {report.status === "need_type"
+                  ? report.options.types.map((o) => (
+                      <button
+                        key={o.key}
+                        onClick={() => {
+                          const sel = { ...pick, type: o.key };
+                          setPick(sel);
+                          run(report.query, sel, inputs, false);
+                        }}
+                      >
+                        {o[lang]}
+                      </button>
+                    ))
+                  : report.options.districts.map((o) => (
+                      <button
+                        key={o.code}
+                        onClick={() => {
+                          const sel = { type: typeof report.type === "string" ? report.type : pick.type, district: o.code };
+                          setPick(sel);
+                          run(report.query, sel, inputs, false);
+                        }}
+                      >
+                        {o[lang]}
+                      </button>
+                    ))}
+              </div>
+            </div>
+          )}
+
+          {ok && typeObj && ok.headline && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className={busy ? "ir-busy" : ""}>
+              <div className="ir-title-row">
+                <div>
+                  <p className="ir-for">“{ok.query}”</p>
+                  <h2 className="ir-title">
+                    {typeObj[lang]} · {ok.district![lang]}
+                  </h2>
+                  <p className="ir-sub">
+                    {W[lang].activity}: {typeObj.sector}
+                  </p>
+                </div>
+                <div className="ir-actions">
+                  <button
+                    className="ir-btn ir-btn-ghost"
+                    onClick={() => {
+                      setSaved(
+                        saveReport({
+                          query: ok.query,
+                          type: pick.type,
+                          district: pick.district,
+                          inputs: cleanInputs(inputs),
+                          title: `${typeObj[lang]} · ${ok.district![lang]}`,
+                        }),
+                      );
+                      setJustSaved(true);
+                      setTimeout(() => setJustSaved(false), 1800);
+                    }}
+                  >
+                    {justSaved ? <BookmarkCheck size={15} /> : <Bookmark size={15} />} {justSaved ? W[lang].savedOk : W[lang].save}
+                  </button>
+                  <button
+                    className="ir-btn ir-btn-ghost"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(window.location.href);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 1800);
+                      } catch {
+                        window.prompt(W[lang].copyLink, window.location.href);
+                      }
+                    }}
+                  >
+                    {copied ? <Check size={15} /> : <Link2 size={15} />} {copied ? W[lang].copied : W[lang].copyLink}
+                  </button>
+                  <button className="ir-btn ir-btn-ghost" onClick={() => window.print()}>
+                    <FileDown size={15} /> {W[lang].pdf}
+                  </button>
+                </div>
+                <div className="ir-switch">
+                  <select
+                    value={pick.type}
+                    aria-label="Business type"
+                    onChange={(e) => {
+                      const sel = { ...pick, type: e.target.value };
+                      setPick(sel);
+                      const ni = { ...inputs };
+                      delete ni.posts;
+                      setInputs(ni);
+                      run(ok.query, sel, ni);
+                    }}
+                  >
+                    {opts.types.map((o) => (
+                      <option key={o.key} value={o.key}>
+                        {o[lang]}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={pick.district}
+                    aria-label="District"
+                    onChange={(e) => {
+                      const sel = { ...pick, district: e.target.value };
+                      setPick(sel);
+                      run(ok.query, sel, inputs);
+                    }}
+                  >
+                    {opts.districts.map((o) => (
+                      <option key={o.code} value={o.code}>
+                        {o[lang]}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="ir-cards">
+                <div className="ir-card">
+                  <span>{t.monthly}</span>
+                  <strong>{soum(ok.headline.monthly_known, lang)}</strong>
+                  <em>
+                    {W[lang].soum}
+                    {!ok.headline.monthly_includes_utilities && ` · ${t.monthlyNoUtil}`}
+                    {ok.headline.rent_basis.startsWith("average") && <b className="ir-avg"> {W[lang].rentAvg}</b>}
+                  </em>
+                </div>
+                <div className="ir-card">
+                  <span>{t.startup}</span>
+                  <strong>{soum(ok.headline.startup_known, lang)}</strong>
+                  <em>{W[lang].soum}{!ok.headline.startup_complete && ` · ${t.startupPartial}`}</em>
+                </div>
+                <div className="ir-card">
+                  <span>{t.breakEven}</span>
+                  <strong>{ok.headline.break_even ? soum(ok.headline.break_even, lang) : W[lang].unknown}</strong>
+                  <em>{ok.headline.break_even ? W[lang].soum : t.breakEvenNeed}</em>
+                </div>
+                <div className="ir-card">
+                  <span>{t.measures}</span>
+                  <strong>{ok.headline.measures}</strong>
+                  <em>{W[lang].fit}</em>
+                </div>
+                <div className="ir-card ir-card-unknown">
+                  <span>{t.unknowns}</span>
+                  <strong>{ok.headline.unknowns}</strong>
+                  <em>{W[lang].notGuessed}</em>
+                </div>
+              </div>
+
+              <div className="ir-tagbar">
+                {(["cited", "derived", "assumption", "user", "unknown"] as Tag[]).map((k) =>
+                  ok.tag_counts?.[k] ? (
+                    <span key={k}>
+                      <TagBadge tag={k} lang={lang} /> {ok.tag_counts[k]}
+                    </span>
+                  ) : null,
+                )}
+              </div>
+
+              <div className="ir-tabs" role="tablist">
+                <button role="tab" aria-selected={view === "report"} className={view === "report" ? "on" : ""} onClick={() => setView("report")}>
+                  <FileText size={15} /> {W[lang].tabReport}
+                </button>
+                <button role="tab" aria-selected={view === "compare"} className={view === "compare" ? "on" : ""} onClick={() => setView("compare")}>
+                  <Columns3 size={15} /> {W[lang].tabCompare} <span className="pro-pill">PRO</span>
+                </button>
+              </div>
+
+              {view === "compare" && (
+                <ComparePanel
+                  type={pick.type!}
+                  inputs={cleanInputs(inputs)}
+                  current={pick.district!}
+                  lang={lang}
+                  onPick={(code) => {
+                    const sel = { ...pick, district: code };
+                    setPick(sel);
+                    setView("report");
+                    run(ok.query, sel, inputs, true);
+                  }}
+                />
+              )}
+
+              <div className="ir-layout" hidden={view !== "report"}>
+                <aside className="ir-aside">
+                  <nav className="ir-toc" aria-label={t.contents}>
+                    <h3>{t.contents}</h3>
+                    {ok.sections!.map((s, i) => (
+                      <a key={s.id} href={`#s-${s.id}`}>
+                        <span>{String(i + 1).padStart(2, "0")}</span> {s.title}
+                      </a>
+                    ))}
+                  </nav>
+                  <NumbersPanel
+                    report={ok}
+                    inputs={inputs}
+                    setInputs={setInputs}
+                    onSubmit={(v) => run(ok.query, pick, v)}
+                    lang={lang}
+                    busy={busy}
+                  />
+                </aside>
+                <div className="ir-sections">
+                  {ok.sections!.map((s, i) => (
+                    <SectionCard key={s.id} s={s} lang={lang} index={i} />
+                  ))}
+                  <p className="ir-foot">
+                    {t.kicker}. {t.disclaimer}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          <Pricing
+            lang={lang}
+            onCompare={
+              ok
+                ? () => {
+                    setView("compare");
+                    reportRef.current?.scrollIntoView({ behavior: "smooth" });
+                  }
+                : undefined
+            }
+          />
+        </div>
+      </main>
+      <footer className="ir-footer">
+        <div className="wrap">
+          <p>
+            Biznes Kompas · {lang === "uz" ? "Ma'lumotlar" : lang === "ru" ? "Данные" : "Data"}: SIAT (siat.stat.uz, CC BY 4.0), lex.uz, stat.uz, buxgalter.uz, hata.uz,
+            hh.uz. {t.disclaimer}
+          </p>
+        </div>
+      </footer>
+    </MotionConfig>
+  );
+}
+

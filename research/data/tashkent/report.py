@@ -100,6 +100,9 @@ def build(spec):
     reg = F.rate(reg_rate) * F.rate("bhm")
     b = F.startup_budget(reg, r["soum"], spec["deposit_months"], spec["fit_out"], spec["equipment"],
                          spec["initial_stock"], fixed, spec["reserve_months"])
+    if spec["activity"] == "catering":
+        add("\n## Cafe rules that cost money (reported): grease trap mandatory from 1 Jul 2026, fume capture for open-flame cooking; "
+            "no source gives their cost, so include them in your fit-out and equipment inputs.")
     add("\n## Startup budget")
     for k, v in b["parts"].items():
         src = {"registration": "cited, 1 x BHM", "rent_deposit": "user months x rent",
