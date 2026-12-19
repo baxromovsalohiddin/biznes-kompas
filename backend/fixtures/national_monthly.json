@@ -416,6 +416,13 @@
       "operating_excl_farms": 559291,
       "operating_incl_farms": 660392,
       "farms_gap": 101101
+    },
+    {
+      "month": "2026-12",
+      "as_of": "2026-12-01",
+      "operating_excl_farms": 571716,
+      "operating_incl_farms": 678323,
+      "farms_gap": 106607
     }
   ]
 }

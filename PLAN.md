@@ -161,7 +161,7 @@ Checked against the snapshot: 2138 on 2026-M01 = 474,899; 2148 on 2026-M08 = 601
 6. **Shared files:** append to `DECISIONS.md` (newest first, date, decision, why, who). Update the "Current status" block in `CLAUDE.md` when something real ships or a fact is confirmed. Keep those edits in a small separate commit; on a conflict, keep both sides.
 7. **No secrets.** No API keys, tokens, `.env` files or personal data in the repo (that includes names and contacts of people Claude R talks to: write "mentor 1", "journalist 1"). Django `SECRET_KEY` from an environment variable with a dev-only default. Add `node_modules/`, `.venv/`, `db.sqlite3`, `__pycache__/`, `frontend/dist/` to `.gitignore`.
 8. **Facts only, in the UI and the deck.** Every number on screen comes from the API, and the API only from `data/`. Show the SIAT series id or source next to each figure. No placeholder numbers, even in mock mode.
-9. **Data snapshot gap:** the snapshot is from 28 Nov 2026 and the monthly series ends at 1 Nov 2026. The 678,323 figure for 1 Dec 2026 is **not** matched to a series. Say so on screen and in the pitch. `fetch_siat.py` may not reach api.siat.stat.uz from cloud sandboxes; a new snapshot is fetched from Zareph's laptop, goes in its own PR, and only with `check_data.py` passing.
+9. **Data snapshot:** the snapshot is from 19 Dec 2026 and the monthly series ends at 1 Dec 2026. The 678,323 figure for 1 Dec 2026 matches series 2148 (farms included). `fetch_siat.py` may not reach api.siat.stat.uz from cloud sandboxes; a new snapshot is fetched from Zareph's laptop, goes in its own PR, and only with `check_data.py` passing.
 10. **Ports:** Django `127.0.0.1:8000`, Vite `5173`. The frontend calls relative `/api/...` paths only (the Vite proxy handles the rest, so no CORS setup).
 11. **Stack choices proposed here** (Vite, data loaded from files at startup with no database models): Claude D records the final choice in `DECISIONS.md`, as `CLAUDE.md` asks.
 
@@ -204,7 +204,7 @@ Never cut: the change log with statuses, the "which number is this?" comparison,
 | Time | Beat | What to say (all sourced) | Status |
 |---|---|---|---|
 | 0:00–0:30 | Problem | Within 2026 the press reported Uzbekistan's operating businesses as 474,899 (IntelliNews, 1 Jan), 601,276 (Trend, 1 Aug) and 678,323 (UzDaily, 1 Dec). None of the three says which definition it uses. | reported |
-| 0:30–1:00 | Why | The first matches SIAT series 2138 (farms excluded), the second series 2148 (farms included). The third is not yet matched in our 28 Nov snapshot. | observed |
+| 0:30–1:00 | Why | The first matches SIAT series 2138 (farms excluded), the second series 2148 (farms included). The third also matches series 2148, for 1 Dec 2026. | observed |
 | 1:00–1:40 | Breaks | March 2023: operating firms fell 76,325 in one month (572,021 to 495,696) while registered kept rising; the inactive share went from 5.6% to 29.5% in a year. SIAT gives no reason. 2025: liquidations 142,811 vs 37,708 in 2024, after Resolution 170 simplified removing inactive firms: a register clean-up, not a wave of failures. | observed (BK-004); reported (BK-007) |
 | 1:40–2:30 | Demo | Live: region, monthly chart, change log statuses, "which number is this?". | — |
 | 2:30–2:50 | Why it matters | The Statistics Committee chair wrote on 1 Dec 2026 (yuz.uz) that register records don't show how businesses actually operate. Add what people said in R5, only if it was actually said. | reported |

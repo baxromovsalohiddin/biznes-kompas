@@ -13,7 +13,7 @@ Data source: SIAT, the open statistics portal of the Statistics Agency (https://
 1. **The same "operating businesses" figure was reported three different ways within 2026, with no explanation of definitions.**
    - 474,899 on 1 Jan 2026: [IntelliNews](https://www.intellinews.com/uzbekistan-moving-towards-half-a-million-operating-enterprises-419845). This matches SIAT series 2138 (operating, excluding farms and dehkan farms).
    - 601,276 on 1 Aug 2026: [Trend](https://www.trend.az/casia/uzbekistan/4216422.html). This matches SIAT series 2148 (operating, including farms) for 2026-M08.
-   - 678,323 on 1 Dec 2026: [UzDaily](https://www.uzdaily.uz/en/uzbekistans-active-businesses-rise-to-678300-in-a-year/). The article says farms are included (series 2148 definition). This matches SIAT series 2148 for 2026-M12 (read live on 19 Dec 2026) and the Statistics Committee's [1 Dec 2026 press release](https://stat.uz/img/press-relizlar/registr_press_reliz_01_12_26_uz_lotin_p62560.pdf) (farms included).
+   - 678,323 on 1 Dec 2026: [UzDaily](https://www.uzdaily.uz/en/uzbekistans-active-businesses-rise-to-678300-in-a-year/). The article says farms are included (series 2148 definition). This matches SIAT series 2148 for 2026-M12 (snapshot 2026-12-19) and the Statistics Committee's [1 Dec 2026 press release](https://stat.uz/img/press-relizlar/registr_press_reliz_01_12_26_uz_lotin_p62560.pdf) (farms included).
    - IntelliNews and UzDaily state their basis (farms out, farms in); Trend does not. None says the official headline changed. Checked 19 Dec 2026.
    - The official headline itself switched without notice (confirmed): the 1 Jan 2026 release headlines 474.9 thousand "excluding farms and dehkan farms" ([stat.uz](https://stat.uz/img/news/registr-press-reliz-01_01_26-eng-_p76397.pdf)); the 1 Feb 2026 release headlines 572.7 thousand, which equals series 2148 (farms included), with no note of the change ([stat.uz](https://stat.uz/img/news/registr-press-reliz-01_02_26-eng_p72363.pdf)). The Uzbek and Russian versions say the same. Log entry BK-013; machine copy: `data/reported-figures.json`.
 2. **March 2023 reclassification (observed, cause unconfirmed).** Operating firms fell 76,325 in one month (572,021 on 1 Feb 2023 to 495,696 on 1 Mar 2023) while registered firms kept rising. Between 1 Jan 2023 and 1 Jan 2024 the inactive share of registered firms rose from 5.6% to 29.5%. SIAT gives no explanation. Log entry BK-004.
@@ -39,17 +39,17 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 
 - **Frontend:** React.
 - **Backend:** Django (Python).
-- Neither app exists yet. Until they do, keep `site/index.html` and the scripts in `scripts/` working as they are; they are the current product and the data source.
-- Planned layout when they are created: `frontend/` (React) and `backend/` (Django). Record the setup choices (build tool, database, how Django loads the SIAT data) in DECISIONS.md when they are made.
+- The Django backend exists in `backend/` (read-only JSON API over `data/`, no database). The React app does not exist yet. Until it does, keep `site/index.html` and the scripts in `scripts/` working as they are; they are the current product and the data source.
+- Planned layout for the React app: `frontend/`. Record the setup choices (build tool, database, how Django loads the SIAT data) in DECISIONS.md when they are made.
 
 ## Current status (19 Dec 2026)
 
-- Data snapshot from 28 Nov 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-11), plus districts (series 2044/2046/2049, 206 districts and cities).
+- Data snapshot from 19 Dec 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-12), plus districts (series 2044/2046/2049, 206 districts and cities).
 - Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region.
 - `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-014).
-- No backend or hosting yet; the React + Django apps are decided but not started. The page is opened locally from `site/index.html`.
+- The Django API in `backend/` runs locally and serves `data/` (run commands in README.md). No React frontend and no hosting yet. The page is opened locally from `site/index.html`.
 - `fetch_siat.py` has been run from Zareph's laptop; cloud sandboxes may not reach api.siat.stat.uz.
-- SIAT now publishes the monthly operating series to 2026-M12; our snapshot still ends at 2026-M11 until `fetch_siat.py` is run again.
+- 2026-M12 in the snapshot: 571,716 operating without farms (series 2138) and 678,323 with farms (series 2148). Series 2148 still repeats 2026-M01 and M02 (572,666) in every region; see the repeated-values entry in the log.
 - Open next steps: add sector series (697, 3374, 3375); confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem.
 
 ## How to rebuild
@@ -73,6 +73,7 @@ DECISIONS.md       decisions log, newest first
 README.md          short project readme
 data/              SIAT catalog, snapshots, tidy CSVs, definition log
 scripts/           fetch, build, checks, page template
+backend/           Django JSON API over data/
 site/              built static page
 logos/final/       final logo files (SVG)
 ```
