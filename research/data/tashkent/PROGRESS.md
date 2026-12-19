@@ -2,6 +2,16 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, startup costs and competitor counts
+
+- Startup cost by business type: no sourced figures exist. The only Uzbek article found (yuz.uz, 21 May 2026) is advertising and gives no soum amounts, only a "3 to 6 months of costs" rule of thumb with no basis. Fit-out, equipment and stock stay user inputs; the report must not offer defaults. Russian cafe guides are in roubles for another market and were not used.
+- Competitor counts by district: SIAT has operating firms by activity only nationally. District totals of all firms exist (SIAT 2044/2046/2049, in the main data folder). A count of cafes, shops and so on per district would need OpenStreetMap or 2GIS; Overpass (overpass-api.de) returned HTTP 406 to the browser pane on 19 Dec 2026, so nothing was collected. A person could run the query locally.
+
+## 19 Dec 2026, salary by job
+
+- Official wages exist only by sector and region (SIAT, Statistics Committee), never by job title. Advertised salaries by job from hh.uz (reported): seller or cashier 6.6 mn soum, sales manager 10.5 mn, call-centre operator 7 mn (Jan 2026); catering 2.65 mn and security 1.59 mn (Jul–Sep 2025, national, weak); Tashkent all-vacancy average 5.08 mn (Jul–Sep 2025). Wide, inconsistent ranges: shown as reference only. `manual_facts.csv` 55 rows. `salary_benchmarks()` now includes them.
+- Not collected: Telegram and OLX job posts (terms), Statistics Committee wage by occupation (none found).
+
 ## 19 Dec 2026, rent sources
 
 - `rent_minimum_tashkent_2026.csv`: state minimum rent per m² by land-tax zone 1–5 and 8 use types (Tashkent City Council decision of 27 Dec 2025, in force 1 Jan 2026, reported via buxgalter.uz; 45 rows; base 48,000 soum inferred and cross-checked with the 2027 draft). It is a floor: trade zone 1 is 91,200 soum a month per m² against asking rents around 250,000 in the HATA sample. District-to-zone map not found.
