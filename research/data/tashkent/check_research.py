@@ -10,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATUSES = {"confirmed", "reported", "observed", "derived", "unknown", "data-quality"}
 FILES = {
-    "government_measures.csv": {"cols": 10, "status": 7, "source": 8},
+    "government_measures.csv": {"cols": 12, "status": 7, "source": 8},
     "manual_facts.csv": {"cols": 8, "status": 5, "source": 6},
 }
 
@@ -26,6 +26,10 @@ def main() -> int:
                 continue
             if row[spec["status"]] not in STATUSES:
                 errors.append(f"{name}:{i}: status '{row[spec['status']]}' not in {sorted(STATUSES)}")
+            if name == "government_measures.csv" and row[11] not in {"yes", "no", "unclear"}:
+                errors.append(f"{name}:{i}: tashkent_fit '{row[11]}' must be yes, no or unclear")
+            if name == "government_measures.csv" and not row[10]:
+                errors.append(f"{name}:{i}: business_types is empty")
             if row[spec["status"]] != "unknown" and not row[spec["source"]].startswith("https://"):
                 errors.append(f"{name}:{i}: missing https source")
         print(f"{name}: {len(rows) - 1} rows")

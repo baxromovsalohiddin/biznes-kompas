@@ -15,27 +15,32 @@ import formulas as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# Measures aimed at rural, remote or farm businesses: left out of a Tashkent
-# report by default (Tashkent is the capital). Matched on the measure text.
-RURAL_WORDS = ("mahalla", "5th-category", "heavy", "livestock", "textile", "silk", "greenhouse",
-               "farm", "karakalpakstan", "enclave", "camel", "category 4 and 5", "technical-college")
-
-
 def load_measures():
     with open(os.path.join(HERE, "government_measures.csv"), newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
-def relevant_measures(tags):
-    """Rows whose text mentions one of the tags; rural rows are dropped. Draft rows are kept but marked."""
-    out = []
+def relevant_measures(types):
+    """Measures for the business types in the spec, split by fit with Tashkent.
+
+    business_types and tashkent_fit are columns in government_measures.csv.
+    Rows with tashkent_fit 'no' (rural, remote, or excluded in Tashkent) are
+    dropped; 'unclear' rows are returned separately and flagged.
+    """
+    fits, unclear = [], []
     for m in load_measures():
-        text = " ".join(m.values()).lower()
-        if any(w in text for w in RURAL_WORDS):
+        kinds = set(m["business_types"].split(";"))
+        if not (kinds & (set(types) | {"all"})):
             continue
-        if any(t in text for t in tags):
-            out.append(m)
-    return out
+        if m["tashkent_fit"] == "yes":
+            fits.append(m)
+        elif m["tashkent_fit"] == "unclear":
+            unclear.append(m)
+    return fits, unclear
+
+
+def tag(m):
+    return "DRAFT, not in force" if m["in_force"] == "draft" else m["status"]
 
 
 def money(x):
@@ -109,9 +114,13 @@ def build(spec):
     for fl in lf["flags"]:
         add(f"- NOTE: {fl}")
 
-    add("\n## Government measures that fit (see government_measures.csv; rural and remote-district rows left out)")
-    for m in relevant_measures(spec["tags"]):
-        add(f"- [{m['status']}] {m['document']}: {m['measure']}. {m['figures']} ({m['source_url']})")
+    fits, unclear = relevant_measures(spec["types"])
+    add(f"\n## Government measures that fit ({len(fits)}; rural and remote-district rows left out)")
+    for m in fits:
+        add(f"- [{tag(m)}] {m['document']}: {m['measure']}. {m['figures']} ({m['source_url']})")
+    add(f"\n## May not apply to Tashkent, check first ({len(unclear)})")
+    for m in unclear:
+        add(f"- [{tag(m)}] {m['document']}: {m['measure']} ({m['source_url']})")
     return "\n".join(L)
 
 
@@ -129,7 +138,7 @@ EXAMPLE = {
     "days_per_month": 30, "water_m3_per_day": 2, "waste_m3_per_month": 4,
     "deposit_months": 2, "fit_out": 150_000_000, "equipment": 120_000_000, "initial_stock": 30_000_000,
     "reserve_months": 3, "monthly_revenue": 90_000_000, "gross_margin": 0.6, "cash": 500_000_000,
-    "tags": ["catering", "all businesses", "small businesses", "turnover", "new businesses", "loan"],
+    "types": ["catering"],
 }
 
 if __name__ == "__main__":

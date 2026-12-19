@@ -5,7 +5,7 @@ Newest first. Each entry: what was collected, where it is, what is still missing
 ## 19 Dec 2026, example report
 
 - Added `report.py`: builds a full sourced report for one example idea from the formulas and the measures list (staff, payroll, rent, utilities, startup budget, tax, runway, break-even, legal form, matching measures). Rural measures are excluded for Tashkent by default (Zareph, 19 Dec: Tashkent is a city). In the example the cafe loses money at 90 mn soum revenue (break-even 135 mn), and the output says so.
-- The measure matcher is a keyword filter; a real product needs a business-type column in `government_measures.csv`. Not added yet.
+- `government_measures.csv` now has `business_types` and `tashkent_fit` columns (12 columns, 82 rows); `report.py` and `check_research.py` use them. The assignments are my judgement from each row's applies_to text, not sourced: review them. Draft rows show as DRAFT in the report.
 
 ## 19 Dec 2026, grocery sanitary rules
 
