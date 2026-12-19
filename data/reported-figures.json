@@ -56,12 +56,12 @@
     "as_of": "2026-12-01",
     "outlet": "UzDaily",
     "url": "https://www.uzdaily.uz/en/uzbekistans-active-businesses-rise-to-678300-in-a-year/",
-    "matched_series": null,
-    "match_note": "not matched: our snapshot ends at 1 Nov 2026. The article says farms are included (series 2148 definition), and its year-ago figures match 2148",
+    "matched_series": 2148,
+    "match_note": "operating, including farms; equals SIAT 2148 for 2026-M12 (read live 19 Dec 2026, not yet in our snapshot) and the stat.uz register press release for 1 Dec 2026",
     "definition_stated_in_article": true,
     "definition_quote": "including farms and household plots",
     "kind": "press",
-    "status": "reported",
+    "status": "observed",
     "checked": "2026-12-19"
   }
 ]
