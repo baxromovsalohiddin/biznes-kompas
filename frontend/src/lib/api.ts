@@ -91,11 +91,103 @@ export interface ReportedFigure {
   checked?: string
 }
 
+export interface FigureChange {
+  siat_id: number
+  year: number
+  value: number | null
+  prev_year: number | null
+  prev_value: number | null
+  change: number | null
+  change_pct: number | null
+}
+
+export interface SectorBlock {
+  code: string
+  name_en: string
+  name_uz: string
+  name_ru: string
+  series: {
+    sector_operating?: FigureChange
+    sector_inactive?: FigureChange
+    sector_liquidated?: FigureChange
+  }
+  operating_total: number | null
+  operating_total_year: number | null
+  share_of_operating: number | null
+  rank_operating: number | null
+  sections_count: number | null
+}
+
+export interface RegionBlock {
+  code: string
+  name_en: string
+  score: number | null
+  score_year: number
+  components: {
+    activity: number | null
+    renewal: number | null
+    survival: number | null
+    operating_scale: number | null
+  }
+  metrics: {
+    operating_share: number | null
+    new_per_registered: number | null
+    survival: number | null
+    operating_2025: number | null
+  }
+  facts: Partial<Record<'registered' | 'operating' | 'inactive' | 'new' | 'liquidated', FigureChange>>
+  rank_operating: number | null
+  regions_count: number
+}
+
+export interface AiCheck {
+  available: boolean
+  score: number | null
+  summary: string | null
+  error: string | null
+}
+
+export interface FullAnalysis {
+  headline: string
+  market: string
+  region: string
+  risks: string[]
+  opportunities: string[]
+  action_plan: string[]
+  data_caveats: string
+}
+
+export interface AnalyzeResult {
+  query: string
+  lang: string
+  region: RegionBlock
+  sector: SectorBlock | null
+  sector_match: {
+    matched_by: 'keywords' | 'ai' | null
+    lexical_score: number
+    matched_terms: string[]
+  }
+  ai: AiCheck
+  similarity: {
+    score: number | null
+    max: number
+    components: { sector: number | null; region: number | null; ai: number | null }
+    used: string[]
+    weights: Record<string, string>
+    is_official_statistic: boolean
+    note: string
+  }
+  unlocked: boolean
+  full: FullAnalysis | null
+}
+
 export class ApiError extends Error {
   status: number
-  constructor(status: number, message: string) {
+  code?: string
+  constructor(status: number, message: string, code?: string) {
     super(message)
     this.status = status
+    this.code = code
   }
 }
 
@@ -117,6 +209,32 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
   return (await response.json()) as T
 }
 
+export async function apiPost<T>(
+  path: string,
+  body: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal,
+  })
+  if (!response.ok) {
+    let message = `HTTP ${response.status}`
+    let code: string | undefined
+    try {
+      const data = (await response.json()) as { error?: string; code?: string }
+      if (data.error) message = data.error
+      code = data.code
+    } catch {
+      // keep HTTP status text
+    }
+    throw new ApiError(response.status, message, code)
+  }
+  return (await response.json()) as T
+}
+
 export const endpoints = {
   meta: '/api/meta',
   regions: '/api/regions',
@@ -124,4 +242,6 @@ export const endpoints = {
   monthly: '/api/national/monthly',
   changelog: '/api/changelog',
   reportedFigures: '/api/reported-figures',
+  sectors: '/api/sectors',
+  analyze: '/api/analyze',
 }

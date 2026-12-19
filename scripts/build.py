@@ -6,6 +6,7 @@ data_dir is the folder holding siat/ and definition-log.json. Writes:
   siat/enterprise_counts_regional_annual.csv
   siat/operating_monthly_national.csv
   siat/districts_annual.csv            (when districts_<id>.json files are in the snapshot)
+  siat/sectors_annual.csv              (when sectors_<id>.json files are in the snapshot)
   definition-log.md
 """
 from __future__ import annotations
@@ -71,6 +72,20 @@ def district_rows(files: list[Path]) -> Iterable[list]:
                            r.get("Klassifikator"), year, round(r[year])]
 
 
+def sector_rows(files: list[Path]) -> Iterable[list]:
+    """Long rows for the national activity-section series (697, 3374, 3375)."""
+    for path in files:
+        block = read_json(path)
+        sid = block["siat_id"]
+        for section in block.get("sections", []):
+            for year, value in sorted(section.get("values", {}).items()):
+                yield [section.get("code", ""), section.get("name_en", ""),
+                       section.get("name_uz", ""), section.get("name_ru", ""),
+                       block.get("key", ""), sid, year, value,
+                       block.get("name_en", ""), block.get("indicator_code") or "",
+                       block.get("last_modified") or ""]
+
+
 def log_markdown(log: dict) -> str:
     """Render definition-log.json as Markdown, entries sorted by effective date."""
     legend = "; ".join(f"**{k}** = {v}" for k, v in log["status_legend"].items())
@@ -103,6 +118,13 @@ def build(data_dir: Path) -> Path:
         write_csv(data_dir / cfg.DISTRICTS_CSV,
                   ["series", "siat_id", "soato", "level", "region_code", "name_en", "name_uz", "year", "value"],
                   district_rows(district_files))
+
+    sector_files = sorted(snap.glob(cfg.SECTOR_FILE.format(sid="*")))
+    if sector_files:
+        write_csv(data_dir / cfg.SECTORS_CSV,
+                  ["section_code", "name_en", "name_uz", "name_ru", "series", "siat_id",
+                   "year", "value", "indicator_name_en", "indicator_code", "last_modified"],
+                  sector_rows(sector_files))
 
     (data_dir / cfg.LOG_MD).write_text(log_markdown(read_json(data_dir / cfg.LOG_JSON)), encoding="utf-8")
     return snap

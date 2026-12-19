@@ -1,6 +1,8 @@
 import json
+import os
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 from django.conf import settings
 from django.test import Client, SimpleTestCase
@@ -206,6 +208,40 @@ class RegionDistrictsTests(ApiTestCase):
         self.assertEqual(response.json(), {"error": "no data for this year"})
 
 
+class ItLaunchpadTests(ApiTestCase):
+    def test_it_launchpad_get(self):
+        response = self.client.get("/api/it-launchpad")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertIn("summary", data)
+        self.assertIn("team_planning", data)
+        self.assertIn("tax_benefits", data)
+        self.assertIn("sources", data)
+        self.assertEqual(data["is_pro"], False)
+        self.assertGreater(data["summary"]["recommended_team_size"], 0)
+
+    def test_it_launchpad_post_budget(self):
+        payload = {
+            "budget": 30000,
+            "currency": "USD",
+            "district_code": "1726269",
+            "runway_months": 6,
+            "unlock_code": "KOMPAS-2026",
+        }
+        response = self.client.post(
+            "/api/it-launchpad",
+            data=json.dumps(payload),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["is_pro"], True)
+        self.assertIsNotNone(data["cashflow_12m"])
+        self.assertEqual(len(data["cashflow_12m"]), 12)
+        self.assertGreater(data["team_planning"]["total_team_members"], 0)
+        self.assertGreater(len(data["sources"]), 0)
+
+
 class ChangelogTests(ApiTestCase):
     def test_changelog_passthrough(self):
         source = json.loads(
@@ -268,3 +304,177 @@ class ReportedFiguresTests(ApiTestCase):
                 self.assertEqual(response.json(), figures)
             finally:
                 store.load(settings.DATA_DIR)
+
+
+class SectorsTests(ApiTestCase):
+    def test_sectors_endpoint(self):
+        response = self.client.get("/api/sectors")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(
+            set(data),
+            {"sector_operating", "sector_inactive", "sector_liquidated"},
+        )
+        self.assertEqual(data["sector_operating"]["siat_id"], 697)
+        self.assertEqual(data["sector_inactive"]["siat_id"], 3374)
+        self.assertEqual(data["sector_liquidated"]["siat_id"], 3375)
+        sections = data["sector_operating"]["sections"]
+        self.assertEqual(len(sections), 21)
+        self.assertEqual(sections[0]["code"], "A")
+        self.assertTrue(sections[0]["name_uz"])
+        self.assertTrue(sections[0]["name_ru"])
+        total_2026 = sum(s["values"]["2026"] for s in sections)
+        self.assertEqual(total_2026, 474899)
+        self.assertEqual(data["sector_inactive"]["years"][-1], 2026)
+        self.assertEqual(data["sector_liquidated"]["years"][-1], 2025)
+
+
+class AnalyzeTests(ApiTestCase):
+    URL = "/api/analyze"
+
+    def post(self, body):
+        return self.client.post(
+            self.URL, data=json.dumps(body), content_type="application/json"
+        )
+
+    def test_requires_post(self):
+        response = self.client.get(self.URL)
+        self.assertEqual(response.status_code, 405)
+        self.assertEqual(response.json()["code"], "method_not_allowed")
+
+    def test_invalid_inputs(self):
+        response = self.post({"query": "kafe", "region_code": "9999"})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()["code"], "unknown_region")
+
+        response = self.post({"query": "kafe", "region_code": "1700"})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()["code"], "unknown_region")
+
+        response = self.post({"query": "x", "region_code": "1726"})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()["code"], "invalid_query")
+
+        response = self.post({"query": "kafe", "region_code": "1726", "unlock_code": 5})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()["code"], "invalid_unlock_code")
+
+    def test_free_check_without_groq_key(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": ""}, clear=False):
+            response = self.post(
+                {"query": "Kafe va restoran ochmoqchiman", "region_code": "1726", "lang": "uz"}
+            )
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["sector"]["code"], "I")
+        self.assertEqual(data["sector"]["series"]["sector_operating"]["siat_id"], 697)
+        self.assertEqual(data["sector"]["series"]["sector_inactive"]["siat_id"], 3374)
+        self.assertEqual(data["sector"]["series"]["sector_liquidated"]["siat_id"], 3375)
+        self.assertEqual(data["region"]["code"], "1726")
+        self.assertFalse(data["ai"]["available"])
+        self.assertEqual(data["ai"]["error"], "not_configured")
+        self.assertFalse(data["similarity"]["is_official_statistic"])
+        self.assertEqual(data["similarity"]["weights"]["ai"], "unavailable")
+        self.assertEqual(data["similarity"]["used"], ["sector", "region"])
+        expected = round(
+            (data["similarity"]["components"]["sector"] + data["similarity"]["components"]["region"]) / 2
+        )
+        self.assertEqual(data["similarity"]["score"], expected)
+        self.assertFalse(data["unlocked"])
+        self.assertIsNone(data["full"])
+        self.assertEqual(data["sector_match"]["matched_by"], "keywords")
+
+    def test_unlock_rejects_bad_code_and_missing_ai(self):
+        from .ai import AiUnavailable
+
+        with patch.dict(os.environ, {"BK_DEMO_CODE": "KOMPAS-2026"}, clear=False), patch(
+            "api.analysis.chat_json", side_effect=AiUnavailable("no key")
+        ):
+            response = self.post(
+                {"query": "kafe", "region_code": "1726", "unlock_code": "WRONG"}
+            )
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.json()["code"], "invalid_unlock_code")
+
+        with patch.dict(os.environ, {"BK_DEMO_CODE": "KOMPAS-2026"}, clear=False), patch(
+            "api.analysis.chat_json", side_effect=AiUnavailable("no key")
+        ):
+            response = self.post(
+                {"query": "kafe", "region_code": "1726", "unlock_code": "KOMPAS-2026"}
+            )
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["code"], "ai_unavailable")
+
+    def test_full_analysis_with_valid_code(self):
+        free_reply = {
+            "sector_code": "I",
+            "ai_score": 74,
+            "summary": "AI qisqacha xulosa.",
+        }
+        full_reply = {
+            "headline": "Yaxshi imkoniyat.",
+            "market": "Bozor izohi.",
+            "region": "Hudud izohi.",
+            "risks": ["Xavf 1", "Xavf 2"],
+            "opportunities": ["Imkoniyat 1"],
+            "action_plan": ["Qadam 1", "Qadam 2", "Qadam 3"],
+            "data_caveats": "Cheklov izohi.",
+        }
+        calls = []
+
+        def fake_chat(messages, max_tokens=900):
+            calls.append(messages)
+            if "business_fit_free_check" in messages[1]["content"]:
+                return free_reply
+            return full_reply
+
+        with patch("api.analysis.chat_json", side_effect=fake_chat), patch.dict(
+            os.environ, {"BK_DEMO_CODE": "TEST-CODE"}, clear=False
+        ):
+            free = self.post({"query": "IT startap", "region_code": "1703", "lang": "en"})
+            self.assertEqual(free.status_code, 200)
+            fresh = free.json()
+            self.assertTrue(fresh["ai"]["available"])
+            self.assertEqual(fresh["ai"]["score"], 74)
+            self.assertEqual(len(fresh["similarity"]["used"]), 3)
+            self.assertEqual(
+                fresh["similarity"]["score"],
+                round(
+                    (
+                        fresh["similarity"]["components"]["sector"]
+                        + fresh["similarity"]["components"]["region"]
+                        + 74
+                    )
+                    / 3
+                ),
+            )
+
+            with patch.dict(os.environ, {"BK_DEMO_CODE": "TEST-CODE"}, clear=False):
+                unlocked = self.post(
+                    {
+                        "query": "IT startap",
+                        "region_code": "1703",
+                        "lang": "en",
+                        "unlock_code": "TEST-CODE",
+                    }
+                )
+        self.assertEqual(unlocked.status_code, 200)
+        data = unlocked.json()
+        self.assertTrue(data["unlocked"])
+        self.assertEqual(data["full"], full_reply)
+        self.assertEqual(len(calls), 3)
+        self.assertIn("697", calls[2][1]["content"])
+        self.assertIn("business_full_analytics", calls[2][1]["content"])
+
+
+class AiParsingTests(SimpleTestCase):
+    def test_extract_json_plain_fenced_and_embedded(self):
+        from .ai import AiError, _extract_json
+
+        self.assertEqual(_extract_json('{"a": 1}'), {"a": 1})
+        self.assertEqual(_extract_json('```json\n{"a": 2}\n```'), {"a": 2})
+        self.assertEqual(_extract_json('prefix {"a": 3} suffix'), {"a": 3})
+        with self.assertRaises(AiError):
+            _extract_json("no json here")
+        with self.assertRaises(AiError):
+            _extract_json("[1, 2, 3]")

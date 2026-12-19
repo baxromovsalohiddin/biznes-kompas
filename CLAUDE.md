@@ -30,6 +30,7 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 - **Software only.** The solution is software. No field services, advisors or offline operations in scope.
 - **Facts and sources only.** Every number in code, the page, a pitch or a commit message must trace to a SIAT series id or a cited source. Mark each claim as confirmed, reported, observed or data-quality, as the log does.
 - **No invented numbers.** No estimates, placeholders or "about X" figures presented as data. If a number is unknown, say it is unknown.
+- **Derived scores are not statistics.** The business fit index and AI commentary in `/api/analyze` must always be labeled as derived/model estimates, never as SIAT figures; `GROQ_API_KEY` stays server-side in env and is never sent to the browser.
 - **Correlation is not cause.** Do not claim why firms close unless a source says so.
 - **Keep the repo private** and don't share the idea outside the team.
 - **Bo'sh Joy** (the backup site-finder idea) is on hold and is not in this repo. Don't add it unless Zareph says so.
@@ -43,13 +44,14 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 
 ## Current status (19 Dec 2026)
 
-- Data snapshot from 19 Dec 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-12), plus districts (series 2044/2046/2049, 206 districts and cities).
-- Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region.
+- Data snapshot from 19 Dec 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-12), districts (series 2044/2046/2049, 206 districts and cities), and national activity sections (series 697/3374/3375, 21 ISIC sections A–U, annual).
+- Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region, activity sections sum to republic annual totals.
 - `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-014).
-- React frontend (`frontend/`) and Django API (`backend/`) exist; frontend covers hero, reported-figures decoder, region stock/flow charts, change log, uz/ru/en. Districts and hosting are still to come. `site/index.html` remains as the fallback static page.
+- React frontend (`frontend/`) and Django API (`backend/`) exist. Frontend covers hero, reported-figures decoder, region stock/flow charts, business check, change log, uz/ru/en, and a persisted dark/light theme (dark: `#0e0e10` / `#f4f1ea` / `#c9a86a`; light: `#f7f5f0` / `#1c1c1c` / `#8c6a43`). Districts and hosting are still to come. `site/index.html` remains as the fallback static page.
+- Backend endpoints include `/api/sectors` and POST `/api/analyze`. The business check averages three derived signals — sector keyword match against SIAT 697/3374/3375, regional-register percentile profile from 257/256/3370/259/3371, and Groq AI — and clearly labels the index as derived, not an official statistic. Free surface check; full AI analytics require a valid demo code (`BK_DEMO_CODE`, default `KOMPAS-2026`). Groq is server-side only (`GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_API_BASE`, `GROQ_TIMEOUT`); without a key the AI signal is unavailable and the index averages remaining signals.
 - `fetch_siat.py` has been run from Zareph's laptop; cloud sandboxes may not reach api.siat.stat.uz.
 - 2026-M12 in the snapshot: 571,716 operating without farms (series 2138) and 678,323 with farms (series 2148). Series 2148 still repeats 2026-M01 and M02 (572,666) in every region; see the repeated-values entry in the log.
-- Open next steps: add sector series (697, 3374, 3375); confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem.
+- Open next steps: confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem; set a real `GROQ_API_KEY` and custom `BK_DEMO_CODE` in deployment.
 
 ## How to rebuild
 

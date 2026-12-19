@@ -72,6 +72,43 @@ def fetch_monthly() -> dict:
     return monthly
 
 
+def fetch_sectors() -> dict:
+    """Annual national series by ISIC activity section, with multilingual names and metadata."""
+    out = {}
+    for sid in cfg.SECTOR_SERIES:
+        table = get_json(f"/sdmx/{sid}/table/")
+        meta_rows = fetch_download(sid)["metadata"]
+        meta = {
+            row["name_en"]: row
+            for row in meta_rows
+        }
+        sections = []
+        for r in table:
+            values = merged(r)
+            sections.append({
+                "code": r["code"],
+                "name_en": r.get("name_en", ""),
+                "name_uz": r.get("name_uz", ""),
+                "name_ru": r.get("name_ru", ""),
+                "values": {
+                    year: None if values[year] is None else round(values[year])
+                    for year in sorted(values)
+                },
+            })
+        out[str(sid)] = {
+            "siat_id": sid,
+            "key": cfg.SECTOR_SERIES[sid],
+            "indicator_code": meta.get("Indicator identification number (code)", {}).get("value_en"),
+            "name_en": meta.get("Indicator name", {}).get("value_en"),
+            "name_uz": meta.get("Indicator name", {}).get("value_uz"),
+            "name_ru": meta.get("Indicator name", {}).get("value_ru"),
+            "last_modified": meta.get("Last modified date", {}).get("value_en"),
+            "url": f"https://siat.stat.uz/data/{sid}/?lang=en",
+            "sections": sections,
+        }
+    return out
+
+
 def fetch_download(sid: int) -> dict:
     """Fetch a series' JSON download file (metadata + data) via its download pointer."""
     pointer = get_json(f"/sdmx/{sid}/table/download/?download_format=json")
@@ -86,10 +123,14 @@ def fetch_snapshot(data_dir: Path) -> Path:
     write_json(snap / cfg.ANNUAL_FILE, fetch_annual())
     write_json(snap / cfg.MONTHLY_FILE, fetch_monthly())
     for sid in cfg.ALL_SERIES:
+        if sid in cfg.SECTOR_SERIES:
+            continue
         body = fetch_download(sid)
         write_json(snap / cfg.META_FILE.format(sid=sid), body["metadata"], ascii_only=False)
         if sid in cfg.DISTRICT_SERIES:
             write_json(snap / cfg.DISTRICT_FILE.format(sid=sid), body["data"], ascii_only=False)
+    for sid, body in fetch_sectors().items():
+        write_json(snap / cfg.SECTOR_FILE.format(sid=sid), body, ascii_only=False)
     return snap
 
 

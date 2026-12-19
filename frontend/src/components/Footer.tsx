@@ -27,7 +27,7 @@ export function Footer({ meta, lastAsOf, t, lang }: FooterProps) {
       <div className="wrap">
         <div className="footer-head">
           <span className="chapter-index" aria-hidden="true">
-            04
+            05
           </span>
           <span className="footer-head-title">{t.navSources}</span>
         </div>
