@@ -3,6 +3,8 @@ from django.urls import path
 from . import views, planner
 
 urlpatterns = [
+    path("idea/options", views.idea_options, name="idea-options"),
+    path("idea/report", views.idea_report_view, name="idea-report"),
     path("it-plan", planner.plan, name="it-plan"),
     path("meta", views.meta, name="meta"),
     path("regions", views.regions, name="regions"),
