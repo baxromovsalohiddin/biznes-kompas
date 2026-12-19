@@ -66,3 +66,52 @@ Collected 19 Dec 2026 for the layers marked "find" in `research/reports/Tashkent
 - **LLC registration fee in soum:** the official service list points to the Law on state duty without a number. Not confirmed.
 - **Licences for catering, hairdressing, general retail and IT:** only items 1–30 of Appendix 1 of Law ZRU-701 could be read (unofficial English copy). Appendices 2 and 3 and later amendments were not checked. Don't say "no licence needed" yet.
 - **Loans and support programmes, Central Bank lending rates:** not collected in this pass.
+
+## Utilities for businesses in Tashkent (added 19 Dec 2026)
+
+`utility_tariffs_tashkent_business.csv` lists electricity, gas, water, sewerage, heating and waste tariffs for legal entities, each with its legal basis and effective date. All are **reported** through one source, [buxgalter.uz, 17 Dec 2026](https://buxgalter.uz/oz/publish/doc/text204075_uzbekistonda_yuridik_shahslar_kommunal_hizmatlar_uchun_qancha_tulaydi_amaldagi_tariflar), which names the underlying acts. The electricity figure also matches Kun.uz.
+
+| Utility | Business tariff | Since |
+|---|---|---|
+| Electricity | 1,100 soum/kWh incl. VAT | 1 Jun 2026 (Cabinet Res. 243) |
+| Gas | 2,000 soum/m³ incl. VAT | 1 Jun 2026 (Cabinet Res. 243) |
+| Water | 3,000 soum/m³ excl. VAT | 15 Dec 2023 (Tashkent City Council) |
+| Sewerage | 2,200 soum/m³ excl. VAT | 15 Dec 2023 |
+| Heating | 746,665.18 soum/Gcal excl. VAT | 17 Dec 2026 |
+| Solid waste | 89,977.57 soum/m³ excl. VAT; 119,969.79 from 1 Jan 2027 | 2026 / 2027 |
+
+A monthly utility bill can only be **derived** from consumption the user enters (kWh, m³, Gcal, m³ of waste) × these tariffs. No source gives typical consumption for a cafe or shop.
+
+Check before showing: the heating tariff for "other legal entities" is about 2.2 times its 2025 value (342,296 to 746,665). A November 2026 news item on Tashkent water prices could not be opened, so a newer water tariff may exist.
+
+## Commercial rent from listing sites (added 19 Dec 2026)
+
+Terms checked on 19 Dec 2026:
+
+- **OLX.uz:** its service rules (point 2.3) ban automated access, collection and reuse of listings, including for commercial use. **Not used.**
+- **Uybor.uz:** its rules (1.4.1, 2.6, 3.2) forbid automated systems and copying for commercial or other purposes without the operator's consent. **Not used.**
+- **Listee.uz:** robots.txt disallows `/` and its API. **Not used.**
+- **HATA (hata.uz):** its terms say nothing about data collection, and robots.txt allows listing pages (it disallows `/api/` and search). **Used**, as Zareph chose on 19 Dec.
+- **Anhor.uz** is a news site; its rent articles are reports, not listings.
+
+`rent_listings_hata_sample_2026-12-19.csv` holds the Tashkent commercial rent listings on the first 12 pages of hata.uz/listings/rent/commercial_root/tashkent on 19 Dec 2026 (359 listings). **The 289 listings that HATA marks as imported from OLX were dropped**, because OLX's rules forbid reusing them. That leaves 70 listings entered on HATA itself. Only listing id, link, type, district, date, asking price, parsed area and title were kept: no names, phones or descriptions.
+
+How the per-m² rate was **derived** for each listing (column `price_interpretation`):
+- Area was parsed from the title, or else the description (first "N м²/м2/кв" match). 13 listings had no area.
+- If the text states a per-m² rate, or the price is 60 USD or less, the price is read as USD per m² per month. Otherwise it is read as the monthly total and divided by the area. Two listings whose text mentions a per-m² rate but ask 5,550 and 7,200 were treated as totals.
+- Rates under 2 or over 150 USD/m² are flagged `outlier` and left out of the summary (one listing at $1).
+- HATA shows prices with "$" (currency code `$$`); they are taken as USD.
+
+`rent_listings_hata_summary_2026-12-19.csv` is the result. These are **observed asking prices**, not agreed rents. The sample mixes shops, offices, warehouses and whole buildings.
+
+| District | Listings with a rate | Median USD/m²/month | Range |
+|---|---|---|---|
+| All Tashkent sampled | 57 | 18.75 | 3.6–50 |
+| Yakkasaray | 14 | 20.84 | 10–50 |
+| Yunusabad | 12 | 13.78 | 3.6–25 |
+| Mirzo Ulugbek | 12 | 20.53 | 12.5–30.67 |
+| Mirabad | 8 | 20.00 | 6.12–35 |
+| Yashnabad | 7 | 14.71 | 5.01–21 |
+| Shaykhantakhur, Yangikhayot, Almazar, Chilanzar | 1 each | too few to show | |
+
+No HATA-entered listings were found for Uchtepa, Bektemir or Sergeli. Several listings come from the same agencies, so the sample is not independent. The all-city median sits inside CMWP's ranges (offices $27–35, shopping centres $15–70, street clusters $14–62), which are city-wide figures for different property types.
