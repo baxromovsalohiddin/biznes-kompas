@@ -153,7 +153,7 @@ export function ChangeLog({ changelog, t, lang }: ChangeLogProps) {
       <div className="wrap">
         <Reveal className="chapter-head">
           <span className="chapter-index" aria-hidden="true">
-            03
+            04
           </span>
           <div className="chapter-copy">
             <p className="chapter-kicker">{t.changelogKicker}</p>

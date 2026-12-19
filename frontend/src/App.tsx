@@ -5,6 +5,7 @@ import { Hero } from './components/Hero'
 import { ReportedFigures } from './components/ReportedFigures'
 import { RegionSection } from './components/RegionSection'
 import { ChangeLog } from './components/ChangeLog'
+import { BusinessCheck } from './components/BusinessCheck'
 import brandMark from './assets/bk-mark-reversed.svg'
 import {
   ApiError,
@@ -20,6 +21,14 @@ import {
 import { STRINGS, type Lang, type StringKey } from './lib/i18n'
 
 const LANG_KEY = 'bk-lang'
+const THEME_KEY = 'bk-theme'
+
+type Theme = 'dark' | 'light'
+
+function readInitialTheme(): Theme {
+  const stored = window.localStorage.getItem(THEME_KEY)
+  return stored === 'light' ? 'light' : 'dark'
+}
 
 function readInitialLang(): Lang {
   const stored = window.localStorage.getItem(LANG_KEY)
@@ -62,6 +71,7 @@ function ErrorScreen({
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(readInitialLang)
+  const [theme, setTheme] = useState<Theme>(readInitialTheme)
   const t = STRINGS[lang]
 
   const [meta, setMeta] = useState<MetaResponse | null>(null)
@@ -80,6 +90,13 @@ export default function App() {
     window.localStorage.setItem(LANG_KEY, lang)
     document.title = `${t.brand} — ${t.heroTitle}`
   }, [lang, t])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem(THEME_KEY, theme)
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f5f0' : '#0e0e10')
+  }, [theme])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -142,6 +159,10 @@ export default function App() {
   }, [monthly])
 
   const handleLangChange = useCallback((next: Lang) => setLang(next), [])
+  const handleThemeToggle = useCallback(
+    () => setTheme((current) => (current === 'dark' ? 'light' : 'dark')),
+    [],
+  )
   const handleSelect = useCallback((code: string) => setSelectedCode(code), [])
   const handleRetry = useCallback(() => setRetryKey((key) => key + 1), [])
 
@@ -155,7 +176,13 @@ export default function App() {
       <a className="skip-link" href="#main">
         {t.skip}
       </a>
-      <Header lang={lang} onLangChange={handleLangChange} t={t} />
+      <Header
+        lang={lang}
+        onLangChange={handleLangChange}
+        theme={theme}
+        onThemeToggle={handleThemeToggle}
+        t={t}
+      />
       <main id="main">
         <Hero
           monthly={monthly}
@@ -175,6 +202,12 @@ export default function App() {
           annuals={annuals}
           annual={annuals[selectedCode] ?? null}
           annualLoading={!annuals[selectedCode]}
+          t={t}
+          lang={lang}
+        />
+        <BusinessCheck
+          regions={regions}
+          defaultRegionCode={selectedCode === '1700' ? '1726' : selectedCode}
           t={t}
           lang={lang}
         />
