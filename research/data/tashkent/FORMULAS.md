@@ -14,10 +14,11 @@ floor area (m²); number of staff per role; wage per role (optional); expected m
 |---|---|---|
 | Payroll (employer cost per month) | Σ(staff × gross wage) × (1 + 12% social tax) | social tax 12% (PwC, EY); wage per role = user, or **ASSUMPTION** SIAT 506 sector average (national, excludes small businesses); warns if below minimum wage 1,360,000 |
 | Net wage per employee | gross × (1 − 12% income tax) | 12% (IT Park site: national 12%, IT Park 7.5%) |
-| Staff needed (headcount) | per post: ceil(people at once × open hours per week ÷ (40 × (1 − absence share))) | 40 h/week Labour Code norm (reported, buxgalter.uz); people at once, opening hours = user; absence share 10% = **ASSUMPTION** |
+| Staff needed (headcount) | per post: ceil(people at once × open hours per week ÷ (40 × (1 − 21/365 − other absence))) | 40 h/week Labour Code norm (reported, buxgalter.uz); 21 days minimum leave (Labour Code, reported via kun.uz); people at once, opening hours = user; other absence (sick days) = **ASSUMPTION**, default 0 |
 | Staff a payroll budget can hold | floor(budget ÷ (gross wage × 1.12)) | social tax 12% |
 | Salary reference per role | shown beside each wage: minimum wage 1,360,000; SIAT 506 sector average (national); SIAT 522 Tashkent all-activity average 12,300,801 (2026-Q3) | reference only, not a wage for that job; SIAT excludes small firms |
 | Utility usage | kWh = Σ count × kW × hours/day × days × load factor; gas m³ likewise with m³/h; water = m³/day × days | kW and m³/h from the user's equipment data sheets; load factor 0.6 = **ASSUMPTION**; water and waste = user. Output feeds the utilities line |
+| Legal form options | activity on the PF-50 removed list → no self-employed; revenue above 1 bn soum → no 1% sole-proprietor rate | PF-50 via buxgalter.uz (list may be incomplete); PQ-247 clause 5 (lex.uz) |
 | Rent per month | area × USD/m² × soum per USD | USD/m²: HATA district median (observed) or user; exchange rate: CBU official rate on the day (user or CBU) |
 | Utilities per month | kWh × 1,100 + gas m³ × 2,000 + water m³ × (3,000 + 2,200) × 1.12 + waste m³ × 89,977.57 × 1.12 | tariffs in `utility_tariffs_tashkent_business.csv`; sewerage volume = water volume (**ASSUMPTION**) |
 | Tax on sales | Turnover regime if annual revenue ≤ 12,000 × BHM (5.28 bn soum): 4% (LLC) or 1% (sole proprietor ≤ 1 bn). Optional 6% VAT for catering, trade and services. Otherwise VAT 12% + profit tax 15% (simplified) | DP-100 (lex.uz); EY 2026; ORQ-1108 via buxgalter.uz; PwC |

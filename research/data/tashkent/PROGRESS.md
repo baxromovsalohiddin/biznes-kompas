@@ -2,6 +2,22 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, formulas batch 2 (branch restarted from main after PR 10 merge; PR 11)
+
+- `headcount()` now uses the 21-day minimum leave (Labour Code, reported via kun.uz) instead of a 10% guess; only "other absence" stays an ASSUMPTION (default 0).
+- `legal_form_options()`: flags activities removed from the self-employed list (PF-50) and the 1 bn soum limit for the 1% rate.
+- Self-employed exemption conflict flagged in `government_measures.csv` (Spot.uz vs PQ-247 on lex.uz).
+
+## 19 Dec 2026, measures by business type
+
+**Collected** (`government_measures.csv`, now 63 rows)
+- Hotels and tourism (PF-175 tourism part, via Spot.uz): hotel subsidy to 2029, 0.1 property/land tax coefficient to 2030, interest compensation above 16% (loans up to 50 bn soum new build), TRK Invest 30 bn soum at 12%, 0% VAT for inbound tour operators.
+- Tax administration PF-95 (lex.uz): free tax reporting for new businesses for 6 months, no audit if medium risks fixed in a month, 3-day VAT refunds from 2027, e-auction for state market space.
+- 1 Jan 2026 changes (Spot.uz summary): self-employed list cut from 104 to 72 (retail, hairdressing, catering, tutoring removed, so these need sole-proprietor or LLC status); women's loans up to 25,000 × BHM, guarantees up to 70%; 1-year profit tax holiday for new VAT payers; manufacturers' advertising reimbursed up to 250 mn soum.
+- Exporters (18 Aug 2026 dialogue): currency rules eased, 50% marketplace and warehousing cost compensation.
+
+**Still missing**: lex.uz confirmation for the Spot.uz items; the 72-activity self-employed list itself (lex.uz/docs/7681520).
+
 ## 19 Dec 2026, formulas batch
 
 **Built** (`formulas.py`, `FORMULAS.md`)

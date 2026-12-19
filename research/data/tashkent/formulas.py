@@ -75,10 +75,14 @@ TASHKENT_AVG_WAGE = {"value": 12_300_801.3, "source": "SIAT 522, 2026-Q3 (YTD), 
 WORK_HOURS_PER_WEEK = {"value": 40, "status": "reported",
                        "source": "Labour Code (lex.uz/docs/-6257288): normal working time 40 h/week, per buxgalter.uz/oz/question/12015"}
 
+# Minimum annual paid leave: 21 calendar days (Labour Code 2022), reported.
+LEAVE_DAYS_MIN = {"value": 21, "unit": "calendar days/year", "status": "reported",
+                  "source": "Labour Code (lex.uz/docs/-6257288), minimum 21 calendar days, per kun.uz 3 Aug 2023"}
+
 # Editable defaults with NO source. Shown to the user as ASSUMPTION and meant
 # to be changed. Never present these as data.
 ASSUMPTIONS: Dict[str, dict] = {
-    "absence_share": {"value": 0.10, "note": "share of paid hours lost to leave and sick days; set from your own plan"},
+    "other_absence_share": {"value": 0.0, "note": "sick days and other absence on top of minimum leave; no source, set from your own plan"},
     "weeks_per_month": {"value": 4.33, "note": "52 weeks / 12 months (arithmetic, not a source)"},
     "load_factor": {"value": 0.6, "note": "average share of rated power actually drawn; check the equipment data sheet"},
 }
@@ -210,14 +214,16 @@ class Post:
 
 
 def headcount(posts: List[Post], open_hours_per_day: float, open_days_per_week: float,
-              absence_share: Optional[float] = None) -> dict:
+              other_absence_share: Optional[float] = None) -> dict:
     """Staff needed = people_at_once x weekly open hours / (40 h x (1 - absence)), rounded up.
 
-    40 h/week is the Labour Code norm (reported). absence_share is an ASSUMPTION
-    unless the user sets it.
+    absence = minimum leave share (21 / 365, derived from the Labour Code)
+    + other absence (ASSUMPTION, default 0, user sets). 40 h/week is reported.
     """
     import math
-    a = ASSUMPTIONS["absence_share"]["value"] if absence_share is None else absence_share
+    leave = LEAVE_DAYS_MIN["value"] / 365
+    other = ASSUMPTIONS["other_absence_share"]["value"] if other_absence_share is None else other_absence_share
+    a = leave + other
     weekly_open = open_hours_per_day * open_days_per_week
     per_person = WORK_HOURS_PER_WEEK["value"] * (1 - a)
     lines = []
@@ -227,8 +233,9 @@ def headcount(posts: List[Post], open_hours_per_day: float, open_days_per_week: 
                       "fte_exact": round(need, 2), "staff": math.ceil(need - 1e-9)})
     return {"label": "derived", "lines": lines, "total_staff": sum(l["staff"] for l in lines),
             "inputs": {"weekly_open_hours": weekly_open, "work_hours_per_week": WORK_HOURS_PER_WEEK,
-                       "absence_share": {"value": a, "basis": "user" if absence_share is not None else "ASSUMPTION"}},
-            "formula": "ceil(people_at_once x open_hours_per_week / (40 x (1 - absence_share)))"}
+                       "leave_share": {"value": round(leave, 4), "basis": "derived: " + LEAVE_DAYS_MIN["source"]},
+                       "other_absence_share": {"value": other, "basis": "user" if other_absence_share is not None else "ASSUMPTION"}},
+            "formula": "ceil(people_at_once x open_hours_per_week / (40 x (1 - 21/365 - other_absence)))"}
 
 
 def max_affordable_staff(monthly_payroll_budget: float, gross_wage: float) -> dict:
@@ -268,6 +275,30 @@ def utility_usage(appliances: List[Appliance], days_per_month: float,
                       "load_factor": lf, "load_basis": "user" if ap.load_factor is not None else "ASSUMPTION"})
     return {"label": "derived", "lines": lines, "kwh": round(kwh, 1), "gas_m3": round(gas, 1),
             "water_m3": round(water_m3_per_day * days_per_month, 1), "waste_m3": waste_m3_per_month}
+
+
+# Activities removed from the self-employed list from 1 Jan 2026 (PF-50,
+# via buxgalter.uz 28 Mar 2025; that list says "and others", so it may be incomplete).
+NOT_SELF_EMPLOYED_2026 = {
+    "retail trade", "hairdressing", "cosmetology", "photo and video", "confectionery",
+    "salads and pickles", "drink preparation", "guide services", "real estate agent",
+    "auto repair", "wood carving", "costume jewellery", "home tutoring", "clubs",
+    "translation", "editing",
+}
+
+
+def legal_form_options(activity: str, annual_revenue: float) -> dict:
+    """Which legal forms fit: self-employed (if the activity is still listed),
+    sole proprietor (1% turnover tax up to 1 bn soum) or LLC."""
+    flags, forms = [], ["sole_proprietor", "llc"]
+    a = activity.strip().lower()
+    if a in NOT_SELF_EMPLOYED_2026:
+        flags.append(f"'{activity}' was removed from the self-employed list from 2026 (PF-50).")
+    else:
+        forms.insert(0, "self_employed (check the 72-item list)")
+    if annual_revenue > 1e9:
+        flags.append("Above 1 bn soum a year the 1% sole-proprietor rate no longer applies (PQ-247 clause 5).")
+    return {"label": "derived", "forms": forms, "flags": flags}
 
 
 def startup_budget(registration: float, rent_month: float, deposit_months: float,
@@ -324,6 +355,7 @@ if __name__ == "__main__":
     print("utilities from usage", utilities(use["kwh"], use["gas_m3"], use["water_m3"], use["waste_m3"])["total"])
     print("affordable staff on 30m soum payroll at 4m wage", max_affordable_staff(30_000_000, 4_000_000))
     print("salary benchmarks", salary_benchmarks("accommodation_food"))
+    print("legal form", legal_form_options("hairdressing", 300_000_000))
     print("payroll", staff["employer_cost"], staff["flags"])
     print("rent", r)
     print("utilities", u)
