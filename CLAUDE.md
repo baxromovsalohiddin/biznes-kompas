@@ -77,7 +77,7 @@ data/              SIAT catalog, snapshots, tidy CSVs, definition log
 scripts/           fetch, build, checks, page template
 backend/           Django JSON API over data/
 site/              built static page
-logos/final/       final logo files (SVG)
+logos/final/       final logo files (SVG; redrawn 19 Dec 2026 in the site colours and Unbounded)
 ```
 
 ## Working together

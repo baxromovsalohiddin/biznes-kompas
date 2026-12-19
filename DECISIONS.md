@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-19 · Brand: the logo is redrawn to fit the site
+- **Decision:** The final logo (logos/final) keeps its chart-bezel mark (compass ring, north marker, trend line, needle) but takes the site's look. Colours: ink `#0e0e10`, bone `#f4f1ea`, needle gold `#c9a86a` on dark and bronze `#8c6a43` on light (the site's dark and light accents). The name lockups are set in Unbounded, the site's display face ("Biznes" bold, "Kompas" regular), converted to outlines, in Latin and Cyrillic. Same 13 file names, so every page that loads them picks up the new logo (favicon, header mark, pitch). The website itself is not restyled. The pitch deck's colours move from teal to the same ink, bone and gold.
+- **Why:** Zareph: "just remake the logo", then chose "Remake logo to fit the site" over restyling the site to the old teal logo.
+- **Who:** Claude, per Zareph (19 Dec 2026).
+
 ## 2026-12-19 · Product: rent average, Pro plan, district comparison, no spinning shapes
 - **Decision:** (1) Rent input: a visitor can enter a monthly rent in soum or a rate in USD/m², or skip both. When skipped, the report uses the HATA asking-rent median for the district (at least 7 listings) or else for Tashkent, and every such line carries an "average" badge and says it is not the visitor's rent. (2) A Pro plan section with Free and Pro tiers. Pro is compare all 12 districts (POST `/api/idea/compare`), saved reports on the device (localStorage) and PDF export (browser print). No payment or login exists: the price says "not set yet" and every Pro feature is open to everyone during the pilot; a shared team workspace is listed as planned and not built. (3) Report links carry `q`, `type` and `district`, and a "Copy link" button copies them. (4) The rotating eight-point girih rosette is replaced by a static metric panel and a fine static grid. (5) Report wording no longer says "about X" for computed figures.
 - **Why:** Zareph: "if he has no exact amount he can skip and our platform will take the average numbers and say that it is average", "make pro plan too", "remove that spinning 8 point geometric shapes instead make something professional". Pro claims only features that work, so no invented prices.
