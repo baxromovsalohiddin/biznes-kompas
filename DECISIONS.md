@@ -2,6 +2,16 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-19 · Frontend: editorial wayfinding pass and premium redesign
+- **Decision:** Rebuild the frontend layout around a clear first-click path: a numbered four-chapter header with scroll-spy and progress line, hero primary/secondary CTAs plus a "where to start" contents strip, the reported figures as a master-detail number decoder, and a clickable region index that replaces the select on desktop (native select stays on mobile). Styling moves to an editorial grid with fewer cards and pills, sharp 2px corners, restrained gold rules and chapter numbers.
+- **Why:** First-time visitors did not know where to click and the UI read as a dashboard; research of editorial data explainers (Our World in Data, Pudding, Reuters Graphics, Datawrapper) points to an explicit start path, numbered chapters and a single strong interactive focus per section.
+- **Who:** Teammate's Claude, per user feedback on the first frontend.
+
+## 2026-12-19 · Frontend: React 19 + Vite + TypeScript, static build calling /api, no router or state library
+- **Decision:** `frontend/` is a Vite app (`npm run dev` proxies `/api` to `127.0.0.1:8000`; `npm run build` outputs static files to `frontend/dist/`). It uses React 19 + TypeScript, plain CSS custom properties (no UI framework), Motion for subtle reveals, and Fontsource Onest + Unbounded. The 3-language UI (uz/ru/en) and formatters live in `src/lib/i18n.ts`; no i18n or routing dependency was added because the page is one scrollable view with hash anchors. All figures come from the API at runtime.
+- **Why:** Keeps the build small and the data contract explicit, matches the decided React stack, and leaves hosting open (any static host can serve `dist/` alongside the API).
+- **Who:** Teammate's Claude, per Zareph's design choices (Tungi lapis + oltin palette, girih geometry, subtle motion).
+
 ## 2026-12-19 · Backend: Django 5, files loaded into memory, no database
 - **Decision:** `backend/` is a Django 5 project (`biznes_kompas` + `api` app). It loads the files in `data/` once at startup (`api/loader.py`) and serves JSON from memory; no models, no database (`DATABASES = {}`). Tests use Django's test client; `backend/fixtures/` holds one real response per endpoint.
 - **Why:** The API only reads the snapshot CSVs and content files; a database adds nothing and the backend stays thin (PLAN.md section 1).

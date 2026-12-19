@@ -37,17 +37,16 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 
 ## Tech stack (decided 18 Dec 2026)
 
-- **Frontend:** React.
-- **Backend:** Django (Python).
-- The Django backend exists in `backend/` (read-only JSON API over `data/`, no database). The React app does not exist yet. Until it does, keep `site/index.html` and the scripts in `scripts/` working as they are; they are the current product and the data source.
-- Planned layout for the React app: `frontend/`. Record the setup choices (build tool, database, how Django loads the SIAT data) in DECISIONS.md when they are made.
+- **Frontend:** React 19 + Vite + TypeScript in `frontend/` (dev server proxies `/api` to `127.0.0.1:8000`).
+- **Backend:** Django (Python) in `backend/`, files loaded into memory, no database.
+- Built on branches awaiting merge; `site/index.html` and the scripts in `scripts/` stay working as they are until the apps replace them. Setup choices are recorded in DECISIONS.md.
 
 ## Current status (19 Dec 2026)
 
 - Data snapshot from 19 Dec 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-12), plus districts (series 2044/2046/2049, 206 districts and cities).
 - Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region.
 - `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-014).
-- The Django API in `backend/` runs locally and serves `data/` (run commands in README.md). No React frontend and no hosting yet. The page is opened locally from `site/index.html`.
+- React frontend (`frontend/`) and Django API (`backend/`) exist; frontend covers hero, reported-figures decoder, region stock/flow charts, change log, uz/ru/en. Districts and hosting are still to come. `site/index.html` remains as the fallback static page.
 - `fetch_siat.py` has been run from Zareph's laptop; cloud sandboxes may not reach api.siat.stat.uz.
 - 2026-M12 in the snapshot: 571,716 operating without farms (series 2138) and 678,323 with farms (series 2148). Series 2148 still repeats 2026-M01 and M02 (572,666) in every region; see the repeated-values entry in the log.
 - Open next steps: add sector series (697, 3374, 3375); confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem.
