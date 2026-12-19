@@ -112,48 +112,48 @@ function frameImage(slide, file, x, y, w, h, alt, opts = {}) {
 }
 const T = (slide, text, o) => slide.addText(text, { isTextBox: true, margin: 0, fontFace: "Calibri", ...o });
 
+STATUS.faraz = { label: "FARAZ", color: "B0602A" };
+STATUS.tekshirilmagan = { label: "TEKSHIRILMAGAN", color: BRAND.grey };
+STATUS.namuna = { label: "NAMUNA · BUYRUQ QATORI, ILOVADA HALI YOʻQ", color: BRAND.red };
+STATUS.yangi = { label: "YANGI FUNKSIYA · ISHLAYDI", color: BRAND.gold };
+
 // =====================================================================
 // 1. Title
 // =====================================================================
-pres.addSection({ title: "Muammo" });
+pres.addSection({ title: "Kirish" });
 {
-  const s = pres.addSlide({ masterName: "BK_TITLE_DARK", sectionTitle: "Muammo" });
+  const s = pres.addSlide({ masterName: "BK_TITLE_DARK", sectionTitle: "Kirish" });
   s.addImage({ path: path.join(__dirname, "assets/bk-lockup-reversed.png"), x: 0.6, y: 0.55, w: 3.2, h: 0.7, altText: "Biznes Kompas logotipi" });
-  T(s, "Bir mamlakat.\nIkki xil hisob.", { x: 0.6, y: 1.75, w: 5.6, h: 2.1, fontFace: "Arial", fontSize: 44, bold: true, color: "FFFFFF", valign: "top" });
-  T(s, "Oʻzbekiston biznes reyestri statistikasini taʼrif va qoida oʻzgarishlari bilan yonma-yon koʻrsatadigan vosita. Haqiqiy oʻzgarishni qayta tasniflashdan ajratishga yordam beradi.", {
-    x: 0.6, y: 3.95, w: 5.4, h: 1.5, fontSize: 18, color: "D6DEE2", valign: "top", paraSpaceAfter: 6,
-  });
+  T(s, "Biznes ochishdan oldin raqamni tekshiring", { x: 0.6, y: 1.7, w: 5.7, h: 2.2, fontFace: "Arial", fontSize: 38, bold: true, color: "FFFFFF", valign: "top" });
+  T(s, [
+    { text: "1. Rasmiy korxonalar statistikasi nimani anglatadi: raqam va uning taʼrifi yonma-yon.", options: { breakLine: true } },
+    { text: "2. Yangi funksiya: biznes ochish qancha turadi, manbali maʼlumot va ochiq formulalar bilan." },
+  ], { x: 0.6, y: 4.0, w: 5.5, h: 1.6, fontSize: 17, color: "D6DEE2", valign: "top", paraSpaceAfter: 8 });
   T(s, [
     { text: "20-dekabr 2026 · Toshkent", options: { breakLine: true } },
-    { text: "Maʼlumot: SIAT ochiq portali (siat.stat.uz), CC BY 4.0" },
-  ], { x: 0.6, y: 6.2, w: 5.6, h: 0.7, fontSize: 13, color: "A9B8BF" });
-  frameImage(s, SHOT("01-hero.png"), 6.6, 1.55, 6.2, 3.4875, "Ilova bosh sahifasi: 571 716 va 678 323", { frame: BRAND.dark, line: "3A5560" });
+    { text: "Maʼlumot: SIAT ochiq portali (siat.stat.uz), CC BY 4.0 va tadqiqotdagi manbalar" },
+  ], { x: 0.6, y: 6.2, w: 6.0, h: 0.7, fontSize: 13, color: "A9B8BF" });
+  frameImage(s, SHOT("01-planner-hero.png"), 6.6, 1.55, 6.2, 3.4875, "Ilova: IT korxona ochish qancha turadi?", { frame: BRAND.dark, line: "3A5560" });
   T(s, "Ishlayotgan ilova (React + Django API), oʻzbek tilida. Skrinshot 19-dekabr 2026.", { x: 6.6, y: 5.2, w: 6.2, h: 0.35, fontSize: 12, italic: true, color: "A9B8BF" });
-  s.addNotes(
-    "0:00–0:20. Salom. Biz Biznes Kompas jamoasimiz. Savol oddiy: Oʻzbekistonda nechta faol korxona bor? 1-dekabr 2026 holatiga rasmiy javob ikkita: fermer xoʻjaliklarisiz 571 716 va ular bilan 678 323 (SIAT 2138 va 2148). Bizning vosita shu raqamlar ortidagi taʼrif oʻzgarishlarini koʻrsatadi."
-  );
+  s.addNotes("0:00–0:15. Salom, biz Biznes Kompas. Ikki narsani koʻrsatamiz: rasmiy korxonalar statistikasi aslida nimani anglatadi va yangi funksiyamiz: biznes ochish qancha turishini manbali maʼlumotdan hisoblash.");
 }
 
 // =====================================================================
 // 2. Problem: one figure, three ways
 // =====================================================================
+pres.addSection({ title: "1-qism: statistika" });
 {
-  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "Muammo" });
+  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "1-qism: statistika" });
   s.addText("2026-yilda bitta koʻrsatkich uch xil raqam bilan chiqdi", { placeholder: "title" });
-  T(s, "“Faoliyat yuritayotgan korxonalar soni” OAVda. Har bir raqam rasmiy SIAT seriyasiga birma-bir teng, lekin taʼriflar har xil.", {
-    x: 0.6, y: 1.2, w: 11.5, h: 0.5, fontSize: 16, color: BRAND.grey,
-  });
+  T(s, "“Faoliyat yuritayotgan korxonalar soni” OAVda. Har bir raqam rasmiy SIAT seriyasiga birma-bir teng, lekin taʼriflar har xil.", { x: 0.6, y: 1.2, w: 11.5, h: 0.5, fontSize: 16, color: BRAND.grey });
   const cards = [
-    { v: "474 899", d: "1-yanvar 2026", src: "IntelliNews", basis: "Fermer xoʻjaliklarisiz", ser: "SIAT 2138", hl: false },
-    { v: "601 276", d: "1-avgust 2026", src: "Trend", basis: "Asosi koʻrsatilmagan", ser: "SIAT 2148 ga teng (fermerlar bilan)", hl: false },
-    { v: "678 323", d: "1-dekabr 2026", src: "UzDaily", basis: "Fermer xoʻjaliklari bilan", ser: "SIAT 2148", hl: true },
+    { v: "474 899", d: "1-yanvar 2026", src: "IntelliNews", basis: "Fermer xoʻjaliklarisiz", ser: "SIAT 2138" },
+    { v: "601 276", d: "1-avgust 2026", src: "Trend", basis: "Asosi koʻrsatilmagan", ser: "SIAT 2148 ga teng (fermerlar bilan)" },
+    { v: "678 323", d: "1-dekabr 2026", src: "UzDaily", basis: "Fermer xoʻjaliklari bilan", ser: "SIAT 2148" },
   ];
   cards.forEach((c, i) => {
     const x = 0.6 + i * 4.1, y = 1.95, w = 3.8, h = 3.35;
-    s.addShape(pres.shapes.RECTANGLE, {
-      x, y, w, h, fill: { color: i === 0 ? BRAND.dark : "FFFFFF" }, line: { color: i === 0 ? BRAND.dark : "D9CFBE", width: 0.75 },
-      shadow: { type: "outer", color: "000000", opacity: 0.12, blur: 6, offset: 2, angle: 90 }, objectName: `card ${c.v}`,
-    });
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: i === 0 ? BRAND.dark : "FFFFFF" }, line: { color: i === 0 ? BRAND.dark : "D9CFBE", width: 0.75 }, shadow: { type: "outer", color: "000000", opacity: 0.12, blur: 6, offset: 2, angle: 90 }, objectName: `card ${c.v}` });
     const fg = i === 0 ? "FFFFFF" : BRAND.ink, sub = i === 0 ? "B8C6CC" : BRAND.grey;
     T(s, c.d + " · " + c.src, { x: x + 0.3, y: y + 0.3, w: w - 0.6, h: 0.35, fontSize: 14, color: sub });
     T(s, c.v, { x: x + 0.3, y: y + 0.75, w: w - 0.6, h: 0.95, fontFace: "Arial", fontSize: 46, bold: true, color: i === 0 ? BRAND.gold : fg });
@@ -162,20 +162,18 @@ pres.addSection({ title: "Muammo" });
   });
   pill(s, "tasdiqlangan", 0.6, 5.62);
   T(s, [
-    { text: "Birinchi raqam fermer xoʻjaliklarisiz, qolgan ikkitasi ular bilan. Ularni solishtirsangiz, yil davomida “oʻsish” chiqadi, lekin uning katta qismi taʼrif oʻzgarishidan. ", options: {} },
+    { text: "Birinchi raqam fermer xoʻjaliklarisiz, qolgan ikkitasi ular bilan. Ularni solishtirsangiz, yil davomida “oʻsish” chiqadi, lekin uning katta qismi taʼrif oʻzgarishidan. " },
     { text: "IntelliNews va UzDaily asosini aytadi, Trend aytmaydi. Hech biri rasmiy taʼrif oʻzgarganini yozmagan.", options: { color: BRAND.grey } },
   ], { x: 2.7, y: 5.5, w: 10.0, h: 1.0, fontSize: 15, color: BRAND.ink, valign: "top" });
   T(s, "Manbalar: intellinews.com, trend.az, uzdaily.uz (tekshirilgan 19-dekabr 2026); jurnal yozuvi BK-013.", { x: 0.6, y: 6.6, w: 11.5, h: 0.3, fontSize: 11, color: BRAND.grey });
-  s.addNotes(
-    "0:20–0:50. 2026-yilda OAV bitta koʻrsatkichni uch xil berdi: 474 899 (IntelliNews, 1-yanvar), 601 276 (Trend, 1-avgust), 678 323 (UzDaily, 1-dekabr). Biz har birini SIAT seriyasi bilan solishtirdik: birinchisi 2138 (fermerlarsiz), qolgan ikkitasi 2148 (fermerlar bilan). Holat: tasdiqlangan, BK-013."
-  );
+  s.addNotes("0:15–0:40. Oʻzbekistonda nechta faol korxona bor? 2026-yilda OAV uch xil raqam berdi: 474 899, 601 276 va 678 323. Har birini SIAT seriyasi bilan solishtirdik: birinchisi fermerlarsiz (2138), qolganlari fermerlar bilan (2148). Holat: tasdiqlangan, BK-013.");
 }
 
 // =====================================================================
-// 3. Cause: headline switched without notice (native line chart)
+// 3. Headline switch (native chart)
 // =====================================================================
 {
-  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "Muammo" });
+  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "1-qism: statistika" });
   s.addText("Fevralda bosh raqam izohsiz fermerlarni qoʻsha boshladi", { placeholder: "title" });
   const labels = m2026.map((r) => ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"][Number(r.month.slice(-2)) - 1]);
   s.addChart(pres.charts.LINE, [
@@ -185,19 +183,15 @@ pres.addSection({ title: "Muammo" });
     x: 0.5, y: 1.35, w: 7.6, h: 5.15, chartColors: [BRAND.slate, BRAND.gold], lineSize: 3, lineDataSymbol: "circle", lineDataSymbolSize: 7,
     showLegend: true, legendPos: "b", legendFontSize: 13, legendFontFace: "+mn-lt", legendColor: BRAND.ink,
     valAxisMinVal: 400000, valAxisMaxVal: 700000, valAxisMajorUnit: 100000, valAxisLabelFormatCode: "#,##0",
-    valAxisLabelColor: BRAND.grey, catAxisLabelColor: BRAND.grey, valAxisLabelFontSize: 12, catAxisLabelFontSize: 12,
-    valAxisLabelFontFace: "+mn-lt", catAxisLabelFontFace: "+mn-lt",
+    valAxisLabelColor: BRAND.grey, catAxisLabelColor: BRAND.grey, valAxisLabelFontSize: 12, catAxisLabelFontSize: 12, valAxisLabelFontFace: "+mn-lt", catAxisLabelFontFace: "+mn-lt",
     valGridLine: { color: "D9CFBE", size: 0.75 }, catGridLine: { style: "none" },
-    showTitle: true, title: "Faol korxonalar, har oy 1-sanasi, 2026", titleFontSize: 14, titleColor: BRAND.ink, titleFontFace: "+mn-lt",
-    objectName: "chart 2138 vs 2148, 2026",
+    showTitle: true, title: "Faol korxonalar, har oy 1-sanasi, 2026", titleFontSize: 14, titleColor: BRAND.ink, titleFontFace: "+mn-lt", objectName: "chart 2138 vs 2148, 2026",
   });
-  // two release cards
   const rx = 8.5, rw = 4.25;
-  const rel = [
+  [
     { h: "1-yanvar relizi", v: "474,9 ming", t: "“fermer va dehqon xoʻjaliklarisiz” deb yozilgan (= SIAT 2138)" },
     { h: "1-fevral relizi", v: "572 666", t: "endi fermerlar bilan, shundan 90 313 fermer xoʻjaligi (= SIAT 2148). Oʻzgarish haqida izoh yoʻq." },
-  ];
-  rel.forEach((r, i) => {
+  ].forEach((r, i) => {
     const y = 1.4 + i * 1.95;
     s.addShape(pres.shapes.RECTANGLE, { x: rx, y, w: rw, h: 1.75, fill: { color: "FFFFFF" }, line: { color: "D9CFBE", width: 0.75 }, objectName: r.h });
     T(s, r.h, { x: rx + 0.25, y: y + 0.18, w: 2.3, h: 0.3, fontSize: 13, color: BRAND.grey });
@@ -208,213 +202,284 @@ pres.addSection({ title: "Muammo" });
   T(s, "stat.uz relizlari, uz/ru/en: 1-yanvar va 1-fevral 2026 (BK-013)", { x: rx + 2.15, y: 5.36, w: rw - 2.15, h: 0.4, fontSize: 11, color: BRAND.grey, valign: "middle" });
   pill(s, "sifat", rx, 5.9, { w: 2.0 });
   T(s, "2148 yanvar va fevral uchun bir xil 572 666 beradi (BK-010)", { x: rx + 2.15, y: 5.88, w: rw - 2.15, h: 0.4, fontSize: 11, color: BRAND.grey, valign: "middle" });
-  s.addNotes(
-    "0:50–1:20. Nega? Statistika qoʻmitasining oylik relizi 1-yanvarda 474,9 ming deb, “fermer va dehqon xoʻjaliklarisiz” deb yozgan. 1-fevral relizi esa 572 666 beradi, endi fermerlar bilan, shundan 90 313 fermer xoʻjaligi, va bu oʻzgarish haqida bir ogʻiz soʻz yoʻq. Grafikda ikkala rasmiy seriya: pastdagi fermerlarsiz, yuqoridagi fermerlar bilan. Maʼlumot sifati: 2148 yanvar uchun fevral qiymatini takrorlaydi (BK-010)."
-  );
+  s.addNotes("0:40–1:00. Nega? Qoʻmita relizi 1-yanvarda 474,9 ming deb, fermerlarsiz deb yozgan. 1-fevral relizi esa 572 666 beradi, fermerlar bilan, shundan 90 313 fermer xoʻjaligi, va bu oʻzgarish haqida izoh yoʻq. Grafikda ikkala rasmiy seriya.");
 }
 
 // =====================================================================
-// 4. Other breaks: liquidations chart + 3 cards
+// 4. Explorer (first version) screenshots
 // =====================================================================
 {
-  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "Muammo" });
-  s.addText("Har bir katta sakrash inqiroz emas: baʼzilari qoida oʻzgarishi", { placeholder: "title" });
-  s.addChart(pres.charts.BAR, [
-    { name: "Tugatilgan korxonalar (SIAT 3371)", labels: liq.map((r) => r.year), values: liq.map((r) => Number(r.value)) },
-  ], {
-    x: 0.5, y: 1.35, w: 6.6, h: 5.15, barDir: "col", barGapWidthPct: 40,
-    chartColors: liq.map((r) => (r.year === "2025" ? BRAND.gold : r.year === "2021" ? BRAND.red : BRAND.slate)), invertedColors: false,
-    showValue: false, showLegend: false,
-    valAxisLabelFormatCode: "#,##0", valAxisLabelColor: BRAND.grey, catAxisLabelColor: BRAND.grey,
-    valAxisLabelFontSize: 12, catAxisLabelFontSize: 11, valAxisLabelFontFace: "+mn-lt", catAxisLabelFontFace: "+mn-lt", catAxisLabelRotate: -45,
-    valGridLine: { color: "D9CFBE", size: 0.75 }, catGridLine: { style: "none" },
-    showTitle: true, title: "Tugatilgan korxonalar, yanvar–dekabr, Oʻzbekiston", titleFontSize: 14, titleColor: BRAND.ink, titleFontFace: "+mn-lt",
-    objectName: "chart liquidations 2010-2025",
+  const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "1-qism: statistika" });
+  s.addText("Birinchi versiya: raqamni tanlang, taʼrifi va manbasi chiqadi", { placeholder: "title" });
+  const w1 = 6.9, h1 = w1 * 1154 / 2256;
+  frameImage(s, SHOT("05-explorer-decoder.png"), 0.6, 1.45, w1, h1, "Dekoder: 572 666 tanlangan, mos seriya 2148", { frame: BRAND.paper, line: "3A5560" });
+  const w2 = 4.9, h2 = w2 * 1570 / 2480;
+  frameImage(s, SHOT("06-explorer-changelog.png"), 7.85, 1.45, w2, h2, "Oʻzgarishlar jurnali, holat belgilari bilan", { frame: BRAND.paper, line: "3A5560" });
+  T(s, [
+    { text: "“Bu qaysi raqam?” dekoderi: ", options: { bold: true, color: "FFFFFF" } },
+    { text: "OAVdagi 5 ta raqam, har biriga mos SIAT seriyasi, manba va holat." },
+  ], { x: 0.6, y: 5.25, w: w1, h: 0.7, fontSize: 13, color: "C7D2D7", valign: "top" });
+  T(s, [
+    { text: "Oʻzgarishlar jurnali: ", options: { bold: true, color: "FFFFFF" } },
+    { text: "14 yozuv: 8 tasdiqlangan, 1 xabar qilingan, 3 kuzatilgan, 2 maʼlumot sifati. Sabab faqat manba aytsa yoziladi." },
+  ], { x: 7.85, y: 5.0, w: w2, h: 1.0, fontSize: 13, color: "C7D2D7", valign: "top" });
+  T(s, "Shuningdek: 14 hudud boʻyicha 2010–2026 grafiklar. Uch tilda (uz/ru/en). Skrinshotlar 19-dekabr; bu koʻrinish endi ilovaning ikkinchi sahifasi (LegacyApp).", { x: 0.6, y: 6.25, w: 12.1, h: 0.55, fontSize: 11.5, italic: true, color: "A9B8BF", valign: "top" });
+  s.addNotes("1:00–1:20. Birinchi versiya: OAVdagi raqamni tanlaysiz, ilova qaysi rasmiy seriyaga mosligini, taʼrifini va manbasini koʻrsatadi. Har bir uzilish jurnalda, holat belgisi bilan. Lekin mentorlar soʻradi: buni kim ishlatadi? Javob: biznes ochmoqchi boʻlgan odam. Shuning uchun yangi funksiya.");
+}
+
+// =====================================================================
+// 5. New function: the problem for a starter (dark divider with flow)
+// =====================================================================
+pres.addSection({ title: "2-qism: biznes ochish" });
+{
+  const s = pres.addSlide({ masterName: "BK_TITLE_DARK", sectionTitle: "2-qism: biznes ochish" });
+  pill(s, "yangi", 0.6, 0.55, { w: 3.1, dark: true });
+  T(s, "Biznes ochish qancha turadi? Javob tarqoq", { x: 0.6, y: 1.0, w: 12.1, h: 0.8, fontFace: "Arial", fontSize: 32, bold: true, color: "FFFFFF", valign: "top" });
+  const pts = [
+    ["Manba yoʻq", "Toshkentda biznes turi boʻyicha boshlangʻich xarajat yoki xodimlar soni uchun ochiq manba topilmadi."],
+    ["Boʻlaklar alohida", "Kompaniya qidiruvi (orginfo.uz), firmalar xaritasi (2GIS Pro, pullik), kreditlar (TadbirCore), roʻyxatdan oʻtish (my.gov.uz)."],
+    ["Bir joyda yoʻq", "Hammasini birlashtirgan vosita qidiruvimizda topilmadi. Davlat 2026-yil mayda “AI maslahatchi” eʼlon qilgan; ishga tushgani nomaʼlum."],
+  ];
+  pts.forEach(([h, t], i) => {
+    const x = 0.6 + i * 4.1;
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 2.0, w: 3.85, h: 2.05, fill: { color: "1E3F4B" }, line: { color: "2E5160", width: 0.75 }, objectName: h });
+    T(s, h, { x: x + 0.25, y: 2.2, w: 3.35, h: 0.4, fontSize: 17, bold: true, color: BRAND.gold });
+    T(s, t, { x: x + 0.25, y: 2.65, w: 3.35, h: 1.35, fontSize: 13, color: "D6DEE2", valign: "top" });
+  });
+  T(s, "Bizning yondashuv: har bir raqam belgilangan", { x: 0.6, y: 4.4, w: 12, h: 0.4, fontSize: 17, bold: true, color: "FFFFFF" });
+  const flow = [
+    ["Sizning kiritmangiz", "budjet, yoʻnalish, hudud, maydon, xodimlar"],
+    ["Manbali maʼlumot", "SIAT, qarorlar, tariflar, ijara eʼlonlari"],
+    ["Ochiq formula", "formula va kiritmalar natija yonida"],
+    ["Belgilangan natija", "foydalanuvchi · manbali · hosila · faraz"],
+  ];
+  flow.forEach(([h, t], i) => {
+    const x = 0.6 + i * 3.1, w = 2.7;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 4.95, w, h: 1.35, rectRadius: 0.08, fill: { color: i === 3 ? BRAND.gold : "FFFFFF" }, line: { color: BRAND.gold, width: 1 }, objectName: `flow ${h}` });
+    T(s, h, { x: x + 0.2, y: 5.08, w: w - 0.4, h: 0.4, fontSize: 15, bold: true, color: BRAND.ink });
+    T(s, t, { x: x + 0.2, y: 5.5, w: w - 0.4, h: 0.75, fontSize: 12, color: BRAND.ink, valign: "top" });
+    if (i < 3) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + w + 0.08, y: 5.47, w: 0.24, h: 0.3, fill: { color: BRAND.gold }, line: { color: BRAND.gold, width: 0 }, objectName: "arrow" });
+  });
+  T(s, "Manbalar: research/data/tashkent/FORMULAS.md; “Similar tools scan”, 19-dekabr 2026 (~30 daqiqalik qidiruv, toʻliq emas).", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: "A9B8BF" });
+  s.addNotes("1:20–1:45. Toshkentda biznes ochmoqchisiz. Qancha pul kerak? Biznes turi boʻyicha bunday ochiq manba topmadik. Maʼlumot tarqoq: kompaniya qidiruvi bir joyda, firmalar xaritasi pullik, kreditlar boshqa saytda. Bizning yondashuv: siz kiritgan raqam, manbali maʼlumot va ochiq formula. Har bir natija belgilanadi: siz kiritgan, manbali, hosila yoki faraz.");
+}
+
+// =====================================================================
+// 6. Planner: inputs and result
+// =====================================================================
+{
+  const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "2-qism: biznes ochish" });
+  s.addText("Ishlaydi: “IT korxona ochish qancha turadi?”", { placeholder: "title" });
+  const iw = 8.0, ih = iw * 1375 / 2416;
+  frameImage(s, SHOT("02-planner-inputs.png"), 0.6, 1.45, iw, ih, "Reja parametrlari va budjet tahlili", { frame: "0E0E10", line: "3A5560" });
+  const x = 9.0, w = 3.75;
+  T(s, "Kiritasiz", { x, y: 1.45, w, h: 0.35, fontSize: 15, bold: true, color: BRAND.gold });
+  T(s, [
+    { text: "Budjet (USD yoki soʻm)", options: { bullet: true, breakLine: true } },
+    { text: "8 ta IT yoʻnalish", options: { bullet: true, breakLine: true } },
+    { text: "Muddat 1–24 oy, jamoalar 1–10", options: { bullet: true, breakLine: true } },
+    { text: "Ish joyi: masofadan yoki 18 hududdan biri", options: { bullet: true } },
+  ], { x, y: 1.85, w, h: 1.55, fontSize: 13, color: "D6DEE2", paraSpaceAfter: 3, valign: "top" });
+  T(s, "Olasiz", { x, y: 3.5, w, h: 0.35, fontSize: 15, bold: true, color: BRAND.gold });
+  T(s, [
+    { text: "Mablagʻ necha oyga yetadi", options: { bullet: true, breakLine: true } },
+    { text: "Bir martalik va oylik xarajat", options: { bullet: true, breakLine: true } },
+    { text: "Jamoa tarkibi va smeta", options: { bullet: true, breakLine: true } },
+    { text: "Hududlar va yoʻnalishlar taqqoslovi", options: { bullet: true } },
+  ], { x, y: 3.9, w, h: 1.55, fontSize: 13, color: "D6DEE2", paraSpaceAfter: 3, valign: "top" });
+  pill(s, "hosila", 0.6, 6.15, { w: 1.3, dark: true });
+  T(s, "Misol: 25 000 $, veb-studiya, 2 kishi, 6 oy, Yakkasaroyda ofis → mablagʻ 7,7 oyga yetadi; bir martalik $3 184, har oy $2 817, 6 oyga $20 087. Daromad va soliqlar hisobga olinmagan.", { x: 2.05, y: 6.08, w: 10.7, h: 0.75, fontSize: 12.5, color: "C7D2D7", valign: "top" });
+  s.addNotes("1:45–2:10. Bu ilovada ishlaydi. Budjetni kiritasiz, masalan 25 ming dollar, yoʻnalish veb-studiya, 6 oy, ofis Yakkasaroyda. Ilova darhol aytadi: pul 7,7 oyga yetadi, boshida 3 184 dollar, har oy 2 817 dollar. Bu hosila hisob: daromad va soliqlar hali kiritilmagan.");
+}
+
+// =====================================================================
+// 7. Planner: districts + estimate
+// =====================================================================
+{
+  const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "2-qism: biznes ochish" });
+  s.addText("18 hudud taqqoslanadi, har biri toʻliq smetaga ochiladi", { placeholder: "title" });
+  const h = 4.0;
+  const w1 = h * 2416 / 1440, w2 = h * 2416 / 1944;
+  frameImage(s, SHOT("03-planner-districts.png"), 0.6, 1.4, w1, h, "Hududlar jadvali: ijara, bir martalik, oylik, 6 oyga, qoldiq", { frame: "0E0E10", line: "3A5560" });
+  frameImage(s, SHOT("04-planner-estimate.png"), 0.6 + w1 + 0.35, 1.4, w2, h, "Smeta: jamoa, boshlangʻich va oylik xarajatlar, manbalar", { frame: "0E0E10", line: "3A5560" });
+  T(s, [
+    { text: "25 000 $ bilan, 6 oyga: ", options: { bold: true, color: "FFFFFF" } },
+    { text: "masofadan $16 351, Olmaliqda ofis bilan $17 719, Mirobodda $20 343 (hosila). Ijara narxlari ilovada taxminiy." },
+  ], { x: 0.6, y: 5.6, w: w1, h: 0.85, fontSize: 12.5, color: "C7D2D7", valign: "top" });
+  T(s, [
+    { text: "Smeta: ", options: { bold: true, color: "FFFFFF" } },
+    { text: "texnika, mebel, depozit, ish haqi, xizmatlar, ijara, kommunal. Pastda manbalar va hisob usuli." },
+  ], { x: 0.6 + w1 + 0.35, y: 5.6, w: w2, h: 0.85, fontSize: 12.5, color: "C7D2D7", valign: "top" });
+  s.addNotes("2:10–2:30. Ilova bir vaqtda 18 hududni taqqoslaydi: masofadan ishlash eng arzon, Mirobodda ofis eng qimmat. Har bir qatorni bossangiz, toʻliq smeta chiqadi: texnika, depozit, ish haqi, ijara. Pastda har bir raqamning manbasi yozilgan.");
+}
+
+// =====================================================================
+// 8. Planner: what each number rests on (honest labels)
+// =====================================================================
+{
+  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "2-qism: biznes ochish" });
+  s.addText("Ilovadagi har bir kiritma nimaga tayanadi", { placeholder: "title" });
+  const rows = [
+    ["tasdiqlangan", "Ish haqi asosi: 15 298 100 soʻm/oy", "SIAT 506, axborot va aloqa, 2025-yil yanvar–dekabr, milliy. Kichik biznes kirmaydi."],
+    ["tekshirilmagan", "USD kursi: 12 168,34 soʻm", "Ilovada Markaziy bank, 18.12.2026 deb koʻrsatilgan; biz hali solishtirmadik."],
+    ["faraz", "Hudud boʻyicha ofis ijarasi ($/m²)", "Kodda manba yoʻq. Solishtirish uchun HATA eʼlonlari: Yakkasaroy medianasi 20,84 $/m² (14 eʼlon, kuzatilgan); ilovada 22."],
+    ["faraz", "Lavozim koeffitsiyentlari (×0,7…×1,6)", "Ilovaning oʻz taxmini; manba yoʻq."],
+    ["faraz", "8 m²/kishi, texnika, internet, buxgalteriya", "Rejalashtirish uchun taxmin; ilovada “taxminiy” deb yozilgan."],
+  ];
+  rows.forEach(([k, h, t], i) => {
+    const y = 1.45 + i * 0.93;
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y, w: 12.15, h: 0.8, fill: { color: "FFFFFF" }, line: { color: "D9CFBE", width: 0.75 }, objectName: h });
+    pill(s, k, 0.82, y + 0.25, { w: 2.0 });
+    T(s, h, { x: 3.05, y: y + 0.1, w: 3.9, h: 0.6, fontSize: 14, bold: true, color: BRAND.ink, valign: "middle" });
+    T(s, t, { x: 7.05, y: y + 0.08, w: 5.55, h: 0.66, fontSize: 12, color: BRAND.ink, valign: "middle" });
   });
   T(s, [
-    { text: "2021: 48 676", options: { bold: true, color: BRAND.red } },
-    { text: " · sababi nomaʼlum (BK-006)", options: { color: BRAND.grey } },
-  ], { x: 0.75, y: 6.5, w: 6.3, h: 0.35, fontSize: 12 });
+    { text: "Hisoblanmaydi: ", options: { bold: true } },
+    { text: "daromad, soliqlar, imtiyozlar, marketing. Keyingi qadam: faraz qatorlarni tadqiqotdagi manbali maʼlumot bilan almashtirish (keyingi slayd)." },
+  ], { x: 0.6, y: 6.15, w: 12.1, h: 0.65, fontSize: 13, color: BRAND.ink, valign: "top" });
+  s.addNotes("2:30–2:50. Halol boʻlamiz: ilovadagi raqamlar har xil darajada. Ish haqi asosi rasmiy SIAT seriyasiga teng, biz tekshirdik. Kurs ilovada Markaziy bankdan deb yozilgan. Ofis ijarasi va lavozim koeffitsiyentlari hozircha faraz. Shuning uchun keyingi qadam: ularni tadqiqotdagi manbali maʼlumot bilan almashtirish.");
+}
+
+// =====================================================================
+// 9. Research data layer
+// =====================================================================
+{
+  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "2-qism: biznes ochish" });
+  s.addText("Toshkent uchun manbali maʼlumot yigʻildi", { placeholder: "title" });
   const cards = [
-    { st: "kuzatilgan", h: "2023-yil mart: −76 325 bir oyda", t: "Faol korxonalar 572 021 dan 495 696 ga tushdi, roʻyxatdagilar esa oʻsdi. Nofaol deb qayta belgilash koʻrinadi. Sababi isbotlanmagan (BK-004).", ref: "SIAT 2138, 256, 257, 3370" },
-    { st: "xabar", h: "2025: tugatishlar 142 811 (2024: 37 708)", t: "VM 170-son qarori (18.03.2025) bir yildan ortiq nofaol korxonalarni soddalashtirilgan tartibda oʻchirishni belgilagan. Bu reyestr tozalash, bankrotlik toʻlqini emas (BK-007).", ref: "buxgalter.uz, 30.09.2025; qaror lex.uz da yoʻq" },
-    { st: "kuzatilgan", h: "2026-yil noyabr: +30 443 bir oyda", t: "528 848 dan 559 291 ga; odatdagi oy 4–11 ming. Qoʻmita izohi (xabar qilingan): asosan 34 910 korxona faoliyatini tiklagan. Nega tiklagani isbotlanmagan (BK-011).", ref: "SIAT 2138; UzDaily" },
+    ["3 222,3 ming", "Toshkent aholisi, 1-yan 2026, 12 tuman boʻyicha", "SIAT 246", "tasdiqlangan"],
+    ["12 300 801 soʻm", "oʻrtacha ish haqi, Toshkent, yan–sen 2026 (kichik biznessiz)", "SIAT 522", "tasdiqlangan"],
+    ["21 boʻlim", "korxonalar faoliyat turi boʻyicha: faol, nofaol, tugatilgan (milliy)", "SIAT 697, 3374, 3375", "tasdiqlangan"],
+    ["18,75 $/m²", "ijara eʼlonlari medianasi, 57 eʼlon, 19-dek 2026", "HATA namunasi", "kuzatilgan"],
+    ["1 100 soʻm", "elektr, kVt·soat; gaz 2 000 soʻm/m³ (QQS bilan), yuridik shaxslar", "VM 243-son qarori, buxgalter.uz", "xabar"],
+    ["48 000 × koeff.", "davlat minimal ijarasi, soʻm/m² oyiga, 5 zona", "Toshkent shahar Kengashi, buxgalter.uz", "xabar"],
+    ["440 000 soʻm", "YaTT roʻyxatdan oʻtish boji (1 × BHM)", "Adliya vazirligi xizmatlar roʻyxati", "tasdiqlangan"],
+    ["82 ta", "davlat chorasi: farmon, qaror, qonun; har biri havola va holat bilan", "lex.uz va boshqalar", "hosila"],
   ];
-  cards.forEach((c, i) => {
-    const x = 7.45, y = 1.35 + i * 1.78, w = 5.3, h = 1.62;
-    s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: "FFFFFF" }, line: { color: "D9CFBE", width: 0.75 }, objectName: c.h });
-    const pw = pill(s, c.st, x + 0.22, y + 0.17);
-    T(s, c.ref, { x: x + 0.32 + pw, y: y + 0.17, w: w - pw - 0.5, h: 0.3, fontSize: 10, color: BRAND.grey, valign: "middle" });
-    T(s, c.h, { x: x + 0.22, y: y + 0.52, w: w - 0.44, h: 0.32, fontSize: 15, bold: true, color: BRAND.ink });
-    T(s, c.t, { x: x + 0.22, y: y + 0.84, w: w - 0.44, h: 0.74, fontSize: 11.5, color: BRAND.ink, valign: "top" });
+  const cw = (12.15 - 3 * 0.25) / 4, ch = 2.45;
+  cards.forEach(([v, l, src, st], i) => {
+    const x = 0.6 + (i % 4) * (cw + 0.25), y = 1.4 + Math.floor(i / 4) * (ch + 0.25);
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: cw, h: ch, fill: { color: "FFFFFF" }, line: { color: "D9CFBE", width: 0.75 }, objectName: l.slice(0, 30) });
+    T(s, v, { x: x + 0.2, y: y + 0.2, w: cw - 0.4, h: 0.5, fontFace: "Arial", fontSize: 21, bold: true, color: BRAND.goldDeep });
+    T(s, l, { x: x + 0.2, y: y + 0.75, w: cw - 0.4, h: 0.8, fontSize: 12.5, color: BRAND.ink, valign: "top" });
+    T(s, src, { x: x + 0.2, y: y + 1.55, w: cw - 0.4, h: 0.35, fontSize: 10.5, color: BRAND.grey, valign: "top" });
+    if (st === "hosila") T(s, "aralash holat", { x: x + 0.2, y: y + 1.97, w: cw - 0.4, h: 0.3, fontSize: 11, bold: true, color: BRAND.grey, valign: "middle" });
+    else pill(s, st, x + 0.2, y + 1.97);
   });
-  s.addNotes(
-    "1:20–1:50. Faqat fermerlar emas. 2023-yil martda bir oyda 76 325 faol korxona “yoʻqoldi”, lekin roʻyxatdagilar oʻsishda davom etdi: bu yopilish emas, qayta belgilash koʻrinadi, sababi isbotlanmagan. 2025-yilda tugatishlar 3,8 baravar oshdi: 142 811. Xabar qilinishicha, sabab 170-son qaror: nofaol korxonalarni reyestrdan oʻchirish. Bu reyestr tozalash. Noyabr 2026 sakrashini Qoʻmita asosan 34 910 korxona faoliyatini tiklashi bilan izohlagan. Biz sabab haqida faqat manba aytganini aytamiz."
-  );
+  T(s, "Fayllar: research/data/tashkent/ (15 ta SIAT jadvali, 55 ta qoʻlda tekshirilgan fakt, 82 ta chora). check_research.py har bir qatorda holat va https manba borligini tekshiradi.", { x: 0.6, y: 6.55, w: 12.1, h: 0.4, fontSize: 11, color: BRAND.grey });
+  s.addNotes("2:50–3:10. Tadqiqotda Toshkent uchun manbali maʼlumot yigʻdik: tumanlar aholisi, ish haqi, faoliyat turi boʻyicha korxonalar, ijara eʼlonlari, kommunal tariflar, minimal ijara, roʻyxatdan oʻtish boji va 82 ta davlat chorasi. Har birining manbasi va holati bor.");
 }
 
 // =====================================================================
-// 5. Product: decoder
+// 10. Formulas
 // =====================================================================
-pres.addSection({ title: "Mahsulot" });
 {
-  const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "Mahsulot" });
-  s.addText("Ilova ishlaydi: “Qaysi raqamni eshitdingiz?”", { placeholder: "title" });
-  const iw = 8.4, ih = iw * 1154 / 2256;
-  frameImage(s, SHOT("02-decoder.png"), 0.6, 1.45, iw, ih, "Dekoder: 572 666 tanlangan, mos seriya 2148", { frame: BRAND.paper, line: "3A5560" });
-  const items = [
-    ["1", "OAVdagi raqamni tanlang", "2026-yildagi 5 ta eʼlon qilingan raqam roʻyxati"],
-    ["2", "Mos SIAT seriyasini koʻring", "fermerlarsiz 2138 yoki fermerlar bilan 2148"],
-    ["3", "Manba va holat yonida", "maqola havolasi, tekshirilgan sana, holat belgisi"],
+  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "2-qism: biznes ochish" });
+  s.addText("Ochiq formulalar: natija yonida formula va manba", { placeholder: "title" });
+  const rows = [
+    ["Boshlangʻich budjet", "roʻyxat + ijara × depozit oylari + taʼmir + jihoz + tovar + oylik doimiy × zaxira oylari", "roʻyxat 1 × BHM (tasdiqlangan); qolgani foydalanuvchi"],
+    ["Xodimlar soni", "⌈bir vaqtdagi kishi × haftalik ish soati ÷ (40 × (1 − 21/365))⌉", "40 soat/hafta, 21 kun taʼtil: Mehnat kodeksi (xabar qilingan)"],
+    ["Kommunal sarf", "kVt·soat × 1 100 + gaz m³ × 2 000 + suv m³ × (3 000 + 2 200) × 1,12 + chiqindi m³ × 89 977,57 × 1,12", "tariflar (xabar qilingan); kVt va m³ jihoz pasportidan"],
+    ["Foiz kompensatsiyasi", "min(max(stavka − (asosiy stavka + 4 pp), 0), 10 pp)", "PQ-322 (lex.uz, tasdiqlangan); asosiy stavka 14% (xabar qilingan)"],
+    ["Zararsizlik nuqtasi", "oylik doimiy xarajat ÷ (yalpi marja − soliq ulushi)", "aylanma soligʻi 4% yoki 1% (DP-100, PQ-247)"],
   ];
-  items.forEach(([k, h, t], i) => {
-    const y = 1.5 + i * 1.3;
-    s.addText(k, { shape: pres.shapes.OVAL, x: 9.4, y, w: 0.5, h: 0.5, fill: { color: BRAND.gold }, color: BRAND.ink, fontSize: 16, bold: true, align: "center", valign: "middle", margin: 0, objectName: `step ${k}` });
-    T(s, h, { x: 10.05, y: y - 0.02, w: 2.75, h: 0.35, fontSize: 15, bold: true, color: "FFFFFF" });
-    T(s, t, { x: 10.05, y: y + 0.36, w: 2.75, h: 0.75, fontSize: 12.5, color: "C7D2D7", valign: "top" });
+  T(s, [{ text: "Natija" }], { x: 0.8, y: 1.35, w: 2.4, h: 0.3, fontSize: 11, bold: true, color: BRAND.grey });
+  T(s, "Formula", { x: 3.3, y: 1.35, w: 5.4, h: 0.3, fontSize: 11, bold: true, color: BRAND.grey });
+  T(s, "Manbali kiritmalar", { x: 8.9, y: 1.35, w: 3.7, h: 0.3, fontSize: 11, bold: true, color: BRAND.grey });
+  rows.forEach(([n_, f, src], i) => {
+    const y = 1.7 + i * 0.88;
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y, w: 12.15, h: 0.78, fill: { color: "FFFFFF" }, line: { color: "D9CFBE", width: 0.75 }, objectName: n_ });
+    T(s, n_, { x: 0.8, y, w: 2.4, h: 0.78, fontSize: 14, bold: true, color: BRAND.ink, valign: "middle" });
+    T(s, f, { x: 3.3, y, w: 5.45, h: 0.78, fontFace: "Courier New", fontSize: 11, color: BRAND.ink, valign: "middle" });
+    T(s, src, { x: 8.9, y, w: 3.7, h: 0.78, fontSize: 11.5, color: BRAND.grey, valign: "middle" });
   });
-  T(s, "React 19 + Vite frontend, Django JSON API, barcha raqamlar API dan. Oʻzbek, rus, ingliz tillarida.", { x: 9.4, y: 5.45, w: 3.4, h: 0.9, fontSize: 12.5, italic: true, color: "A9B8BF", valign: "top" });
-  T(s, "Skrinshot: localhost, 19-dekabr 2026. Jurnal matnlari manba tilida (inglizcha) koʻrsatiladi.", { x: 0.6, y: 6.05, w: 8.4, h: 0.35, fontSize: 11, color: "A9B8BF" });
-  s.addNotes(
-    "1:50–2:15. Demo yoki skrinshot. OAVda raqam koʻrdingizmi? Uni tanlang: ilova qaysi rasmiy seriyaga mosligini, taʼrifini, manbasini va holatini koʻrsatadi. Bu yerda 572 666, 1-fevral relizi: seriya 2148, fermerlar bilan. Ilova React va Django API da ishlaydi, uch tilda."
-  );
+  pill(s, "hosila", 0.6, 6.22, { w: 1.3 });
+  T(s, "Har bir natija “hosila” deb belgilanadi. Kiritma boʻsh boʻlsa, natija “nomaʼlum” chiqadi, nol emas. Kod: formulas.py (Python, standart kutubxona).", { x: 2.05, y: 6.15, w: 10.7, h: 0.6, fontSize: 13, color: BRAND.ink, valign: "top" });
+  s.addNotes("3:10–3:30. Raqamni ixtiro qilmaymiz: hammasi ochiq formula. Boshlangʻich budjet, xodimlar soni Mehnat kodeksidagi 40 soatlik hafta va 21 kunlik taʼtildan, kommunal sarf rasmiy tariflardan, kredit foizi kompensatsiyasi PQ-322 qaroridan. Natija doim hosila deb belgilanadi.");
 }
 
 // =====================================================================
-// 6. Product: regions
+// 11. Sample cafe report
 // =====================================================================
 {
-  const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "Mahsulot" });
-  s.addText("14 hudud, 2010–2026: zaxira va oqim grafiklari", { placeholder: "title" });
-  const h = 4.55;
-  const w1 = h * 2256 / 1572, w2 = h * 1580 / 1452;
-  frameImage(s, SHOT("03-regions-stock.png"), 0.6, 1.4, w1, h, "Respublika: faol va nofaol korxonalar, 2010-2026", { frame: BRAND.dark, line: "3A5560" });
-  frameImage(s, SHOT("04-tashkent-flows.png"), 0.6 + w1 + 0.35, 1.4, w2, h, "Toshkent shahri: yangi va tugatilgan korxonalar", { frame: BRAND.dark, line: "3A5560" });
-  T(s, [
-    { text: "Respublika, 1-yanvar 2026: ", options: { bold: true, color: "FFFFFF" } },
-    { text: "671 664 roʻyxatda = 474 899 faol + 196 765 nofaol (SIAT 257, 256, 3370). Oltin qatlam 2024–2025 da nofaol korxonalar." },
-  ], { x: 0.6, y: 6.15, w: w1, h: 0.7, fontSize: 12.5, color: "C7D2D7", valign: "top" });
-  T(s, [
-    { text: "Toshkent shahri, 2025: ", options: { bold: true, color: "FFFFFF" } },
-    { text: "19 180 yangi, 26 373 tugatilgan (SIAT 259, 3371)." },
-  ], { x: 0.6 + w1 + 0.35, y: 6.15, w: w2, h: 0.7, fontSize: 12.5, color: "C7D2D7", valign: "top" });
-  s.addNotes(
-    "2:15–2:35. Hudud tanlang: respublika boʻyicha 2024–2025 yillarda nofaol korxonalar keskin oshgani koʻrinadi. Toshkent shahrida 2025-yilda tugatilganlar (26 373) yangi ochilganlardan (19 180) koʻp. Bu 170-son qaror bilan bir yilga toʻgʻri keladi; sabab-oqibatni biz isbotlamaymiz. Maʼlumot tekshiruvlari oʻtadi: hududlar respublikaga teng, roʻyxatdagi = faol + nofaol."
-  );
-}
-
-// =====================================================================
-// 7. Product: change log
-// =====================================================================
-{
-  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "Mahsulot" });
-  s.addText("Oʻzgarishlar jurnali: 14 yozuv, har biri manba va holat bilan", { placeholder: "title" });
-  const h = 5.2, w = h * 2480 / 1570;
-  frameImage(s, SHOT("05-changelog.png"), 0.6, 1.4, w, h, "Oʻzgarishlar jurnali: holat belgilari va BK-001..BK-004");
-  const x2 = 0.6 + w + 0.45, w2 = 12.75 - x2;
-  T(s, "Har bir yozuv: sana, turi, taʼsiri, manbasi va SIAT seriyalari. Holat belgisi bilan:", { x: x2, y: 1.45, w: w2, h: 0.9, fontSize: 15, color: BRAND.ink, valign: "top" });
-  const rows = [["tasdiqlangan", "8"], ["xabar", "1"], ["kuzatilgan", "3"], ["sifat", "2"]];
-  rows.forEach(([k, c], i) => {
-    const y = 2.55 + i * 0.6;
-    pill(s, k, x2, y, { w: 2.0 });
-    T(s, c + " ta yozuv", { x: x2 + 2.2, y, w: 1.6, h: 0.3, fontSize: 14, bold: true, color: BRAND.ink, valign: "middle" });
+  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "2-qism: biznes ochish" });
+  s.addText("Namuna hisobot: Yakkasaroyda kichik kafe", { placeholder: "title" });
+  pill(s, "namuna", 0.6, 1.3, { w: 4.6 });
+  const iw = 6.6, ih = iw * 1500 / 2740;
+  frameImage(s, SHOT("07-sample-cafe-report.png"), 0.6, 1.8, iw, ih, "report.py chiqishi: kafe namunasi", { frame: "06141C", line: "06141C" });
+  T(s, "Kiritmalar misol (80 m², kuniga 12 soat, oyiga 90 mln soʻm savdo), real biznes haqida maʼlumot emas. Har bir qator belgilangan: [user], [cited], [derived], [ASSUMPTION].", { x: 0.6, y: 1.95 + ih, w: iw, h: 0.75, fontSize: 11.5, italic: true, color: BRAND.grey, valign: "top" });
+  const x = 7.6, w = 5.15;
+  const stats = [
+    ["75 415 647 soʻm", "oylik doimiy xarajat"],
+    ["567 033 181 soʻm", "boshlangʻich budjet"],
+    ["134 670 798 soʻm", "zararsizlik uchun oylik savdo; 90 mln da kafe zarar koʻradi"],
+  ];
+  stats.forEach(([v, l], i) => {
+    const y = 1.3 + i * 0.82;
+    T(s, v, { x, y, w, h: 0.42, fontFace: "Arial", fontSize: 20, bold: true, color: BRAND.goldDeep });
+    T(s, l, { x, y: y + 0.4, w, h: 0.35, fontSize: 12, color: BRAND.ink });
   });
-  T(s, [{ text: "Asosiy yozuv BK-013: ", options: { bold: true } }, { text: "bosh raqam 2026-yil fevralda fermerlarni qoʻshgan; stat.uz relizlariga havolalar bilan." , options: { breakLine: true } }, { text: " ", options: { breakLine: true } }, { text: "Qoida: sabab faqat manba aytsa yoziladi. Korrelyatsiya sabab emas." }], { x: x2, y: 5.0, w: w2, h: 1.5, fontSize: 13, color: BRAND.ink, valign: "top" });
-  s.addNotes(
-    "2:35–2:55. Har bir uzilish jurnalda: sana, turi, taʼsiri va manbasi. Har biriga holat beriladi: 8 tasi tasdiqlangan, 1 tasi xabar qilingan, 3 tasi kuzatilgan, 2 tasi maʼlumot sifati muammosi. Sababini faqat manba aytsa yozamiz."
-  );
+  pill(s, "hosila", x, 3.82, { w: 1.3 });
+  T(s, "39 ta mos davlat chorasi topildi, masalan:", { x, y: 4.25, w, h: 0.35, fontSize: 13.5, bold: true, color: BRAND.ink });
+  const ms = [
+    "DP-100: aylanma soligʻi chegarasi 12 000 × BHM, ixtiyoriy 6% QQS",
+    "PF-175: kredit va lizingga 75% gacha kafolat",
+    "PF-95: yangi biznesga dastlabki 6 oy soliq hisoboti bepul",
+  ];
+  ms.forEach((t, i) => {
+    const y = 4.7 + i * 0.62;
+    pill(s, "tasdiqlangan", x, y + 0.04, { w: 1.85 });
+    T(s, t, { x: x + 2.0, y, w: w - 2.0, h: 0.55, fontSize: 11.5, color: BRAND.ink, valign: "middle" });
+  });
+  s.addNotes("3:30–3:55. Formulalar ishlashini namunada koʻrsatamiz. Yakkasaroyda kichik kafe: kiritmalar misol. Natija: oylik doimiy xarajat 75 mln soʻm, boshlangʻich budjet 567 mln, zararsizlik uchun oyiga 135 mln savdo kerak, 90 mln da kafe zarar koʻradi va hisobot buni ochiq aytadi. Yana 39 ta mos davlat chorasi, masalan DP-100 va PF-175. Bu hozircha buyruq qatorida; ilovaga qoʻshish keyingi qadam.");
 }
 
 // =====================================================================
-// 8. What is proven / unproven
+// 12. Proven / unproven
 // =====================================================================
+pres.addSection({ title: "Xulosa" });
 {
-  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "Mahsulot" });
+  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "Xulosa" });
   s.addText("Nima isbotlangan, nima hali isbotlanmagan", { placeholder: "title" });
   const colW = 5.9;
   const left = [
     ["tasdiqlangan", "Rasmiy bosh raqam 2026-yil fevralda izohsiz fermerlarni qoʻshgan (BK-013)."],
-    ["tasdiqlangan", "678 323 = SIAT 2148, 1-dekabr 2026; reliz ham fermerlar bilan deydi."],
-    ["tasdiqlangan", "VM 709-son qarori “nofaol”ni taʼriflaydi: bank hisobi yoki operatsiya yoʻq (lex.uz, BK-008)."],
-    ["tasdiqlangan", "Qoʻmita raisi: reyestr yozuvlari biznes amalda qanday ishlashini koʻrsatmaydi (yuz.uz, 1-dek 2026)."],
-    ["hosila", "Maʼlumot tekshiruvlari oʻtadi: hududlar = respublika, roʻyxatdagi = faol + nofaol, tumanlar = viloyat."],
+    ["tasdiqlangan", "Ilovadagi ish haqi asosi SIAT 506 ga teng (15 298 086 → 15 298 100)."],
+    ["tasdiqlangan", "PQ-322: kredit foizi asosiy stavka + 4 pp dan yuqori qismi, 10 pp gacha qoplanadi (lex.uz)."],
+    ["hosila", "Tekshiruvlar oʻtadi: hududlar = respublika, roʻyxatdagi = faol + nofaol, sektorlar = respublika."],
   ];
   const right = [
-    "Bu vosita foydalanuvchilarga kerakligi: hali suhbat yoki soʻrov oʻtkazilmagan.",
-    "Kimdir shu raqamlar sabab notoʻgʻri qaror qilgani.",
-    "2023-yil martda ~76 ming korxona nega qayta belgilangani (BK-004).",
-    "2021-yil tugatishlar (BK-006) va 2026-yil noyabr sakrashi (BK-011) sababi.",
+    "Bu vosita foydalanuvchilarga kerakligi: hali suhbat yoki soʻrov yoʻq.",
+    "Hisob natijasi haqiqiy xarajatga yaqinligi: real biznes bilan solishtirilmagan.",
+    "Ilovadagi hudud ijaralari va lavozim koeffitsiyentlari: hozircha faraz.",
+    "Raqobatchilar soni tuman boʻyicha, biznes turi boʻyicha boshlangʻich xarajat: manba topilmagan.",
   ];
   const drawCol = (x, title, list, isLeft) => {
     s.addShape(pres.shapes.RECTANGLE, { x, y: 1.4, w: colW, h: 5.35, fill: { color: "FFFFFF" }, line: { color: "D9CFBE", width: 0.75 }, objectName: title });
     T(s, title, { x: x + 0.3, y: 1.6, w: colW - 0.6, h: 0.4, fontSize: 18, bold: true, color: BRAND.ink });
     list.forEach((it, i) => {
-      const y = 2.15 + i * (isLeft ? 0.88 : 0.9);
-      const kind = isLeft ? it[0] : "isbotlanmagan";
-      const text = isLeft ? it[1] : it;
-      pill(s, kind, x + 0.3, y + 0.02, { w: 1.85 });
-      T(s, text, { x: x + 2.3, y, w: colW - 2.55, h: 0.8, fontSize: 13, color: BRAND.ink, valign: "top" });
+      const y = 2.2 + i * 1.1;
+      pill(s, isLeft ? it[0] : "isbotlanmagan", x + 0.3, y + 0.02, { w: 1.85 });
+      T(s, isLeft ? it[1] : it, { x: x + 2.3, y, w: colW - 2.55, h: 0.95, fontSize: 13, color: BRAND.ink, valign: "top" });
     });
   };
   drawCol(0.6, "Dalil bor", left, true);
   drawCol(6.85, "Hali isbotlanmagan", right, false);
-  T(s, "Oʻxshash vosita: 19-dekabrdagi qisqa qidiruvimizda (~30 daqiqa) Oʻzbekiston reyestr raqamlarini taʼrif oʻzgarishlari jurnali bilan beradigan vosita topilmadi. Bu “yoʻq” degani emas.", {
-    x: 7.15, y: 5.85, w: 5.3, h: 0.7, fontSize: 11, italic: true, color: BRAND.grey, valign: "top",
-  });
-  s.addNotes(
-    "2:55–3:20. Halol boʻlamiz. Dalil bor: bosh raqamning izohsiz oʻzgargani, 678 323 ning seriyasi, 709-son qaror taʼrifi. Hali isbotlanmagan: foydalanuvchilarga kerakligi (hali suhbat oʻtkazmadik), kimdir notoʻgʻri qaror qilgani, va uchta uzilishning sababi. Shuning uchun ularni “isbotlanmagan” deb belgilaymiz."
-  );
+  s.addNotes("3:55–4:15. Dalil bor: bosh raqamning izohsiz oʻzgargani, ilovadagi ish haqi asosi va PQ-322 qoidasi. Hali isbotlanmagan: foydalanuvchiga kerakligi, hisob haqiqiy xarajatga qanchalik yaqinligi, ilovadagi ijara faraz ekani. Buni ochiq aytamiz.");
 }
 
 // =====================================================================
-// 9. Roadmap: Tashkent report (what exists)
-// =====================================================================
-pres.addSection({ title: "Keyingi qadam" });
-{
-  const s = pres.addSlide({ masterName: "BK_CONTENT_LIGHT", sectionTitle: "Keyingi qadam" });
-  s.addText("Keyingi qadam: “gʻoyangizni yozing, manbali hisobot oling”", { placeholder: "title" });
-  pill(s, "roadmap", 0.6, 1.35, { w: 3.6 });
-  T(s, "Bugun bor narsa (repoda):", { x: 0.6, y: 1.85, w: 5.2, h: 0.35, fontSize: 15, bold: true, color: BRAND.ink });
-  T(s, [
-    { text: "15 ta SIAT jadvali: Toshkent, uning 12 tumani va respublika (aholi, ish haqi, bandlik, narxlar, korxonalar)", options: { bullet: true, breakLine: true } },
-    { text: "82 ta davlat chorasi va 55 ta fakt, har biri manba va holat bilan", options: { bullet: true, breakLine: true } },
-    { text: "Formulalar: xodimlar, ish haqi fondi, ijara, kommunal, soliq, boshlangʻich byudjet, zararsizlik nuqtasi", options: { bullet: true, breakLine: true } },
-    { text: "Namuna hisobot, buyruq qatorida (veb-sahifa hali yoʻq)", options: { bullet: true } },
-  ], { x: 0.6, y: 2.25, w: 5.2, h: 2.35, fontSize: 13, color: BRAND.ink, paraSpaceAfter: 5, valign: "top" });
-  const stats = [
-    ["3 222,3 ming", "Toshkent aholisi, 1-yan 2026", "SIAT 246"],
-    ["12 300 801 soʻm", "oʻrtacha ish haqi, yan–sen 2026, kichik biznessiz", "SIAT 522"],
-    ["18 419", "yangi kichik va oʻrta biznes, yan–noy 2026", "SIAT 2117"],
-  ];
-  stats.forEach(([v, l, src], i) => {
-    const y = 4.45 + i * 0.72;
-    T(s, v, { x: 0.6, y, w: 2.4, h: 0.4, fontFace: "Arial", fontSize: 17, bold: true, color: BRAND.goldDeep, valign: "middle" });
-    T(s, [{ text: l, options: { breakLine: true } }, { text: src, options: { color: BRAND.grey, fontSize: 10 } }], { x: 3.05, y: y - 0.04, w: 2.8, h: 0.6, fontSize: 11.5, color: BRAND.ink, valign: "top" });
-  });
-  const iw = 6.6, ih = iw * 1500 / 2740;
-  frameImage(s, SHOT("06-sample-report.png"), 6.15, 1.4, iw, ih, "report.py chiqishi: Yakkasaroyda kichik kafe namunasi", { frame: "06141C", line: "06141C" });
-  T(s, [
-    { text: "Namuna: Yakkasaroyda kichik kafe. ", options: { bold: true } },
-    { text: "Kiritmalar misol, real biznes haqida maʼlumot emas. Har bir raqam belgilangan: foydalanuvchi, manbali, hosila yoki FARAZ. Shu kiritmalar bilan: oylik doimiy xarajat 75 415 647 soʻm, zararsizlik 134 670 798 soʻm/oy (hosila)." },
-  ], { x: 6.15, y: 1.55 + ih, w: iw, h: 1.0, fontSize: 12, color: BRAND.ink, valign: "top" });
-  T(s, "Manba topilmagan: tuman boʻyicha raqobatchilar soni, biznes turi boʻyicha boshlangʻich xarajat. Ular faqat foydalanuvchi kiritmasi boʻladi.", { x: 6.15, y: 6.35, w: iw, h: 0.5, fontSize: 11, italic: true, color: BRAND.red, valign: "top" });
-  s.addNotes(
-    "3:20–3:50. Keyingi qadam, hali ilova emas. Mentorlar va oʻzimizning tadqiqotimizdan keyin Toshkent uchun “gʻoyangizni yozing, manbali hisobot oling” vositasini koʻryapmiz. Hozir bor: 15 ta SIAT jadvali Toshkent va tumanlari boʻyicha, 82 ta davlat chorasi, formulalar va namuna hisobot. Har bir raqam belgilangan: foydalanuvchi kiritgan, manbali, hosila yoki faraz. Rasmiy manbasi yoʻq narsalar, masalan tuman boʻyicha raqobatchilar soni, “nomaʼlum” deb koʻrsatiladi."
-  );
-}
-
-// =====================================================================
-// 10. Close
+// 13. Next steps
 // =====================================================================
 {
-  const s = pres.addSlide({ masterName: "BK_TITLE_DARK", sectionTitle: "Keyingi qadam" });
+  const s = pres.addSlide({ masterName: "BK_TITLE_DARK", sectionTitle: "Xulosa" });
   s.addImage({ path: path.join(__dirname, "assets/bk-mark-reversed.png"), x: 0.6, y: 0.55, w: 0.8, h: 0.8, altText: "Biznes Kompas belgisi" });
   T(s, "Keyingi qadamlar", { x: 1.6, y: 0.6, w: 8, h: 0.7, fontFace: "Arial", fontSize: 30, bold: true, color: "FFFFFF", valign: "middle" });
   const steps = [
+    ["Faraz oʻrniga manba", "Ilovadagi ijarani HATA eʼlonlari, kommunalni rasmiy tariflar bilan almashtirish; soliqlarni qoʻshish."],
+    ["Boshqa biznes turlari", "Kafe va savdo hisobotini ilovaga qoʻshish: formulalar va 82 ta chora tayyor."],
+    ["Odamlarda sinash", "Toshkentda biznes ochgan 3–5 kishi bilan: hisob real xarajatga mosmi?"],
     ["Sabablarni tasdiqlash", "Statistika agentligidan BK-004, BK-006, BK-011 sababini soʻrash (registr@stat.uz)."],
-    ["Muammoni foydalanuvchida sinash", "2–3 jurnalist va tahlilchi bilan suhbat: raqamni qanday ishlatishadi?"],
-    ["Ilovani tugatish", "React da tumanlar jadvali va oylik grafik, keyin xosting."],
-    ["Toshkent hisobotini sinash", "Namuna hisobotni veb-sahifaga chiqarish, maʼlumotsiz joylarni “nomaʼlum” qoldirish."],
   ];
   steps.forEach(([h, t], i) => {
     const x = 0.6 + (i % 2) * 6.2, y = 1.75 + Math.floor(i / 2) * 1.75;
@@ -425,12 +490,10 @@ pres.addSection({ title: "Keyingi qadam" });
   });
   T(s, [
     { text: "Bizga kerak: ", options: { bold: true, color: BRAND.gold } },
-    { text: "korxonalar statistikasidan ishda foydalanadigan jurnalist, tahlilchi va bank xodimlari bilan tanishuv." },
-  ], { x: 0.6, y: 5.45, w: 12.1, h: 0.5, fontSize: 17, color: "FFFFFF" });
-  T(s, "Barcha raqamlar: SIAT ochiq maʼlumotlari (siat.stat.uz), CC BY 4.0, surat 19-dekabr 2026. Kompaniya qidiruvi yoʻq.", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, color: "A9B8BF" });
-  s.addNotes(
-    "3:50–4:20. Keyingi qadamlar: Statistika agentligidan uchta uzilish sababini soʻrash, 2–3 jurnalist va tahlilchi bilan muammoni sinash, ilovaga tumanlar jadvali va xosting qoʻshish, Toshkent hisobotini veb-sahifada sinash. Bizga yordam kerak: korxonalar statistikasidan foydalanadigan odamlar bilan tanishuv. Rahmat."
-  );
+    { text: "Toshkentda biznes ochgan yoki ochmoqchi boʻlgan odamlar va korxonalar statistikasidan foydalanadigan tahlilchilar bilan tanishuv." },
+  ], { x: 0.6, y: 5.4, w: 12.1, h: 0.8, fontSize: 17, color: "FFFFFF", valign: "top" });
+  T(s, "Raqamlar: SIAT ochiq maʼlumotlari (siat.stat.uz), CC BY 4.0, surat 19-dekabr 2026, va research/data/tashkent/ dagi manbalar. Kompaniya qidiruvi yoʻq.", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, color: "A9B8BF" });
+  s.addNotes("4:15–4:40. Keyingi qadamlar: ilovadagi faraz raqamlarni manbali maʼlumot bilan almashtirish, kafe va savdo hisobotini ilovaga qoʻshish, Toshkentda biznes ochgan odamlarda sinash, va Statistika agentligidan sabablarni soʻrash. Bizga shunday odamlar bilan tanishuv kerak. Rahmat.");
 }
 
 (async () => {
