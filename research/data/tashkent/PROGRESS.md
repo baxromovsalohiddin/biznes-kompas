@@ -1,0 +1,68 @@
+# Progress log: Tashkent business-report data
+
+Newest first. Each entry: what was collected, where it is, what is still missing.
+
+## 19 Dec 2026, formulas batch
+
+**Built** (`formulas.py`, `FORMULAS.md`)
+- `headcount()`: staff per post from opening hours and people needed at once, using the 40 h/week Labour Code norm (reported) and a 10% absence share (ASSUMPTION, editable).
+- `max_affordable_staff()`: how many people a payroll budget holds at a given wage plus 12% social tax.
+- `salary_benchmarks()`: minimum wage, SIAT 506 sector average, SIAT 522 Tashkent average (12,300,801 soum, 2026-Q3), all labelled reference.
+- `utility_usage()`: kWh and gas from an equipment list (rated power × hours × days × load factor 0.6 ASSUMPTION); feeds `utilities()`.
+- All assumptions sit in one `ASSUMPTIONS` dict with no source, so the page can show them as editable.
+
+**Still missing**: Labour Code article number for the 40 h week and the annual leave minimum (would replace part of the absence ASSUMPTION).
+
+## 19 Dec 2026, batch 4 (sector rules)
+
+**Collected** (`manual_facts.csv`, now 27 rows)
+- Pharmacy: GPP certificate 8.3 mn soum (main) / 3.2 mn (branch), required for private pharmacies from 1 Jan 2026, valid 3 years, re-inspection every 9 months; fine for no licence up to 300 × BHM.
+- Beauty: cosmetology procedures need a medical licence and a doctor (Ministry of Health, no act number); no licence found for hairdressing.
+- Catering: 2026 Tashkent alcohol permit caps 600,000 soum (catering) and 1.2 mn (other), replaced by 10% of BHM from 2027; cash for alcohol allowed from 1 Jun 2026. Other catering rules were already in from DP-100.
+
+**Still missing**: pharmacy licence passport details (Cabinet Res. 80, annex 29: premises, staff, deadline); Tashkent terrace and sidewalk rules (daryo.uz page would not load); stat.uz hairdressing and beauty spending release (stat.uz blocks this fetcher; try via the browser).
+
+## 19 Dec 2026, batch 3
+
+**Collected** (`government_measures.csv`, now 44 rows)
+- Women: PQ-96 (7 Mar 2025, lex.uz) USD 100 mn credit lines, 7 years, 3 years grace, Hamroh on-lends at base + 2 pp; PF-103 (14 Mar 2025, reported) HAMROH unsecured loans up to 100 mn soum and grants up to 50 mn soum; "Daromadli ayol" 2026 programme (announcement only).
+- Franchising: draft resolution (project 11735, discussion to 25 Dec 2026), marked DRAFT: 50% franchise-fee subsidy up to 150 × BHM, 5% profit tax for franchisors, loans up to 5 bn soum outside Tashkent.
+- IT Park reform: in Tashkent, benefits only for exporters; act number still not found.
+
+**Still missing**: end-borrower rates for women's loans; franchise act once signed; sector rules (catering, beauty, pharmacy).
+
+## 19 Dec 2026, evening
+
+**Collected**
+- `government_measures.csv` now 36 rows. Added PQ-279 (27 Jul 2026, Tashkent city development 2026–2027, lex.uz): Industrial Development Fund loans to buy up to 1,000 m² in multi-storey industrial buildings (7 years, up to 2 years grace, 10% in soum, bank margin 4%), infrastructure-fee exemption, vacant social-facility space for up to 5 years, free technical-school buildings for firms training 3,000+ people a year, 175 bn soum for tourist streets. Added Tashkent unsecured start-up loan limit raised to 200 mn soum (reported, headline only; no act found yet). Added LRU-1099 (in force 1 Mar 2026): fire-suppression and fire-alarm installation now need a licence; non-residents can apply via a permanent establishment.
+- `manual_facts.csv` now 19 rows. LLC registration fee found: 1 × BHM (440,000 soum, derived), foreign-invested enterprise 10 × BHM, licence for retail sale of medicines 10 × BHM (Law on state duty as amended by ZRU-619; reported because later amendments were not checked). Business census as of 1 Oct 2026 (Cabinet Res. 557), results due by 1 Sep 2027.
+- `formulas.py`: LLC and foreign-invested registration fees added to `RATES`.
+
+**Still missing**
+- PF-193 interest-compensation percentage and period: anhor.uz says only "a part" of interest; the lex.uz text has not been found.
+- Act behind the Tashkent 200 mn soum unsecured loan limit (rate, term).
+- Whether the state-duty annex was amended after 2020 (to confirm the 1 × BHM LLC fee).
+- Full current licence list (ZRU-701 Appendices 1–3 as amended).
+- Women-entrepreneur and franchise programmes; IT Park decree numbers; sector rules (catering, cosmetology, pharmacy).
+
+## 19 Dec 2026, 16:45 Tashkent time
+
+**Collected**
+- `government_measures.csv`: 30 measures from 2025–2026 acts. Confirmed on lex.uz: DP-100 (26 May 2026; tax, 6% VAT, catering, alcohol fees, audits), PF-175 (27 Aug 2026; 3-year inspection moratorium, amnesty to 31 Dec 2026, guarantees up to 75%, 5 bn soum loans at base − 2 pp, Kelajak tadbirkori), PF-176 (26 Sep 2025; refinancing, champion loans), PQ-210 (1 Jun 2026; youth loans up to 100 mn / 300 mn / 2 bn / 10 bn soum, Tashkent youth incubator), PQ-148 (20 Apr 2026; Youth Entrepreneurship Fund, utility connection costs). Reported: PF-193 (11 Sep 2026; 50 mn soum per employed family, interest compensation), 1% turnover tax for sole proprietors, IT Park benefits, CBU base rate 14%.
+- `formulas.py` + `FORMULAS.md`: payroll, net wage, rent, utilities, tax on sales, startup budget, months of runway, break-even revenue, loan payment. Worked example runs.
+
+**Still missing**
+- PF-193 full text on lex.uz (interest compensation percentage and period).
+- Exact LLC registration fee; full licence list (Appendices 1–3 of ZRU-701, current text).
+- Tashkent-city-only programmes (khokimiyat), women-entrepreneur programmes, franchise support.
+- IT Park: decree numbers for current benefits and the 2028 change.
+- Sector-specific rules: catering sanitary requirements, beauty salon/cosmetology licensing, pharmacy distance rules.
+
+## 19 Dec 2026, 16:20
+
+- Utility tariffs for businesses (electricity, gas, water, sewerage, heating, waste): `utility_tariffs_tashkent_business.csv`.
+- HATA commercial rent sample (70 listings, OLX copies dropped): `rent_listings_hata_*`. OLX and Uybor rules ban automated collection; Listee blocks crawlers.
+
+## 19 Dec 2026, 15:50
+
+- 15 SIAT series (district population, district wages, firms and wages by activity, Tashkent employment, CPI, market prices, rental services), plus registration and licence facts. See `README.md`. Opened PR 10.
