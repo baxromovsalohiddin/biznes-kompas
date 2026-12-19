@@ -36,17 +36,16 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 
 ## Tech stack (decided 18 Dec 2026)
 
-- **Frontend:** React.
-- **Backend:** Django (Python).
-- Neither app exists yet. Until they do, keep `site/index.html` and the scripts in `scripts/` working as they are; they are the current product and the data source.
-- Planned layout when they are created: `frontend/` (React) and `backend/` (Django). Record the setup choices (build tool, database, how Django loads the SIAT data) in DECISIONS.md when they are made.
+- **Frontend:** React 19 + Vite + TypeScript in `frontend/` (dev server proxies `/api` to `127.0.0.1:8000`).
+- **Backend:** Django (Python) in `backend/`, files loaded into memory, no database.
+- Built on branches awaiting merge; `site/index.html` and the scripts in `scripts/` stay working as they are until the apps replace them. Setup choices are recorded in DECISIONS.md.
 
 ## Current status (18 Dec 2026)
 
 - Data snapshot from 28 Nov 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-11), plus districts (series 2044/2046/2049, 206 districts and cities).
 - Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region.
 - `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-012).
-- No backend or hosting yet; the React + Django apps are decided but not started. The page is opened locally from `site/index.html`.
+- React frontend (`frontend/`) and Django API (`backend/`) exist on branches (`dev/frontend`, `dev/backend-api`). Frontend covers hero, reported figures, region stock/flow charts, change log, uz/ru/en; districts and the "Which number is this?" interactive comparison are still to come. No hosting yet.
 - `fetch_siat.py` has been run from Zareph's laptop; cloud sandboxes may not reach api.siat.stat.uz.
 - Open next steps: match the 678,323 figure to a SIAT series; add sector series (697, 3374, 3375); confirm causes of BK-004, BK-006, BK-011 with the Statistics Agency (registr@stat.uz); talk to 2–3 journalists or analysts to test the problem.
 
