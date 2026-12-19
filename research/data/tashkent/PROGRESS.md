@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, example report
+
+- Added `report.py`: builds a full sourced report for one example idea from the formulas and the measures list (staff, payroll, rent, utilities, startup budget, tax, runway, break-even, legal form, matching measures). Rural measures are excluded for Tashkent by default (Zareph, 19 Dec: Tashkent is a city). In the example the cafe loses money at 90 mn soum revenue (break-even 135 mn), and the output says so.
+- `government_measures.csv` now has `business_types` and `tashkent_fit` columns (12 columns, 82 rows); `report.py` and `check_research.py` use them. The assignments are my judgement from each row's applies_to text, not sourced: review them. Draft rows show as DRAFT in the report.
+
+## 19 Dec 2026, grocery sanitary rules
+
+- Added 4 facts from SanQvaN 0068-24 (in force 14 Jun 2024, lex.uz): fridge 4 °C and freezer -18 °C limits, cleaning twice a day, separate raw and ready food, staff medical exam (interval unknown). `manual_facts.csv` now 40 rows. No fee or area minimum exists in this document.
+
 ## 19 Dec 2026, district categories
 
 - Category system: 208 districts and cities in 5 categories from 2023 (decree reported by Kun.uz). Category 4 and 5 get interest compensation (capped at 40% of base rate) and guarantees up to 75%; category 5 gets 1% profit, turnover and social tax (extended 2026 to 2028, Law No. 1205). The list of category 5 districts and the category of Tashkent districts were not found; PQ-49 (5 Feb 2026) has no Tashkent district in its heavy-district list. Shown as unknown. `government_measures.csv` 82 rows, `manual_facts.csv` 36.

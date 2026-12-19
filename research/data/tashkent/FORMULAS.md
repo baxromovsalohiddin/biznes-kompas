@@ -41,3 +41,7 @@ floor area (m²); number of staff per role; wage per role (optional); expected m
 - **General regime** is simplified: it ignores input VAT credit and deductions.
 - **Wages** from SIAT exclude small businesses, so they may overstate a small firm's pay.
 - **Rent** medians cover 5 districts with 7+ listings. The rest have too few.
+
+## Example report (`report.py`)
+
+`python research/data/tashkent/report.py` runs one example idea (a small cafe in Yakkasaray) through every formula and prints a report where each number is tagged `[user]`, `[cited]`, `[derived]`, `[ASSUMPTION]` or unknown. It also lists matching government measures with their status. The spec at the bottom of the file is example input, not data about a real business. Measures are picked with two columns in `government_measures.csv`: `business_types` (all, catering, retail, wholesale, tourism, it, manufacturing, export, women, youth, franchise, education, startup, agriculture) and `tashkent_fit` (yes, no, unclear). Rows marked `no` (rural, remote districts, farms, or excluded in Tashkent) are left out; `unclear` rows are listed separately as "check first"; draft rows are labelled DRAFT. The assignments are my judgement from each row's applies_to text, not a source, so review them.
