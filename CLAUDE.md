@@ -38,7 +38,7 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 
 ## Tech stack (decided 18 Dec 2026)
 
-- **Frontend:** React 19 + Vite + TypeScript in `frontend/` (dev server proxies `/api` to `127.0.0.1:8000`).
+- **Frontend:** React 19 + Vite + TypeScript in `frontend/` (dev server proxies `/api` to `127.0.0.1:8012`).
 - **Backend:** Django (Python) in `backend/`, files loaded into memory, no database.
 - Built on branches awaiting merge; `site/index.html` and the scripts in `scripts/` stay working as they are until the apps replace them. Setup choices are recorded in DECISIONS.md.
 
@@ -72,10 +72,13 @@ python scripts/build_all.py       # snapshot -> CSVs + definition-log.md, run ch
 ```
 CLAUDE.md          this file (shared memory)
 DECISIONS.md       decisions log, newest first
-README.md          short project readme
+README.md          project readme (features, how to run, limits)
 data/              SIAT catalog, snapshots, tidy CSVs, definition log
 scripts/           fetch, build, checks, page template
 backend/           Django JSON API over data/
+frontend/          React + Vite app
+research/data/tashkent/  Tashkent data, formulas and checks behind the idea report
+pitch/             presentation and its build script
 site/              built static page
 logos/final/       final logo files (SVG; redrawn 19 Dec 2026 in the site colours and Unbounded)
 ```
