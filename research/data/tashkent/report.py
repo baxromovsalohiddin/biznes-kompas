@@ -80,6 +80,12 @@ def build(spec):
     add("\n## Rent per month")
     add(f"- {r['formula']} = {money(r['soum'])} [derived]; rate from [{spec['rent_basis']}], exchange rate [user]")
 
+    if spec.get("rent_zone"):
+        fl = F.min_rent_floor(spec["area_m2"], spec["rent_zone"], spec["rent_use"])
+        note = "below" if r["soum"] < fl["month"] else "above"
+        add(f"- State minimum rent for this premises (zone {spec['rent_zone']}, {spec['rent_use']}): {money(fl['month'])} [derived from reported table]; "
+            f"your rent is {note} it. Zone of the address is [user]: no source maps districts to zones.")
+
     use = F.utility_usage([F.Appliance(**a) for a in spec["appliances"]], spec["days_per_month"],
                           spec["water_m3_per_day"], spec["waste_m3_per_month"])
     u = F.utilities(use["kwh"], use["gas_m3"], use["water_m3"], use["waste_m3"])
@@ -135,6 +141,7 @@ EXAMPLE = {
     "appliances": [dict(name="fridge", count=2, kw=0.4, hours_per_day=24),
                    dict(name="oven", count=1, kw=6, hours_per_day=8),
                    dict(name="stove", count=1, gas_m3_per_hour=1.2, hours_per_day=8)],
+    "rent_zone": 2, "rent_use": "catering",
     "days_per_month": 30, "water_m3_per_day": 2, "waste_m3_per_month": 4,
     "deposit_months": 2, "fit_out": 150_000_000, "equipment": 120_000_000, "initial_stock": 30_000_000,
     "reserve_months": 3, "monthly_revenue": 90_000_000, "gross_margin": 0.6, "cash": 500_000_000,
