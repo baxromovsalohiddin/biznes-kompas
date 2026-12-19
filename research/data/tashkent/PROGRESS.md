@@ -2,6 +2,11 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, example report
+
+- Added `report.py`: builds a full sourced report for one example idea from the formulas and the measures list (staff, payroll, rent, utilities, startup budget, tax, runway, break-even, legal form, matching measures). Rural measures are excluded for Tashkent by default (Zareph, 19 Dec: Tashkent is a city). In the example the cafe loses money at 90 mn soum revenue (break-even 135 mn), and the output says so.
+- The measure matcher is a keyword filter; a real product needs a business-type column in `government_measures.csv`. Not added yet.
+
 ## 19 Dec 2026, grocery sanitary rules
 
 - Added 4 facts from SanQvaN 0068-24 (in force 14 Jun 2024, lex.uz): fridge 4 °C and freezer -18 °C limits, cleaning twice a day, separate raw and ready food, staff medical exam (interval unknown). `manual_facts.csv` now 40 rows. No fee or area minimum exists in this document.

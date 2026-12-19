@@ -41,3 +41,7 @@ floor area (m²); number of staff per role; wage per role (optional); expected m
 - **General regime** is simplified: it ignores input VAT credit and deductions.
 - **Wages** from SIAT exclude small businesses, so they may overstate a small firm's pay.
 - **Rent** medians cover 5 districts with 7+ listings. The rest have too few.
+
+## Example report (`report.py`)
+
+`python research/data/tashkent/report.py` runs one example idea (a small cafe in Yakkasaray) through every formula and prints a report where each number is tagged `[user]`, `[cited]`, `[derived]`, `[ASSUMPTION]` or unknown. It also lists matching government measures with their status. The spec at the bottom of the file is example input, not data about a real business. Measure matching is a crude keyword filter; rural and remote-district measures (mahalla, 5th category, livestock, farms) are left out for Tashkent by default.
