@@ -4,12 +4,14 @@ Hackathon plan for 19–20 Dec 2026 at IT Park Tashkent. All times are Tashkent 
 
 **Who is who**
 
-| | Person | Owns | Folders |
+| | Person | Role | Owns |
 |---|---|---|---|
-| **Claude A** | Zareph | Django backend, SIAT data pipeline, change log, API contract | `backend/`, `scripts/`, `data/` |
-| **Claude B** | teammate | React frontend | `frontend/` |
-| Shared | both | Shared memory, decisions, this plan | `CLAUDE.md`, `DECISIONS.md`, `PLAN.md` |
+| **Claude R** (research) | Zareph | Research, sourced facts, mentor follow-ups, pitch deck, demo script. **No app code.** | `research/`, `pitch/`, content files `data/definition-log.json` and `data/reported-figures.json` |
+| **Claude D** (dev) | teammate | All coding: Django backend, React frontend, data scripts, API contract | `backend/`, `frontend/`, `scripts/`, `data/siat/` |
+| Shared | both | Shared memory, decisions, this plan | `CLAUDE.md`, `DECISIONS.md`, `PLAN.md`, `README.md` |
 | Hands off | nobody edits | Fallback demo and brand files | `site/index.html`, `logos/` |
+
+How they connect: Claude R finds and checks facts and writes them into the two content files (with status and source); Claude D's backend serves those files as they are. Claude R never edits code; Claude D never adds a fact that isn't already in `CLAUDE.md` or the content files.
 
 `site/index.html` already works offline and is the **fallback demo** if the new apps are not ready. Don't break it.
 
@@ -17,38 +19,57 @@ Hackathon plan for 19–20 Dec 2026 at IT Park Tashkent. All times are Tashkent 
 
 ## 1. Timeline and deliverables
 
+One person codes both apps, so the backend is kept thin (read files, serve JSON) and goes first.
+
 ### Saturday 19 Dec
 
-| Slot | Claude A (backend, data) | Claude B (frontend) |
+| Slot | Claude D (dev) | Claude R (research, Zareph) |
 |---|---|---|
-| **10:00–11:00** | Django project in `backend/` (`biznes_kompas` project, `api` app). Commit `backend/fixtures/*.json`: one sample response per endpoint, exactly as in section 2. **PR by 11:00.** | Vite + React app in `frontend/`. Vite dev proxy `/api` → `http://127.0.0.1:8000`. App shell, header with `logos/final/bk-lockup-inline-latin.svg`. Mock mode that reads the fixtures. |
-| **11:00–13:00** | Loader that reads the existing files in `data/` into memory at startup (no database models). Endpoints `/api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/national/monthly`. Tests with Django's test client. | Headline screen (latest operating count, with and without farms). Region picker + annual chart (registered, operating, inactive, new, liquidated) on mock data. |
+| **10:00–11:00** | Django project in `backend/` (`biznes_kompas` project, `api` app). Loader that reads `data/` into memory at startup (no database models). Commit `backend/fixtures/*.json`, one real response per endpoint (section 2). **PR by 11:00.** | Ask mentors the questions in R1. Check every source link in `CLAUDE.md` still opens and still says what we quote (R2). Commit `data/reported-figures.json` (2.7). Find out the judging criteria and what the submission form needs (R6). |
+| **11:00–13:00** | All endpoints in section 2 + tests with Django's test client. | R3 (678,323 match), R4 (primary texts for BK-007/BK-008), R5 (talk to people about the problem). Write findings to `research/notes.md` with sources. |
 | 13:00–14:00 | Lunch | Lunch |
-| **14:00–16:00** | `/api/regions/<code>/districts`, `/api/changelog`, `/api/reported-figures` (new file `data/reported-figures.json`, see 2.7). Record setup choices in `DECISIONS.md`. | Monthly chart with BK markers (from `/api/changelog`, entries whose `effective` falls in the range). Change log page with status badges. Switch from mock to live API. |
-| **16:00–17:30** · **Checkpoint 2** | Fix whatever the frontend hits. Merge to `main`. | Polish the checkpoint screens. Merge to `main`. |
+| **14:00–16:00** | Vite + React in `frontend/`, Vite proxy `/api` → `127.0.0.1:8000`. Headline (latest operating count with and without farms), region picker + annual chart, change log page with status badges, all from the **live API**. | Pitch deck draft (R7) and demo script (R8). Prepare the checkpoint 2 talking points: what works, what's next, what we learned from mentors. |
+| **16:00–17:30** · **Checkpoint 2** | Monthly national chart (2138 vs 2148). Merge to `main`. | Present status to mentors with Zareph; write their feedback into `research/mentor-feedback.md`. |
 | 17:30–18:30 | Dinner | Dinner |
-| **18:30–19:30** | Data checks run from Django (`python manage.py check_data` wraps `scripts/check_data.py`). README "how to run both apps". | District table (sortable, per region, per year). Empty and error states. |
+| **18:30–19:30** | "Which number is this?" screen (three reported figures next to their matched series). | Update deck with mentor feedback. Add any new, sourced log entries to `data/definition-log.json`. |
 
-**Must be demoable at Checkpoint 2 (implementation status):** both apps run locally; the headline, region chart and change log render from the **live Django API**, not mocks; `scripts/check_data.py` passes.
+**Must be demoable at Checkpoint 2 (implementation status):** Django API serves real data; React shows headline, region chart and change log from it; `scripts/check_data.py` passes. Claude R has a first deck draft and a list of what mentors said.
 
 ### Sunday 20 Dec
 
-| Slot | Claude A | Claude B |
+| Slot | Claude D | Claude R |
 |---|---|---|
-| **10:00–11:30** | Bug fixes, endpoint tests, freeze data. Help write slides (numbers and sources only from section 5). | **"Which number is this?" screen**: the three reported figures (2.7), each shown next to the SIAT series it matches, or "not matched" for 678,323. District table polish. |
-| **11:30–13:00** · **Checkpoint 3** | Rehearse the demo on the presenting laptop. Tag `v-submission`. | Final UI polish, screenshots, rehearse. |
-| **13:30** | **Submission** (checklist in section 5) | |
+| **10:00–11:30** | Change-log markers on the monthly chart, district table, bug fixes. Freeze features at 11:30. | Final deck. Rehearse the demo script against the live app with Zareph; time it to 3:00. |
+| **11:30–13:00** · **Checkpoint 3** | Fresh-clone test on the presenting laptop, screenshots of each screen, tag `v-submission`. | Submission package (section 5). Q&A cheat sheet (R9). |
+| **13:30** | **Submission** | |
 | 14:00–17:30 | Team presentations | |
 
-**Must be demoable at Checkpoint 3 (completeness, presentation ready):** the full click path in section 5 works end to end on the presenting laptop, the slides are done, and the fallback `site/index.html` opens.
+**Must be demoable at Checkpoint 3 (completeness, presentation ready):** the full click path in section 5 works on the presenting laptop, the deck is final, the demo has been rehearsed once, and the fallback `site/index.html` opens.
 
 ---
 
-## 2. API contract (Claude A serves, Claude B consumes)
+## Research task list (Claude R)
+
+Write everything to `research/` as Markdown, one finding per bullet: the claim, its source link, its status (confirmed, reported, observed, data-quality, or unproven), and the date you checked. Never put a number in the deck that isn't in `CLAUDE.md`, the content files or `research/notes.md` with a source.
+
+- **R1. Mentor questions** (Sat 10:00). Ask and record answers in `research/mentor-feedback.md`: Is "the same statistic reported three ways" a problem they've seen? Who would use this (journalists, analysts, ministries, banks)? What would the jury want to see in a 3-minute demo? Do they know anyone at the Statistics Agency or in business media we could ask? Follow up on every name or lead they give.
+- **R2. Source check.** Open every link in `CLAUDE.md` "The real problem" and `data/definition-log.json`. Confirm the quoted number and date are on the page. Note any dead link and find an archived or alternative copy.
+- **R3. Match 678,323** (UzDaily, 1 Dec 2026). Look for which SIAT series and date it comes from (for example a newer value of 2138 or 2148 than our snapshot has). If found, update `data/reported-figures.json` with the series id, period and value. If not, it stays "not matched".
+- **R4. Primary texts.** Resolution 170 (18 Mar 2025) is only reported via buxgalter.uz: look for the official text (lex.uz, gov.uz, the Ministry of Justice). Re-read Resolution 709 on lex.uz and confirm the inactivity definition we quote.
+- **R5. Problem evidence.** Talk to 2–3 people here (mentors, other teams, any journalists or analysts) about whether they've been confused by these figures. Record what they said in their own words. Until this is done, "users want this" stays unproven.
+- **R6. Rules of the event.** Judging criteria, presentation length and format, submission form fields, whether a public link or video is required. Tell Zareph if anything conflicts with keeping the repo private.
+- **R7. Pitch deck** (outline in section 5). Short slides, one point each, source line on every number slide. Use `logos/final/`.
+- **R8. Demo script.** Exact click path and what to say on each screen, with a fallback line for each step if something breaks.
+- **R9. Q&A cheat sheet.** Likely jury questions and sourced answers, including "why did 76,000 firms disappear in March 2023?" (answer: not known; SIAT gives no reason; we've asked) and "who are your users?".
+- **R10. Statistics Agency question** (optional). Draft a short email to registr@stat.uz asking the causes of BK-004, BK-006 and BK-011. Zareph decides whether to send it.
+
+---
+
+## 2. API contract (Claude D builds and owns it)
 
 Base path `/api`. JSON only, GET only, no auth, no company lookup. Every response is built from files already in `data/` (snapshot 2026-11-28). Keys are `snake_case`. Numbers are integers; a missing value is `null`, never 0 or an estimate. Region codes are SOATO strings (`"1700"` = republic, 4 digits = region, 7 digits = district or city).
 
-Changing the contract: Claude A opens a PR that edits this section and the fixtures together, and tells Claude B in the PR title (`contract: ...`). Claude B never works around a missing field by inventing data.
+Changing the contract: Claude D edits this section and the fixtures in the same PR (title starts `contract: `), merged by Zareph. Neither side fills a missing field with invented data.
 
 ### 2.1 `GET /api/meta`
 From `data/siat/catalog.json`.
@@ -115,7 +136,7 @@ District names are passed through from SIAT as they are (some have stray spaces 
 `data/definition-log.json` passed through unchanged (`title`, `updated`, `status_legend`, `entries`). Entry fields: `id`, `effective` (ISO date or `"n/a"`), `status` (`confirmed` | `reported` | `observed` | `data-quality`), `type`, `series` (SIAT ids), `summary`, `effect`, `source`.
 
 ### 2.7 `GET /api/reported-figures`
-New file `data/reported-figures.json`, owned by Claude A. Only the three figures already sourced in `CLAUDE.md`:
+New file `data/reported-figures.json`, written by Claude R (research), served as is by Claude D. Only the three figures already sourced in `CLAUDE.md`:
 ```json
 [
   {"value": 474899, "as_of": "2026-01-01", "outlet": "IntelliNews", "url": "https://www.intellinews.com/uzbekistan-moving-towards-half-a-million-operating-enterprises-419845",
@@ -133,45 +154,50 @@ Checked against the snapshot: 2138 on 2026-M01 = 474,899; 2148 on 2026-M08 = 601
 ## 3. Working rules for two Claudes in one repo
 
 1. **Pull first, every time.** `git pull origin main` before any edit, and again before you push.
-2. **Stay in your folders** (table at the top). Need a change in the other side's folder? Ask the other person; don't edit it.
-3. **Branches:** `a/<topic>` for Claude A, `b/<topic>` for Claude B, cut from `main`. Never commit straight to `main`.
-4. **Small PRs**, about one slot of work each, at least one merged PR per slot. Title says what changed; body says why and how it was checked.
-5. **Who merges:** each owner merges their own PR once it runs locally (backend: `python manage.py test` and `python scripts/check_data.py` pass; frontend: `npm run build` passes). PRs that touch `CLAUDE.md`, `DECISIONS.md`, `PLAN.md`, `data/definition-log.json` or the contract are merged by **Zareph**.
-6. **Shared files:** append to `DECISIONS.md` (newest first, date, decision, why, who). Update the "Current status" block in `CLAUDE.md` when something real ships. Keep those edits in a small separate commit so merges stay easy; on a conflict, keep both sides.
-7. **No secrets.** No API keys, tokens, `.env` files or personal data in the repo. Django `SECRET_KEY` is read from an environment variable with a dev-only default; `DEBUG` only locally. Add `node_modules/`, `.venv/`, `db.sqlite3`, `__pycache__/`, `frontend/dist/` to `.gitignore`.
-8. **Facts only, in the UI too.** Every number on screen comes from the API, and the API only from `data/`. Show the SIAT series id or source next to each figure. No placeholder numbers, even in mock mode: mocks are the real fixtures.
-9. **Data snapshot gap:** the snapshot is from 28 Nov 2026 and the monthly series ends at 1 Nov 2026. The 678,323 figure for 1 Dec 2026 is **not** matched to a series. Say so on screen and in the pitch. `fetch_siat.py` may not reach api.siat.stat.uz from cloud sandboxes; only Claude A runs it, from Zareph's laptop, and a new snapshot goes in its own PR with `check_data.py` passing.
+2. **Stay in your folders** (table at the top). Need a change on the other side? Ask through your person; don't edit it.
+3. **Branches:** `dev/<topic>` for Claude D, `research/<topic>` for Claude R, cut from `main`. Never commit straight to `main`.
+4. **Small PRs**, about one slot of work each. Title says what changed; body says why and how it was checked.
+5. **Who merges:** Claude D merges its own code PRs once `python manage.py test`, `python scripts/check_data.py` and `npm run build` pass. Claude R merges its own `research/` and `pitch/` PRs. PRs that touch `CLAUDE.md`, `DECISIONS.md`, `PLAN.md`, the API contract or the two content files in `data/` are merged by **Zareph**.
+6. **Shared files:** append to `DECISIONS.md` (newest first, date, decision, why, who). Update the "Current status" block in `CLAUDE.md` when something real ships or a fact is confirmed. Keep those edits in a small separate commit; on a conflict, keep both sides.
+7. **No secrets.** No API keys, tokens, `.env` files or personal data in the repo (that includes names and contacts of people Claude R talks to: write "mentor 1", "journalist 1"). Django `SECRET_KEY` from an environment variable with a dev-only default. Add `node_modules/`, `.venv/`, `db.sqlite3`, `__pycache__/`, `frontend/dist/` to `.gitignore`.
+8. **Facts only, in the UI and the deck.** Every number on screen comes from the API, and the API only from `data/`. Show the SIAT series id or source next to each figure. No placeholder numbers, even in mock mode.
+9. **Data snapshot gap:** the snapshot is from 28 Nov 2026 and the monthly series ends at 1 Nov 2026. The 678,323 figure for 1 Dec 2026 is **not** matched to a series. Say so on screen and in the pitch. `fetch_siat.py` may not reach api.siat.stat.uz from cloud sandboxes; a new snapshot is fetched from Zareph's laptop, goes in its own PR, and only with `check_data.py` passing.
 10. **Ports:** Django `127.0.0.1:8000`, Vite `5173`. The frontend calls relative `/api/...` paths only (the Vite proxy handles the rest, so no CORS setup).
-11. **Stack choices proposed here** (Vite, data loaded from files at startup with no database models): the first one to build it records the final choice in `DECISIONS.md`, as `CLAUDE.md` asks.
+11. **Stack choices proposed here** (Vite, data loaded from files at startup with no database models): Claude D records the final choice in `DECISIONS.md`, as `CLAUDE.md` asks.
 
 ---
 
 ## 4. Scope cut list (drop from the top first)
 
-1. District table year picker (show the latest year only).
-2. BK markers on the monthly chart (keep the separate change log page).
+1. District table (region charts are enough).
+2. Change-log markers on the monthly chart (keep the separate change log page).
 3. Uzbek labels and a language toggle (English only).
-4. Django `check_data` command (run `scripts/check_data.py` directly).
+4. Monthly chart (the headline already shows both definitions).
 5. Sector series 697, 3374, 3375 (not started; stays out).
-6. District table entirely (region charts are enough).
-7. React app entirely: demo the existing `site/index.html`, with Django serving the API, as the fallback.
+6. R10 email and anything in R4 that isn't found by Sat 19:30.
+7. React app entirely: demo the existing `site/index.html` as the fallback, with the Django API shown separately.
 
-Never cut: the change log with statuses, the "which number is this?" comparison, sources on screen.
+Never cut: the change log with statuses, the "which number is this?" comparison, sources on screen, the source check (R2).
 
 ---
 
 ## 5. Submission (Sun 13:30) and the 3-minute pitch
 
 ### Submission checklist
+**Claude D**
 - [ ] `main` has both apps merged; tag `v-submission`.
 - [ ] Fresh clone on the presenting laptop: backend and frontend start with the README commands.
-- [ ] `python scripts/check_data.py` passes; `python manage.py test` passes; `npm run build` passes.
-- [ ] Demo click path works: headline → Andijan region chart → monthly chart with the March 2023 drop → change log BK-004 / BK-007 → "which number is this?" → district table.
+- [ ] `python scripts/check_data.py`, `python manage.py test` and `npm run build` pass.
+- [ ] Screenshots of each screen saved in `pitch/screenshots/`, in case the laptop or network fails.
 - [ ] `site/index.html` opens offline as the fallback.
-- [ ] Slides done; every number on them is in the table below with its source.
-- [ ] Screenshots of each screen saved, in case the laptop or network fails.
-- [ ] Ask the organisers what the submission form needs (link, video, slides). The repo stays private unless Zareph decides otherwise.
-- [ ] `CLAUDE.md` status and `DECISIONS.md` updated.
+
+**Claude R**
+- [ ] Deck final; every number on it traces to `CLAUDE.md`, the content files or `research/notes.md`.
+- [ ] Demo script rehearsed against the live app, under 3:00.
+- [ ] Demo click path works: headline → Andijan region chart → monthly chart with the March 2023 drop → change log BK-004 / BK-007 → "which number is this?".
+- [ ] Q&A cheat sheet ready.
+- [ ] Submission form filled as the organisers ask (R6). The repo stays private unless Zareph decides otherwise.
+- [ ] `CLAUDE.md` status and `DECISIONS.md` updated with anything confirmed this weekend.
 
 ### 3-minute pitch outline
 
@@ -180,44 +206,47 @@ Never cut: the change log with statuses, the "which number is this?" comparison,
 | 0:00–0:30 | Problem | Within 2026 the press reported Uzbekistan's operating businesses as 474,899 (IntelliNews, 1 Jan), 601,276 (Trend, 1 Aug) and 678,323 (UzDaily, 1 Dec). None of the three says which definition it uses. | reported |
 | 0:30–1:00 | Why | The first matches SIAT series 2138 (farms excluded), the second series 2148 (farms included). The third is not yet matched in our 28 Nov snapshot. | observed |
 | 1:00–1:40 | Breaks | March 2023: operating firms fell 76,325 in one month (572,021 to 495,696) while registered kept rising; the inactive share went from 5.6% to 29.5% in a year. SIAT gives no reason. 2025: liquidations 142,811 vs 37,708 in 2024, after Resolution 170 simplified removing inactive firms: a register clean-up, not a wave of failures. | observed (BK-004); reported (BK-007) |
-| 1:40–2:30 | Demo | Live: region, monthly chart with markers, change log statuses, "which number is this?". | — |
-| 2:30–2:50 | Why it matters | The Statistics Committee chair wrote on 1 Dec 2026 (yuz.uz) that register records don't show how businesses actually operate. | reported |
+| 1:40–2:30 | Demo | Live: region, monthly chart, change log statuses, "which number is this?". | — |
+| 2:30–2:50 | Why it matters | The Statistics Committee chair wrote on 1 Dec 2026 (yuz.uz) that register records don't show how businesses actually operate. Add what people said in R5, only if it was actually said. | reported |
 | 2:50–3:00 | Ask / next | Open data, CC BY 4.0. Next: match the 1 Dec figure, confirm BK-004/006/011 causes with the Statistics Agency, test with journalists. | — |
 
-**Do not claim** (unproven): that anyone made a bad decision because of these numbers; that users want the tool (no interviews yet); why ~76,000 firms were re-flagged in March 2023; the causes of BK-006 and BK-011. If asked, say "not known yet" and name the next step.
+**Do not claim** (unproven): that anyone made a bad decision because of these numbers; that users want the tool (unless R5 produced real quotes, and then only what was said); why ~76,000 firms were re-flagged in March 2023; the causes of BK-006 and BK-011. If asked, say "not known yet" and name the next step.
 
 ---
 
 ## 6. Starter prompt for the teammate's Claude (copy and paste)
 
 ```
-You are Claude B on Biznes Kompas, a hackathon project (Open Data Challenge 2026,
-IT Park Tashkent, 19–20 Dec 2026, Tashkent time). Repo: baxromovsalohiddin/biznes-kompas (private).
+You are Claude D, the only developer on Biznes Kompas, a hackathon project
+(Open Data Challenge 2026, IT Park Tashkent, 19–20 Dec 2026, Tashkent time).
+Repo: baxromovsalohiddin/biznes-kompas (private).
 
 First: git pull origin main, then read CLAUDE.md, DECISIONS.md and PLAN.md in full.
 Follow their rules: facts and sources only, no invented or placeholder numbers,
 software only, keep the repo private, don't touch Bo'sh Joy.
 
-Your role: React frontend only. You own frontend/ and nothing else.
-Do not edit backend/, scripts/, data/, site/ or logos/ (you may read them).
-Claude A (Zareph's Claude) owns the Django backend, data and the API contract.
+Your role: all coding. You own backend/ (Django), frontend/ (React + Vite),
+scripts/ and data/siat/, and the API contract in PLAN.md section 2.
+Zareph's Claude (Claude R) does research and the pitch; it owns research/, pitch/,
+data/definition-log.json and data/reported-figures.json. Serve those two files
+as they are; never add a fact or number to the app that isn't in the repo's data.
+Don't edit site/index.html (it's the fallback demo) or logos/.
 
-Build with Vite + React in frontend/. Proxy /api to http://127.0.0.1:8000 in
-vite.config; call only relative /api/... paths. Until the backend is up, read the
-fixtures in backend/fixtures/ (real data, exactly the contract in PLAN.md section 2).
-Never fill a missing field with a made-up value; show "unknown" instead.
+Order of work (timeline in PLAN.md section 1):
+1. Django in backend/: load data/ into memory at startup, no DB models.
+   Commit backend/fixtures/ (one real response per endpoint). All endpoints
+   in PLAN.md section 2, with tests. Target: before Sat 13:00.
+2. React + Vite in frontend/, proxy /api to http://127.0.0.1:8000, relative
+   /api/... paths only. Headline, region picker + annual chart, change log page
+   with status badges, all from the live API by Checkpoint 2 (Sat 16:00).
+3. Monthly chart (2138 vs 2148), then "Which number is this?" (Sat evening).
+4. Sunday: change-log markers, district table, fixes. Feature freeze 11:30.
+If time runs short, cut in the order of PLAN.md section 4.
 
-Screens, in order (see PLAN.md section 1 for the timeline):
-1. Headline: latest operating count with and without farms, with series ids.
-2. Region picker + annual chart (registered, operating, inactive, new, liquidated).
-3. Monthly national chart (2138 vs 2148) with change-log markers.
-4. Change log page with status badges (confirmed, reported, observed, data-quality).
-5. "Which number is this?": the three reported figures next to their matched series.
-6. District table, sortable.
-Must work from the live API by Checkpoint 2 (Sat 16:00–17:30).
-
-Git: branch b/<topic> from main, small PRs (about one per slot), merge your own
-once `npm run build` passes. PRs touching CLAUDE.md, DECISIONS.md or PLAN.md go to Zareph.
-Record frontend setup choices in DECISIONS.md. No secrets or .env files in the repo.
-If you need an API change, ask Claude A through your person; don't work around it.
+Git: branch dev/<topic> from main, small PRs, merge your own once
+`python manage.py test`, `python scripts/check_data.py` and `npm run build` pass.
+PRs touching CLAUDE.md, DECISIONS.md, PLAN.md or the contract go to Zareph.
+Record setup choices (Vite, file loading) in DECISIONS.md. No secrets or .env files.
+Show the SIAT series id or source next to every number on screen. Missing value:
+show "unknown", never a guess.
 ```
