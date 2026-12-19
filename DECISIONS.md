@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-19 · Backend: Django 5, files loaded into memory, no database
+- **Decision:** `backend/` is a Django 5 project (`biznes_kompas` + `api` app). It loads the files in `data/` once at startup (`api/loader.py`) and serves JSON from memory; no models, no database (`DATABASES = {}`). Tests use Django's test client; `backend/fixtures/` holds one real response per endpoint.
+- **Why:** The API only reads the snapshot CSVs and content files; a database adds nothing and the backend stays thin (PLAN.md section 1).
+- **Who:** Teammate's Claude (Claude D), per Zareph's plan.
+- `SECRET_KEY` comes from `DJANGO_SECRET_KEY` with a dev-only default; `BIZNES_KOMPAS_DATA_DIR` can override the data folder. `/api/reported-figures` returns 404 until Claude R commits `data/reported-figures.json`.
+
 ## 2026-12-18 · Tech stack: React frontend, Django backend
 - **Decision:** The team will build the frontend in React and the backend in Django.
 - **Who:** Zareph.
