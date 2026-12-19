@@ -2,6 +2,12 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, mahalla and family-business loans
+
+- New `check_research.py`: checks field counts, allowed status labels and an https source on every non-unknown row of `government_measures.csv` and `manual_facts.csv`. Run it before each commit. Passes on 81 + 35 rows.
+
+- Added three rows (reported, no act number): family business loans up to 50 mn soum at 12% in 37 heavy districts and 17.5% elsewhere; unsecured loans up to 150 mn soum for home guesthouses and mini-processing; "Mahalla loyihasi" interest subsidy 4 pp (production) and 6 pp (processing) from 1 Mar 2026. These mostly target mahalla and rural projects; Tashkent eligibility unknown. `government_measures.csv` now 81 rows.
+
 ## 19 Dec 2026, clinics, education, retail
 
 - Clinic: licence applied for online (license.gov.uz), decision within 30 days; fees and minimums unknown.
