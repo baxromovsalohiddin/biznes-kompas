@@ -32,11 +32,11 @@ Scripts:
 
 ## What is here
 - `data/siat/catalog.json` — the 7 core SIAT series: id, code, definition, unit, stock/flow reference date, years, geography, exclusions, identities, API endpoints.
-- `data/siat/snapshot-2026-11-28/` — raw pulls (republic + 14 regions; annual 2010–2026, monthly operating 2022-01 to 2026-11).
+- `data/siat/snapshot-2026-12-19/` (latest) and `snapshot-2026-11-28/` — raw pulls (republic + 14 regions; annual 2010–2026, monthly operating 2022-01 to 2026-12, or to 2026-11 in the older one).
 - `data/siat/enterprise_counts_regional_annual.csv` — tidy long table (series, region, year, value).
 - `data/siat/operating_monthly_national.csv` — operating with and without farms, plus the farm gap.
 - `data/definition-log.json` / `.md` — public log of definition, rule and data-quality changes (BK-001 to BK-012).
-- `scripts/fetch_siat.py` — fetcher for the live API (written against endpoints mapped via browser; not yet run end-to-end because the build sandbox cannot reach api.siat.stat.uz).
+- `scripts/fetch_siat.py` — fetcher for the live API (first full run 19 Dec 2026 from a laptop; cloud sandboxes cannot reach api.siat.stat.uz).
 - `scripts/build.py` — snapshot → CSVs (incl. `siat/districts_annual.csv` when district files are present) + Markdown log. `scripts/build_page.py` + `page.tpl.html` → `site/index.html`.
 
 ## Checks run

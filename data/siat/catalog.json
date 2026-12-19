@@ -8,7 +8,7 @@
     "catalog_tree": "https://api.siat.stat.uz/sdmx/"
   },
   "register": "Unified State Register of Enterprises and Organizations (USREO / ЕГРПО). Primary source: Public Services Centre under the Ministry of Justice. Governing act: Cabinet of Ministers Resolution No. 539 of 28 Sep 2022.",
-  "snapshot_date": "2026-11-28",
+  "snapshot_date": "2026-12-19",
   "series": [
     {
       "key": "registered",
@@ -85,10 +85,10 @@
       "name_en": "Quantity of operating enterprises and organizations (monthly)",
       "unit": "count of legal units",
       "reference": "stock as of 1st day of month",
-      "periods": "2022-01 to 2026-11",
+      "periods": "2022-01 to 2026-12",
       "geography": "republic + 14 regions",
       "excludes": "dehkan farms and farms",
-      "last_modified": "2026-10-14 (data updated 2026-11-21)",
+      "last_modified": "2026-10-14 (SIAT metadata date; 2026-M12 present when read 2026-12-19)",
       "url": "https://siat.stat.uz/data/2138/?lang=en"
     },
     {
@@ -98,10 +98,10 @@
       "name_en": "Quantity of operating enterprises and organizations (monthly, with dekhkan farms and farms)",
       "unit": "count of legal units",
       "reference": "stock as of 1st day of month",
-      "periods": "2022-01 to 2026-11",
+      "periods": "2022-01 to 2026-12",
       "geography": "republic + 14 regions",
       "includes": "dehkan farms and farms (gap vs 2138 is 93k-120k each January)",
-      "last_modified": "2026-10-14 (data updated 2026-11-21)",
+      "last_modified": "2026-10-14 (SIAT metadata date; 2026-M12 present when read 2026-12-19)",
       "url": "https://siat.stat.uz/data/2148/?lang=en"
     }
   ],

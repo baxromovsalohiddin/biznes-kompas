@@ -19,7 +19,7 @@ class MetaTests(ApiTestCase):
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data["license"], "CC BY 4.0")
-        self.assertEqual(data["snapshot_date"], "2026-11-28")
+        self.assertEqual(data["snapshot_date"], "2026-12-19")
         self.assertIn("siat.stat.uz", data["source"])
         keys = {s["key"] for s in data["series"]}
         for key in (
@@ -130,8 +130,8 @@ class NationalMonthlyTests(ApiTestCase):
         points = data["points"]
         self.assertEqual(points[0]["month"], "2022-01")
         self.assertEqual(points[0]["as_of"], "2022-01-01")
-        self.assertEqual(points[-1]["month"], "2026-11")
-        self.assertEqual(points[-1]["as_of"], "2026-11-01")
+        self.assertEqual(points[-1]["month"], "2026-12")
+        self.assertEqual(points[-1]["as_of"], "2026-12-01")
 
         by_month = {p["month"]: p for p in points}
         self.assertEqual(by_month["2026-01"]["operating_excl_farms"], 474899)
@@ -139,6 +139,9 @@ class NationalMonthlyTests(ApiTestCase):
         self.assertEqual(by_month["2026-11"]["operating_excl_farms"], 559291)
         self.assertEqual(by_month["2026-11"]["operating_incl_farms"], 660392)
         self.assertEqual(by_month["2026-11"]["farms_gap"], 101101)
+        self.assertEqual(by_month["2026-12"]["operating_excl_farms"], 571716)
+        self.assertEqual(by_month["2026-12"]["operating_incl_farms"], 678323)
+        self.assertEqual(by_month["2026-12"]["farms_gap"], 106607)
         for point in points:
             self.assertEqual(
                 point["farms_gap"],

@@ -5,8 +5,8 @@ Usage: python scripts/fetch_siat.py [data_dir]      (default: data)
 Writes <data_dir>/siat/snapshot-YYYY-MM-DD/ with annual_regional.json,
 monthly_operating.json, districts_<id>.json and meta_<id>.json.
 
-Endpoints were mapped on 2026-11-28 via a browser; this script has not yet
-been run end-to-end (the build sandbox cannot reach api.siat.stat.uz).
+Endpoints were mapped on 2026-11-28 via a browser; first full run 2026-12-19
+(cloud sandboxes cannot reach api.siat.stat.uz, so run it from a laptop).
 Standard library only.
 """
 from __future__ import annotations
