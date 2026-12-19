@@ -146,7 +146,7 @@ TYPES = {
     "retail": {
         "en": "Clothing, phone or other non-food shop", "uz": "Kiyim, telefon yoki boshqa nooziq-ovqat do'koni", "nace": "G", "measures": ["retail"],
         "keys": ["clothes", "clothing", "kiyim", "одежд", "shoes", "poyabzal", "обув", "phone", "telefon", "телефон", "electronics", "элетрон", "электрон",
-                 "gift", "sovg", "подар", "flower", "gul", "цвет", "cosmetics shop", "kosmetika", "косметик", "boutique", "бутик", "books", "kitob"],
+                 "gift", "sovg", "подар", "flower", "florist", "gul", "цвет", "cosmetics shop", "kosmetika", "косметик", "boutique", "бутик", "books", "kitob"],
         "area": 40, "posts": [("Seller / cashier", 1)], "hours": 11, "days": 7,
         "rent_use": "trade", "fact_layers": [], "licence_items": ["general retail"],
         "pf50": True, "jobs": ["seller_consultant_cashier", "sales_manager"],
