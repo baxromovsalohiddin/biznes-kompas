@@ -3,6 +3,17 @@
 An explainer of Uzbekistan's business-register statistics by region and district, for journalists and researchers. It has a public log of definition changes and no company lookup.
 
 ## Run it
+
+### Backend API (Django)
+```
+python3 -m pip install --user "django>=5,<6"   # or use a virtualenv with Django 5
+python backend/manage.py runserver 127.0.0.1:8000
+python backend/manage.py test                  # API tests
+python backend/manage.py generate_fixtures     # one real response per endpoint -> backend/fixtures/
+```
+The API reads `data/` into memory at startup (no database): `/api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/regions/<code>/districts?year=2026`, `/api/national/monthly`, `/api/changelog`, `/api/reported-figures`. Contract in `PLAN.md` section 2.
+
+### Static page and data scripts
 ```
 python scripts/fetch_siat.py           # optional: pull a new dated snapshot from api.siat.stat.uz
 python scripts/build_all.py            # snapshot -> CSVs + definition-log.md, run data checks, build site/index.html
