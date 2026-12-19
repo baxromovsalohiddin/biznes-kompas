@@ -2,6 +2,10 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, licence-free entry regime
+
+- Added Law O'RQ-1164 (13 Aug 2026): up to 3 months to start a licensed activity after a free notification. Not yet usable: the Cabinet list of covered activities and a start date were not found. Gap: find that list.
+
 ## 19 Dec 2026, Tashkent 200 mn unsecured loan
 
 - Added one measure row: collateral-free limit for people starting a business in Tashkent raised from 100 mn to 200 mn soum (reported, Anhor.uz and Spot.uz, Sept 2026). No act number, effective date or terms found; still a gap.
