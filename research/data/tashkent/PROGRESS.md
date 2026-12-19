@@ -2,6 +2,10 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, district categories
+
+- Category system: 208 districts and cities in 5 categories from 2023 (decree reported by Kun.uz). Category 4 and 5 get interest compensation (capped at 40% of base rate) and guarantees up to 75%; category 5 gets 1% profit, turnover and social tax (extended 2026 to 2028, Law No. 1205). The list of category 5 districts and the category of Tashkent districts were not found; PQ-49 (5 Feb 2026) has no Tashkent district in its heavy-district list. Shown as unknown. `government_measures.csv` 82 rows, `manual_facts.csv` 36.
+
 ## 19 Dec 2026, mahalla and family-business loans
 
 - New `check_research.py`: checks field counts, allowed status labels and an https source on every non-unknown row of `government_measures.csv` and `manual_facts.csv`. Run it before each commit. Passes on 81 + 35 rows.
