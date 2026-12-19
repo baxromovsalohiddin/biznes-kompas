@@ -2,6 +2,12 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, formulas batch 2 (branch restarted from main after PR 10 merge; PR 11)
+
+- `headcount()` now uses the 21-day minimum leave (Labour Code, reported via kun.uz) instead of a 10% guess; only "other absence" stays an ASSUMPTION (default 0).
+- `legal_form_options()`: flags activities removed from the self-employed list (PF-50) and the 1 bn soum limit for the 1% rate.
+- Self-employed exemption conflict flagged in `government_measures.csv` (Spot.uz vs PQ-247 on lex.uz).
+
 ## 19 Dec 2026, measures by business type
 
 **Collected** (`government_measures.csv`, now 63 rows)
