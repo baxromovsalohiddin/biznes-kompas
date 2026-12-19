@@ -26,8 +26,8 @@ const annual = readCsv(path.join(ROOT, "data/siat/enterprise_counts_regional_ann
 const liq = annual.filter((r) => r.series === "liquidated" && r.region_code === "1700");
 
 const BRAND = {
-  dark: "15313B", ink: "0B1F2A", paper: "EFE8DC", paper2: "F7F3EC", gold: "C9A24B",
-  goldDeep: "8A6A1F", slate: "6E8F9C", red: "C8553D", green: "5E7F5F", blue: "3E7391", grey: "5B6770",
+  dark: "0E0E10", ink: "0E0E10", paper: "F4F1EA", paper2: "FBF9F4", gold: "C9A86A",
+  goldDeep: "8C6A43", slate: "9A9388", red: "C8553D", green: "5E7F5F", blue: "3E7391", grey: "5B6770",
 };
 const THEME = {
   name: "Biznes Kompas",
@@ -73,9 +73,9 @@ pres.defineSlideMaster({
   margin: [0.5, 0.6, 0.6, 0.6],
   objects: [
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.95, fontFace: "Arial", fontSize: 28, bold: true, color: "FFFFFF", valign: "top", align: "left", margin: 0 }, text: "" } },
-    { text: { text: FOOT, options: { x: 0.6, y: 7.05, w: 10.5, h: 0.3, fontSize: 10, color: "A9B8BF", margin: 0 } } },
+    { text: { text: FOOT, options: { x: 0.6, y: 7.05, w: 10.5, h: 0.3, fontSize: 10, color: "A8A298", margin: 0 } } },
   ],
-  slideNumber: { x: 12.3, y: 7.05, w: 0.45, h: 0.3, fontSize: 10, color: "A9B8BF", align: "right" },
+  slideNumber: { x: 12.3, y: 7.05, w: 0.45, h: 0.3, fontSize: 10, color: "A8A298", align: "right" },
 });
 
 // ---------- helpers ----------
@@ -126,18 +126,18 @@ STATUS.ishlaydi = { label: "SAYTDA ISHLAYDI", color: BRAND.green };
 pres.addSection({ title: "Kirish" });
 {
   const s = pres.addSlide({ masterName: "BK_TITLE_DARK", sectionTitle: "Kirish" });
-  s.addImage({ path: path.join(__dirname, "assets/bk-lockup-reversed.png"), x: 0.6, y: 0.55, w: 3.2, h: 0.7, altText: "Biznes Kompas logotipi" });
+  s.addImage({ path: path.join(__dirname, "assets/bk-lockup-reversed.png"), x: 0.6, y: 0.55, w: 3.2, h: 3.2 * 64 / 337, altText: "Biznes Kompas logotipi" });
   T(s, "Biznesingizni yozing, toʻliq hisobot oling", { x: 0.6, y: 1.7, w: 5.7, h: 2.2, fontFace: "Arial", fontSize: 38, bold: true, color: "FFFFFF", valign: "top" });
   T(s, [
     { text: "Toshkentda biznes ochmoqchimisiz? Xarajat, xodimlar, ijara, kommunal, soliq va davlat choralari bitta hisobotda.", options: { breakLine: true } },
     { text: "Har bir raqam manbasi va belgisi bilan: manbali, hosila yoki faraz." },
-  ], { x: 0.6, y: 3.3, w: 5.5, h: 1.8, fontSize: 17, color: "D6DEE2", valign: "top", paraSpaceAfter: 8 });
+  ], { x: 0.6, y: 3.3, w: 5.5, h: 1.8, fontSize: 17, color: "E4DFD4", valign: "top", paraSpaceAfter: 8 });
   T(s, [
     { text: "20-dekabr 2026 · Toshkent", options: { breakLine: true } },
     { text: "Maʼlumot: SIAT ochiq portali (siat.stat.uz), CC BY 4.0 va tadqiqotdagi manbalar" },
-  ], { x: 0.6, y: 6.2, w: 6.0, h: 0.7, fontSize: 13, color: "A9B8BF" });
-  frameImage(s, SHOT("01-report-search.png"), 6.6, 1.55, 6.2, 3.4875, "Sayt: Biznesingizni yozing. Toʻliq hisobot oling", { frame: BRAND.dark, line: "3A5560" });
-  T(s, "Ishlayotgan sayt (React + Django API). Skrinshot 19-dekabr 2026.", { x: 6.6, y: 5.2, w: 6.2, h: 0.35, fontSize: 12, italic: true, color: "A9B8BF" });
+  ], { x: 0.6, y: 6.2, w: 6.0, h: 0.7, fontSize: 13, color: "A8A298" });
+  frameImage(s, SHOT("01-report-search.png"), 6.6, 1.55, 6.2, 3.4875, "Sayt: Biznesingizni yozing. Toʻliq hisobot oling", { frame: BRAND.dark, line: "3A3A3F" });
+  T(s, "Ishlayotgan sayt (React + Django API). Skrinshot 19-dekabr 2026.", { x: 6.6, y: 5.2, w: 6.2, h: 0.35, fontSize: 12, italic: true, color: "A8A298" });
   s.addNotes("0:00–0:20. Salom, biz Biznes Kompas. Gʻoya oddiy: saytga qanday biznes ochmoqchi ekaningizni yozasiz va toʻliq hisobot olasiz: tuman, raqobat, ijara, xodimlar, budjet, soliq, roʻyxatdan oʻtish va davlat yordami. Har bir raqamning manbasi koʻrsatiladi.");
 }
 
@@ -156,9 +156,9 @@ pres.addSection({ title: "Vosita" });
   ];
   pts.forEach(([h, t], i) => {
     const x = 0.6 + i * 4.1;
-    s.addShape(pres.shapes.RECTANGLE, { x, y: 2.0, w: 3.85, h: 2.05, fill: { color: "1E3F4B" }, line: { color: "2E5160", width: 0.75 }, objectName: h });
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 2.0, w: 3.85, h: 2.05, fill: { color: "1A1A1D" }, line: { color: "2C2C30", width: 0.75 }, objectName: h });
     T(s, h, { x: x + 0.25, y: 2.2, w: 3.35, h: 0.4, fontSize: 17, bold: true, color: BRAND.gold });
-    T(s, t, { x: x + 0.25, y: 2.65, w: 3.35, h: 1.35, fontSize: 13, color: "D6DEE2", valign: "top" });
+    T(s, t, { x: x + 0.25, y: 2.65, w: 3.35, h: 1.35, fontSize: 13, color: "E4DFD4", valign: "top" });
   });
   T(s, "Bizning yondashuv: har bir raqam belgilangan", { x: 0.6, y: 4.4, w: 12, h: 0.4, fontSize: 17, bold: true, color: "FFFFFF" });
   const flow = [
@@ -174,7 +174,7 @@ pres.addSection({ title: "Vosita" });
     T(s, t, { x: x + 0.2, y: 5.5, w: w - 0.4, h: 0.75, fontSize: 12, color: BRAND.ink, valign: "top" });
     if (i < 3) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + w + 0.08, y: 5.47, w: 0.24, h: 0.3, fill: { color: BRAND.gold }, line: { color: BRAND.gold, width: 0 }, objectName: "arrow" });
   });
-  T(s, "Manbalar: research/data/tashkent/FORMULAS.md; “Similar tools scan”, 19-dekabr 2026 (~30 daqiqalik qidiruv, toʻliq emas).", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: "A9B8BF" });
+  T(s, "Manbalar: research/data/tashkent/FORMULAS.md; “Similar tools scan”, 19-dekabr 2026 (~30 daqiqalik qidiruv, toʻliq emas).", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: "A8A298" });
   s.addNotes("0:20–0:50. Toshkentda kafe ochmoqchisiz. Qancha pul kerak? Biznes turi boʻyicha bunday ochiq manba topmadik. Maʼlumot tarqoq: kompaniya qidiruvi bir joyda, firmalar xaritasi pullik, kreditlar boshqa saytda. Bizning yondashuv: siz kiritgan raqam, manbali maʼlumot va ochiq formula. Har bir natija belgilanadi: siz kiritgan, manbali, hosila yoki faraz.");
 }
 
@@ -185,7 +185,7 @@ pres.addSection({ title: "Vosita" });
   const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "Vosita" });
   s.addText("Yozing: “Chilonzorda kafe”. Hisobot darhol chiqadi", { placeholder: "title" });
   const iw = 8.4, ih = iw * 839 / 2376;
-  frameImage(s, SHOT("02-report-header.png"), 0.6, 1.45, iw, ih, "Hisobot sarlavhasi: Kafe yoki qahvaxona, Chilonzor", { frame: "0E0E10", line: "3A5560" });
+  frameImage(s, SHOT("02-report-header.png"), 0.6, 1.45, iw, ih, "Hisobot sarlavhasi: Kafe yoki qahvaxona, Chilonzor", { frame: "0E0E10", line: "3A3A3F" });
   const x = 9.35, w = 3.4;
   pill(s, "ishlaydi", x, 1.45, { w: 2.2, dark: true });
   T(s, "Raqam kiritmasdan oldin:", { x, y: 1.9, w, h: 0.35, fontSize: 14, bold: true, color: "FFFFFF" });
@@ -194,7 +194,7 @@ pres.addSection({ title: "Vosita" });
     { text: "Zararsizlik nuqtasi: nomaʼlum, marja kiritilmagan", options: { bullet: true, breakLine: true } },
     { text: "40 ta mos davlat chorasi", options: { bullet: true, breakLine: true } },
     { text: "12 ta qiymat nomaʼlum: taxmin qilinmaydi, boʻsh qoladi", options: { bullet: true } },
-  ], { x, y: 2.3, w, h: 2.4, fontSize: 12.5, color: "D6DEE2", paraSpaceAfter: 4, valign: "top" });
+  ], { x, y: 2.3, w, h: 2.4, fontSize: 12.5, color: "E4DFD4", paraSpaceAfter: 4, valign: "top" });
   T(s, "Hisobotning 12 boʻlimi", { x: 0.6, y: 4.65, w: 8, h: 0.35, fontSize: 14, bold: true, color: BRAND.gold });
   const secs = ["Tuman profili", "Raqobatchilar va firmalar", "Ijara", "Kommunal xizmatlar", "Xodimlar va ish haqi", "Boshlangʻich budjet va zaxira", "Soliq va tashkiliy shakl", "Roʻyxatdan oʻtish va yigʻimlar", "Litsenziya va qoidalar", "Mos davlat yordami", "Keyingi qadamlar", "Maʼlumot ogohlantirishlari"];
   secs.forEach((t, i) => {
@@ -211,18 +211,18 @@ pres.addSection({ title: "Vosita" });
   const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "Vosita" });
   s.addText("Har bir qatorda manba: SIAT seriyasi yoki hujjat", { placeholder: "title" });
   const h = 5.25, w1 = h * 1672 / 2158, w2 = h * 1672 / 1910;
-  frameImage(s, SHOT("03-report-district.png"), 0.6, 1.4, w1, h, "01 Tuman profili: Chilonzor", { frame: "0E0E10", line: "3A5560" });
-  frameImage(s, SHOT("04-report-rivals.png"), 0.6 + w1 + 0.3, 1.4, w2, h, "02 Raqobatchilar va firmalar", { frame: "0E0E10", line: "3A5560" });
+  frameImage(s, SHOT("03-report-district.png"), 0.6, 1.4, w1, h, "01 Tuman profili: Chilonzor", { frame: "0E0E10", line: "3A3A3F" });
+  frameImage(s, SHOT("04-report-rivals.png"), 0.6 + w1 + 0.3, 1.4, w2, h, "02 Raqobatchilar va firmalar", { frame: "0E0E10", line: "3A3A3F" });
   const x = 0.6 + w1 + w2 + 0.65, w = 12.75 - x;
   T(s, "Chilonzor, 2026:", { x, y: 1.45, w, h: 0.35, fontSize: 14, bold: true, color: BRAND.gold });
   T(s, [
     { text: "263 700 aholi (SIAT 246)", options: { bullet: true, breakLine: true } },
     { text: "oʻrtacha ish haqi 10 676 878 soʻm, yan–sen (SIAT 522)", options: { bullet: true, breakLine: true } },
     { text: "11 043 faol firma (SIAT 2044)", options: { bullet: true } },
-  ], { x, y: 1.85, w, h: 1.7, fontSize: 12.5, color: "D6DEE2", paraSpaceAfter: 4, valign: "top" });
+  ], { x, y: 1.85, w, h: 1.7, fontSize: 12.5, color: "E4DFD4", paraSpaceAfter: 4, valign: "top" });
   pill(s, "nomalum", x, 3.75, { w: 1.6, dark: true });
-  T(s, "Tumanda nechta kafe bor? Rasmiy manba yoʻq: SIAT faoliyat turi boʻyicha faqat milliy raqam beradi. Hisobot buni “nomaʼlum” deydi.", { x, y: 4.15, w, h: 1.6, fontSize: 12.5, color: "D6DEE2", valign: "top" });
-  T(s, "Belgilar: CITED manbadan, DERIVED hisoblangan, ASSUMPTION boshlangʻich qiymat, USER siz kiritgan, UNKNOWN boʻsh.", { x, y: 5.75, w, h: 0.9, fontSize: 11, italic: true, color: "A9B8BF", valign: "top" });
+  T(s, "Tumanda nechta kafe bor? Rasmiy manba yoʻq: SIAT faoliyat turi boʻyicha faqat milliy raqam beradi. Hisobot buni “nomaʼlum” deydi.", { x, y: 4.15, w, h: 1.6, fontSize: 12.5, color: "E4DFD4", valign: "top" });
+  T(s, "Belgilar: CITED manbadan, DERIVED hisoblangan, ASSUMPTION boshlangʻich qiymat, USER siz kiritgan, UNKNOWN boʻsh.", { x, y: 5.75, w, h: 0.9, fontSize: 11, italic: true, color: "A8A298", valign: "top" });
   s.addNotes("1:20–1:45. Har bir qatorda manba bor. Chilonzor: 263 700 aholi, oʻrtacha ish haqi, 11 043 faol firma, hammasi SIAT seriyalaridan. Tumanda nechta kafe borligi esa rasmiy manbada yoʻq, shuning uchun hisobot “nomaʼlum” deydi va xaritada sanashni maslahat beradi.");
 }
 
@@ -233,19 +233,19 @@ pres.addSection({ title: "Vosita" });
   const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "Vosita" });
   s.addText("Oʻz raqamlaringizni kiriting, hisobot qayta hisoblanadi", { placeholder: "title" });
   const ph = 5.25, pw = ph * 672 / 956;
-  frameImage(s, SHOT("05-report-your-numbers.png"), 0.6, 1.4, pw, ph, "Sizning raqamlaringiz paneli", { frame: "0E0E10", line: "3A5560" });
+  frameImage(s, SHOT("05-report-your-numbers.png"), 0.6, 1.4, pw, ph, "Sizning raqamlaringiz paneli", { frame: "0E0E10", line: "3A3A3F" });
   const x = 0.6 + pw + 0.4, w = 12.75 - x;
   const ih = w * 839 / 2376;
-  frameImage(s, SHOT("06-report-header-filled.png"), x, 1.4, w, ih, "Raqamlar kiritilgandan keyingi hisobot sarlavhasi", { frame: "0E0E10", line: "3A5560" });
+  frameImage(s, SHOT("06-report-header-filled.png"), x, 1.4, w, ih, "Raqamlar kiritilgandan keyingi hisobot sarlavhasi", { frame: "0E0E10", line: "3A3A3F" });
   const y0 = 1.6 + ih;
   const stats = [["49,8 mln soʻm", "oylik xarajat"], ["472,8 mln soʻm", "boshlangʻich budjet"], ["89 mln soʻm", "zararsizlik uchun oylik savdo"]];
   stats.forEach(([v, l], i) => {
     const cx = x + i * (w / 3);
     T(s, v, { x: cx, y: y0 + 0.1, w: w / 3 - 0.2, h: 0.45, fontFace: "Arial", fontSize: 20, bold: true, color: BRAND.gold });
-    T(s, l, { x: cx, y: y0 + 0.55, w: w / 3 - 0.2, h: 0.35, fontSize: 12, color: "D6DEE2" });
+    T(s, l, { x: cx, y: y0 + 0.55, w: w / 3 - 0.2, h: 0.35, fontSize: 12, color: "E4DFD4" });
   });
   pill(s, "hosila", x, y0 + 1.15, { w: 1.3, dark: true });
-  T(s, "Misol kiritmalar: oyiga 90 mln soʻm savdo, 60% marja, taʼmir 150 mln, jihoz 120 mln, tovar 30 mln, 3 oy zaxira, kommunal isteʼmol. Real biznes haqida maʼlumot emas.", { x: x + 1.45, y: y0 + 1.08, w: w - 1.45, h: 0.95, fontSize: 12, color: "C7D2D7", valign: "top" });
+  T(s, "Misol kiritmalar: oyiga 90 mln soʻm savdo, 60% marja, taʼmir 150 mln, jihoz 120 mln, tovar 30 mln, 3 oy zaxira, kommunal isteʼmol. Real biznes haqida maʼlumot emas.", { x: x + 1.45, y: y0 + 1.08, w: w - 1.45, h: 0.95, fontSize: 12, color: "CFC9BD", valign: "top" });
   s.addNotes("1:45–2:10. Oʻz raqamlaringizni kiritasiz: oylik savdo, marja, taʼmir, jihozlar. Hisobot darhol qayta hisoblanadi. Bu misolda boshlangʻich budjet 472,8 mln soʻm, zararsizlik uchun oyiga 89 mln soʻm savdo kerak. Kiritmalar misol, natija hosila.");
 }
 
@@ -256,14 +256,14 @@ pres.addSection({ title: "Vosita" });
   const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "Vosita" });
   s.addText("Budjet qatorma-qator, mos davlat yordami havolasi bilan", { placeholder: "title" });
   const h = 5.25, w1 = h * 1672 / 2521, w2 = h * 1672 / 2227;
-  frameImage(s, SHOT("07-report-budget.png"), 0.6, 1.4, w1, h, "06 Boshlangʻich budjet va zaxira", { frame: "0E0E10", line: "3A5560" });
-  frameImage(s, SHOT("08-report-support.png"), 0.6 + w1 + 0.3, 1.4, w2, h, "10 Mos davlat yordami", { frame: "0E0E10", line: "3A5560" });
+  frameImage(s, SHOT("07-report-budget.png"), 0.6, 1.4, w1, h, "06 Boshlangʻich budjet va zaxira", { frame: "0E0E10", line: "3A3A3F" });
+  frameImage(s, SHOT("08-report-support.png"), 0.6 + w1 + 0.3, 1.4, w2, h, "10 Mos davlat yordami", { frame: "0E0E10", line: "3A3A3F" });
   const x = 0.6 + w1 + w2 + 0.65, w = 12.75 - x;
   T(s, "Budjet", { x, y: 1.45, w, h: 0.35, fontSize: 14, bold: true, color: BRAND.gold });
-  T(s, "Roʻyxatdan oʻtish 440 000 soʻm (1 × BHM), depozit, taʼmir, jihoz, tovar, zaxira. Har qator USER yoki DERIVED.", { x, y: 1.85, w, h: 1.3, fontSize: 12.5, color: "D6DEE2", valign: "top" });
+  T(s, "Roʻyxatdan oʻtish 440 000 soʻm (1 × BHM), depozit, taʼmir, jihoz, tovar, zaxira. Har qator USER yoki DERIVED.", { x, y: 1.85, w, h: 1.3, fontSize: 12.5, color: "E4DFD4", valign: "top" });
   T(s, "Davlat yordami", { x, y: 3.3, w, h: 0.35, fontSize: 14, bold: true, color: BRAND.gold });
-  T(s, "Kafe uchun Toshkentda 40 ta chora, 25 tasi lex.uz da tasdiqlangan: masalan DP-100 boʻyicha ixtiyoriy 6% QQS. Loyihalar DRAFT deb belgilanadi. Qishloq sxemalari chiqarib tashlangan.", { x, y: 3.7, w, h: 2.2, fontSize: 12.5, color: "D6DEE2", valign: "top" });
-  T(s, "Choralarni biznes turiga moslash bizning baholashimiz, manba emas.", { x, y: 5.95, w, h: 0.7, fontSize: 11, italic: true, color: "A9B8BF", valign: "top" });
+  T(s, "Kafe uchun Toshkentda 40 ta chora, 25 tasi lex.uz da tasdiqlangan: masalan DP-100 boʻyicha ixtiyoriy 6% QQS. Loyihalar DRAFT deb belgilanadi. Qishloq sxemalari chiqarib tashlangan.", { x, y: 3.7, w, h: 2.2, fontSize: 12.5, color: "E4DFD4", valign: "top" });
+  T(s, "Choralarni biznes turiga moslash bizning baholashimiz, manba emas.", { x, y: 5.95, w, h: 0.7, fontSize: 11, italic: true, color: "A8A298", valign: "top" });
   s.addNotes("2:10–2:35. Budjet qatorma-qator: roʻyxatdan oʻtish boji, depozit, taʼmir, jihozlar, zaxira. Har bir qatorda siz kiritganmi yoki hisoblanganmi yozilgan. Davlat yordami boʻlimida kafe uchun 40 ta chora, 25 tasi lex.uz da tasdiqlangan, har biri havola bilan.");
 }
 
@@ -299,15 +299,15 @@ pres.addSection({ title: "Vosita" });
   const s = pres.addSlide({ masterName: "BK_CONTENT_DARK", sectionTitle: "Vosita" });
   s.addText("Ijarani bilmasangiz: tuman oʻrtachasi, belgisi bilan", { placeholder: "title" });
   const iw = 7.0, ih = iw * 900 / 1360;
-  frameImage(s, SHOT("10-rent-average.png"), 0.6, 1.4, iw, ih, "03 Ijara: ijara kiritilmagan, Yakkasaroy oʻrtachasi ishlatilgan", { frame: "0E0E10", line: "3A5560" });
+  frameImage(s, SHOT("10-rent-average.png"), 0.6, 1.4, iw, ih, "03 Ijara: ijara kiritilmagan, Yakkasaroy oʻrtachasi ishlatilgan", { frame: "0E0E10", line: "3A3A3F" });
   const mh = 5.25, mw = mh * 780 / 1688, mx = 0.6 + iw + 0.3;
-  frameImage(s, SHOT("11-mobile-uz.png"), mx, 1.4, mw, mh, "Telefonda oʻzbekcha hisobot: Saqlash, Havolani nusxalash, PDF", { frame: "0E0E10", line: "3A5560" });
-  T(s, "Yakkasaroy, 50 m² misol: 20,84 USD/m² (14 ta HATA eʼlonining medianasi, 19.12.2026) → oyiga 12 679 410 soʻm.", { x: 0.6, y: 1.55 + ih, w: iw, h: 0.6, fontSize: 12.5, color: "D6DEE2", valign: "top" });
+  frameImage(s, SHOT("11-mobile-uz.png"), mx, 1.4, mw, mh, "Telefonda oʻzbekcha hisobot: Saqlash, Havolani nusxalash, PDF", { frame: "0E0E10", line: "3A3A3F" });
+  T(s, "Yakkasaroy, 50 m² misol: 20,84 USD/m² (14 ta HATA eʼlonining medianasi, 19.12.2026) → oyiga 12 679 410 soʻm.", { x: 0.6, y: 1.55 + ih, w: iw, h: 0.6, fontSize: 12.5, color: "E4DFD4", valign: "top" });
   const x = mx + mw + 0.35, w = 12.75 - x;
   pill(s, "kuzatilgan", x, 1.45, { w: 1.75, dark: true });
-  T(s, "Soʻralgan narx, kelishilgan ijara emas. Hisobotda AVERAGE belgisi turadi; oʻz narxingizni kiritsangiz almashadi.", { x, y: 1.9, w, h: 1.9, fontSize: 12.5, color: "D6DEE2", valign: "top" });
+  T(s, "Soʻralgan narx, kelishilgan ijara emas. Hisobotda AVERAGE belgisi turadi; oʻz narxingizni kiritsangiz almashadi.", { x, y: 1.9, w, h: 1.9, fontSize: 12.5, color: "E4DFD4", valign: "top" });
   pill(s, "ishlaydi", x, 3.95, { w: 1.75, dark: true });
-  T(s, "Telefonda ham: Saqlash, Havolani nusxalash, PDF. Oʻzbek, rus, ingliz tilida.", { x, y: 4.4, w, h: 1.6, fontSize: 12.5, color: "D6DEE2", valign: "top" });
+  T(s, "Telefonda ham: Saqlash, Havolani nusxalash, PDF. Oʻzbek, rus, ingliz tilida.", { x, y: 4.4, w, h: 1.6, fontSize: 12.5, color: "E4DFD4", valign: "top" });
   s.addNotes("2:50–3:10. Ijarani bilmasangiz, hisobot boʻsh qolmaydi: tumandagi eʼlonlar medianasini oladi va buni AVERAGE deb aniq belgilaydi. Yakkasaroyda 20,84 dollar kvadrat metriga, 14 ta eʼlon. Bu soʻralgan narx, kelishilgan emas. Oʻz narxingizni kiritsangiz, u almashadi. Telefonda ham ishlaydi: saqlash, havolani nusxalash, PDF.");
 }
 
@@ -467,16 +467,16 @@ pres.addSection({ title: "Xulosa" });
   ];
   steps.forEach(([h, t], i) => {
     const x = 0.6 + (i % 2) * 6.2, y = 1.75 + Math.floor(i / 2) * 1.75;
-    s.addShape(pres.shapes.RECTANGLE, { x, y, w: 5.9, h: 1.5, fill: { color: "1E3F4B" }, line: { color: "2E5160", width: 0.75 }, objectName: h });
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: 5.9, h: 1.5, fill: { color: "1A1A1D" }, line: { color: "2C2C30", width: 0.75 }, objectName: h });
     s.addText(String(i + 1), { shape: pres.shapes.OVAL, x: x + 0.25, y: y + 0.3, w: 0.5, h: 0.5, fill: { color: BRAND.gold }, color: BRAND.ink, fontSize: 16, bold: true, align: "center", valign: "middle", margin: 0, objectName: `next ${i + 1}` });
     T(s, h, { x: x + 0.95, y: y + 0.25, w: 4.7, h: 0.4, fontSize: 17, bold: true, color: "FFFFFF" });
-    T(s, t, { x: x + 0.95, y: y + 0.67, w: 4.7, h: 0.75, fontSize: 13, color: "C7D2D7", valign: "top" });
+    T(s, t, { x: x + 0.95, y: y + 0.67, w: 4.7, h: 0.75, fontSize: 13, color: "CFC9BD", valign: "top" });
   });
   T(s, [
     { text: "Bizga kerak: ", options: { bold: true, color: BRAND.gold } },
     { text: "Toshkentda biznes ochgan yoki ochmoqchi boʻlgan odamlar bilan tanishuv: hisobotni ularda sinaymiz." },
   ], { x: 0.6, y: 5.4, w: 12.1, h: 0.8, fontSize: 17, color: "FFFFFF", valign: "top" });
-  T(s, "Raqamlar: SIAT ochiq maʼlumotlari (siat.stat.uz), CC BY 4.0, surat 19-dekabr 2026, va research/data/tashkent/ dagi manbalar. Kompaniya qidiruvi yoʻq.", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, color: "A9B8BF" });
+  T(s, "Raqamlar: SIAT ochiq maʼlumotlari (siat.stat.uz), CC BY 4.0, surat 19-dekabr 2026, va research/data/tashkent/ dagi manbalar. Kompaniya qidiruvi yoʻq.", { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, color: "A8A298" });
   s.addNotes("4:35–4:55. Keyingi qadamlar: manba matnlarini tarjima qilish, raqobatchilar sonini ochiq xarita maʼlumotidan olishni sinash, Toshkentda biznes ochgan odamlarda sinash, va Statistika agentligidan sabablarni soʻrash. Bizga shunday odamlar bilan tanishuv kerak. Rahmat.");
 }
 
