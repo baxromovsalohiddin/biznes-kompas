@@ -1,6 +1,7 @@
 import { GirihField, GirihRosette } from "./components/Girih";
 import mark from "./assets/bk-mark-reversed.svg";
 import { useState, useEffect } from "react";
+import { apiUrl } from "./lib/api";
 import {
   Moon,
   Sun,
@@ -108,7 +109,7 @@ type Plan = {
 };
 const fmt = (n: number) => Math.round(n).toLocaleString("ru-RU");
 async function calculate(body: string, signal?: AbortSignal): Promise<Plan> {
-  const res = await fetch("/api/it-plan", {
+  const res = await fetch(apiUrl("/api/it-plan"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body,

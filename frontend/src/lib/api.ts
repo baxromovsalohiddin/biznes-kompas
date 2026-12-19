@@ -181,6 +181,11 @@ export interface AnalyzeResult {
   full: FullAnalysis | null
 }
 
+// Base URL of the Django API. Empty in dev (Vite proxies /api); on Cloudflare
+// Pages set VITE_API_URL=https://tonibey.pythonanywhere.com at build time.
+export const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+export const apiUrl = (path: string) => `${API_BASE}${path}`
+
 export class ApiError extends Error {
   status: number
   code?: string
@@ -192,7 +197,7 @@ export class ApiError extends Error {
 }
 
 export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     headers: { Accept: 'application/json' },
     signal,
   })
@@ -214,7 +219,7 @@ export async function apiPost<T>(
   body: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

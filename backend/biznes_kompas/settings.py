@@ -25,8 +25,20 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "biznes_kompas.cors.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
 ]
+
+# Production (PythonAnywhere): set DJANGO_DEBUG=0, DJANGO_SECRET_KEY,
+# DJANGO_ALLOWED_HOSTS=tonibey.pythonanywhere.com and
+# DJANGO_CORS_ORIGINS=https://*.pages.dev (see backend/DEPLOY.md).
+if not DEBUG:
+    if SECRET_KEY.startswith("dev-only"):
+        raise RuntimeError("Set DJANGO_SECRET_KEY when DJANGO_DEBUG=0")
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+
+# API only: no admin, no templates, so no static files to collect.
 
 ROOT_URLCONF = "biznes_kompas.urls"
 WSGI_APPLICATION = "biznes_kompas.wsgi.application"
