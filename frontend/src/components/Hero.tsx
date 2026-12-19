@@ -67,8 +67,15 @@ export function Hero({
       available: true,
     },
     {
-      id: 'changes',
+      id: 'business',
       index: '03',
+      title: t.contentsBusinessTitle,
+      meta: t.contentsBusinessMeta,
+      available: true,
+    },
+    {
+      id: 'changes',
+      index: '04',
       title: t.contentsChangesTitle,
       meta: interpolate(t.contentsChangesMeta, { count: changelogCount }),
       available: true,
@@ -118,8 +125,12 @@ export function Hero({
           </motion.div>
 
           <motion.div className="hero-actions" {...rise(0.34)}>
+            <a className="btn btn-primary" href="#business">
+              {t.heroCtaBusiness}
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
             {reportedCount > 0 ? (
-              <a className="btn btn-primary" href="#numbers">
+              <a className="btn btn-ghost" href="#numbers">
                 {t.heroCtaLookup}
                 <ArrowDown size={16} aria-hidden="true" />
               </a>

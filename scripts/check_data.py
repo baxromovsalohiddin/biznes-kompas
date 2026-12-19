@@ -6,6 +6,7 @@ Checks:
   1. Regions sum to the republic for every annual series and year.
   2. Registered = operating + inactive for every year (republic and each region).
   3. Districts and cities sum to their region for each district series and year.
+  4. Activity-section series (697/3374/3375) sum to the republic annual series.
 """
 from __future__ import annotations
 
@@ -79,6 +80,38 @@ def check_districts_sum(data_dir: Path) -> list[str]:
     return failures
 
 
+def check_sectors_sum(data_dir: Path) -> tuple[list[str], int]:
+    """Activity-section totals equal the republic annual series for every year they overlap."""
+    path = data_dir / cfg.SECTORS_CSV
+    if not path.exists():
+        return ["sector CSV missing"], 0
+    totals: dict[tuple[str, str], int] = defaultdict(int)
+    for r in read_csv(path):
+        totals[(r["series"], r["year"])] += int(r["value"] or 0)
+    republic: dict[str, int] = {}
+    for r in read_csv(data_dir / cfg.REGIONAL_CSV):
+        if r["region_code"] == cfg.REPUBLIC_CODE and r["value"] != "":
+            republic[f"{r['series']}:{r['year']}"] = int(r["value"])
+    pairs = [
+        ("sector_operating", "operating"),
+        ("sector_inactive", "inactive"),
+        ("sector_liquidated", "liquidated"),
+    ]
+    checked = 0
+    failures = []
+    for sector_key, annual_key in pairs:
+        for (series, year), total in sorted(totals.items()):
+            if series != sector_key:
+                continue
+            republic_value = republic.get(f"{annual_key}:{year}")
+            if republic_value is None:
+                continue
+            checked += 1
+            if republic_value != total:
+                failures.append(f"{series} {year}: sections {total} vs republic {republic_value}")
+    return failures, checked
+
+
 def run_checks(data_dir: Path) -> bool:
     """Run every check, print a one-line summary for each, return True if all pass."""
     values = regional_values(data_dir)
@@ -86,10 +119,12 @@ def run_checks(data_dir: Path) -> bool:
     n_years = len({(c, y) for s, c, y in values if s == cfg.ANNUAL_SERIES[cfg.REGISTERED]})
     n_dist = len({(r["series"], r["region_code"], r["year"])
                   for r in read_csv(data_dir / cfg.DISTRICTS_CSV) if r["level"] == "region"})
+    sector_failures, n_sector = check_sectors_sum(data_dir)
     checks = [
         (f"regions sum to republic ({n_annual} series-years)", check_regions_sum(values)),
         (f"registered = operating + inactive ({n_years} unit-years)", check_register_identity(values)),
         (f"districts sum to region ({n_dist} series-region-years)", check_districts_sum(data_dir)),
+        (f"sections sum to republic ({n_sector} series-years)", sector_failures),
     ]
     ok = True
     for label, failures in checks:

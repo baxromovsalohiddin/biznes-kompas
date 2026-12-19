@@ -1,0 +1,251 @@
+/* IT Launchpad Section Styles */
+.it-launchpad-section {
+  padding: 80px 24px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.launchpad-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+@media (max-width: 1024px) {
+  .launchpad-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.launchpad-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background: var(--panel-bg);
+  border: 1px solid var(--hairline);
+}
+
+.launchpad-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  background: var(--panel-bg);
+  border: 1px solid var(--hairline);
+}
+
+.budget-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.currency-select {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.overview-headline-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.overview-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: var(--accent-tint-1);
+  border: 1px solid var(--hairline);
+}
+
+.highlight-metric {
+  background: var(--accent-tint-3);
+  border-color: var(--gold-line);
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  color: var(--muted-on-dark);
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--limestone);
+}
+
+.metric-unit {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted-on-dark);
+}
+
+.launchpad-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 14px;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--muted-on-dark);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  color: var(--limestone);
+  border-color: var(--gold);
+}
+
+.tab-btn.active {
+  background: var(--gold);
+  color: var(--lapis-deep);
+  border-color: var(--gold);
+}
+
+.pro-tab {
+  border-color: var(--gold-line);
+  background: var(--accent-tint-2);
+}
+
+.tab-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pane-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--limestone);
+  margin-top: 8px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--limestone);
+}
+
+.data-table th {
+  font-weight: 600;
+  color: var(--muted-on-dark);
+  background: var(--accent-tint-0);
+}
+
+.num-col {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.total-row td {
+  border-top: 2px solid var(--gold-line);
+  background: var(--accent-tint-1);
+  font-weight: 600;
+}
+
+.role-reason,
+.district-desc,
+.tax-basis {
+  font-size: 0.8rem;
+  color: var(--muted-on-dark);
+  margin-top: 3px;
+}
+
+.highlight-district-row {
+  background: var(--accent-tint-3) !important;
+}
+
+.itpark-privilege-cell {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.positive-flow {
+  color: #52b788;
+  font-weight: 600;
+}
+
+.negative-flow {
+  color: #e63946;
+  font-weight: 600;
+}
+
+.utilities-summary-box {
+  padding: 14px 16px;
+  background: var(--accent-tint-1);
+  border: 1px solid var(--hairline);
+  font-size: 0.85rem;
+  color: var(--muted-on-dark);
+}
+
+.district-table-wrapper {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--hairline);
+}
+
+.launchpad-sources {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sources-title {
+  font-size: 0.95rem;
+  color: var(--limestone);
+}
+
+.sources-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.source-item {
+  padding: 12px;
+  background: var(--accent-tint-0);
+  border: 1px solid var(--hairline);
+}
+
+.source-link-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.source-link-title:hover {
+  text-decoration: underline;
+}
+
+.source-details {
+  font-size: 0.78rem;
+  color: var(--muted-on-dark);
+  margin-top: 4px;
+}

@@ -35,6 +35,16 @@ MONTHLY_SERIES: dict[int, str] = {
     OPERATING_MONTHLY_WITH_FARMS: "operating_monthly_with_farms",
 }
 
+# Annual national series by economic activity (ISIC sections A-U).
+SECTOR_OPERATING = 697
+SECTOR_INACTIVE = 3374
+SECTOR_LIQUIDATED = 3375
+SECTOR_SERIES: dict[int, str] = {
+    SECTOR_OPERATING: "sector_operating",
+    SECTOR_INACTIVE: "sector_inactive",
+    SECTOR_LIQUIDATED: "sector_liquidated",
+}
+
 # District/city series (business entities only).
 DISTRICT_OPERATING = 2044
 DISTRICT_REGISTERED = 2046
@@ -51,7 +61,7 @@ DISTRICT_SHORT_NAMES: dict[str, str] = {
     "new_business_entities": "new",
 }
 
-ALL_SERIES: dict[int, str] = {**ANNUAL_SERIES, **MONTHLY_SERIES, **DISTRICT_SERIES}
+ALL_SERIES: dict[int, str] = {**ANNUAL_SERIES, **MONTHLY_SERIES, **DISTRICT_SERIES, **SECTOR_SERIES}
 
 # Snapshot layout: <data>/siat/snapshot-YYYY-MM-DD/<files>
 SIAT_DIR = "siat"
@@ -59,6 +69,7 @@ SNAPSHOT_PREFIX = "snapshot-"
 ANNUAL_FILE = "annual_regional.json"
 MONTHLY_FILE = "monthly_operating.json"
 DISTRICT_FILE = "districts_{sid}.json"
+SECTOR_FILE = "sectors_{sid}.json"
 META_FILE = "meta_{sid}.json"
 
 # Files under <data>/
@@ -68,6 +79,7 @@ LOG_MD = "definition-log.md"
 REGIONAL_CSV = "siat/enterprise_counts_regional_annual.csv"
 MONTHLY_CSV = "siat/operating_monthly_national.csv"
 DISTRICTS_CSV = "siat/districts_annual.csv"
+SECTORS_CSV = "siat/sectors_annual.csv"
 
 # Logo inlined into the page, relative to the repo root (parent of the data dir).
 LOGO_FILE = "logos/final/bk-mark-reversed.svg"

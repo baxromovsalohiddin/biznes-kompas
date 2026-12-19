@@ -31,6 +31,12 @@ DISTRICT_CSV_NAMES = {
     "new": "new_business_entities",
 }
 
+SECTOR_SERIES = {
+    "sector_operating": 697,
+    "sector_inactive": 3374,
+    "sector_liquidated": 3375,
+}
+
 
 def _int_or_none(raw):
     if raw is None or raw.strip() == "":
@@ -62,6 +68,7 @@ class DataStore:
         self.district_years = []
         self.changelog = {}
         self.reported_figures = None
+        self.sectors = {}
 
     def load(self, data_dir):
         data_dir = Path(data_dir)
@@ -71,6 +78,7 @@ class DataStore:
         self._load_regional(siat_dir / "enterprise_counts_regional_annual.csv")
         self._load_monthly(siat_dir / "operating_monthly_national.csv")
         self._load_districts(siat_dir / "districts_annual.csv")
+        self._load_sectors(siat_dir / "sectors_annual.csv")
         self.changelog = _read_json(data_dir / "definition-log.json")
 
         figures_path = data_dir / "reported-figures.json"
@@ -177,6 +185,58 @@ class DataStore:
                     }
                     entries.append(entry)
                 self.districts[region_code][year] = entries
+
+    def _load_sectors(self, path):
+        """National annual series by economic activity section (ISIC A-U)."""
+        if not path.exists():
+            self.sectors = {}
+            return
+        blocks = {}
+        sections = {}
+        years = defaultdict(set)
+        for row in _read_csv(path):
+            key = row["series"]
+            if key not in SECTOR_SERIES:
+                continue
+            year = int(row["year"])
+            years[key].add(year)
+            block = blocks.setdefault(
+                key,
+                {
+                    "key": key,
+                    "siat_id": int(row["siat_id"]),
+                    "indicator_code": row.get("indicator_code") or None,
+                    "name_en": row.get("indicator_name_en") or None,
+                    "last_modified": row.get("last_modified") or None,
+                    "url": f"https://siat.stat.uz/data/{int(row['siat_id'])}/?lang=en",
+                },
+            )
+            section_key = (key, row["section_code"])
+            section = sections.setdefault(
+                section_key,
+                {
+                    "code": row["section_code"],
+                    "name_en": row.get("name_en", ""),
+                    "name_uz": row.get("name_uz", ""),
+                    "name_ru": row.get("name_ru", ""),
+                    "values": {},
+                },
+            )
+            section["values"][year] = _int_or_none(row["value"])
+
+        out = {}
+        for key, block in blocks.items():
+            ordered = [
+                section
+                for (series_key, _), section in sorted(sections.items())
+                if series_key == key
+            ]
+            out[key] = {
+                **block,
+                "years": sorted(years[key]),
+                "sections": ordered,
+            }
+        self.sectors = out
 
     def latest_district_year(self):
         # Latest year with district operating data (2044).
