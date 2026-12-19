@@ -1,14 +1,17 @@
 export type Lang = 'uz' | 'ru' | 'en'
 
-export const LANGS: { code: Lang; label: string }[] = [
-  { code: 'uz', label: "O‘z" },
-  { code: 'ru', label: 'Ру' },
-  { code: 'en', label: 'EN' },
+export const LANGS: { code: Lang; label: string; full: string }[] = [
+  { code: 'uz', label: "O‘z", full: "O‘zbekcha" },
+  { code: 'ru', label: 'Ру', full: 'Русский' },
+  { code: 'en', label: 'EN', full: 'English' },
 ]
 
 const uz = {
   brand: 'Biznes Kompas',
   skip: 'Asosiy mazmunga o‘tish',
+  navAria: 'Asosiy navigatsiya',
+  mobileNavAria: 'Bo‘limlar',
+  langAria: 'Til',
   navNumbers: 'Raqamlar',
   navRegions: 'Hududlar',
   navChanges: 'O‘zgarishlar',
@@ -18,8 +21,8 @@ const uz = {
   errorBody:
     'Backend 127.0.0.1:8000 da ishlayaptimi? Ma’lumot manbasi — data/ papkasidagi SIAT snapshot’i.',
   retry: 'Qayta urinish',
-  noData: 'Ma’lumot yo‘q',
   sourceLink: 'Manba',
+  heroKicker: 'O‘zbekiston biznes reyestri',
   heroTitle: 'Bir mamlakat. Ikki xil hisob.',
   heroLede:
     'Statistika agentligi faoliyat yuritayotgan korxonalar sonini ikki xil ta’rif bilan e’lon qiladi: fermer va dehqon xo‘jaliklarisiz hamda ular bilan. 2026-yil 1-noyabr holatiga ko‘ra farq {gap} ta.',
@@ -30,22 +33,46 @@ const uz = {
   heroSeries: 'SIAT seriyasi',
   heroLedeShort:
     'Bir xil ko‘rsatkich, ikki ta’rif. Fermer va dehqon xo‘jaliklari hisobga olinadimi?',
+  heroCtaLookup: 'Raqamni tekshirish',
+  heroCtaRegions: 'Hududlarni ko‘rish',
+  heroSnapshot: 'SIAT snapshot: {date}',
+  contentsLabel: 'Qayerdan boshlash kerak',
+  contentsNumbersTitle: 'Raqamingizni toping',
+  contentsNumbersMeta: '{count} ta e’lon qilingan raqam tekshirilgan',
+  contentsRegionsTitle: 'Hududni ko‘ring',
+  contentsRegionsMeta: '{count} hudud · 2010–2026',
+  contentsChangesTitle: 'Nega raqamlar o‘zgaradi?',
+  contentsChangesMeta: '{count} ta jurnal yozuvi',
   scrollHint: 'Pastga suring',
-  reportedTitle: 'Qaysi raqamni eshitgansiz?',
+  reportedKicker: 'Raqamni tekshirish',
+  reportedTitle: 'Qaysi raqamni eshitdingiz?',
   reportedDek:
-    '2026-yilda chiqqan raqamlar va ularning SIAT seriyalariga mosligi. Har bir yozuv manbasi va tekshirilgan sanasi bilan.',
+    '2026-yilda chiqqan raqamlar va ularning SIAT seriyalariga mosligi. Ro‘yxatdan raqamni tanlang — manbasi, holati va ta’rifi yonida ko‘rinadi.',
+  reportedFindingLabel: 'Tasdiqlangan topilma · BK-013',
+  reportedFinding:
+    'Rasmiy sarlavha 2026-yil fevralda fermer va dehqon xo‘jaliklarini hisobga olishga o‘tdi — e’lon qilingan raqamlar shu sababli taqqoslanmaydi.',
+  reportedListLabel: 'Raqamni tanlang',
+  reportedSelected: 'Tanlangan raqam',
+  reportedKindPress: 'Matbuot xabari',
+  reportedKindOfficial: 'Rasmiy e’lon',
   reportedMatched: 'Mos seriya',
   reportedUnmatched: 'Hali moslanmagan',
   reportedChecked: 'Tekshirilgan',
   reportedDefStated: 'Ta’rif maqolada ko‘rsatilgan',
   reportedDefMissing: 'Ta’rif maqolada ko‘rsatilmagan',
   reportedQuote: 'Iqtibos',
+  reportedDefLabel: 'Ta’rif',
   reportedStatus: 'Holat',
   reportedSource: 'Manba',
+  reportedNextTitle: 'Bu farq qayerdan keladi?',
+  reportedNextCta: 'O‘zgarishlar jurnalini ko‘rish',
+  regionKicker: 'Hududlar kesimida',
   regionTitle: 'Hududlar kesimida reyestr',
   regionDek:
-    'Har bir ustun 1-yanvar holatiga ro‘yxatga olingan korxonalar soni: faoliyat yuritayotgan va nofaol korxonalar yig‘indisi. 2010–2026, respublika va 14 hudud.',
+    'Har bir hudud uchun 1-yanvar holatiga ro‘yxatga olingan korxonalar soni: faoliyat yuritayotgan va nofaol korxonalar yig‘indisi. Ro‘yxatdan hududni tanlang.',
   regionPicker: 'Hudud',
+  regionPickLabel: 'Hududni tanlang',
+  regionListMeta: '{year}-yil 1-yanvar, ro‘yxatga olingan',
   regionOperating: 'Faoliyat yuritayotgan',
   regionInactive: 'Nofaol',
   regionRegistered: 'Ro‘yxatga olingan',
@@ -61,7 +88,10 @@ const uz = {
   regionTabStock: 'Ro‘yxat tarkibi',
   regionTabFlow: 'Oqimlar',
   regionChartAria: 'Hudud bo‘yicha yillik korxonalar soni grafigi',
+  regionNextTitle: 'Nega raqamlar o‘zgaradi?',
+  regionNextCta: 'Jurnalga o‘tish',
   chartOpenSeries: 'SIAT seriyasi',
+  changelogKicker: 'Ta’riflar tarixi',
   changelogTitle: 'O‘zgarishlar jurnali',
   changelogDek:
     'Ta’rif, qoida va ma’lumotlardagi har bir o‘zgarish — holati va manbasi bilan. SIAT o‘zgarish sababini tushuntirmaydi, shuning uchun holat har bir yozuvda ochiq ko‘rsatilgan.',
@@ -85,7 +115,8 @@ const uz = {
   statusDescReported: 'Ikkilamchi manba xabar qilgan; asl hujjat ochiq emas',
   statusDescObserved: 'Ma’lumotda ko‘rinadi; sabab nashriyot tomonidan tasdiqlanmagan',
   statusDescDataQuality: 'Ehtimol nashr artefakti, haqiqiy o‘zgarish emas',
-  footerSource: 'Manba: SIAT, O‘zbekiston Respublikasi Prezidenti huzuridagi Statistika agentligi (siat.stat.uz).',
+  footerSource:
+    'Manba: SIAT, O‘zbekiston Respublikasi Prezidenti huzuridagi Statistika agentligi (siat.stat.uz).',
   footerLicense: 'Litsenziya: CC BY 4.0.',
   footerSnapshot: 'Snapshot sanasi: {date}. Oylik qatorlar {last} holatiga qadar.',
   footerNoLookup:
@@ -93,7 +124,6 @@ const uz = {
   footerSeries: 'Asosiy seriyalar',
   footerBuilt: 'Biznes Kompas · Open Data Challenge 2026',
   footerNavSource: 'SIAT portaliga o‘tish',
-  dataNote: 'Yuklanmoqda',
   metaSnapshot: 'Snapshot',
 } as const
 
@@ -102,6 +132,9 @@ export type StringKey = keyof typeof uz
 const ru: Record<StringKey, string> = {
   brand: 'Biznes Kompas',
   skip: 'Перейти к основному содержанию',
+  navAria: 'Основная навигация',
+  mobileNavAria: 'Разделы',
+  langAria: 'Язык',
   navNumbers: 'Цифры',
   navRegions: 'Регионы',
   navChanges: 'Изменения',
@@ -111,8 +144,8 @@ const ru: Record<StringKey, string> = {
   errorBody:
     'Работает ли backend на 127.0.0.1:8000? Источник данных — снимок SIAT в папке data/.',
   retry: 'Повторить',
-  noData: 'Нет данных',
   sourceLink: 'Источник',
+  heroKicker: 'Реестр бизнеса Узбекистана',
   heroTitle: 'Одна страна. Два разных счёта.',
   heroLede:
     'Агентство статистики публикует число действующих предприятий в двух определениях: без фермерских и дехканских хозяйств и с ними. На 1 ноября 2026 года разница составляет {gap}.',
@@ -123,22 +156,46 @@ const ru: Record<StringKey, string> = {
   heroSeries: 'Серия SIAT',
   heroLedeShort:
     'Один показатель, два определения. Учитываются ли фермерские и дехканские хозяйства?',
+  heroCtaLookup: 'Проверить число',
+  heroCtaRegions: 'Смотреть регионы',
+  heroSnapshot: 'Снимок SIAT: {date}',
+  contentsLabel: 'С чего начать',
+  contentsNumbersTitle: 'Найдите своё число',
+  contentsNumbersMeta: 'Проверено опубликованных чисел: {count}',
+  contentsRegionsTitle: 'Посмотрите регион',
+  contentsRegionsMeta: 'Регионов: {count} · 2010–2026',
+  contentsChangesTitle: 'Почему меняются числа?',
+  contentsChangesMeta: 'Записей в журнале: {count}',
   scrollHint: 'Прокрутите вниз',
+  reportedKicker: 'Проверка числа',
   reportedTitle: 'Какую цифру вы слышали?',
   reportedDek:
-    'Цифры, вышедшие в 2026 году, и их соответствие сериям SIAT. Каждая запись — с источником и датой проверки.',
+    'Цифры, вышедшие в 2026 году, и их соответствие сериям SIAT. Выберите число из списка — рядом появятся источник, статус и определение.',
+  reportedFindingLabel: 'Подтверждённый факт · BK-013',
+  reportedFinding:
+    'В феврале 2026 года официальный заголовок перешёл на учёт фермерских и дехканских хозяйств — поэтому опубликованные числа несопоставимы.',
+  reportedListLabel: 'Выберите число',
+  reportedSelected: 'Выбранное число',
+  reportedKindPress: 'Публикация в СМИ',
+  reportedKindOfficial: 'Официальный релиз',
   reportedMatched: 'Совпавшая серия',
   reportedUnmatched: 'Пока не сопоставлено',
   reportedChecked: 'Проверено',
   reportedDefStated: 'Определение указано в статье',
   reportedDefMissing: 'Определение в статье не указано',
   reportedQuote: 'Цитата',
+  reportedDefLabel: 'Определение',
   reportedStatus: 'Статус',
   reportedSource: 'Источник',
+  reportedNextTitle: 'Откуда эта разница?',
+  reportedNextCta: 'Открыть журнал изменений',
+  regionKicker: 'По регионам',
   regionTitle: 'Реестр по регионам',
   regionDek:
-    'Каждый столбец — число зарегистрированных предприятий на 1 января: действующие плюс неактивные. 2010–2026, республика и 14 регионов.',
+    'Число зарегистрированных предприятий на 1 января по каждому региону: действующие плюс неактивные. Выберите регион из списка.',
   regionPicker: 'Регион',
+  regionPickLabel: 'Выберите регион',
+  regionListMeta: 'На 1 января {year}, зарегистрировано',
   regionOperating: 'Действующие',
   regionInactive: 'Неактивные',
   regionRegistered: 'Зарегистрированные',
@@ -154,7 +211,10 @@ const ru: Record<StringKey, string> = {
   regionTabStock: 'Состав реестра',
   regionTabFlow: 'Потоки',
   regionChartAria: 'График годового числа предприятий по региону',
+  regionNextTitle: 'Почему меняются числа?',
+  regionNextCta: 'Перейти к журналу',
   chartOpenSeries: 'Серия SIAT',
+  changelogKicker: 'История определений',
   changelogTitle: 'Журнал изменений',
   changelogDek:
     'Каждое изменение определения, правила или данных — со статусом и источником. SIAT не объясняет причины изменений, поэтому статус указан в каждой записи открыто.',
@@ -187,13 +247,15 @@ const ru: Record<StringKey, string> = {
   footerSeries: 'Основные серии',
   footerBuilt: 'Biznes Kompas · Open Data Challenge 2026',
   footerNavSource: 'Перейти на портал SIAT',
-  dataNote: 'Загрузка',
   metaSnapshot: 'Снимок',
 }
 
 const en: Record<StringKey, string> = {
   brand: 'Biznes Kompas',
   skip: 'Skip to main content',
+  navAria: 'Primary navigation',
+  mobileNavAria: 'Sections',
+  langAria: 'Language',
   navNumbers: 'Numbers',
   navRegions: 'Regions',
   navChanges: 'Change log',
@@ -203,8 +265,8 @@ const en: Record<StringKey, string> = {
   errorBody:
     'Is the backend running on 127.0.0.1:8000? The data comes from the SIAT snapshot in data/.',
   retry: 'Try again',
-  noData: 'No data',
   sourceLink: 'Source',
+  heroKicker: 'Uzbekistan’s business register',
   heroTitle: 'One country. Two counts.',
   heroLede:
     'The Statistics Agency publishes the number of operating enterprises under two definitions: excluding farms and dehkan farms, and including them. As of 1 November 2026 the gap is {gap}.',
@@ -215,22 +277,46 @@ const en: Record<StringKey, string> = {
   heroSeries: 'SIAT series',
   heroLedeShort:
     'One indicator, two definitions. Are farms and dehkan farms counted?',
+  heroCtaLookup: 'Check a number',
+  heroCtaRegions: 'Explore regions',
+  heroSnapshot: 'SIAT snapshot: {date}',
+  contentsLabel: 'Where to start',
+  contentsNumbersTitle: 'Find your number',
+  contentsNumbersMeta: '{count} published figures checked',
+  contentsRegionsTitle: 'Look up a region',
+  contentsRegionsMeta: '{count} regions · 2010–2026',
+  contentsChangesTitle: 'Why the numbers change',
+  contentsChangesMeta: '{count} change-log entries',
   scrollHint: 'Scroll down',
+  reportedKicker: 'Number check',
   reportedTitle: 'Which number have you seen?',
   reportedDek:
-    'Figures published in 2026 and how they map to SIAT series. Each entry carries its source and the date it was checked.',
+    'Figures published in 2026 and how they map to SIAT series. Pick a number from the list to see its source, status and definition beside it.',
+  reportedFindingLabel: 'Confirmed finding · BK-013',
+  reportedFinding:
+    'In February 2026 the official headline switched to counting farms and dehkan farms — so the published figures are not comparable.',
+  reportedListLabel: 'Pick a number',
+  reportedSelected: 'Selected figure',
+  reportedKindPress: 'Press report',
+  reportedKindOfficial: 'Official release',
   reportedMatched: 'Matched series',
   reportedUnmatched: 'Not matched yet',
   reportedChecked: 'Checked',
   reportedDefStated: 'Definition stated in article',
   reportedDefMissing: 'Definition not stated in article',
   reportedQuote: 'Quote',
+  reportedDefLabel: 'Definition',
   reportedStatus: 'Status',
   reportedSource: 'Source',
+  reportedNextTitle: 'Where does this gap come from?',
+  reportedNextCta: 'Open the change log',
+  regionKicker: 'By region',
   regionTitle: 'The register by region',
   regionDek:
-    'Each bar is the number of registered enterprises on 1 January: operating plus inactive. 2010–2026, republic and 14 regions.',
+    'Registered enterprises on 1 January for each region: operating plus inactive. Pick a region from the list.',
   regionPicker: 'Region',
+  regionPickLabel: 'Choose a region',
+  regionListMeta: '1 January {year}, registered',
   regionOperating: 'Operating',
   regionInactive: 'Inactive',
   regionRegistered: 'Registered',
@@ -246,7 +332,10 @@ const en: Record<StringKey, string> = {
   regionTabStock: 'Register stock',
   regionTabFlow: 'Flows',
   regionChartAria: 'Annual enterprise count chart for the selected region',
+  regionNextTitle: 'Why do the numbers change?',
+  regionNextCta: 'Go to the change log',
   chartOpenSeries: 'SIAT series',
+  changelogKicker: 'History of definitions',
   changelogTitle: 'Change log',
   changelogDek:
     'Every definition, rule or data change — with its status and source. SIAT gives no reason for the changes, so the status is shown openly on every entry.',
@@ -279,14 +368,16 @@ const en: Record<StringKey, string> = {
   footerSeries: 'Core series',
   footerBuilt: 'Biznes Kompas · Open Data Challenge 2026',
   footerNavSource: 'Open the SIAT portal',
-  dataNote: 'Loading',
   metaSnapshot: 'Snapshot',
 }
 
 export const STRINGS: Record<Lang, Record<StringKey, string>> = { uz, ru, en }
 
-export function interpolate(template: string, values: Record<string, string>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match)
+export function interpolate(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => {
+    const value = values[key]
+    return value === undefined ? match : String(value)
+  })
 }
 
 const regionNames: Record<string, Record<Lang, string>> = {
@@ -341,6 +432,10 @@ export function statusLabel(status: string, t: Record<StringKey, string>): strin
 export function statusDescription(status: string, t: Record<StringKey, string>): string | null {
   const key = statusDescKey[status]
   return key ? t[key] : null
+}
+
+export function figureKindLabel(kind: string | undefined, t: Record<StringKey, string>): string {
+  return kind === 'official_release' ? t.reportedKindOfficial : t.reportedKindPress
 }
 
 export const numberLocale: Record<Lang, string> = {

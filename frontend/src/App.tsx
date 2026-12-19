@@ -157,12 +157,22 @@ export default function App() {
       </a>
       <Header lang={lang} onLangChange={handleLangChange} t={t} />
       <main id="main">
-        <Hero monthly={monthly} latest={latestPoint} t={t} lang={lang} />
+        <Hero
+          monthly={monthly}
+          latest={latestPoint}
+          snapshotDate={meta.snapshot_date}
+          reportedCount={reported.length}
+          regionCount={regions.length}
+          changelogCount={changelog.entries.length}
+          t={t}
+          lang={lang}
+        />
         {reported.length ? <ReportedFigures figures={reported} t={t} lang={lang} /> : null}
         <RegionSection
           regions={regions}
           selectedCode={selectedCode}
           onSelect={handleSelect}
+          annuals={annuals}
           annual={annuals[selectedCode] ?? null}
           annualLoading={!annuals[selectedCode]}
           t={t}

@@ -10,6 +10,8 @@ const SERIES_LABEL: Record<string, StringKey> = {
   inactive: 'regionInactive',
   new: 'regionNew',
   liquidated: 'regionLiquidated',
+  operating_monthly: 'heroExcl',
+  operating_monthly_with_farms: 'heroIncl',
 }
 
 interface FooterProps {
@@ -23,6 +25,12 @@ export function Footer({ meta, lastAsOf, t, lang }: FooterProps) {
   return (
     <footer className="site-footer" id="sources">
       <div className="wrap">
+        <div className="footer-head">
+          <span className="chapter-index" aria-hidden="true">
+            04
+          </span>
+          <span className="footer-head-title">{t.navSources}</span>
+        </div>
         <div className="footer-grid">
           <div>
             <div className="footer-brand">

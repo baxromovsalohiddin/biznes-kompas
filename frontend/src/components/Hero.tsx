@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import { GirihField, GirihRosette } from './Girih'
 import { useCountUp } from '../lib/hooks'
 import type { NationalMonthly } from '../lib/api'
@@ -8,11 +9,24 @@ import { formatDate, formatNumber, interpolate } from '../lib/i18n'
 interface HeroProps {
   monthly: NationalMonthly | null
   latest: NationalMonthly['points'][number] | null
+  snapshotDate: string
+  reportedCount: number
+  regionCount: number
+  changelogCount: number
   t: Record<StringKey, string>
   lang: Lang
 }
 
-export function Hero({ monthly, latest, t, lang }: HeroProps) {
+export function Hero({
+  monthly,
+  latest,
+  snapshotDate,
+  reportedCount,
+  regionCount,
+  changelogCount,
+  t,
+  lang,
+}: HeroProps) {
   const reduced = useReducedMotion() ?? false
   const exclTarget = latest?.operating_excl_farms ?? null
   const inclTarget = latest?.operating_incl_farms ?? null
@@ -32,24 +46,57 @@ export function Hero({ monthly, latest, t, lang }: HeroProps) {
     reduced
       ? {}
       : {
-          initial: { opacity: 0, y: 22 },
+          initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const, delay },
         }
+
+  const contents = [
+    {
+      id: 'numbers',
+      index: '01',
+      title: t.contentsNumbersTitle,
+      meta: interpolate(t.contentsNumbersMeta, { count: reportedCount }),
+      available: reportedCount > 0,
+    },
+    {
+      id: 'regions',
+      index: '02',
+      title: t.contentsRegionsTitle,
+      meta: interpolate(t.contentsRegionsMeta, { count: regionCount }),
+      available: true,
+    },
+    {
+      id: 'changes',
+      index: '03',
+      title: t.contentsChangesTitle,
+      meta: interpolate(t.contentsChangesMeta, { count: changelogCount }),
+      available: true,
+    },
+  ].filter((item) => item.available)
 
   return (
     <section className="hero" id="top">
       <GirihField className="hero-field" />
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <motion.h1 className="hero-title" {...rise(0.08)}>
+          <motion.p className="hero-kicker" {...rise(0.04)}>
+            <span className="kicker-rule" aria-hidden="true" />
+            <span>{t.heroKicker}</span>
+            <span className="kicker-dot" aria-hidden="true" />
+            <span className="kicker-snapshot">
+              {interpolate(t.heroSnapshot, { date: formatDate(snapshotDate, lang) })}
+            </span>
+          </motion.p>
+
+          <motion.h1 className="hero-title" {...rise(0.1)}>
             {t.heroTitle}
           </motion.h1>
           <motion.p className="hero-lede" {...rise(0.18)}>
             {lede}
           </motion.p>
 
-          <motion.div className="hero-counts" {...rise(0.28)}>
+          <motion.div className="hero-counts" {...rise(0.26)}>
             <article className="count-block">
               <div className="count-value" aria-label={`${t.heroExcl}: ${formatNumber(exclTarget, lang)}`}>
                 {formatNumber(excl, lang)}
@@ -70,7 +117,20 @@ export function Hero({ monthly, latest, t, lang }: HeroProps) {
             </article>
           </motion.div>
 
-          <motion.p className="hero-asof" {...rise(0.38)}>
+          <motion.div className="hero-actions" {...rise(0.34)}>
+            {reportedCount > 0 ? (
+              <a className="btn btn-primary" href="#numbers">
+                {t.heroCtaLookup}
+                <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            ) : null}
+            <a className="btn btn-ghost" href="#regions">
+              {t.heroCtaRegions}
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </motion.div>
+
+          <motion.p className="hero-asof" {...rise(0.4)}>
             {interpolate(t.heroAsOf, { date: asOf })}
           </motion.p>
         </div>
@@ -86,12 +146,28 @@ export function Hero({ monthly, latest, t, lang }: HeroProps) {
             <span className="gap-value">{formatNumber(gap, lang)}</span>
             <span className="gap-meta">2138 ↔ 2148</span>
           </GirihRosette>
-          <div className="hero-scroll" aria-hidden="true">
-            <span className="scroll-line" />
-            {t.scrollHint}
-          </div>
         </motion.div>
       </div>
+
+      <motion.nav
+        className="wrap hero-contents"
+        aria-label={t.contentsLabel}
+        {...rise(0.48)}
+      >
+        <span className="contents-label">{t.contentsLabel}</span>
+        <div className="contents-grid">
+          {contents.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className="contents-item">
+              <span className="contents-index">{item.index}</span>
+              <span className="contents-copy">
+                <span className="contents-title">{item.title}</span>
+                <span className="contents-meta">{item.meta}</span>
+              </span>
+              <ArrowRight className="contents-arrow" size={18} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </motion.nav>
     </section>
   )
 }

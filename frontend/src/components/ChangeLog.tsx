@@ -151,19 +151,26 @@ export function ChangeLog({ changelog, t, lang }: ChangeLogProps) {
   return (
     <section className="band paper change-section" id="changes">
       <div className="wrap">
-        <Reveal className="section-head">
-          <h2 className="section-title">{t.changelogTitle}</h2>
-          <p className="section-dek">{t.changelogDek}</p>
+        <Reveal className="chapter-head">
+          <span className="chapter-index" aria-hidden="true">
+            03
+          </span>
+          <div className="chapter-copy">
+            <p className="chapter-kicker">{t.changelogKicker}</p>
+            <h2 className="section-title">{t.changelogTitle}</h2>
+            <p className="section-dek">{t.changelogDek}</p>
+          </div>
         </Reveal>
 
         <Reveal delay={0.05}>
           <div className="status-legend">
             {STATUSES.map((status) => (
               <div className="status-legend-item" key={status}>
-                <span className={`status-tag status-${status}`}>
-                  {statusLabel(status, t)}
-                </span>
-                <span>{statusDescription(status, t)}</span>
+                <span className={`status-dot status-dot-${status}`} aria-hidden="true" />
+                <div>
+                  <span className="status-legend-name">{statusLabel(status, t)}</span>
+                  <span className="status-legend-desc">{statusDescription(status, t)}</span>
+                </div>
               </div>
             ))}
           </div>

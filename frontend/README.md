@@ -30,8 +30,8 @@ npm run lint       # oxlint
 
 - `src/lib/api.ts` — typed fetch helpers for the endpoints in `PLAN.md` section 2.
 - `src/lib/i18n.ts` — Uzbek / Russian / English UI strings, region names, month names, status labels and number/date formatting.
-- `src/lib/hooks.ts` — reduced-motion, count-up and element-width hooks.
-- `src/components/` — `Header`, `Hero` (+ `Girih` SVG motifs), `ReportedFigures`, `RegionSection` (+ `Charts`), `ChangeLog`, `Footer`.
+- `src/lib/hooks.ts` — reduced-motion, count-up, element-width and active-section scroll hooks.
+- `src/components/` — numbered sticky `Header`, `Hero` with start-here contents strip (+ `Girih` SVG motifs), `ReportedFigures` master-detail number decoder, `RegionSection` with region index (+ `Charts`), `ChangeLog`, `Footer`.
 - `src/styles.css` — design tokens and layout. Palette: deep ink-lapis `#0B1F2A` (60%), warm limestone `#EFE8DC` (30%), gold-saffron `#C9A24B` (10%). Type: Unbounded (display) + Onest (body), both via Fontsource with Latin and Cyrillic.
 
 ## Data conventions
