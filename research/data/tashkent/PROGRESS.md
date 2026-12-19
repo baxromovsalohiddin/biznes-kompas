@@ -4,6 +4,8 @@ Newest first. Each entry: what was collected, where it is, what is still missing
 
 ## 19 Dec 2026, Law No. 1205
 
+- Tashkent city (PQ-279, reported via UzDaily and Anhor): vacant state buildings free for up to 10 years and plots up to 1,500 m² free for up to 15 years for small manufacturing and service firms, from 1 Aug 2026. `government_measures.csv` now 69 rows.
+
 - Added Law No. 1205 (signed 11 Dec 2026, reported via Spot.uz): 1% social tax on wages of technical-college trainees under 30 (Sep 2027 to 2030); 1% taxes in 5th-category districts (Tashkent unlikely); textile and livestock VAT relief. `government_measures.csv` now 67 rows.
 - Reminder for the page: the PF-175 "Second Chance" penalty amnesty ends 31 Dec 2026.
 
