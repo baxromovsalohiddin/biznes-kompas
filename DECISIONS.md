@@ -2,6 +2,16 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-19 · Frontend: business fit check, Groq AI paywall, dark/light themes
+- **Decision:** Add a third chapter (`03 Biznesingiz`; later chapters renumbered 04–05) where a visitor enters a business type/description and region. The free check returns a derived 0–100 fit index averaged from up to three equally weighted signals: (1) sector keyword match against SIAT activity sections 697/3374/3375, (2) region percentile profile on 2025 register metrics from series 257/256/3370/259/3371, (3) Groq AI score from official context only. When `GROQ_API_KEY` is absent or the request fails, AI is shown as unavailable and the index averages available signals only. Full AI analytics sit behind a demo-code paywall (`BK_DEMO_CODE`, default `KOMPAS-2026`, checked backend-side with constant-time compare). Add persisted dark/light themes with palettes dark `#0e0e10` / `#f4f1ea` / `#c9a86a` and light `#f7f5f0` / `#1c1c1c` / `#8c6a43`, defaulting to dark with a pre-render bootstrap script.
+- **Why:** User requested a three-source business fit signal, Groq-backed free/full AI results, and exact dark/light palettes; averages make the index transparent and missing components never become fake zeros, and the server-side key keeps Groq credentials out of the browser.
+- **Who:** Teammate's Claude, per user instructions (UI: "hamma uchtasidan topildi va o'rtachasi olinadi").
+
+## 2026-12-19 · Data: activity-section series 697, 3374, 3375
+- **Decision:** Fetch national SIAT activity-section series 697 (operating), 3374 (inactive) and 3375 (liquidated) through `scripts/fetch_siat.py` into dated snapshots, emit `data/siat/sectors_annual.csv` from `scripts/build.py`, expose `/api/sectors`, and add a check that the 21 ISIC sections A–U sum exactly to republic annual totals (39 series-years pass). Sections sum exactly in 2026: 474,899 operating and 196,765 inactive; 2025 liquidated 142,811. National only — SIAT has no regional/activity cross-table in this snapshot.
+- **Why:** Provides official sector figures for the business check and keeps every derived output traceable to SIAT series ids.
+- **Who:** Teammate's Claude, per user request for sector-based similarity.
+
 ## 2026-12-19 · Frontend: editorial wayfinding pass and premium redesign
 - **Decision:** Rebuild the frontend layout around a clear first-click path: a numbered four-chapter header with scroll-spy and progress line, hero primary/secondary CTAs plus a "where to start" contents strip, the reported figures as a master-detail number decoder, and a clickable region index that replaces the select on desktop (native select stays on mobile). Styling moves to an editorial grid with fewer cards and pills, sharp 2px corners, restrained gold rules and chapter numbers.
 - **Why:** First-time visitors did not know where to click and the UI read as a dashboard; research of editorial data explainers (Our World in Data, Pudding, Reuters Graphics, Datawrapper) points to an explicit start path, numbered chapters and a single strong interactive focus per section.

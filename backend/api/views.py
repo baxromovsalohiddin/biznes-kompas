@@ -4,6 +4,7 @@ from django.http import JsonResponse
 
 from .ai import AiUnavailable
 from .analysis import analyze
+from .it_launchpad import DISTRICT_OFFICE_RATES, IT_ROLES, SOURCES, calculate_it_launchpad
 from .loader import DISTRICT_SERIES, store
 
 
@@ -124,4 +125,74 @@ def analyze_view(request):
         return _error("AI is not available", 503, "ai_unavailable")
     except RuntimeError:
         return _error("AI request failed", 502, "ai_failed")
+    return JsonResponse(result)
+
+
+def it_launchpad_view(request):
+    if request.method not in ("GET", "POST"):
+        return _error("method not allowed", 405, "method_not_allowed")
+
+    if request.method == "GET":
+        res = calculate_it_launchpad(
+            budget_input=25000.0,
+            currency="USD",
+            district_code="1726269",
+            runway_months=6,
+            lang="uz",
+        )
+        return JsonResponse(res)
+
+    try:
+        payload = json.loads((request.body or b"{}").decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return _error("invalid JSON body", 400, "invalid_json")
+    if not isinstance(payload, dict):
+        return _error("JSON body must be an object", 400, "invalid_json")
+
+    budget_raw = payload.get("budget", payload.get("budget_usd", 25000))
+    try:
+        budget = float(budget_raw)
+        if budget <= 0 or budget > 100000000:
+            return _error("budget must be a positive number", 400, "invalid_budget")
+    except (ValueError, TypeError):
+        return _error("budget must be a number", 400, "invalid_budget")
+
+    currency = payload.get("currency", "USD")
+    if not isinstance(currency, str) or currency.upper() not in ("USD", "UZS"):
+        currency = "USD"
+
+    district_code = payload.get("district_code")
+    if district_code is not None and not isinstance(district_code, str):
+        return _error("district_code must be a string", 400, "invalid_district_code")
+
+    runway_months = payload.get("runway_months", 6)
+    try:
+        runway_months = int(runway_months)
+    except (ValueError, TypeError):
+        runway_months = 6
+
+    target_market = payload.get("target_market", "local")
+    if target_market not in ("local", "export"):
+        target_market = "local"
+
+    lang = payload.get("lang", "uz")
+    if lang not in ("uz", "ru", "en"):
+        lang = "uz"
+
+    unlock_code = payload.get("unlock_code")
+    if unlock_code is not None and not isinstance(unlock_code, str):
+        return _error("unlock_code must be a string", 400, "invalid_unlock_code")
+    if unlock_code is not None and not unlock_code.strip():
+        unlock_code = None
+
+    result = calculate_it_launchpad(
+        budget_input=budget,
+        currency=currency,
+        district_code=district_code,
+        runway_months=runway_months,
+        target_market=target_market,
+        unlock_code=unlock_code,
+        lang=lang,
+    )
+
     return JsonResponse(result)

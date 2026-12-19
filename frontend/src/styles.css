@@ -3226,3 +3226,219 @@ button {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
+.hero-copy h3,
+.planner h3,
+.planner label {
+  display: block;
+  margin: 22px 0 9px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.input,
+.pair,
+.tiles,
+.grid,
+.line,
+.planner h2,
+.planner button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.input {
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 10px;
+}
+.input input {
+  font: 500 clamp(20px, 2vw, 32px) var(--font-display);
+  background: none;
+  border: none;
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.input button,
+.planner button,
+.planner select {
+  border: 1px solid var(--hairline);
+  background: var(--lapis);
+  color: inherit;
+  padding: 10px;
+  cursor: pointer;
+}
+.input button[aria-pressed="true"],
+.planner button[aria-pressed="true"],
+.planner button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--accent-tint-2);
+}
+.verdict {
+  margin-top: 20px;
+  min-height: 110px;
+}
+.verdict p,
+.planner p {
+  margin: 10px 0;
+  color: var(--muted-on-dark);
+  line-height: 1.6;
+}
+.verdict a,
+.planner a,
+.balance,
+.planner h2 svg {
+  color: var(--gold);
+}
+.grid,
+.pair,
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.grid {
+  gap: 32px;
+}
+.planner article {
+  min-width: 0;
+  border-top: 1px solid var(--gold-line);
+  padding: 28px 0;
+  scroll-margin-top: 80px;
+}
+.planner h2 {
+  font: 500 clamp(17px, 1.6vw, 24px) var(--font-display);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.planner select {
+  width: 100%;
+  margin-top: 8px;
+}
+.tiles svg {
+  width: 18px;
+}
+.line {
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+.summary strong {
+  font: 500 46px var(--font-display);
+  color: var(--gold);
+}
+.chart {
+  height: 98px;
+  display: flex;
+  align-items: end;
+  gap: 2%;
+  margin-top: 12px;
+}
+.chart div {
+  flex: 1;
+  background: var(--gold);
+}
+.chart .empty {
+  background: var(--muted-on-dark);
+}
+.axis {
+  font-size: 12px;
+  margin: 0;
+  padding: 6px 0 16px;
+}
+.stats svg {
+  vertical-align: middle;
+  width: 18px;
+}
+.scroll {
+  overflow: auto;
+}
+.planner table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.planner td,
+.planner th {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: right;
+  white-space: nowrap;
+}
+.planner th {
+  color: var(--muted-on-dark);
+  font-weight: 500;
+}
+.planner td:first-child,
+.planner th:first-child {
+  text-align: left;
+}
+.planner td button {
+  background: none;
+  border-color: transparent;
+  padding: 3px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.planner td button[aria-pressed="true"] {
+  border-color: transparent;
+}
+.bad {
+  color: #d98e74;
+}
+[data-theme="light"] .bad {
+  color: #933e26;
+}
+#plan {
+  scroll-margin-top: 85px;
+}
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-title {
+    font-size: clamp(30px, 7vw, 48px);
+  }
+  .tiles button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .planner h2 {
+    font-size: 17px;
+  }
+  .hero-grid {
+    gap: 12px;
+  }
+  .input {
+    gap: 4px;
+  }
+  .input button {
+    padding: 7px;
+  }
+}
+@media print {
+  .site-header,
+  .hero-visual,
+  .hero-field,
+  .tiles,
+  .verdict a {
+    display: none;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  .planner table,
+  .planner td button {
+    font-size: 9px;
+  }
+  .planner td,
+  .planner th {
+    padding: 3px;
+  }
+  .planner article {
+    break-inside: avoid;
+  }
+  .grid {
+    display: block;
+  }
+}

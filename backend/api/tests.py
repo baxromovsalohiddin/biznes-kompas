@@ -208,6 +208,40 @@ class RegionDistrictsTests(ApiTestCase):
         self.assertEqual(response.json(), {"error": "no data for this year"})
 
 
+class ItLaunchpadTests(ApiTestCase):
+    def test_it_launchpad_get(self):
+        response = self.client.get("/api/it-launchpad")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertIn("summary", data)
+        self.assertIn("team_planning", data)
+        self.assertIn("tax_benefits", data)
+        self.assertIn("sources", data)
+        self.assertEqual(data["is_pro"], False)
+        self.assertGreater(data["summary"]["recommended_team_size"], 0)
+
+    def test_it_launchpad_post_budget(self):
+        payload = {
+            "budget": 30000,
+            "currency": "USD",
+            "district_code": "1726269",
+            "runway_months": 6,
+            "unlock_code": "KOMPAS-2026",
+        }
+        response = self.client.post(
+            "/api/it-launchpad",
+            data=json.dumps(payload),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["is_pro"], True)
+        self.assertIsNotNone(data["cashflow_12m"])
+        self.assertEqual(len(data["cashflow_12m"]), 12)
+        self.assertGreater(data["team_planning"]["total_team_members"], 0)
+        self.assertGreater(len(data["sources"]), 0)
+
+
 class ChangelogTests(ApiTestCase):
     def test_changelog_passthrough(self):
         source = json.loads(
