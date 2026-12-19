@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, interest compensation
+
+- Confirmed on lex.uz: PQ-322 (31 Oct 2025, amended by PF-240): soum loans get the part of the rate above base + 4 pp compensated, up to 10 pp (above 18% at base 14%, derived), on up to 5 bn soum for project loans and 3 bn for working capital; "2+3" rule; loans issued 10 Dec 2025 to 31 Dec 2030; all entities regardless of rating.
+- PF-240 (3 Dec 2025): women-led SME loans up to 25,000 × BHM at base + 10 pp, 70% guarantee, at least 10 jobs. `government_measures.csv` now 71 rows.
+- `formulas.py`: `interest_compensation()` and its cited rates.
+- PF-193: still no lex.uz text; coverage suggests district headquarters decide case by case, so no percentage is shown.
+
+**Still missing**: pharmacy licence passport (Cabinet Res. 80, annex 29), 5th-category district list, PF-193 text.
+
 ## 19 Dec 2026, Law No. 1205
 
 - Tashkent city (PQ-279, reported via UzDaily and Anhor): vacant state buildings free for up to 10 years and plots up to 1,500 m² free for up to 15 years for small manufacturing and service firms, from 1 Aug 2026. `government_measures.csv` now 69 rows.
