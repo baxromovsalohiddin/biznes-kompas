@@ -2,6 +2,10 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, Tashkent 200 mn unsecured loan
+
+- Added one measure row: collateral-free limit for people starting a business in Tashkent raised from 100 mn to 200 mn soum (reported, Anhor.uz and Spot.uz, Sept 2026). No act number, effective date or terms found; still a gap.
+
 ## 19 Dec 2026, catering and alcohol shop rules
 
 - Alcohol shop: sales hall at least 25 m² in cities with a separate entrance, started by a notice to the tax inspectorate (Cabinet Res. 75, lex.uz, confirmed). Catering rules in Annex 2 of the same resolution and Cabinet Res. 589 (food waste, 2025) and 650 (alcohol and tobacco tracking, 2025) could not be read: unknown. Also Cabinet Res. 589 (16 Sep 2025): grease trap mandatory for cafes from 1 Jul 2026, cleaned monthly; fume capture for open-flame cooking (reported via Kun.uz). Costs of these: unknown. `manual_facts.csv` 60 rows.
