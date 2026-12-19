@@ -103,19 +103,63 @@
       "includes": "dehkan farms and farms (gap vs 2138 is 93k-120k each January)",
       "last_modified": "2026-10-14 (SIAT metadata date; 2026-M12 present when read 2026-12-19)",
       "url": "https://siat.stat.uz/data/2148/?lang=en"
+    },
+    {
+      "key": "sector_operating",
+      "siat_id": 697,
+      "code": "1.09.02.0219",
+      "name_en": "Number of operating enterprises and organizations (annually, by sectors of the economy)",
+      "unit": "count of legal units",
+      "reference": "annual count by economic activity section (ISIC A–U)",
+      "periods": "2014-2026",
+      "geography": "republic, 21 economic activity sections (ISIC A–U)",
+      "notes": "National only in SIAT; no regional breakdown for this series. Used as the sector signal in /api/analyze.",
+      "last_modified": "2026-01-26",
+      "url": "https://siat.stat.uz/data/697/?lang=en"
+    },
+    {
+      "key": "sector_inactive",
+      "siat_id": 3374,
+      "code": "1.09.02.0301",
+      "name_en": "Quantity of inactive enterprises and organizations (by types of economic activity)",
+      "unit": "count of legal units",
+      "reference": "annual count by economic activity section (ISIC A–U)",
+      "periods": "2014-2026",
+      "geography": "republic, 21 economic activity sections (ISIC A–U)",
+      "notes": "National only in SIAT. Used as the sector signal in /api/analyze.",
+      "last_modified": "2026-01-26",
+      "url": "https://siat.stat.uz/data/3374/?lang=en"
+    },
+    {
+      "key": "sector_liquidated",
+      "siat_id": 3375,
+      "code": "1.09.02.0302",
+      "name_en": "Quantity of liquidated enterprises and organizations (by types of economic activity)",
+      "unit": "count of legal units",
+      "reference": "annual count by economic activity section (ISIC A–U)",
+      "periods": "2013-2025",
+      "geography": "republic, 21 economic activity sections (ISIC A–U)",
+      "notes": "National only in SIAT; latest year is 2025. Used as the sector signal in /api/analyze.",
+      "last_modified": "2026-01-26",
+      "url": "https://siat.stat.uz/data/3375/?lang=en"
     }
   ],
   "not_counts": {
     "2202": "SIAT indicator id (registered ICT business entities, monthly) - not a count",
-    "2129": "SIAT indicator id (operating ICT business entities, monthly) - not a count",
-    "3375": "SIAT indicator id (liquidated enterprises by activity, annual) - not a count"
+    "2129": "SIAT indicator id (operating ICT business entities, monthly) - not a count"
   },
   "next_series": [
-    {"siat_id": 2044, "what": "operating business entities by district/city, 2017-2026 (221 rows)"},
-    {"siat_id": 2046, "what": "registered business entities by district/city, 2017-2026"},
-    {"siat_id": 2049, "what": "new business entities by district/city, 2016-2025"},
-    {"siat_id": 697, "what": "operating by economic sector, 2014-2026"},
-    {"siat_id": 3374, "what": "inactive by activity, annual"},
-    {"siat_id": 3375, "what": "liquidated by activity, annual"}
+    {
+      "siat_id": 2044,
+      "what": "operating business entities by district/city, 2017-2026 (221 rows)"
+    },
+    {
+      "siat_id": 2046,
+      "what": "registered business entities by district/city, 2017-2026"
+    },
+    {
+      "siat_id": 2049,
+      "what": "new business entities by district/city, 2016-2025"
+    }
   ]
 }

@@ -17,6 +17,7 @@ FIXTURES = [
     ("region_districts_1703_2026.json", "/api/regions/1703/districts?year=2026"),
     ("changelog.json", "/api/changelog"),
     ("reported_figures.json", "/api/reported-figures"),
+    ("sectors.json", "/api/sectors"),
 ]
 
 

@@ -10,4 +10,6 @@ urlpatterns = [
     path("national/monthly", views.national_monthly, name="national-monthly"),
     path("changelog", views.changelog, name="changelog"),
     path("reported-figures", views.reported_figures, name="reported-figures"),
+    path("sectors", views.sectors, name="sectors"),
+    path("analyze", views.analyze_view, name="analyze"),
 ]

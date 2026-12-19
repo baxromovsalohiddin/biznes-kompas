@@ -1,10 +1,17 @@
+import json
+
 from django.http import JsonResponse
 
+from .ai import AiUnavailable
+from .analysis import analyze
 from .loader import DISTRICT_SERIES, store
 
 
-def _error(message, status):
-    return JsonResponse({"error": message}, status=status)
+def _error(message, status, code=None):
+    body = {"error": message}
+    if code:
+        body["code"] = code
+    return JsonResponse(body, status=status)
 
 
 def meta(request):
@@ -66,3 +73,55 @@ def reported_figures(request):
     if store.reported_figures is None:
         return _error("reported figures not yet available", 404)
     return JsonResponse(store.reported_figures, safe=False)
+
+
+def sectors(request):
+    return JsonResponse(store.sectors)
+
+
+def analyze_view(request):
+    if request.method != "POST":
+        return _error("method not allowed", 405, "method_not_allowed")
+    try:
+        payload = json.loads((request.body or b"{}").decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return _error("invalid JSON body", 400, "invalid_json")
+    if not isinstance(payload, dict):
+        return _error("JSON body must be an object", 400, "invalid_json")
+
+    query = payload.get("query")
+    if not isinstance(query, str):
+        return _error("query is required", 400, "invalid_query")
+    query = " ".join(query.split())
+    if len(query) < 2 or len(query) > 500:
+        return _error("query must be 2-500 characters", 400, "invalid_query")
+
+    region_code = payload.get("region_code")
+    if not isinstance(region_code, str) or region_code not in store.region_names:
+        return _error("unknown region code", 400, "unknown_region")
+    if region_code == "1700":
+        return _error("choose a region, not the republic", 400, "unknown_region")
+
+    lang = payload.get("lang", "uz")
+    if lang not in ("uz", "ru", "en"):
+        lang = "uz"
+
+    unlock_code = payload.get("unlock_code")
+    if unlock_code is not None and not isinstance(unlock_code, str):
+        return _error("unlock_code must be a string", 400, "invalid_unlock_code")
+    if unlock_code is not None and not unlock_code.strip():
+        unlock_code = None
+
+    try:
+        result = analyze(query, region_code, lang, unlock_code)
+    except ValueError as exc:
+        if str(exc) == "unknown_region":
+            return _error("unknown region code", 400, "unknown_region")
+        return _error("invalid request", 400, "invalid_request")
+    except PermissionError:
+        return _error("invalid unlock code", 403, "invalid_unlock_code")
+    except AiUnavailable:
+        return _error("AI is not available", 503, "ai_unavailable")
+    except RuntimeError:
+        return _error("AI request failed", 502, "ai_failed")
+    return JsonResponse(result)
