@@ -8,6 +8,7 @@ Newest first. Each entry: what was collected, where it is, what is still missing
 - Office rents (CMWP via Gazeta.uz, end 2025): class A/A+ USD 30–40, B/B+ USD 20–35 per m² per month; vacancy 16%. Offices only; no shop rent source beyond the HATA sample. `manual_facts.csv` 44 rows.
 - `formulas.py`: `min_rent_floor()`; `report.py` compares the user's rent with the floor.
 - CBU Q2 2026 real estate review has no commercial rents (apartments only).
+- Retail and warehouse: shopping centres USD 15–70 per m² a month, vacancy 18% (CMWP end 2025); central street retail USD 24–31 (billz.io, weaker source); warehouses USD 8.86 national average; typical deposit 2–3 months. `manual_facts.csv` now 49 rows.
 
 ## 19 Dec 2026, example report
 
