@@ -2,6 +2,11 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 19 Dec 2026, rent gaps
+
+- Market stall fees in Tashkent: only percentage rises from a Feb 2025 draft hokimiyat resolution (stalls up 10–30%); no soum amounts, so nothing added.
+- State-property lease prices (davaktiv.uz Tashkent PDF, would give starting rents per m²) are blocked to automated fetching by robots.txt; not collected. A person could download the PDF and add it.
+
 ## 19 Dec 2026, 2027 draft budget law
 
 - Added 5 draft rows from the 2027 State Budget Law draft (not adopted): main tax rates unchanged; minimum state-lease rents up 6% (non-residential Tashkent 50,880 soum per m² a month); excise up 5% from 1 Apr 2027; single alcohol permit fee 10% of BHM; automatic VAT refund. `government_measures.csv` now 76 rows.
