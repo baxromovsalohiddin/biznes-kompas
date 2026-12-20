@@ -19,6 +19,8 @@ import {
   FileText,
   Link2,
   Check,
+  ShieldCheck,
+  CircleHelp,
 } from "lucide-react";
 import { GirihField } from "./components/Girih";
 import mark from "./assets/bk-mark-reversed.svg";
@@ -74,6 +76,8 @@ type Report = {
     monthly_includes_utilities: boolean;
     rent_month: number;
     rent_basis: string;
+    rent_usd_m2?: number | null;
+    area_m2?: number;
     startup_known: number;
     startup_complete: boolean;
     break_even: number | null;
@@ -91,8 +95,9 @@ type Lang = "en" | "uz" | "ru";
 const T = {
   en: {
     kicker: "Tashkent city · data snapshot 19 Dec 2026",
-    title: "Type a business. Get the full report.",
-    lede: "District, similar places nearby on a map, rent, utilities, staff, startup budget, tax, registration, licences and support measures. Every number shows where it comes from, and what we don't know stays blank.",
+    title: "Know what your business will cost before you spend a soum.",
+    lede: "Type your idea. See rent, staff, taxes, licences and the similar places already near you, each number with its source.",
+    trust: "Free · No sign-up · Data: SIAT, lex.uz, stat.uz",
     placeholder: "e.g. Coffee shop in Chilanzar",
     go: "Get report",
     try: "Try",
@@ -123,15 +128,16 @@ const T = {
     source: "Source",
     loading: "Building your report…",
     error: "Could not reach the report service. Is the backend running?",
-    nav: { report: "Report", it: "IT planner", stats: "Register statistics" },
+    nav: { report: "Report", it: "IT planner" },
     contents: "Contents",
     print: "Save as PDF",
     disclaimer: "Not financial or legal advice. Check rules with the agency before you sign or pay.",
   },
   uz: {
     kicker: "Toshkent shahri · ma'lumotlar 2026-yil 19-dekabr holatiga",
-    title: "Biznesingizni yozing. To'liq hisobot oling.",
-    lede: "Tuman, xaritada yaqin atrofdagi o'xshash joylar, ijara, kommunal, xodimlar, boshlang'ich budjet, soliq, ro'yxatdan o'tish, litsenziya va davlat yordami. Har bir raqam manbasini ko'rsatadi; noma'lum narsa bo'sh qoladi.",
+    title: "Pul sarflashdan oldin biznesingiz qanchaga tushishini biling.",
+    lede: "G'oyangizni yozing. Ijara, xodimlar, soliq, litsenziya va yaqin atrofdagi o'xshash joylarni ko'ring, har bir raqam manbasi bilan.",
+    trust: "Bepul · Ro'yxatdan o'tish shart emas · Ma'lumot: SIAT, lex.uz, stat.uz",
     placeholder: "masalan: Chilonzorda qahvaxona",
     go: "Hisobot",
     try: "Misollar",
@@ -162,15 +168,16 @@ const T = {
     source: "Manba",
     loading: "Hisobot tayyorlanmoqda…",
     error: "Hisobot xizmatiga ulanib bo'lmadi. Backend ishlayaptimi?",
-    nav: { report: "Hisobot", it: "IT rejalashtirish", stats: "Reestr statistikasi" },
+    nav: { report: "Hisobot", it: "IT rejalashtirish" },
     contents: "Mundarija",
     print: "PDF saqlash",
     disclaimer: "Moliyaviy yoki yuridik maslahat emas. To'lash yoki imzolashdan oldin idorada tekshiring.",
   },
   ru: {
     kicker: "Ташкент · данные на 19 декабря 2026",
-    title: "Напишите бизнес. Получите полный отчёт.",
-    lede: "Район, похожие места рядом на карте, аренда, коммунальные, персонал, стартовый бюджет, налоги, регистрация, лицензии и меры поддержки. У каждого числа указан источник, а неизвестное остаётся пустым.",
+    title: "Узнайте, во сколько обойдётся ваш бизнес, до того как потратите первый сум.",
+    lede: "Напишите идею. Увидите аренду, персонал, налоги, лицензии и похожие места рядом, у каждого числа есть источник.",
+    trust: "Бесплатно · Без регистрации · Данные: SIAT, lex.uz, stat.uz",
     placeholder: "например: кофейня в Чиланзаре",
     go: "Отчёт",
     try: "Примеры",
@@ -201,7 +208,7 @@ const T = {
     source: "Источник",
     loading: "Готовим отчёт…",
     error: "Не удалось связаться с сервисом отчётов. Бэкенд запущен?",
-    nav: { report: "Отчёт", it: "IT-планировщик", stats: "Статистика реестра" },
+    nav: { report: "Отчёт", it: "IT-планировщик" },
     contents: "Содержание",
     print: "Сохранить PDF",
     disclaimer: "Не финансовая и не юридическая консультация. Проверяйте правила в ведомстве до оплаты или подписания.",
@@ -215,15 +222,15 @@ const STATUS: Record<Lang, Record<string, string>> = {
 };
 
 const W = {
-  en: { avg: "average", skipAvg: "skip = average", rentAvg: "rent is an average", rentYours: "your rent", save: "Save", savedOk: "Saved", copyLink: "Copy link", copied: "Link copied", pdf: "PDF", tabReport: "Report", tabCompare: "Compare districts", unknown: "unknown", soum: "soum", bn: "bn", mn: "mn", srcEn: "source text in English", activity: "SIAT activity", fit: "fit Tashkent",
+  en: { optional: "optional", avg: "average", skipAvg: "skip = average", rentAvg: "rent is an average", rentYours: "your rent", save: "Save", savedOk: "Saved", copyLink: "Copy link", copied: "Link copied", pdf: "PDF", tabReport: "Report", tabCompare: "Compare districts", unknown: "unknown", soum: "soum", bn: "bn", mn: "mn", srcEn: "source text in English", activity: "SIAT activity", fit: "fit Tashkent",
         notGuessed: "not guessed", left: "Left unknown in this report", legal: "Legal form", spStart: "Sole proprietor (starting value)",
         sp: "Sole proprietor", llc: "LLC", post: "Post", atOnce: "At once", wage: "Gross wage", addPost: "Add post", staff: "Staff",
         tag: { cited: "cited", derived: "derived", assumption: "assumption", user: "you", unknown: "unknown" } },
-  uz: { avg: "o'rtacha", skipAvg: "bo'sh = o'rtacha", rentAvg: "ijara o'rtacha qiymat", rentYours: "sizning ijarangiz", save: "Saqlash", savedOk: "Saqlandi", copyLink: "Havolani nusxalash", copied: "Havola nusxalandi", pdf: "PDF", tabReport: "Hisobot", tabCompare: "Tumanlarni solishtirish", unknown: "noma'lum", soum: "so'm", bn: "mlrd", mn: "mln", srcEn: "manba matni inglizcha", activity: "SIAT faoliyat turi", fit: "Toshkentga mos",
+  uz: { optional: "ixtiyoriy", avg: "o'rtacha", skipAvg: "bo'sh = o'rtacha", rentAvg: "ijara o'rtacha qiymat", rentYours: "sizning ijarangiz", save: "Saqlash", savedOk: "Saqlandi", copyLink: "Havolani nusxalash", copied: "Havola nusxalandi", pdf: "PDF", tabReport: "Hisobot", tabCompare: "Tumanlarni solishtirish", unknown: "noma'lum", soum: "so'm", bn: "mlrd", mn: "mln", srcEn: "manba matni inglizcha", activity: "SIAT faoliyat turi", fit: "Toshkentga mos",
         notGuessed: "taxmin qilinmagan", left: "Hisobotda noma'lum qoldirilgan", legal: "Tashkiliy shakl", spStart: "YaTT (boshlang'ich)",
         sp: "YaTT", llc: "MChJ", post: "Lavozim", atOnce: "Bir vaqtda", wage: "Ish haqi", addPost: "Lavozim qo'shish", staff: "Xodim",
         tag: { cited: "manba", derived: "hisob", assumption: "taxmin", user: "siz", unknown: "noma'lum" } },
-  ru: { avg: "среднее", skipAvg: "пусто = среднее", rentAvg: "аренда — среднее", rentYours: "ваша аренда", save: "Сохранить", savedOk: "Сохранено", copyLink: "Скопировать ссылку", copied: "Ссылка скопирована", pdf: "PDF", tabReport: "Отчёт", tabCompare: "Сравнить районы", unknown: "неизвестно", soum: "сум", bn: "млрд", mn: "млн", srcEn: "текст источника на английском", activity: "Вид деятельности SIAT", fit: "подходят Ташкенту",
+  ru: { optional: "необязательно", avg: "среднее", skipAvg: "пусто = среднее", rentAvg: "аренда — среднее", rentYours: "ваша аренда", save: "Сохранить", savedOk: "Сохранено", copyLink: "Скопировать ссылку", copied: "Ссылка скопирована", pdf: "PDF", tabReport: "Отчёт", tabCompare: "Сравнить районы", unknown: "неизвестно", soum: "сум", bn: "млрд", mn: "млн", srcEn: "текст источника на английском", activity: "Вид деятельности SIAT", fit: "подходят Ташкенту",
         notGuessed: "не угаданы", left: "Оставлено неизвестным в отчёте", legal: "Правовая форма", spStart: "ИП (начальное значение)",
         sp: "ИП", llc: "ООО", post: "Должность", atOnce: "Одновременно", wage: "Зарплата брутто", addPost: "Добавить должность", staff: "Сотрудник",
         tag: { cited: "источник", derived: "расчёт", assumption: "допущение", user: "вы", unknown: "неизвестно" } },
@@ -364,6 +371,140 @@ function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number
   );
 }
 
+
+/* ---------- Hook line and rent question ---------- */
+function hookLine(r: Report, ty: { en: string; uz: string; ru: string }, lang: Lang): string {
+  const h = r.headline!;
+  const d = r.district![lang];
+  const up = soum(h.startup_known, lang);
+  const mo = soum(h.monthly_known, lang);
+  const least = !h.startup_complete;
+  if (lang === "uz")
+    return `${d}da «${ty.uz}» ochish uchun ${least ? "kamida " : ""}${up} so'm boshlang'ich mablag' va oyiga ${mo} so'm kerak${h.monthly_includes_utilities ? "" : " (kommunal to'lovlarsiz)"}.`;
+  if (lang === "ru")
+    return `Чтобы открыть «${ty.ru}» (${d}), нужно ${least ? "минимум " : ""}${up} сум на старт и ${mo} сум в месяц${h.monthly_includes_utilities ? "" : " (без коммунальных)"}.`;
+  return `To open a ${ty.en.toLowerCase()} in ${d} you need ${least ? "at least " : ""}${up} soum up front and ${mo} soum a month${h.monthly_includes_utilities ? "" : " before utilities"}.`;
+}
+
+const RA = {
+  en: {
+    q: "Do you already have a rent price?",
+    avg: (where: string, rate: string, month: string, area: string) =>
+      `Until you tell us, we use the ${where} average asking rent: ${rate} USD per m², so ${month} soum a month for ${area} m². It is not your rent.`,
+    city: "Tashkent",
+    yes: "Yes, I have a price",
+    no: "No, keep the average",
+    month: "Monthly rent, soum",
+    rate: "or USD per m² a month",
+    apply: "Use my price",
+    yours: (month: string) => `Using your rent: ${month} soum a month.`,
+    change: "Change",
+    kept: "Using the average rent. You can enter your price any time.",
+  },
+  uz: {
+    q: "Ijara narxingiz bormi?",
+    avg: (where: string, rate: string, month: string, area: string) =>
+      `Narxni kiritmaguningizcha ${where} bo'yicha o'rtacha so'ralayotgan ijara ishlatiladi: 1 m² uchun ${rate} USD, ya'ni ${area} m² uchun oyiga ${month} so'm. Bu sizning ijarangiz emas.`,
+    city: "Toshkent",
+    yes: "Ha, narxim bor",
+    no: "Yo'q, o'rtacha qolsin",
+    month: "Oylik ijara, so'm",
+    rate: "yoki oyiga 1 m² uchun USD",
+    apply: "Narximni qo'llash",
+    yours: (month: string) => `Sizning ijarangiz: oyiga ${month} so'm.`,
+    change: "O'zgartirish",
+    kept: "O'rtacha ijara ishlatilmoqda. Narxingizni istalgan vaqtda kiritishingiz mumkin.",
+  },
+  ru: {
+    q: "У вас уже есть цена аренды?",
+    avg: (where: string, rate: string, month: string, area: string) =>
+      `Пока вы её не ввели, мы берём среднюю запрашиваемую аренду (${where}): ${rate} USD за м², то есть ${month} сум в месяц за ${area} м². Это не ваша аренда.`,
+    city: "Ташкент",
+    yes: "Да, есть цена",
+    no: "Нет, оставить среднюю",
+    month: "Аренда в месяц, сум",
+    rate: "или USD за м² в месяц",
+    apply: "Применить мою цену",
+    yours: (month: string) => `Ваша аренда: ${month} сум в месяц.`,
+    change: "Изменить",
+    kept: "Используется средняя аренда. Свою цену можно ввести в любой момент.",
+  },
+} as const;
+
+function RentAsk({ report, inputs, lang, busy, onApply }: { report: Report; inputs: Inputs; lang: Lang; busy: boolean; onApply: (v: Inputs) => void }) {
+  const h = report.headline!;
+  const c = RA[lang];
+  const [mode, setMode] = useState<"ask" | "form" | "kept">("ask");
+  const [month, setMonth] = useState("");
+  const [rate, setRate] = useState("");
+  const isAvg = h.rent_basis.startsWith("average");
+  if (!isAvg) {
+    return (
+      <div className="ir-rent ir-rent-done">
+        <Check size={16} /> <span>{c.yours(nf.format(h.rent_month))}</span>
+        <button className="ir-linkbtn" onClick={() => onApply({ ...cleanInputs(inputs), rent_month: undefined, rent_usd_m2: undefined })}>
+          {c.change}
+        </button>
+      </div>
+    );
+  }
+  if (mode === "kept") {
+    return (
+      <div className="ir-rent ir-rent-done">
+        <span className="ir-avg">{W[lang].avg}</span> <span>{c.kept}</span>
+        <button className="ir-linkbtn" onClick={() => setMode("form")}>
+          {c.yes}
+        </button>
+      </div>
+    );
+  }
+  const where = h.rent_basis === "average_city" ? c.city : report.district![lang];
+  return (
+    <div className="ir-rent">
+      <div className="ir-rent-q">
+        <strong>{c.q}</strong>
+        <p>{c.avg(where, nf.format(h.rent_usd_m2 ?? 0), nf.format(h.rent_month), nf.format(h.area_m2 ?? 0))}</p>
+      </div>
+      {mode === "ask" ? (
+        <div className="ir-rent-actions">
+          <button className="ir-btn" onClick={() => setMode("form")}>
+            {c.yes}
+          </button>
+          <button className="ir-btn ir-btn-ghost" onClick={() => setMode("kept")}>
+            {c.no}
+          </button>
+        </div>
+      ) : (
+        <form
+          className="ir-rent-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const next: Inputs = { ...inputs };
+            delete next.rent_month;
+            delete next.rent_usd_m2;
+            if (month) next.rent_month = month;
+            else if (rate) next.rent_usd_m2 = rate;
+            else return;
+            onApply(next);
+          }}
+        >
+          <label className="ir-field">
+            <span>{c.month}</span>
+            <input type="number" inputMode="decimal" min={0} value={month} autoFocus onChange={(e) => { setMonth(e.target.value); if (e.target.value) setRate(""); }} />
+          </label>
+          <label className="ir-field">
+            <span>{c.rate}</span>
+            <input type="number" inputMode="decimal" min={0} step="0.1" value={rate} onChange={(e) => { setRate(e.target.value); if (e.target.value) setMonth(""); }} />
+          </label>
+          <button type="submit" className="ir-btn" disabled={busy || (!month && !rate)}>
+            {c.apply}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}
+
 function NumbersPanel({
   report,
   inputs,
@@ -400,6 +541,10 @@ function NumbersPanel({
     return map[k] !== undefined ? String(map[k]) : W[lang].unknown;
   };
   return (
+    <details className="ir-panel-wrap">
+    <summary className="ir-panel-toggle">
+      <SlidersHorizontal size={16} /> {T[lang].yourNumbers} <span>{W[lang].optional}</span> <ChevronDown size={14} className="ir-panel-chev" />
+    </summary>
     <form
       className="ir-panel"
       onSubmit={(e) => {
@@ -407,9 +552,6 @@ function NumbersPanel({
         onSubmit(inputs);
       }}
     >
-      <h3>
-        <SlidersHorizontal size={16} /> {T[lang].yourNumbers}
-      </h3>
       <p className="ir-panel-hint">{T[lang].yourNumbersHint}</p>
       <label className="ir-field">
         <span>{W[lang].legal}</span>
@@ -499,6 +641,7 @@ function NumbersPanel({
         </button>
       </div>
     </form>
+    </details>
   );
 }
 
@@ -620,10 +763,6 @@ export default function IdeaApp() {
               <span className="nav-index">02</span>
               {t.nav.it}
             </a>
-            <a href="?view=stats">
-              <span className="nav-index">03</span>
-              {t.nav.stats}
-            </a>
           </nav>
           <div className="header-controls">
             <div className="ir-lang" role="group" aria-label="Language">
@@ -673,9 +812,12 @@ export default function IdeaApp() {
                 {t.go} <ArrowRight size={16} />
               </button>
             </form>
+            <p className="ir-trust">
+              <ShieldCheck size={14} /> {t.trust}
+            </p>
             <div className="ir-examples">
               <span>{t.try}:</span>
-              {examples.map((ex) => (
+              {examples.slice(0, 4).map((ex) => (
                 <button key={ex} onClick={() => submit(ex)}>
                   {ex}
                 </button>
@@ -692,13 +834,6 @@ export default function IdeaApp() {
               }}
               onRemove={(id) => setSaved(removeSaved(id))}
             />
-            <div className="ir-legend" aria-label={t.legend}>
-              {(Object.keys(t.tags) as Tag[]).map((k) => (
-                <span key={k}>
-                  <TagBadge tag={k} lang={lang} /> {t.tags[k]}
-                </span>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -835,6 +970,10 @@ export default function IdeaApp() {
                 </div>
               </div>
 
+              <p className="ir-hook">{hookLine(ok, typeObj, lang)}</p>
+              <RentAsk key={`${ok.query}-${pick.type}-${pick.district}`} report={ok} inputs={inputs} lang={lang} busy={busy}
+                onApply={(v) => { setInputs(v); run(ok.query, pick, v); }} />
+
               <div className="ir-cards">
                 <div className="ir-card">
                   <span>{t.monthly}</span>
@@ -870,6 +1009,19 @@ export default function IdeaApp() {
                   <Columns3 size={15} /> {W[lang].tabCompare} <span className="pro-pill">PRO</span>
                 </button>
               </div>
+
+              <details className="ir-legend-box" hidden={view !== "report"}>
+                <summary>
+                  <CircleHelp size={14} /> {t.legend}
+                </summary>
+                <div className="ir-legend">
+                  {(Object.keys(t.tags) as Tag[]).map((k) => (
+                    <span key={k}>
+                      <TagBadge tag={k} lang={lang} /> {t.tags[k]}
+                    </span>
+                  ))}
+                </div>
+              </details>
 
               {view === "compare" && (
                 <ComparePanel
