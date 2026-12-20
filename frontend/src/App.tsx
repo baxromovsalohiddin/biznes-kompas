@@ -157,8 +157,11 @@ function Planner() {
       ?.setAttribute("content", light ? "#f7f5f0" : "#0e0e10");
   }, [light]);
   const [track, choose] = useState<string>("web");
-  const [amount, input] = useState("25000");
-  const [currency, unit] = useState("USD");
+  // Same soum/USD choice as the main page's header switch (localStorage "bk-cur").
+  const savedCur = (() => { try { return localStorage.getItem("bk-cur") === "UZS" ? "UZS" : "USD"; } catch { return "USD"; } })();
+  const [amount, input] = useState(savedCur === "UZS" ? "300000000" : "25000");
+  const [currency, setCurrency] = useState(savedCur);
+  const unit = (c: string) => { setCurrency(c); try { localStorage.setItem("bk-cur", c); } catch { /* private mode */ } };
   const [months, period] = useState(6);
   const [teams, size] = useState(1);
   const [office, place] = useState("remote");
@@ -612,10 +615,10 @@ function Planner() {
                   haqi — {fmt(p.wage)} so‘m. Lavozim koeffitsiyentlari taxminiy.
                 </p>
                 <p>
-                  <a href="https://cbu.uz/uz/arkhiv-kursov-valyut/2026-12-18/">
+                  <a href="https://cbu.uz/uz/arkhiv-kursov-valyut/2026-12-19/">
                     Markaziy bank ↗
                   </a>{" "}
-                  · 18.12.2026 uchun saqlangan kurs — 1 USD = {rate} so‘m.
+                  · 19.12.2026 uchun saqlangan kurs — 1 USD = {rate} so‘m.
                 </p>
                 <p>
                   Jamoa tarkibi, jihoz, xizmat va ijara narxlari rejalashtirish

@@ -2,6 +2,16 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-20 · Repo goes public
+- **Decision:** Make `baxromovsalohiddin/biznes-kompas` public. A scan of all branches and 158 commits found no keys, tokens, passwords or `.env` files; the commit author email, the PythonAnywhere username and the demo code `KOMPAS-2026` become visible. The "keep the repo private" rule is replaced by "never commit secrets".
+- **Why:** Zareph: "after you finish this thread make the repo public", then chose "Make it public as is".
+- **Who:** Zareph (20 Dec 2026).
+
+## 2026-12-20 · Currency switch reaches the compare table and the IT planner
+- **Decision:** USD mode now also converts report rows whose unit is in Uzbek or Russian (so'm, сум), the "Compare districts" table, and the IT planner and budget calculator, which now use the same 19 Dec 2026 Central Bank rate (12,118.67) instead of 12,168.34 (18 Dec).
+- **Why:** The live check of PR 45 found these three gaps; Zareph: "publish 45 and the fixes".
+- **Who:** Claude, per Zareph (20 Dec 2026).
+
 ## 2026-12-20 · One currency switch for the whole site
 - **Decision:** A soum/USD switch sits in the header next to the language buttons and sets the currency everywhere: report values with soum units, hook sentence, headline cards, rent question, "Your numbers", homepage budget field and presets, budget results and catalog wages. Inside, amounts stay in soum; USD is shown and typed at the Central Bank rate from `/api/idea/options` (12,118.67, dated 19 Dec 2026). Flipping the switch converts what has been typed. The per-panel switches are gone. Catalog payroll inputs stay in soum (their totals follow the switch).
 - **Why:** Zareph: "I also want the website to choose usd and uzs at the top right and the full website switches currency".

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { CurrencyContext } from "./currency";
 import { ArrowDown, ArrowUp, Bookmark, Trash2, Columns3 } from "lucide-react";
 
 export type Lang = "en" | "uz" | "ru";
@@ -167,6 +168,11 @@ export function ComparePanel({
   onPick: (code: string) => void;
 }) {
   const t = P[lang];
+  // Soum columns follow the site-wide currency switch (official rate from the backend).
+  const { cur, rate } = useContext(CurrencyContext);
+  const usd = cur === "USD" && !!rate;
+  const money = (n: number | null) => (n === null || n === undefined ? "—" : usd ? `$${Math.round(n / rate!).toLocaleString("en-US")}` : mn(n));
+  const wageLabel = usd ? t.wage.replace(/(soum|so'm|сум)$/, "USD") : t.wage;
   const [rows, setRows] = useState<Row[] | null>(null);
   const [sources, setSources] = useState<Record<string, string>>({});
   const [err, setErr] = useState<string | null>(null);
@@ -203,13 +209,13 @@ export function ComparePanel({
 
   const cols: [Col, string, (r: Row) => string][] = [
     ["population", t.population, (r) => nf(r.population)],
-    ["wage", t.wage, (r) => nf(r.wage)],
+    ["wage", wageLabel, (r) => (usd && r.wage !== null ? nf(Math.round(r.wage / rate!)) : nf(r.wage))],
     ["firms_per_1000", t.firms, (r) => nf(r.firms_per_1000, 1)],
     ["new_firms_2025", t.newFirms, (r) => nf(r.new_firms_2025)],
     ["rent_usd_m2", t.rent, (r) => nf(r.rent_usd_m2, 2)],
-    ["rent_month", t.rentMonth, (r) => mn(r.rent_month)],
-    ["monthly_known", t.monthly, (r) => mn(r.monthly_known)],
-    ["startup_known", t.startup, (r) => mn(r.startup_known)],
+    ["rent_month", t.rentMonth, (r) => money(r.rent_month)],
+    ["monthly_known", t.monthly, (r) => money(r.monthly_known)],
+    ["startup_known", t.startup, (r) => money(r.startup_known)],
   ];
   const bar = (c: Col, r: Row) =>
     max[c] ? <span className="cmp-bar" style={{ width: `${Math.max(4, ((r[c] ?? 0) / (max[c] || 1)) * 100)}%` }} /> : null;

@@ -274,18 +274,21 @@ const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 // The site-wide currency (header switch). Set on every render of IdeaApp, which re-renders the report.
 let SITE_CUR = "UZS" as "UZS" | "USD";
 const usdOn = () => SITE_CUR === "USD" && !!FX_RATE;
+// Soum units as the report sends them, in English, Uzbek or Russian ("soum per month", "so'm oyiga", "сум в месяц").
+const SOUM_UNIT = /^(soum|so'm|so‘m|сум)(?=\s|$)/;
+const isSoumUnit = (u: string) => SOUM_UNIT.test(u) && !/USD/.test(u);
 function fmtValue(it: Item, lang: Lang): string {
   if (it.value === null || it.value === undefined) return W[lang].unknown;
   if (typeof it.value === "number") {
     const unit = it.unit ?? "";
     // Soum amounts from the report are shown in USD at the official rate when the visitor picked USD.
-    if (usdOn() && /^soum\b/.test(unit) && !/per USD/.test(unit))
-      return `${nf.format(Math.round(it.value / FX_RATE!))} ${unit.replace(/^soum/, "USD")}`;
+    if (usdOn() && isSoumUnit(unit))
+      return `${nf.format(Math.round(it.value / FX_RATE!))} ${unit.replace(SOUM_UNIT, "USD")}`;
     if (unit === "%" || unit.startsWith("% ")) return `${nf.format(it.value)}${unit}`;
     return unit ? `${nf.format(it.value)} ${unit}` : nf.format(it.value);
   }
-  if (usdOn() && it.unit && /^soum\b/.test(it.unit) && /^[\d,]+( – [\d,]+)?$/.test(it.value))
-    return `${it.value.replace(/[\d,]+/g, (n) => Math.round(Number(n.replace(/,/g, "")) / FX_RATE!).toLocaleString("en-US"))} ${it.unit.replace(/^soum/, "USD")}`;
+  if (usdOn() && it.unit && isSoumUnit(it.unit) && /^[\d,]+( – [\d,]+)?$/.test(it.value))
+    return `${it.value.replace(/[\d,]+/g, (n) => Math.round(Number(n.replace(/,/g, "")) / FX_RATE!).toLocaleString("en-US"))} ${it.unit.replace(SOUM_UNIT, "USD")}`;
   return it.unit ? `${it.value} ${it.unit}` : String(it.value);
 }
 function soum(n: number | null | undefined, lang: Lang = "en") {

@@ -9,7 +9,9 @@ from django.views.decorators.http import require_POST
 from . import ai
 from .it_launchpad import DISTRICT_OFFICE_RATES
 
-RATE = 12168.34  # CBU, 18 December 2026
+from .idea_report import USD_TO_SOUM
+
+RATE = USD_TO_SOUM["value"]  # one official rate for the whole site (CBU, 19 December 2026)
 WAGE = 15298100  # stat.uz, 2025 information and communication
 # Scenario estimates: roles and wage multipliers, hardware per seat, monthly services.
 PROFILES = {
