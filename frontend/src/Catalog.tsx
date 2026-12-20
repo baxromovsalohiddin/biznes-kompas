@@ -2,7 +2,7 @@ import { useState } from 'react'
 import data from './ifut.json'
 import supportI18n from './support_i18n.json'
 import { SupportSummary } from './supportSummary'
-import { lexLink } from './lexDocs'
+import { lexLink, lexNote } from './lexDocs'
 import './catalog.css'
 
 const activities: Record<string,string[]> = data.activities
@@ -128,7 +128,7 @@ export default function Catalog({code,region,district,automatic=false,detailed=f
         {programs.map((r,i)=>{
           const tr=lang==='en'?null:measuresI18n[r.measure]?.[lang]
           const [measure,applies,figures]=tr??[r.measure,r.applies_to,r.figures]
-          return <p key={i}><a href={lexLink(r.source_url,lang)}>{measure}</a> · {sp.from} {r.effective_from.replace(' to ',' – ')}<br/>{applies} · {figures}</p>
+          return <p key={i}><a href={lexLink(r.source_url,lang)}>{measure}</a>{lexNote(r.source_url,lang)} · {sp.from} {r.effective_from.replace(' to ',' – ')}<br/>{applies} · {figures}</p>
         })}</details>
     </section>
     <section><h2>Ijara · {places[local][0]}</h2>
