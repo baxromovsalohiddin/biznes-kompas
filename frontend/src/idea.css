@@ -107,14 +107,11 @@
   font-size: 0.86rem;
 }
 
-.ir-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft); border-radius: 4px; overflow: hidden; }
+.ir-cards { display: grid; margin-bottom: 28px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft); border-radius: 4px; overflow: hidden; }
 .ir-card { background: var(--lapis-soft); padding: 18px; display: flex; flex-direction: column; gap: 4px; }
 .ir-card span { font-size: 0.76rem; color: var(--muted-on-dark); }
 .ir-card strong { font-family: var(--font-display); font-weight: 520; font-size: clamp(1.3rem, 2.2vw, 1.9rem); color: var(--limestone); }
 .ir-card em { font-style: normal; font-size: 0.74rem; color: var(--muted-on-dark-soft); }
-.ir-card-unknown strong { color: var(--muted-on-dark); }
-.ir-tagbar { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0 28px; font-size: 0.82rem; color: var(--muted-on-dark); }
-.ir-tagbar span { display: inline-flex; gap: 6px; align-items: center; }
 
 .ir-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; align-items: start; }
 .ir-aside { position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding-right: 4px; }
@@ -288,3 +285,60 @@
   .ir-tabs, .ir-actions, .pricing, .ir-footer, .ir-progress, .saved, .cmp { display: none !important; }
   .ir-layout[hidden] { display: block !important; }
 }
+
+/* Similar places nearby (NearbyMap.tsx) */
+.nm { display: flex; flex-direction: column; gap: 12px; }
+.nm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 0.82rem; color: var(--muted-on-dark); }
+.nm-radii { display: inline-flex; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; }
+.nm-radii button { background: transparent; color: var(--muted-on-dark); border: 0; padding: 6px 12px; font: inherit; cursor: pointer; }
+.nm-radii button + button { border-left: 1px solid var(--hairline); }
+.nm-radii button.on { background: var(--accent-tint-2); color: var(--gold); }
+.nm-hint { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--muted-on-dark-soft); }
+.nm-map { height: 380px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--lapis-deep); z-index: 0; cursor: crosshair; }
+.nm-map .leaflet-container { font: inherit; }
+:root:not([data-theme="light"]) .nm-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.6); }
+.nm-tip { font-size: 0.8rem; }
+.nm-tip span { color: #666; }
+.nm-you-dot { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); border: 3px solid var(--lapis); box-shadow: 0 0 0 2px var(--gold); }
+.nm-status { margin: 0; font-size: 0.88rem; color: var(--muted-on-dark); }
+.nm-error { color: #e07a5f; }
+.nm-retry { background: none; border: 0; color: var(--gold); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.nm-h { margin: 14px 0 6px; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-on-dark); }
+.nm-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+.nm-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; }
+.nm-list li::marker { color: #e07a5f; }
+.nm-name em { color: var(--muted-on-dark-soft); font-style: normal; }
+.nm-kind { font-size: 0.78rem; color: var(--muted-on-dark); }
+.nm-dist { font-variant-numeric: tabular-nums; color: var(--limestone); min-width: 56px; text-align: right; }
+.nm-more { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted-on-dark-soft); }
+@media (max-width: 640px) { .nm-map { height: 300px; } .nm-hint { margin-left: 0; } }
+@media print { .nm-bar, .nm-hint { display: none; } }
+
+/* Hook, trust and rent question (20 Dec 2026) */
+.ir-hero .hero-title { font-size: clamp(2rem, 4.6vw, 3.6rem); max-width: 18ch; text-wrap: balance; }
+.ir-hero .hero-lede { max-width: 56ch; }
+.ir-trust { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 0.8rem; color: var(--muted-on-dark); }
+.ir-trust svg { color: var(--gold); }
+.ir-hook { margin: -6px 0 18px; max-width: 62ch; font-family: var(--font-display); font-weight: 420; font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.45; color: var(--limestone); text-wrap: pretty; }
+.ir-rent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 0 0 18px; padding: 16px 18px; border: 1px solid var(--gold-line); border-left: 3px solid var(--gold); border-radius: 4px; background: var(--accent-tint-1); }
+.ir-rent-q { flex: 1 1 380px; }
+.ir-rent-q strong { display: block; font-size: 1rem; color: var(--limestone); margin-bottom: 4px; }
+.ir-rent-q p { margin: 0; font-size: 0.86rem; color: var(--muted-on-dark); line-height: 1.5; }
+.ir-rent-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ir-rent-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.ir-rent-form .ir-field { min-width: 170px; }
+.ir-rent-done { padding: 10px 16px; justify-content: flex-start; gap: 10px; font-size: 0.86rem; color: var(--muted-on-dark); border-left-width: 1px; background: transparent; }
+.ir-rent-done svg { color: var(--gold); }
+.ir-linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--gold); text-decoration: underline; cursor: pointer; }
+.ir-legend-box { margin: 0 0 18px; font-size: 0.82rem; color: var(--muted-on-dark); }
+.ir-legend-box summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; }
+.ir-legend-box summary::-webkit-details-marker { display: none; }
+.ir-legend-box[open] .ir-legend { margin-top: 10px; }
+.ir-panel-wrap { border: 1px solid var(--hairline); border-radius: 4px; background: var(--lapis-soft); }
+.ir-panel-wrap > .ir-panel { border: 0; border-top: 1px solid var(--hairline); border-radius: 0; }
+.ir-panel-toggle { display: flex; align-items: center; gap: 8px; padding: 14px 16px; cursor: pointer; list-style: none; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); }
+.ir-panel-toggle::-webkit-details-marker { display: none; }
+.ir-panel-toggle span { text-transform: none; letter-spacing: 0; color: var(--muted-on-dark-soft); font-size: 0.78rem; }
+.ir-panel-chev { margin-left: auto; transition: transform 0.2s; }
+.ir-panel-wrap[open] .ir-panel-chev { transform: rotate(180deg); }
+@media print { .ir-rent, .ir-legend-box { display: none !important; } }

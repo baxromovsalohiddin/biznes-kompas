@@ -5,15 +5,13 @@ import '@fontsource-variable/unbounded'
 import './styles.css'
 import IdeaApp from './IdeaApp'
 import PlannerApp from './App'
-import LegacyApp from './LegacyApp'
 
-// The idea-to-report tool is the main page. The IT planner and the register
-// statistics stay reachable at ?view=it-planner and ?view=stats (a query
-// parameter, so each page keeps its own #anchors).
+// The idea-to-report tool is the main page. The IT planner stays reachable at
+// ?view=it-planner (a query parameter, so the page keeps its own #anchors).
+// The register statistics page was removed on 20 Dec 2026.
 function Router() {
   const view = new URLSearchParams(window.location.search).get('view')
   if (view === 'it-planner') return <PlannerApp />
-  if (view === 'stats') return <LegacyApp />
   return <IdeaApp />
 }
 

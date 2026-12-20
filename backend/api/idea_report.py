@@ -120,6 +120,7 @@ TYPES = {
                  "fast food", "fastfood", "фастфуд", "lavash", "лаваш", "burger", "бургер", "pizza", "пицц", "shawarma", "шаурм", "donar"],
         "area": 50, "posts": [("Barista / cook", 1), ("Cashier / server", 1)], "hours": 12, "days": 7,
         "rent_use": "catering", "fact_layers": ["sector_catering"], "licence_items": ["Catering (cafe)", "Retail sale of alcohol"],
+        "osm": ["amenity=cafe", "amenity=fast_food"],
         "pf50": True, "jobs": ["hospitality_catering_all_roles", "seller_consultant_cashier"],
     },
     "restaurant": {
@@ -127,6 +128,7 @@ TYPES = {
         "keys": ["restaurant", "restoran", "ресторан", "oshxona", "столов", "canteen", "plov", "палов", "milliy taom", "dining"],
         "area": 150, "posts": [("Cook", 2), ("Waiter", 2), ("Cashier", 1), ("Dishwasher", 1)], "hours": 12, "days": 7,
         "rent_use": "catering", "fact_layers": ["sector_catering"], "licence_items": ["Catering (cafe)", "Retail sale of alcohol"],
+        "osm": ["amenity=restaurant", "amenity=food_court"],
         "pf50": True, "jobs": ["hospitality_catering_all_roles"],
     },
     "bakery": {
@@ -134,6 +136,7 @@ TYPES = {
         "keys": ["bakery", "novvoy", "non ", "пекарн", "хлеб", "tandir", "тандыр", "confection", "кондитер", "qandolat", "tort", "торт", "cake", "shirinlik"],
         "area": 60, "posts": [("Baker", 1), ("Seller", 1)], "hours": 12, "days": 7,
         "rent_use": "production", "fact_layers": ["sector_grocery"], "licence_items": [],
+        "osm": ["shop=bakery", "shop=confectionery", "shop=pastry"],
         "pf50": True, "jobs": ["seller_consultant_cashier"],
     },
     "grocery": {
@@ -141,6 +144,7 @@ TYPES = {
         "keys": ["grocery", "oziq", "продукт", "minimarket", "mini market", "мини маркет", "минимаркет", "supermarket", "супермаркет", "magazin", "магазин", "dokon", "do'kon", "shop", "store"],
         "area": 40, "posts": [("Seller / cashier", 1)], "hours": 14, "days": 7,
         "rent_use": "trade", "fact_layers": ["sector_grocery", "sector_retail"], "licence_items": ["general retail", "Retail sale of alcohol"],
+        "osm": ["shop=convenience", "shop=supermarket", "shop=greengrocer"],
         "pf50": True, "jobs": ["seller_consultant_cashier"],
     },
     "retail": {
@@ -149,6 +153,7 @@ TYPES = {
                  "gift", "sovg", "подар", "flower", "florist", "gul", "цвет", "cosmetics shop", "kosmetika", "косметик", "boutique", "бутик", "books", "kitob"],
         "area": 40, "posts": [("Seller / cashier", 1)], "hours": 11, "days": 7,
         "rent_use": "trade", "fact_layers": [], "licence_items": ["general retail"],
+        "osm": ["shop=clothes", "shop=shoes", "shop=mobile_phone", "shop=electronics", "shop=gift", "shop=florist", "shop=cosmetics"],
         "pf50": True, "jobs": ["seller_consultant_cashier", "sales_manager"],
     },
     "pharmacy": {
@@ -156,6 +161,7 @@ TYPES = {
         "keys": ["pharmacy", "dorixona", "аптек", "apteka", "drugstore"],
         "area": 40, "posts": [("Pharmacist", 1)], "hours": 12, "days": 7,
         "rent_use": "trade", "fact_layers": ["sector_pharmacy"], "licence_items": ["Pharmaceutical", "retail sale of medicines"],
+        "osm": ["amenity=pharmacy"],
         "pf50": False, "jobs": ["seller_consultant_cashier"],
     },
     "beauty": {
@@ -163,6 +169,7 @@ TYPES = {
         "keys": ["barber", "sartarosh", "парикмах", "барбер", "salon", "салон", "gozallik", "go'zallik", "красот", "beauty", "nail", "manikyur", "маникюр", "cosmetolog", "косметолог", "hair"],
         "area": 40, "posts": [("Hairdresser / master", 2)], "hours": 10, "days": 7,
         "rent_use": "services", "fact_layers": ["sector_beauty"], "licence_items": ["hairdressing"],
+        "osm": ["shop=hairdresser", "shop=beauty"],
         "pf50": True, "jobs": [],
     },
     "it": {
@@ -170,6 +177,7 @@ TYPES = {
         "keys": ["it company", "it kompaniya", "software", "dastur", "программ", "web studio", "veb", "app", "ilova", "приложен", "saas", "outsourc", "аутсорс", "it ", "айти", "digital agency", "startup"],
         "area": 40, "posts": [("Developer", 3)], "hours": 8, "days": 5,
         "rent_use": "office", "fact_layers": [], "licence_items": ["IT services"],
+        "osm": ["office=it", "office=telecommunication"],
         "pf50": False, "jobs": [],
     },
     "education": {
@@ -177,6 +185,7 @@ TYPES = {
         "keys": ["oquv", "o'quv", "учебн", "tutor", "repetitor", "репетитор", "курс", "course", "language school", "til markaz", "english", "ingliz", "school", "maktab", "школ", "kids club", "academy", "akademiya"],
         "area": 80, "posts": [("Teacher", 2), ("Administrator", 1)], "hours": 10, "days": 6,
         "rent_use": "services", "fact_layers": ["sector_education"], "licence_items": ["educational"],
+        "osm": ["amenity=language_school", "amenity=training", "amenity=prep_school", "amenity=music_school"],
         "pf50": True, "jobs": [],
     },
     "clinic": {
@@ -184,6 +193,7 @@ TYPES = {
         "keys": ["clinic", "klinika", "клиник", "dental", "stomatolog", "стоматолог", "медицин", "doctor", "shifokor", "врач", "laborator", "лаборатор"],
         "area": 100, "posts": [("Doctor", 2), ("Nurse", 1), ("Administrator", 1)], "hours": 10, "days": 6,
         "rent_use": "services", "fact_layers": ["sector_clinic"], "licence_items": ["Medical activities"],
+        "osm": ["amenity=clinic", "amenity=dentist", "amenity=doctors", "healthcare=laboratory"],
         "pf50": False, "jobs": [],
     },
     "hotel": {
@@ -191,6 +201,7 @@ TYPES = {
         "keys": ["hotel", "mehmonxona", "гостиниц", "отель", "hostel", "хостел", "guest house", "guesthouse", "mini hotel"],
         "area": 200, "posts": [("Receptionist", 1)], "hours": 24, "days": 7,
         "rent_use": "other", "fact_layers": [], "licence_items": [],
+        "osm": ["tourism=hotel", "tourism=hostel", "tourism=guest_house", "tourism=motel"],
         "pf50": False, "jobs": ["hospitality_catering_all_roles"],
     },
     "auto": {
@@ -198,6 +209,7 @@ TYPES = {
         "keys": ["car repair", "avtoservis", "автосервис", "сто", "avto ustaxona", "shinomontaj", "шиномонтаж", "car wash", "moyka", "мойк", "автомойк", "garage"],
         "area": 100, "posts": [("Mechanic / washer", 2)], "hours": 10, "days": 7,
         "rent_use": "services", "fact_layers": [], "licence_items": [],
+        "osm": ["shop=car_repair", "amenity=car_wash", "shop=tyres"],
         "pf50": True, "jobs": [],
     },
     "workshop": {
@@ -205,6 +217,7 @@ TYPES = {
         "keys": ["sewing", "tikuv", "швейн", "textile", "tekstil", "текстил", "furniture", "mebel", "мебел", "workshop", "ustaxona", "цех", "ishlab chiqarish", "производ", "factory"],
         "area": 150, "posts": [("Machine operator", 4)], "hours": 8, "days": 6,
         "rent_use": "production", "fact_layers": [], "licence_items": [],
+        "osm": ["craft=tailor", "craft=dressmaker", "craft=carpenter", "craft=upholsterer", "shop=tailor"],
         "pf50": False, "jobs": [],
     },
 }
@@ -342,17 +355,15 @@ def clean_inputs(raw: dict) -> dict:
 def _district_section(code: str) -> dict:
     d = data()
     name = DISTRICTS[code]["en"]
-    pa, pq, wd = d["pop_annual"][code], d["pop_quarterly"][code], d["wage_districts"][code]
+    pa, wd = d["pop_annual"][code], d["wage_districts"][code]
     city_pa, city_wd = d["pop_annual"][CITY_CODE], d["wage_districts"][CITY_CODE]
     pop = float(pa["2026"])
     pop_city = float(city_pa["2026"])
-    qcol, qval = _latest(pq)
     wcol, wval = _latest(wd)
     _, city_wage = _latest(city_wd)
     firms = d["districts"].get(code, {})
     city_firms = d["districts"].get(CITY_CODE, {})
     op = firms.get("operating_business_entities", {}).get(2026)
-    reg = firms.get("registered_business_entities", {}).get(2026)
     new25 = firms.get("new_business_entities", {}).get(2025)
     city_op = city_firms.get("operating_business_entities", {}).get(2026)
     per_k = op / pop if op else None
@@ -365,64 +376,31 @@ def _district_section(code: str) -> dict:
     rank = sorted(density, reverse=True).index(next(x for x in density if x[1] == code)) + 1
     wage_rank = sorted([(_latest(d["wage_districts"][c])[1], c) for c in DISTRICTS], reverse=True)
     wage_pos = [c for _, c in wage_rank].index(code) + 1
-    rv = d["rental_volume"][code]
     items = [
         item(f"Population of {name}, 1 Jan 2026", round(pop * 1000), "cited", "people", f"SIAT 246", "confirmed", url=SIAT.format(246)),
-        item(f"Population, {qcol}", round(qval * 1000), "cited", "people", "SIAT 3404", "confirmed", url=SIAT.format(3404)),
-        item("Share of Tashkent's population", round(pop / pop_city * 100, 1), "derived", "%", "SIAT 246 district ÷ city"),
         item(f"Average monthly wage, {name}, Jan–Sep 2026", round(wval), "cited", "soum", "SIAT 522", "confirmed",
-             note="Excludes small businesses and farms (SIAT note). A proxy for local spending power, not a wage for your staff.", url=SIAT.format(522)),
-        item("Wage compared with the Tashkent average", round(wval / city_wage * 100), "derived", "% of city",
-             note=f"Rank {wage_pos} of 12 districts by average wage."),
+             note=f"{round(wval / city_wage * 100)}% of the Tashkent average, rank {wage_pos} of 12. Excludes small businesses and farms (SIAT note). "
+             "A proxy for local spending power, not a wage for your staff.", url=SIAT.format(522)),
         item("Operating businesses registered in the district, 1 Jan 2026", op, "cited", "firms", "SIAT 2044", "confirmed", url=SIAT.format(2044)),
-        item("Registered businesses, 1 Jan 2026", reg, "cited", "firms", "SIAT 2046", "confirmed", url=SIAT.format(2046)),
         item("New businesses in 2025", new25, "cited", "firms", "SIAT 2049", "confirmed", url=SIAT.format(2049)),
         item("Operating businesses per 1,000 residents", round(per_k, 1) if per_k else None, "derived", "per 1,000",
              "SIAT 2044 ÷ SIAT 246", note=f"Tashkent average {city_per_k:.1f}. Rank {rank} of 12 (1 = most businesses per resident). "
              "Counts where firms are registered, not where they trade."),
-        item("Rental services sold in the district, 2025", float(rv["2025"]), "cited", "bn soum", "SIAT 4472", "confirmed",
-             note="Total value of rental services, not a rent per m². District values do not add up to the city total (gap 701.6 bn soum in 2025).",
-             url=SIAT.format(4472)),
     ]
-    return {"id": "district", "title": f"District profile: {name}", "items": items,
+    return {"id": "district", "title": f"About {name}", "items": items,
             "summary": f"{name} has {pop * 1000:,.0f} residents ({pop / pop_city * 100:.1f}% of Tashkent) and {op:,} operating businesses on 1 Jan 2026."}
 
 
-def _rivals_section(t: dict, code: str | None) -> dict:
-    d = data()
-    nace = t["nace"]
-    items, warnings = [], []
-    sector_name = NACE_NAMES.get(nace, nace)
-    op_row, in_row, lq_row = d["operating"].get(nace), d["inactive"].get(nace), d["liquidated"].get(nace)
-    items.append(unknown(f"Businesses like yours in {DISTRICTS[code]['en'] if code else 'your district'}",
-                         "No official count of firms by activity per district exists (SIAT activity series are national only). "
-                         "Count rivals on a map or on foot."))
-    if op_row:
-        op = int(float(op_row["2026"]))
-        items.append(item(f"Operating firms in '{sector_name}', Uzbekistan, 1 Jan 2026", op, "cited", "firms", "SIAT 697 (without farms)", "confirmed", url=SIAT.format(697)))
-    if in_row:
-        items.append(item("Inactive firms in the same activity, 1 Jan 2026", int(float(in_row["2026"])), "cited", "firms", "SIAT 3374", "confirmed", url=SIAT.format(3374)))
-    if lq_row and op_row:
-        lq = int(float(lq_row["2025"]))
-        items.append(item("Firms in the same activity liquidated in 2025", lq, "cited", "firms", "SIAT 3375", "confirmed", url=SIAT.format(3375),
-                          note="2025 liquidations include a register clean-up of long-inactive firms (Resolution 170, log entry BK-007), not only failures."))
-        items.append(item("Liquidated in 2025 per 100 operating on 1 Jan 2025", round(lq / float(op_row["2025"]) * 100, 1), "derived", "per 100",
-                          "SIAT 3375 ÷ SIAT 697", note="National, all firm sizes. Not a failure rate for new firms."))
-    grp = MONTHLY_GROUP.get(nace)
-    mrow = next((r for r in _rows("enterprises_operating_by_activity_national_monthly.csv") if r["code"] == grp), None) if grp else None
-    if mrow:
-        items.append(item(f"Operating firms, group '{mrow['name_en']}', 1 Dec 2026 (with farms)", int(float(mrow["2026-M12"])), "cited", "firms",
-                          "SIAT 2143", "confirmed", url=SIAT.format(2143),
-                          note="Different definition from SIAT 697 (farms included). Nov–Dec 2026 jump is unexplained (log BK-011)."))
-    emp = d["employment"].get(nace)
-    if emp:
-        items.append(item(f"People employed in '{sector_name}' in Tashkent, 2025", round(float(emp["2025"]) * 1000), "cited", "people", "SIAT 2803",
-                          "confirmed", url=SIAT.format(2803)))
-    ns = d["new_sme"]
-    items.append(item("New small and medium businesses in Tashkent, Jan–Nov 2026", int(float(ns["2026-M11"])), "cited", "firms", "SIAT 2117", "confirmed",
-                      note=f"Jan–Nov 2025: {int(float(ns['2025-M11'])):,}. All activities.", url=SIAT.format(2117)))
-    return {"id": "rivals", "title": "Rivals and firms", "items": items, "warnings": warnings,
-            "summary": "The register shows how many firms exist in this activity nationally and how many closed; it cannot tell how many are on your street."}
+def _nearby_section(t: dict, code: str) -> dict:
+    """Places like the user's, mapped on OpenStreetMap. The browser asks the
+    Overpass API for them live, so nothing here is a count: the section only
+    says what to look for and where to start."""
+    name = DISTRICTS[code]["en"]
+    return {"id": "nearby", "title": "Similar places nearby", "items": [],
+            "summary": f"Places already doing this in {name}, as mapped on OpenStreetMap. Click the map to move your spot.",
+            "note": "OpenStreetMap is filled in by volunteers and misses places, so a low count is not proof of a gap. "
+                    "No official count of firms by activity per district exists (SIAT activity series are national only).",
+            "map": {"osm": t["osm"], "radius_m": 1000, "district_query": f"{DISTRICTS[code]['ru']}, Ташкент"}}
 
 
 def _rent_floor_rows(use: str) -> list[dict]:
@@ -518,7 +496,8 @@ def _rent_section(t, code, inp, fx) -> tuple[dict, float | None, float | None]:
         summary = f"You did not enter a rent, so we used the average for {DISTRICTS[code]['en']}: {area:g} m² at {rate:g} USD/m² comes to {rent_soum:,.0f} soum a month."
     else:
         summary = f"You did not enter a rent, so we used the Tashkent average: {area:g} m² at {rate:g} USD/m² comes to {rent_soum:,.0f} soum a month."
-    return ({"id": "rent", "title": "Rent", "items": items, "summary": summary, "rent_basis": basis}, rent_soum, dep)
+    return ({"id": "rent", "title": "Rent", "items": items, "summary": summary, "rent_basis": basis,
+             "rent_rate": round(rate, 2) if rate else None, "rent_area": area}, rent_soum, dep)
 
 
 def _utilities_section(inp) -> tuple[dict, float | None]:
@@ -780,25 +759,12 @@ def _budget_section(inp, reg_fee, rent_month, deposit, payroll, utilities, tax) 
         {"monthly_known": round(fixed_known), "startup_known": round(known_total), "startup_complete": complete, "break_even": be}
 
 
-GENERAL_WARNINGS = [
-    ("SIAT wages exclude small businesses and farms, so the wage starting values may be higher than small firms pay.", "SIAT 506, 522 notes"),
-    ("Commercial rents come from 70 HATA-entered listings on 19 Dec 2026 (asking prices; 289 OLX-imported listings dropped because OLX forbids reuse). Several come from the same agencies.", "rent_listings_hata_summary_2026-12-19.csv"),
-    ("No official count of firms by activity per district exists; rival counts are national.", "SIAT 697, 3374, 3375, 2143"),
-    ("Utility tariffs are reported through one source (buxgalter.uz, 17 Dec 2026). The business heating tariff is about 2.2× its 2025 value; a newer water tariff may exist.", "utility_tariffs_tashkent_business.csv"),
-    ("The district category (1–5) of Tashkent districts is unknown, so category-based tax and loan benefits are not applied.", "manual_facts.csv"),
-    ("Monthly operating-firm counts jump in Nov–Dec 2026 across activities; the cause is unconfirmed (log BK-011).", "SIAT 2143"),
-    ("SIAT 697 (without farms) and SIAT 2143 (with farms) use different definitions; do not compare them directly.", "definition log BK-013"),
-    ("Sole proprietors above 1 bn soum: ORQ-1108 (reported) and DP-100 conflict on which tax applies.", "formulas.py monthly_tax"),
-    ("Self-employed 100 mn soum exemption: Spot.uz says abolished, PQ-247 on lex.uz says it applies. Unresolved.", "government_measures.csv"),
-]
-
-
 def _next_steps(t, code, inp, budget_meta, utilities) -> dict:
     steps = []
     dname = DISTRICTS[code]["en"] if code else "your district"
     if "rent_usd_m2" not in inp and "rent_month" not in inp:
         steps.append(f"Get 3 rent quotes for {t['en'].lower()} premises in {dname} and enter the best rate. Ask the landlord for the land-tax zone.")
-    steps.append(f"Count rivals within walking distance in {dname}: no official district count by activity exists.")
+    steps.append(f"Walk past the places marked on the map in {dname} and note what they charge; the map misses some places.")
     if utilities is None:
         steps.append("Collect equipment data sheets (kW, gas m³/h) and enter monthly kWh, gas and water to price utilities.")
     if not budget_meta["startup_complete"]:
@@ -810,15 +776,6 @@ def _next_steps(t, code, inp, budget_meta, utilities) -> dict:
     steps.append("Ask your bank about the confirmed support measures listed above; eligibility is decided by the bank or fund.")
     return {"id": "next", "title": "Next steps", "items": [item(f"{i + 1}.", s, "derived") for i, s in enumerate(steps)],
             "summary": f"{len(steps)} things to do, starting with the gaps this report could not fill."}
-
-
-def _warnings_section(t, all_sections) -> dict:
-    items = [item(w, src, "cited") for w, src in GENERAL_WARNINGS]
-    if t["nace"] == "I":
-        items.append(item("hh.uz's catering salary (2.65 mn soum, national, Jul–Sep 2025) is a weak source and far below SIAT's sector average.", "manual_facts.csv", "cited"))
-    unknowns = [f"{s['title']}: {i['label']}" for s in all_sections for i in s["items"] if i["tag"] == "unknown"]
-    return {"id": "warnings", "title": "Data warnings and what is unknown", "items": items, "unknowns": unknowns,
-            "summary": f"{len(unknowns)} values in this report are unknown and were left empty rather than guessed."}
 
 
 # ---------------------------------------------------------------------------
@@ -866,7 +823,7 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
     fx = {"value": inp["usd_to_soum"], "tag": "user"} if "usd_to_soum" in inp else {"value": USD_TO_SOUM["value"], "tag": "cited",
                                                                                        "source": USD_TO_SOUM["source"], "status": "reported"}
     district_s = _district_section(dcode)
-    rivals_s = _rivals_section(t, dcode)
+    nearby_s = _nearby_section(t, dcode)
     rent_s, rent_month, deposit = _rent_section(t, dcode, inp, fx)
     util_s, util_total = _utilities_section(inp)
     staff_s, payroll = _staff_section(t, inp)
@@ -876,9 +833,9 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
     sup_s = _measures_section(t)
     reg_fee = F.rate("bhm")
     budget_s, meta = _budget_section(inp, reg_fee, rent_month, deposit, payroll, util_total, tax)
-    sections = [district_s, rivals_s, rent_s, util_s, staff_s, budget_s, tax_s, reg_s, lic_s, sup_s]
+    # The map of similar places opens the report; the district profile is background and comes last.
+    sections = [nearby_s, rent_s, budget_s, staff_s, util_s, tax_s, reg_s, lic_s, sup_s, district_s]
     sections.append(_next_steps(t, dcode, inp, meta, util_total))
-    sections.append(_warnings_section(t, sections))
     counts = {}
     for s in sections:
         for i in s["items"]:
@@ -896,6 +853,7 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
         "headline": {
             "monthly_known": meta["monthly_known"], "monthly_includes_utilities": util_total is not None,
             "rent_month": round(rent_month), "rent_basis": rent_s["rent_basis"],
+            "rent_usd_m2": rent_s["rent_rate"], "area_m2": rent_s["rent_area"],
             "startup_known": meta["startup_known"], "startup_complete": meta["startup_complete"],
             "break_even": meta["break_even"], "measures": len([i for i in sup_s["items"] if not (i.get("note") or "").startswith("CHECK FIRST")]),
             "unknowns": counts.get("unknown", 0),

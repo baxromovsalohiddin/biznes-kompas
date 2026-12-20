@@ -38,7 +38,7 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 
 ## Tech stack (decided 18 Dec 2026)
 
-- **Frontend:** React 19 + Vite + TypeScript in `frontend/` (dev server proxies `/api` to `127.0.0.1:8012`).
+- **Frontend:** React 19 + Vite + TypeScript in `frontend/` (dev server proxies `/api` to `127.0.0.1:8000`).
 - **Backend:** Django (Python) in `backend/`, files loaded into memory, no database.
 - Built on branches awaiting merge; `site/index.html` and the scripts in `scripts/` stay working as they are until the apps replace them. Setup choices are recorded in DECISIONS.md.
 
@@ -46,9 +46,9 @@ Full log with status for each entry: `data/definition-log.md` (machine copy `dat
 
 - Data snapshot from 19 Dec 2026: 7 core series, republic + 14 regions (annual 2010–2026, monthly operating 2022-01 to 2026-12), districts (series 2044/2046/2049, 206 districts and cities), and national activity sections (series 697/3374/3375, 21 ISIC sections A–U, annual).
 - Data checks pass: regions sum to the republic, registered = operating + inactive, districts sum to their region, activity sections sum to republic annual totals.
-- **Main page (19 Dec 2026): idea-to-report tool.** Type a business idea for Tashkent, get a 12-section sourced report (`frontend/src/IdeaApp.tsx`, `backend/api/idea_report.py`, data in `research/data/tashkent/`). Business types: 13 with keyword parsing in en/uz/ru; districts: all 12 Tashkent districts. IT planner at `?view=it-planner`, register explorer at `?view=stats`. Rent can be entered (soum a month or USD/m²) or skipped; skipped rent uses the district or Tashkent median and is labelled "average". Pro section (compare 12 districts via `/api/idea/compare`, saved reports, PDF): no payment exists, price "not set yet", open to everyone during the pilot. The spinning girih rosette was replaced by a static metric panel. Report and page in Uzbek, Russian and English (`backend/api/idea_i18n.py`, `idea_i18n_titles.py`); details copied from laws and data files (figures, notes, citations) stay in English and are marked as source text.
+- **Main page (19 Dec 2026): idea-to-report tool.** Type a business idea for Tashkent, get an 11-section sourced report (`frontend/src/IdeaApp.tsx`, `backend/api/idea_report.py`, data in `research/data/tashkent/`). Section 2, "Similar places nearby", is a live map (`frontend/src/NearbyMap.tsx`): the browser asks OpenStreetMap Nominatim for the district outline and the Overpass API for places with the business type's OSM tags around a spot the visitor can move; counts are labelled observed, not official. The report no longer shows national activity counts, the tag-count bar, the "values left unknown" card or the data-warnings section (20 Dec 2026). Business types: 13 with keyword parsing in en/uz/ru; districts: all 12 Tashkent districts. IT planner at `?view=it-planner`. The register-statistics page (`?view=stats`, `LegacyApp.tsx` and its components) was removed from the React site on 20 Dec 2026; `site/index.html` still has the static register page. The report opens with a hook sentence (startup and monthly cost), a question asking whether the visitor has their own rent price (the average is named as an average until they answer), then the map; the district profile ("About <district>") comes last. Rent can be entered (soum a month or USD/m²) or skipped; skipped rent uses the district or Tashkent median and is labelled "average". Pro section (compare 12 districts via `/api/idea/compare`, saved reports, PDF): no payment exists, price "not set yet", open to everyone during the pilot. The spinning girih rosette was replaced by a static metric panel. Report and page in Uzbek, Russian and English (`backend/api/idea_i18n.py`, `idea_i18n_titles.py`); details copied from laws and data files (figures, notes, citations) stay in English and are marked as source text.
 - `site/index.html` is a static page: headline, region picker with charts, sortable district table, change log (BK-001 to BK-014).
-- React frontend (`frontend/`) and Django API (`backend/`) exist. Frontend covers hero, reported-figures decoder, region stock/flow charts, business check, change log, uz/ru/en, and a persisted dark/light theme (dark: `#0e0e10` / `#f4f1ea` / `#c9a86a`; light: `#f7f5f0` / `#1c1c1c` / `#8c6a43`). Districts and hosting are still to come. `site/index.html` remains as the fallback static page.
+- React frontend (`frontend/`) and Django API (`backend/`) exist. The React site now has the idea-to-report page, the IT planner, uz/ru/en and a persisted dark/light theme (dark: `#0e0e10` / `#f4f1ea` / `#c9a86a`; light: `#f7f5f0` / `#1c1c1c` / `#8c6a43`); the register charts, reported-figures decoder, business check and change log left the React site with the stats page on 20 Dec 2026 (the `/api/...` endpoints for them still exist). Live preview: https://bk-preview-uz7k.pages.dev/ (Cloudflare Pages, deployed from Zareph's laptop). `site/index.html` remains as the fallback static page.
 - Backend endpoints include `/api/sectors` and POST `/api/analyze`. The business check averages three derived signals — sector keyword match against SIAT 697/3374/3375, regional-register percentile profile from 257/256/3370/259/3371, and Groq AI — and clearly labels the index as derived, not an official statistic. Free surface check; full AI analytics require a valid demo code (`BK_DEMO_CODE`, default `KOMPAS-2026`). Groq is server-side only (`GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_API_BASE`, `GROQ_TIMEOUT`); without a key the AI signal is unavailable and the index averages remaining signals.
 - `fetch_siat.py` has been run from Zareph's laptop; cloud sandboxes may not reach api.siat.stat.uz.
 - 2026-M12 in the snapshot: 571,716 operating without farms (series 2138) and 678,323 with farms (series 2148). Series 2148 still repeats 2026-M01 and M02 (572,666) in every region; see the repeated-values entry in the log.
@@ -72,13 +72,10 @@ python scripts/build_all.py       # snapshot -> CSVs + definition-log.md, run ch
 ```
 CLAUDE.md          this file (shared memory)
 DECISIONS.md       decisions log, newest first
-README.md          project readme (features, how to run, limits)
+README.md          short project readme
 data/              SIAT catalog, snapshots, tidy CSVs, definition log
 scripts/           fetch, build, checks, page template
 backend/           Django JSON API over data/
-frontend/          React + Vite app
-research/data/tashkent/  Tashkent data, formulas and checks behind the idea report
-pitch/             presentation and its build script
 site/              built static page
 logos/final/       final logo files (SVG; redrawn 19 Dec 2026 in the site colours and Unbounded)
 ```

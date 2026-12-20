@@ -1,150 +1,79 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="logos/final/bk-lockup-inline-latin-reversed.svg">
-    <img src="logos/final/bk-lockup-inline-latin.svg" alt="Biznes Kompas" width="420">
-  </picture>
-</p>
+# Biznes Kompas
 
-<p align="center">
-  <b>Type your business. Get a full, sourced report for Tashkent.</b><br>
-  <sub>Uzbek · Russian · English &nbsp;|&nbsp; Django + React &nbsp;|&nbsp; open data from SIAT (CC BY 4.0)</sub>
-</p>
+The main page is the **idea-to-report tool**: type a business idea for Tashkent (for example "Coffee shop in Chilanzar") and get a full report. The IT startup planner is at `?view=it-planner`. The register-statistics explorer was removed from the React site on 20 Dec 2026 (`?view=stats` now opens the report page); the static register page is still `site/index.html`.
 
----
+Live preview: https://bk-preview-uz7k.pages.dev/ (Cloudflare Pages; the backend's Python report code runs in the browser through Pyodide).
 
-Biznes Kompas turns a one-line business idea, such as *"Chilonzorda kafe"* or *"Coffee shop in Chilanzar"*, into a 12-section report for that district of Tashkent: who lives there, how many firms exist, what rent, utilities, staff and taxes cost, what licences and registration are needed, which state support measures fit, and what is still unknown. Every line in the report says where it comes from. Numbers are either cited from an official or published source, derived by a shown formula, an assumption you can change, a value you entered, or marked **unknown**. Nothing is filled in to look complete.
+POST /api/idea/report accepts `query` (free text in English, Uzbek or Russian), optional `type` and `district` (to override what the parser found; options at GET /api/idea/options) and optional `inputs` (area_m2, rent_month, rent_usd_m2, rent_zone, deposit_months, usd_to_soum, open_hours, open_days, posts, monthly_revenue, gross_margin, cash, fit_out, equipment, initial_stock, reserve_months, kwh, gas_m3, water_m3, waste_m3, legal_form). It returns a `headline` (startup and monthly cost) and 11 sections in this order: similar places nearby, rent, startup budget and runway, staff and wages, utilities, tax and legal form, registration steps and fees, licences and rules, support measures that fit, about the district, next steps. The "similar places nearby" map is filled in the visitor's browser from OpenStreetMap (Nominatim for the district outline, Overpass for places); its counts are tagged observed, not official. Every item is tagged cited, derived, assumption, user or unknown; unknown items have no value. Pass `lang` (`uz`, `ru` or `en`) to get the report in that language (`backend/api/idea_i18n.py`); figures and notes copied from laws and data files stay in English and carry `source_lang: "en"`. If neither `rent_month` nor `rent_usd_m2` is given, rent uses the district (or Tashkent) asking-rent median and those items carry `average: true`. POST /api/idea/compare with `type` and the same `inputs` runs the report for all 12 districts and returns one row each (Pro feature, open to everyone during the pilot). Code: `backend/api/idea_report.py`; data and formulas: `research/data/tashkent/`.
 
-<p align="center">
-  <img src="pitch/screenshots/02-report-header.png" alt="Report header for a cafe in Chilanzar" width="760">
-</p>
+POST /api/it-plan accepts budget, currency (USD or UZS), track (web, mobile, saas, ai, design, game, cloud, qa), months (1–24), teams (1–10), office (remote or district code) and optional advice (boolean). Monetary outputs are USD. The planner uses a fixed 2025 sector salary and 18 December 2026 exchange rate. Role weights and non-wage costs are assumptions in backend/api/planner.py and it_launchpad.py. No revenue, marketing or taxes are included.
 
-## Features
-
-- **Idea-to-report.** Free-text input in English, Uzbek or Russian. A keyword parser picks one of 13 business types (cafe, restaurant, bakery, grocery, non-food shop, pharmacy, beauty salon, IT company, training centre, private clinic, hotel, car repair, small workshop) and one of Tashkent's 12 districts. Both can be overridden.
-- **12 report sections.** District profile, rivals and firms, rent, utilities, staff and wages, startup budget and runway, tax and legal form, registration, licences, support measures, next steps, data warnings.
-- **Your own numbers.** Enter area, rent (soum a month or USD per m²), revenue, margin, fit-out, equipment, stock, cash and usage; the report recalculates. If rent is left blank, the district (or Tashkent) median asking rent is used and labelled *average*.
-- **Compare districts.** Runs the same idea across all 12 districts in one table.
-- **Save and share.** Save reports on the device, copy a link, print to PDF.
-- **Three languages.** The page and the report are in Uzbek, Russian and English. Text copied from laws and data files stays in its original English and is marked as source text.
-- **Register explorer** (`?view=stats`). Uzbekistan's business-register statistics by region and district, next to a public change log (BK-001 to BK-014) of the definition and rule changes behind the numbers.
-- **IT startup planner** (`?view=it-planner`). Budget, team and runway for an IT team in Tashkent.
-- **Dark and light themes**, saved in the browser.
-
-## Honesty labels
-
-Every report item carries one tag:
-
-| Tag | Meaning |
-|---|---|
-| `cited` | Taken from a named source (SIAT series id, law, tariff, listing sample) with a link |
-| `derived` | Computed by a formula in `research/data/tashkent/formulas.py` from cited inputs |
-| `assumption` | A default you can change (opening hours, staff posts, reserve months) |
-| `user` | A value you entered |
-| `unknown` | No public source found; no value is shown |
-
-The change log uses its own status for each entry: **confirmed**, **reported**, **observed** or **data-quality**. The business-fit index and AI commentary in the register explorer are labelled as derived model estimates, never as official statistics.
-
-## Data sources
-
-- **SIAT**, the open statistics portal of the Statistics Agency of Uzbekistan ([siat.stat.uz](https://siat.stat.uz), licence CC BY 4.0): business register by region and district (series 256, 257, 259, 2044, 2046, 2049, 2138, 2148, 3370, 3371), activity sections (697, 3374, 3375, 2143), and Tashkent population, wages, employment, prices and CPI. Snapshot of 19 Dec 2026 in `data/siat/`; series list in `research/data/tashkent/README.md`.
-- **Laws and resolutions** from lex.uz and reported sources (registration, licences, tax regimes, support measures), each row with its status and link in `research/data/tashkent/government_measures.csv` and `manual_facts.csv`.
-- **Rent:** the Tashkent city minimum rent by zone (2026) and a sample of asking rents from public listings (19 Dec 2026).
-- **Utility tariffs** for businesses in Tashkent.
+Groq advice requires GROQ_API_KEY. BK_AI_PROVIDER defaults to groq. To add claude or gpt, supply a callable in planner.PROVIDERS that accepts chat messages and returns a dict with a tip string, raising AiError on failure. Empty adapters disable advice. Apply usage limits before public deployment.
 
 ## Run it
 
-Requirements: Python 3.9+ with Django 5, Node.js 20.19+ (tested with Node 22).
-
-**Backend** (Django JSON API, reads files into memory, no database):
-
-```bash
-python -m pip install "django>=5,<6"
-python backend/manage.py runserver 127.0.0.1:8012
+### Backend API (Django)
 ```
+python3 -m pip install --user "django>=5,<6"   # or use a virtualenv with Django 5
+python backend/manage.py runserver 127.0.0.1:8012
+python backend/manage.py test                  # API tests
+python backend/manage.py generate_fixtures     # one real response per endpoint -> backend/fixtures/
+```
+The API reads `data/` into memory at startup (no database): `/api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/regions/<code>/districts?year=2026`, `/api/national/monthly`, `/api/changelog`, `/api/reported-figures`, `/api/sectors`, and POST `/api/analyze`.
 
-**Frontend** (React 19 + Vite + TypeScript; proxies `/api` to port 8012):
+Optional environment for POST `/api/analyze` (all read at request time, never exposed to the frontend):
+- `GROQ_API_KEY` — enables the Groq AI signal and full report; when unset, the free check still returns sector + region scores and marks AI unavailable.
+- `GROQ_MODEL` (default `openai/gpt-oss-120b`), `GROQ_API_BASE` (default `https://api.groq.com/openai/v1`), `GROQ_TIMEOUT` (default `25`).
+- `BK_DEMO_CODE` — demo unlock code for the full AI report (default `KOMPAS-2026`; change in deployment).
 
-```bash
+### Frontend web app (React + Vite)
+```
 cd frontend
 npm install
-npm run dev        # http://127.0.0.1:5173
+npm run dev                            # http://127.0.0.1:5173, proxies /api to 127.0.0.1:8012
+npm run build
+npm run lint
 ```
+Start the backend first. The app supports Uzbek / Russian / English, dark and light themes (persisted in `localStorage`), shows the headline operating counts, reported figures, regional annual and flow charts, a business fit check (derived three-signal index + Groq AI free check with demo-code full report), and the full change log.
 
-Open http://127.0.0.1:5173. Production build: `npm run build` writes static files to `frontend/dist/`.
-
-**Optional environment** (server-side only, never sent to the browser):
-
-| Variable | Use |
-|---|---|
-| `GROQ_API_KEY` | Enables AI commentary in the register explorer's business check and the IT planner. Without it, those features run without the AI part. |
-| `GROQ_MODEL`, `GROQ_API_BASE`, `GROQ_TIMEOUT` | Groq settings (defaults in `backend/api/ai.py`) |
-| `BK_DEMO_CODE` | Unlock code for the full AI business check (set your own in deployment) |
-| `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS` | Standard Django deployment settings |
-
-### Checks
-
-```bash
-python backend/manage.py test                        # API tests
-python scripts/check_data.py                         # register data integrity
-python research/data/tashkent/check_research.py      # Tashkent research files
-cd frontend && npm run build                         # type-check and build
+### Static page and data scripts
 ```
-
-`check_data.py` verifies that regions sum to the republic, registered = operating + inactive, districts sum to their region, and activity sections sum to republic totals.
-
-### Data pipeline
-
-```bash
-python scripts/fetch_siat.py    # optional: pull a new dated snapshot from api.siat.stat.uz
-python scripts/build_all.py     # snapshot -> CSVs + definition-log.md, run checks, build site/index.html
+python scripts/fetch_siat.py           # optional: pull a new dated snapshot from api.siat.stat.uz
+python scripts/build_all.py            # snapshot -> CSVs + definition-log.md, run data checks, build site/index.html
 ```
+Python 3.9+, standard library only. Every script takes the data folder as its first argument (default `data`); `build_page.py` and `build_all.py` also take the template and output paths (defaults `scripts/page.tpl.html`, `site/index.html`), so the old form `python scripts/build_page.py data scripts/page.tpl.html site/index.html` still works.
 
-Standard library only. `scripts/siat_config.py` is the single list of series ids and file names. The change log is edited in `data/definition-log.json`; `definition-log.md` is generated. `site/index.html` is a static fallback page built from the same data.
+Scripts:
+- `scripts/siat_config.py` — single source of truth: API base URL, series ids and keys, republic code, snapshot and output file names.
+- `scripts/fetch_siat.py` — fetches a dated snapshot (kept as a separate, explicit step).
+- `scripts/build.py` — snapshot → tidy CSVs + Markdown change log.
+- `scripts/check_data.py` — integrity checks (regions sum to the republic, registered = operating + inactive, districts sum to their region, activity sections sum to republic annual totals); exits non-zero on failure.
+- `scripts/build_page.py` — injects data, log, districts, catalog and logo into `scripts/page.tpl.html` → `site/index.html`.
+- `scripts/build_all.py` — runs build, check_data and build_page in order; stops before the page if a check fails.
 
-## API
+## Data foundation (first move, 28 Nov 2026)
 
-| Endpoint | What it returns |
-|---|---|
-| `POST /api/idea/report` | The 12-section report. Body: `query`, optional `type`, `district`, `inputs`, `lang` (`uz`, `ru`, `en`) |
-| `POST /api/idea/compare` | One summary row per district for a business type and inputs |
-| `GET /api/idea/options` | Business types with their defaults, districts and example queries |
-| `GET /api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/regions/<code>/districts`, `/api/national/monthly`, `/api/sectors` | Register statistics |
-| `GET /api/changelog`, `/api/reported-figures` | Change log and the reported-figures decoder |
-| `POST /api/analyze` | Business check (derived index, labelled as such) |
-| `POST /api/it-plan`, `/api/it-launchpad` | IT planner |
+## What is here
+- `data/siat/catalog.json` — the 7 core SIAT series: id, code, definition, unit, stock/flow reference date, years, geography, exclusions, identities, API endpoints.
+- `data/siat/snapshot-2026-12-19/` (latest) and `snapshot-2026-11-28/` — raw pulls (republic + 14 regions; annual 2010–2026, monthly operating 2022-01 to 2026-12, or to 2026-11 in the older one).
+- `data/siat/enterprise_counts_regional_annual.csv` — tidy long table (series, region, year, value).
+- `data/siat/operating_monthly_national.csv` — operating with and without farms, plus the farm gap.
+- `data/siat/districts_annual.csv` — district/city series 2044/2046/2049.
+- `data/siat/sectors_annual.csv` — national activity sections A–U for series 697/3374/3375.
+- `data/definition-log.json` / `.md` — public log of definition, rule and data-quality changes (BK-001 to BK-012).
+- `scripts/fetch_siat.py` — fetcher for the live API (first full run 19 Dec 2026 from a laptop; cloud sandboxes cannot reach api.siat.stat.uz).
+- `scripts/build.py` — snapshot → CSVs (incl. `siat/districts_annual.csv` when district files are present) + Markdown log. `scripts/build_page.py` + `page.tpl.html` → `site/index.html`.
 
-## Repository layout
+## Checks run
+- Regions sum exactly to the republic total for every series and year.
+- Registered = operating + inactive, exactly, 2010–2026.
+- Registered(t) + new(t) − liquidated(t) vs registered(t+1): residual under 1,400 in every year except 2023 (−3,378) and 2024 (+4,447).
 
-```
-backend/           Django API (api/idea_report.py builds the report)
-frontend/          React + Vite app (src/IdeaApp.tsx is the main page)
-research/data/tashkent/
-                   Tashkent data files, formulas.py, check_research.py, sources
-data/              SIAT catalog, snapshots, tidy CSVs, change log
-scripts/           data pipeline, checks, static page template
-site/              built static fallback page
-logos/final/       logo files (SVG)
-pitch/             presentation (.pptx, .pdf) and the script that builds it
-CLAUDE.md          team notes and rules
-DECISIONS.md       decision log
-```
+## Next data steps
+1. District charts/table and hosting are still to come; sector series 697/3374/3375 are national only (no regional breakdown in SIAT).
+2. Confirm causes of BK-004 (2023 reclassification), BK-006 (2021 liquidations), BK-011 (Nov 2026 jump) with the Statistics Agency (registr@stat.uz).
 
-## Limits
+## Where the code lives
+This private GitHub repo (`baxromovsalohiddin/biznes-kompas`). A weekly GitHub Action (`fetch_siat.py` → `build_all.py`, committing a dated snapshot) and public hosting are still ideas, not set up. See `DECISIONS.md`.
 
-- **Tashkent only.** The report covers the 12 districts of Tashkent city; the register explorer covers all regions.
-- **No rival counts per district.** SIAT publishes firms by activity only nationally; the report says so instead of guessing.
-- **Startup costs are yours to enter.** No public source gives fit-out, equipment or stock costs by business type in Tashkent, so these stay unknown until entered.
-- **Rent medians** come from a small listing sample and exist for only some districts; others fall back to the Tashkent median.
-- **Official wages exclude small businesses**, so wage figures are a guide, not a quote.
-- **Some report text stays in English** (copied from laws and data files) and is marked as source text.
-- **Pro features have no payment.** The price is not set and every feature is open to everyone during the pilot. There are no paying users.
-- **Not proven yet:** that users want this tool (no interviews or survey yet), and the causes of some register breaks (BK-004, BK-006, BK-011). These are open questions, not findings.
-- The data snapshot is from 19 Dec 2026; refreshing it needs a machine that can reach `api.siat.stat.uz`.
-
-## Presentation
-
-The pitch deck (Uzbek, 14 slides) is in [`pitch/biznes-kompas-taqdimot.pdf`](pitch/biznes-kompas-taqdimot.pdf) ([.pptx](pitch/biznes-kompas-taqdimot.pptx)). Sources for each slide: [`pitch/README.md`](pitch/README.md).
-
-## Licence and credits
-
-Data: Statistics Agency of Uzbekistan, SIAT, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Laws: lex.uz. Code: private repository of the Biznes Kompas team.
+Working with Claude on this repo: read `CLAUDE.md` first.
