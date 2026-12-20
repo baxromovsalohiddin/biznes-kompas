@@ -1,6 +1,8 @@
 # Biznes Kompas
 
-The main page is the **idea-to-report tool**: type a business idea for Tashkent (for example "Coffee shop in Chilanzar") and get a full report. The IT startup planner is at `?view=it-planner`. The register-statistics explorer was removed from the React site on 20 Dec 2026 (`?view=stats` now opens the report page); the static register page is still `site/index.html`.
+The main page offers two budget workflows. Enter UZS to compare 13 illustrative business models, or choose an IFUT-2 activity and enter a budget. The default is Tashkent city. A location override covers 14 regions and 206 districts/cities. The automatic estimate is calculated locally in `frontend/src/budget.ts`. It assumes one shift, an owner draw, an initial deposit equal to one month of rent, and three months of fixed costs. Ranking rewards a runway near six months after the three-month minimum is met. Other eligible codes use broad sector assumptions. This is a cost comparison, not a prediction of demand or profitability. Run `cd frontend && node --experimental-strip-types tests/budget.mjs` to verify it.
+
+The optional guide without a budget keeps the IFUT search and detailed Django report for supported Tashkent activities. The IT planner remains directly accessible at `?view=it-planner` without a header link.
 
 Live preview: https://bk-preview-uz7k.pages.dev/ (Cloudflare Pages; the backend's Python report code runs in the browser through Pyodide).
 

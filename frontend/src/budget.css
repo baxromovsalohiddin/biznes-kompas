@@ -1,0 +1,49 @@
+.ir-hero .ir-hero-inner {padding-block:clamp(30px,5vw,65px)}
+.ir-hero .hero-lede {margin-bottom:24px}
+.budget-modes,.plan-top {display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.budget-modes {margin:24px 0 18px}
+.budget-modes button,.cash-plan button,.budget-presets button {color:var(--limestone);border:1px solid var(--hairline);background:var(--lapis-soft);border-radius:7px;font:inherit;padding:12px 16px}
+.budget-modes button[aria-pressed=true],.cash-plan button[aria-pressed=true],.budget-presets button:hover {border-color:var(--gold);color:var(--gold-bright);background:var(--accent-tint-3)}
+.budget-form .ir-search {margin-top:7px}
+.budget-form label,.budget-presets,.plan-top,.estimate>small {color:var(--muted-on-dark);font-size:.92rem}
+.budget-form .ir-search input {font-size:clamp(1.3rem,4vw,2rem);font-variant-numeric:tabular-nums}
+.budget-form details {margin-top:18px}
+.budget-form summary,.cash-plan summary,.cash-plan a {color:var(--gold-bright);cursor:pointer}
+.budget-presets {display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.budget-presets button {padding:6px 12px}
+.plan-top {justify-content:space-between}
+.cash-plan {line-height:1.55;overflow-wrap:anywhere}
+.cash-plan h2 {font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin:14px 0}
+.cash-plan h3 {margin:20px 0 10px}
+.plan-options,.figures,.plan-columns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.plan-options button {display:grid;text-align:left;gap:7px}
+.plan-options small,.basis {font-size:.92rem;color:var(--muted-on-dark)}
+.other-plans button {display:block;margin:8px 0;text-align:left}
+.estimate {background:var(--lapis-soft);border:1px solid var(--hairline);padding:clamp(16px,3vw,36px);margin-top:22px;border-radius:10px}
+.estimate>small,.figures b {color:var(--gold-bright)}
+.figures b {display:block;font-size:clamp(1rem,2vw,1.4rem)}
+.surplus,.shortfall {padding:14px 18px;background:var(--accent-tint-2);border-left:3px solid var(--gold)}
+.shortfall {border-color:#de795f}
+.plan-columns {grid-template-columns:1fr 1fr;gap:32px}
+.cost-lines {margin:10px 0}
+.cost-lines div {display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--hairline)}
+.cost-lines dd {margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.basis {margin-top:20px}
+@media(max-width:760px){
+  .budget-modes {display:grid;grid-template-columns:1fr 1fr}
+  .budget-modes button {padding:10px;font-size:.91rem}
+  .plan-columns,.figures,.plan-options {grid-template-columns:1fr;gap:8px}
+  .figures>div {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .plan-options button {display:flex;justify-content:space-between;flex-wrap:wrap}
+  .ir-hero .hero-title {font-size:1.9rem}
+}
+@media print{.budget-modes,.plan-options,.other-plans,.plan-top a {display:none}.estimate,.cash-plan,.figures b,.basis {background:white;color:black}}
+.guide-link {background:transparent;border:0;color:var(--gold-bright);margin-top:16px;padding:0;font:inherit}
+.guide-link:disabled {opacity:.5}
+.budget-form .activity-filters label:first-child {grid-column:auto}
+.ir-body {scroll-margin-top:68px}
+@media(max-width:760px){
+  .budget-modes {align-items:stretch}
+  .budget-presets {display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .budget-presets button {padding:7px 2px;font-size:.8rem}
+}

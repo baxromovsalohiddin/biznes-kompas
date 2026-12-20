@@ -156,6 +156,14 @@ const C = {
   },
 } as const;
 
+export const UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+export function longDate(iso: string, lang: "en" | "uz" | "ru") {
+  const d = new Date(iso + "T00:00:00");
+  // Browsers have no Uzbek month names for uz-Latn, so they are written out here.
+  if (lang === "uz") return `${d.getFullYear()}-yil ${d.getDate()}-${UZ_MONTHS[d.getMonth()]}`;
+  return d.toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
+
 const LI = { en: 0, uz: 1, ru: 2 } as const;
 
 function metres(m: number, lang: Lang) {
@@ -480,7 +488,7 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
               </div>
               <div className="ir-item-meta">
                 <span className="ir-tag ir-tag-cited">{lang === "en" ? "observed" : lang === "uz" ? "kuzatuv" : "наблюдение"}</span>
-                <span className="ir-source">{snap ? c.saved(new Date(snap.date + "T00:00:00").toLocaleDateString(lang === "uz" ? "uz-Latn-UZ" : lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric" })) : c.source}</span>
+                <span className="ir-source">{snap ? c.saved(longDate(snap.date, lang)) : c.source}</span>
               </div>
             </div>
             {places.length === 0 ? (
