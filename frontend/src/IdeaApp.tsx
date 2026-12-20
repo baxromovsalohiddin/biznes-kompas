@@ -146,8 +146,8 @@ const T = {
   },
   uz: {
     kicker: "O‘zbekiston · 683 faoliyat turi · 14 hudud",
-    title: "Pul sarflashdan oldin biznesingiz qanchaga tushishini biling.",
-    lede: "Faoliyat va hududni tanlang. Joy, ishchilar, maosh va davlat ko‘magini tekshiring. Xarajatlarni o‘z narxlaringiz bilan hisoblang.",
+    title: "Biznes ochish qancha turadi?",
+    lede: "Biznes Kompas O‘zbekistonda biznes boshlashni rejalashga yordam beradi. Qayerda joy izlash, kimni ishga olish, qancha oylik ajratish va qanday davlat yordamiga murojaat qilishni bir hisobotda ko‘ring.",
     trust: "Bepul · Ro'yxatdan o'tish shart emas · Ma'lumot: SIAT, lex.uz, stat.uz",
     placeholder: "masalan: Chilonzorda qahvaxona",
     go: "Hisobot",
@@ -800,16 +800,6 @@ export default function IdeaApp() {
             <img className="brand-mark" width="32" height="32" src={mark} alt="" />
             <span className="brand-name">Biznes Kompas</span>
           </a>
-          <nav className="site-nav">
-            <a href="./" className="active">
-              <span className="nav-index">01</span>
-              {t.nav.report}
-            </a>
-            <a href="?view=it-planner">
-              <span className="nav-index">02</span>
-              {t.nav.it}
-            </a>
-          </nav>
           <div className="header-controls">
             <div className="ir-lang" role="group" aria-label="Language">
               {(["uz", "ru", "en"] as Lang[]).map((l) => (
