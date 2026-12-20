@@ -44,7 +44,7 @@ function Payroll({staff}:{staff:string}) {
   </>
 }
 
-export default function Catalog({code,region,district,detailed=false}:{detailed?:boolean;code:string;region:string;district:string}){
+export default function Catalog({code,region,district,automatic=false,detailed=false}:{automatic?:boolean;detailed?:boolean;code:string;region:string;district:string}){
   const [scopes,loadScopes]=useState<Record<string,string>|null>(null)
   const [failed,setFailed]=useState(false)
   const [selected,compare]=useState<string[]>([])
@@ -84,7 +84,7 @@ export default function Catalog({code,region,district,detailed=false}:{detailed?
       <p>{wages[section]?<>O‘zbekiston, {section} sektori · <b>{fmt(wages[section])} so‘m/oy</b>. <a href="https://siat.stat.uz/data/506/">SIAT, 2026-yil III chorak</a>. Bu keng soha o‘rtachasi. Tuman va lavozim bo‘yicha farq qiladi.</>:'Soha bo‘yicha maosh ma’lumoti yo‘q.'}</p>
       <p>{places[local][0]} · <b>{fmt(localWages[local])} so‘m/oy</b> barcha qamrab olingan sohalar bo‘yicha. <a href="https://siat.stat.uz/data/522/">SIAT 522, 2026-yil III chorak</a>. Dastlabki ma’lumot, qishloq xo‘jaligi va kichik tadbirkorlik kirmaydi.</p>
       {cls==='56.10'&&<p>Toshkentdagi ayrim HH e’lonlari, qo‘lga tegadigan summa · <a href={hh+'povar_goryachego_cekha'}>oshpaz 300–400 ming/smena</a>, <a href={hh+'sotrudnik-restorana'}>ofitsiant 8–15 mln/oy</a>, <a href={hh+'kassir_v_restoran'}>kassir 4,5–10 mln/oy</a>, <a href={hh+'posudomoyshica'}>idish yuvuvchi 4,5 mln/oy</a>. Takliflar o‘zgaradi.</p>}
-      {staff==='Aniqlanmagan'?staff:detailed?<p>Namunaviy jamoa · {staff}. <a href="#report-inputs" onClick={()=>{
+      {automatic?null:staff==='Aniqlanmagan'?staff:detailed?<p>Namunaviy jamoa · {staff}. <a href="#report-inputs" onClick={()=>{
         const panel=document.querySelector<HTMLDetailsElement>("#report-inputs")
         if(panel) panel.open=true
       }}>Hisobotda xodimlar soni va oyligini o‘zgartirish</a></p>:<Payroll key={code+local} staff={staff}/>}

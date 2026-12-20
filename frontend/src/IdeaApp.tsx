@@ -1,3 +1,4 @@
+import BudgetResult from './BudgetResult'
 import Catalog from './Catalog'
 import {activities,places,regions,matchingCodes,inferCode,inferPlace,modelFor,codeForModel} from './activities'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -644,6 +645,14 @@ function cleanInputs(inputs: Inputs) {
 export default function IdeaApp() {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("bk-idea-lang") as Lang) || "uz");
   const [light, setLight] = useState(() => localStorage.getItem("bk-theme") === "light");
+  const [manual,setManual]=useState(false)
+  const [amount,setAmount]=useState("")
+  const [plan,setPlan]=useState<{budget:number;code:string;region:string;district:string}|null>(null)
+  const copy={
+    uz:["Budjetimga mos biznes topish","Biznesimni hisoblash","Budjetingiz, so‘m","Hisoblash","Hududni o‘zgartirish","Budjetni kiriting. Biznes Kompas 13 ta variantni solishtiradi yoki tanlagan biznesingiz uchun kimni yollash, qancha maosh ajratish va pulingiz necha oyga yetishini hisoblaydi.","Budjetsiz ma’lumot olish"],
+    ru:["Подобрать бизнес","Рассчитать мой бизнес","Бюджет, сум","Рассчитать","Изменить регион","Введите бюджет. Сравните 13 вариантов или выберите деятельность для оценки затрат, зарплат и запаса денег. Расчёт на узбекском.","Справка без бюджета"],
+    en:["Find a business","Plan my business","Budget, UZS","Calculate","Change location","Enter a budget to compare 13 examples or choose an activity to estimate startup costs, payroll and cash runway. Estimates are in Uzbek.","Explore without a budget"]
+  }[lang]
   const [query, setQuery] = useState("");
   const [code,setCode]=useState("")
   const [region,setRegion]=useState("1726")
@@ -693,6 +702,7 @@ export default function IdeaApp() {
   }, [lang]);
 
   async function run(q: string, sel: { type?: string; district?: string }, inp: Inputs, scroll = false, activity = code) {
+    setPlan(null)
     const id=++requestId.current
     setBusy(true);
     setError(null);
@@ -742,6 +752,7 @@ export default function IdeaApp() {
   }, []);
 
   function openActivity(next:string,area:string,sub:string,text=activities[next][0]){
+    setPlan(null)
     requestId.current++
     setBusy(false)
     setError(null)
@@ -782,15 +793,25 @@ export default function IdeaApp() {
 
   const ok = report?.status === "ok" ? report : null;
   const typeObj = ok && typeof ok.type === "object" ? ok.type : null;
-  const examples = useMemo(
-    () =>
-      lang === "ru"
-        ? ["Кофейня в Чиланзаре", "Парикмахерская в Юнусабаде", "Аптека в Мирзо-Улугбеке", "Продуктовый магазин в Яккасарае", "IT-компания в Мирабаде", "Курсы английского в Сергели"]
-        : lang === "uz"
-        ? ["Chilonzorda qahvaxona", "Yunusobodda sartaroshxona", "Mirzo Ulug'bekda dorixona", "Yakkasaroyda oziq-ovqat do'koni", "Mirobodda IT kompaniya", "Sergelida ingliz tili kurslari"]
-        : ["Coffee shop in Chilanzar", "Barbershop in Yunusabad", "Pharmacy in Mirzo Ulugbek", "Grocery store in Yakkasaray", "IT company in Mirabad", "English courses in Sergeli"],
-    [lang],
-  );
+  function calculate(){
+    if(!Number(amount)) return
+    const selected=manual?code||inferCode(query):""
+    if(manual&&!selected){
+      setError(labels[5])
+      return
+    }
+    const place=manual&&!code?inferPlace(query):""
+    const area=place.slice(0,4)||region
+    const sub=place.length===7?place:area===region?district:""
+    requestId.current++
+    setBusy(false)
+    setReport(null)
+    setProfile(null)
+    setError(null)
+    setPlan({budget:Number(amount),code:selected,region:area,district:sub})
+    window.history.replaceState(null,"",window.location.pathname)
+    setTimeout(()=>reportRef.current?.scrollIntoView({behavior:"smooth",block:"start"}),60)
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -811,7 +832,7 @@ export default function IdeaApp() {
             <button className="theme-toggle" aria-label="Theme" onClick={() => setLight(!light)}>
               {light ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <button className="theme-toggle" aria-label={t.print} title={t.print} disabled={!ok&&!profile} onClick={() => window.print()}>
+            <button className="theme-toggle" aria-label={t.print} title={t.print} disabled={!ok&&!profile&&!plan} onClick={() => window.print()}>
               <Printer size={16} />
             </button>
           </div>
@@ -826,38 +847,47 @@ export default function IdeaApp() {
               <span className="kicker-rule" />
               {t.kicker}
             </p>
-            <h1 className="hero-title">{t.title}</h1>
-            <p className="hero-lede">{t.lede}</p>
-            <form
-              className="ir-search"
-              onSubmit={(e) => {
-                e.preventDefault();
-                submit(query);
-              }}
-            >
-              <Search size={20} className="ir-search-icon" />
-              <input
-                value={query}
-                onChange={(e) => {setQuery(e.target.value);setCode("");setError(null)}}
-                placeholder={labels[4]+" · "+t.placeholder}
-                aria-label={t.placeholder}
-                maxLength={300}
-                autoFocus
-              />
-              <button type="submit" className="ir-btn" disabled={busy || !query.trim()}>
-                {t.go} <ArrowRight size={16} />
-              </button>
-            </form>
-            <div className="activity-filters">
-              <label>{labels[0]} · IFUT-2
-                <select value={code} onChange={e=>{
-                  const key=e.target.value
-                  setCode(key);setQuery(key?activities[key][0]:"");setError(null)
-                }}>
-                  <option value="">{labels[5]} ({matches.length})</option>
-                  {(matches.length?matches:matchingCodes("")).map(k=><option key={k} value={k}>{k} · {activities[k][0]}</option>)}
-                </select>
-              </label>
+            <h1 className="hero-title">{lang==="uz"?"Budjetingizga qaysi biznes mos?":t.title}</h1>
+            <p className="hero-lede">{copy[5]}</p>
+            <div className="budget-modes">
+              {[false,true].map((mode,i)=><button key={i} aria-pressed={manual===mode} onClick={()=>{
+                if(mode!==manual){setManual(mode);setError(null);setPlan(null)}
+              }}>{copy[i]}</button>)}
+            </div>
+            <form className="budget-form" onSubmit={e=>{e.preventDefault();calculate()}}>
+              {manual&&<>
+                <div className="ir-search">
+                  <Search size={20} className="ir-search-icon"/>
+                  <input value={query} onChange={e=>{setQuery(e.target.value);setCode("");setError(null)}}
+                    placeholder={labels[4]+" · "+t.placeholder} aria-label={labels[4]} maxLength={300}/>
+                </div>
+                {!code&&query.trim().length>=2&&<div className="activity-suggestions">
+                  {matches.slice(0,4).map(k=><button type="button" key={k} onClick={()=>{setCode(k);setQuery(activities[k][0]);setError(null)}}>{k} · {activities[k][0]}</button>)}
+                </div>}
+                <div className="activity-filters" style={{gridTemplateColumns:"minmax(0,1fr)"}}>
+                  <label>{labels[0]} · IFUT-2
+                    <select value={code} onChange={e=>{
+                      const key=e.target.value
+                      setCode(key);setQuery(key?activities[key][0]:"");setError(null)
+                    }}>
+                      <option value="">{labels[5]} ({matches.length})</option>
+                      {(matches.length?matches:matchingCodes("")).map(k=><option key={k} value={k}>{k} · {activities[k][0]}</option>)}
+                    </select>
+                  </label>
+                </div>
+              </>}
+              <label htmlFor="budget">{copy[2]}</label>
+              <div className="ir-search">
+                <input id="budget" inputMode="numeric" placeholder="100 000 000" autoComplete="off"
+                  value={amount.replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+                  onChange={e=>setAmount(e.target.value.replace(/\D/g,"").replace(/^0+/,"").slice(0,14))}/>
+                <button type="submit" className="ir-btn" disabled={!Number(amount)}>{copy[3]} <ArrowRight size={16}/></button>
+              </div>
+              <div className="budget-presets">{[30,100,300,500].map(n=>
+                <button key={n} type="button" onClick={()=>setAmount(String(n*1000000))}>{n} mln</button>)}</div>
+              <details>
+                <summary>{places[district||region][0]} · {copy[4]}</summary>
+                <div className="activity-filters" style={{gridTemplateColumns:"1fr 1fr"}}>
               <label>{labels[1]}
                 <select value={region} onChange={e=>{setRegion(e.target.value);setDistrict("")}}>
                   {regions.map(k=><option key={k} value={k}>{places[k][0]}</option>)}
@@ -869,21 +899,12 @@ export default function IdeaApp() {
                   {Object.keys(places).filter(k=>k.length===7&&k.startsWith(region)).map(k=><option key={k} value={k}>{places[k][0]}</option>)}
                 </select>
               </label>
-            </div>
-            {!code&&query.trim().length>=2&&matches.length>0&&<div className="activity-suggestions">
-              {matches.slice(0,4).map(k=><button key={k} onClick={()=>{setCode(k);setQuery(activities[k][0]);setError(null)}}>{k} · {activities[k][0]}</button>)}
-            </div>}
-            <p className="ir-trust">
-              <ShieldCheck size={14} /> {t.trust}
-            </p>
-            <div className="ir-examples">
-              <span>{t.try}:</span>
-              {examples.slice(0, 4).map((ex) => (
-                <button key={ex} onClick={() => submit(ex,true)}>
-                  {ex}
-                </button>
-              ))}
-            </div>
+                </div>
+              </details>
+              {manual&&<button type="button" className="guide-link" disabled={!query.trim()} onClick={()=>submit(query)}>{copy[6]} →</button>}
+              {error&&!busy&&<p className="ir-error" role="alert">{error}</p>}
+            </form>
+            <p className="ir-trust"><ShieldCheck size={14}/> {t.trust}</p>
             <SavedList
               items={saved}
               lang={lang}
@@ -909,7 +930,7 @@ export default function IdeaApp() {
               <span className="sk sk-line short" />
             </div>
           )}
-          {error && <p className="ir-error">{error}</p>}
+          {plan&&<BudgetResult key={[plan.code,plan.budget,plan.region,plan.district].join("-")} {...plan}/>}
           {profile&&!ok&&!busy&&<Catalog key={profile.code+profile.region+profile.district} {...profile}/>}
 
           {report && report.status !== "ok" && report.options && (
