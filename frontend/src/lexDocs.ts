@@ -16,6 +16,18 @@ export const LEX_DOCS: {name:string;uz:string;ru:string;en:string}[] = [
   {name:'PQ-96',uz:'-7422410',ru:'7422418',en:'7426134'},
   {name:'PF-240',uz:'-7878175',ru:'7878191',en:'7880632'},
 ]
+// Full text checked on 20 Dec 2026: Uzbek has all 11; Russian lacks PQ-279, PQ-322 and PQ-148
+// (title only); English has only PF-100. A missing language falls back to Russian, then Uzbek.
+const NO_TEXT: Record<Lang,string[]> = {uz:[], ru:['PQ-279','PQ-322','PQ-148'], en:['PF-175','PF-176','PQ-279','PF-95','PQ-247','PQ-322','PQ-210','PQ-148','PQ-96','PF-240']}
+function textLang(name:string,lang:Lang):Lang{
+  for(const l of [lang,'ru','uz'] as Lang[]) if(!NO_TEXT[l].includes(name)) return l
+  return 'uz'
+}
+const IN: Record<Lang,Record<Lang,string>> = {
+  uz:{uz:'',ru:' (rus tilida)',en:' (ingliz tilida)'},
+  ru:{uz:' (на узбекском)',ru:'',en:' (на английском)'},
+  en:{uz:' (in Uzbek)',ru:' (in Russian)',en:''},
+}
 const NAMES_RU: Record<string,string> = {PF:'УП',PQ:'ПП'}
 function find(url:string){
   const id=url.match(/lex\.uz\/(?:(?:en|ru|uz)\/)?(?:docs|acts)\/-?(\d+)/)?.[1]
@@ -24,7 +36,14 @@ function find(url:string){
 /** The lex.uz address of the same decree in the site language; other links are left as they are. */
 export function lexLink(url:string,lang:Lang){
   const d=find(url)
-  return d ? `https://lex.uz/${lang}/docs/${d[lang]}` : url
+  if(!d) return url
+  const t=textLang(d.name,lang)
+  return `https://lex.uz/${lang}/docs/${d[t]}`
+}
+/** " (in Russian)" etc. when the linked text is not in the site language, else "". */
+export function lexNote(url:string,lang:Lang){
+  const d=find(url)
+  return d ? IN[lang][textLang(d.name,lang)] : ''
 }
 /** Short decree name (PF-100 / УП-100) for a lex.uz link, or null if it is not in the table. */
 export function lexName(url:string,lang:Lang){

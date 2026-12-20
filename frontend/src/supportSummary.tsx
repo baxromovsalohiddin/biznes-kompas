@@ -3,7 +3,7 @@
    every figure in the text below comes from those rows (figures column), and the theme links
    to the same source documents. A theme shows only if one of its measures applies here.
    Written by Biznes Kompas (Claude), 20 Dec 2026: a summary, not official text. */
-import { lexName } from './lexDocs'
+import { lexName, lexNote } from './lexDocs'
 type Lang = 'uz'|'ru'|'en'
 type Row = {measure:string;source_url:string}
 type Theme = {key:string;measures:string[];text:Record<Lang,[string,string]>}
@@ -65,7 +65,7 @@ export function SupportSummary({rows,lang,link}:{rows:Row[];lang:Lang;link:(url:
       return <article key={t.key}>
         <b>{title}</b>
         <p>{body}</p>
-        <small>{l.n(hits.length)} · {l.src}: {urls.map((u,i)=><span key={u}>{i?', ':''}<a href={link(u)}>{lexName(u,lang)??'lex.uz'}</a></span>)}</small>
+        <small>{l.n(hits.length)} · {l.src}: {urls.map((u,i)=><span key={u}>{i?', ':''}<a href={link(u)}>{lexName(u,lang)??'lex.uz'}</a>{lexNote(u,lang)}</span>)}</small>
       </article>})}</div>
     <p className="support-note">{l.note}</p>
   </div>
