@@ -19,7 +19,7 @@ python backend/manage.py runserver 127.0.0.1:8012
 python backend/manage.py test                  # API tests
 python backend/manage.py generate_fixtures     # one real response per endpoint -> backend/fixtures/
 ```
-The API reads `data/` into memory at startup (no database): `/api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/regions/<code>/districts?year=2026`, `/api/national/monthly`, `/api/changelog`, `/api/reported-figures`, `/api/sectors`, and POST `/api/analyze`. Contract in `PLAN.md` section 2.
+The API reads `data/` into memory at startup (no database): `/api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/regions/<code>/districts?year=2026`, `/api/national/monthly`, `/api/changelog`, `/api/reported-figures`, `/api/sectors`, and POST `/api/analyze`.
 
 Optional environment for POST `/api/analyze` (all read at request time, never exposed to the frontend):
 - `GROQ_API_KEY` — enables the Groq AI signal and full report; when unset, the free check still returns sector + region scores and marks AI unavailable.
@@ -34,7 +34,7 @@ npm run dev                            # http://127.0.0.1:5173, proxies /api to 
 npm run build
 npm run lint
 ```
-Start the backend first. The app supports Uzbek / Russian / English, dark and light themes (persisted in `localStorage`), shows the headline operating counts, reported figures, regional annual and flow charts, a business fit check (derived three-signal index + Groq AI free check with demo-code full report), and the full change log. Details in `frontend/README.md`.
+Start the backend first. The app supports Uzbek / Russian / English, dark and light themes (persisted in `localStorage`), shows the headline operating counts, reported figures, regional annual and flow charts, a business fit check (derived three-signal index + Groq AI free check with demo-code full report), and the full change log.
 
 ### Static page and data scripts
 ```
