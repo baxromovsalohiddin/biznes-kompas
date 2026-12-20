@@ -3,6 +3,7 @@ import data from './ifut.json'
 import supportI18n from './support_i18n.json'
 import { SupportSummary } from './supportSummary'
 import { lexLink, lexNote } from './lexDocs'
+import { useMoney } from './currency'
 import './catalog.css'
 
 const activities: Record<string,string[]> = data.activities
@@ -40,6 +41,7 @@ const SUPPORT = {
 }
 
 function Payroll({staff}:{staff:string}) {
+  const money=useMoney()
   const [entries,set] = useState<Record<string,string>>({})
   const [costs,update]=useState<Record<string,string>>({})
   const roles = staff.split(', ')
@@ -55,7 +57,7 @@ function Payroll({staff}:{staff:string}) {
       {['','w'].map(k=><input key={k} aria-label={r+(k?' oyligi':' soni')} inputMode="numeric" placeholder={k?'Oylik, so‘m':'Kishi'}
         value={entries[r+k]||''} onChange={e=>set({...entries,[r+k]:e.target.value.replace(/\D/g,'').slice(0,k?10:4)})}/>)}
     </div>)}
-    <strong aria-live="polite">{missing?'Tanlangan xodimlarning oyligini kiriting':total?'Oylik ish haqi fondi · '+fmt(total)+' so‘m, ish beruvchi soliqlarisiz':'Hisoblash uchun son va oylikni kiriting'}</strong>
+    <strong aria-live="polite">{missing?'Tanlangan xodimlarning oyligini kiriting':total?'Oylik ish haqi fondi · '+money(total)+', ish beruvchi soliqlarisiz':'Hisoblash uchun son va oylikni kiriting'}</strong>
     <>
       <h3>Xarajatlar hisobi</h3>
       <p>Summalarni so‘mda kiriting. Bo‘sh qatorlar hisobga olinmaydi. Oylik xarajatga yuqoridagi ish haqi fondi ham kiradi.</p>
@@ -63,8 +65,8 @@ function Payroll({staff}:{staff:string}) {
         <input inputMode="numeric" placeholder="so‘m" value={costs[k]||""} onChange={e=>update({...costs,[k]:e.target.value.replace(/\D/g,"").slice(0,13)})}/>
       </label>)}</div>
       {!missing&&(once>0||monthly>0)&&<aside aria-live="polite">
-        Bir martalik · {fmt(once)} so‘m<br/>Har oy · {fmt(monthly)} so‘m<br/>
-        <strong>Boshlash va birinchi oy · {fmt(once+monthly)} so‘m</strong>
+        Bir martalik · {money(once)}<br/>Har oy · {money(monthly)}<br/>
+        <strong>Boshlash va birinchi oy · {money(once+monthly)}</strong>
       </aside>}
     </>
   </>
@@ -72,6 +74,7 @@ function Payroll({staff}:{staff:string}) {
 
 export default function Catalog({code,region,district,automatic=false,detailed=false,lang='uz'}:{automatic?:boolean;detailed?:boolean;code:string;region:string;district:string;lang?:Lang}){
   const sp=SUPPORT[lang]||SUPPORT.uz
+  const money=useMoney()
   const [scopes,loadScopes]=useState<Record<string,string>|null>(null)
   const [failed,setFailed]=useState(false)
   const [selected,compare]=useState<string[]>([])
@@ -111,8 +114,8 @@ export default function Catalog({code,region,district,automatic=false,detailed=f
       {group==='56'&&<p><a href="https://gov.uz/oz/sanepid/pages/sanitariya-va-gigiena-me-yorlari-hamda-qoidalari">Umumiy ovqatlanish sanitariya qoidalari · 0027-22</a></p>}
     </section>
     <section><h2>Jamoa va oylik</h2>
-      <p>{wages[section]?<>O‘zbekiston, {section} sektori · <b>{fmt(wages[section])} so‘m/oy</b>. <a href="https://siat.stat.uz/data/506/">SIAT, 2026-yil III chorak</a>. Bu keng soha o‘rtachasi. Tuman va lavozim bo‘yicha farq qiladi.</>:'Soha bo‘yicha maosh ma’lumoti yo‘q.'}</p>
-      <p>{places[local][0]} · <b>{fmt(localWages[local])} so‘m/oy</b> barcha qamrab olingan sohalar bo‘yicha. <a href="https://siat.stat.uz/data/522/">SIAT 522, 2026-yil III chorak</a>. Dastlabki ma’lumot, qishloq xo‘jaligi va kichik tadbirkorlik kirmaydi.</p>
+      <p>{wages[section]?<>O‘zbekiston, {section} sektori · <b>{money(wages[section])}/oy</b>. <a href="https://siat.stat.uz/data/506/">SIAT, 2026-yil III chorak</a>. Bu keng soha o‘rtachasi. Tuman va lavozim bo‘yicha farq qiladi.</>:'Soha bo‘yicha maosh ma’lumoti yo‘q.'}</p>
+      <p>{places[local][0]} · <b>{money(localWages[local])}/oy</b> barcha qamrab olingan sohalar bo‘yicha. <a href="https://siat.stat.uz/data/522/">SIAT 522, 2026-yil III chorak</a>. Dastlabki ma’lumot, qishloq xo‘jaligi va kichik tadbirkorlik kirmaydi.</p>
       {cls==='56.10'&&<p>Toshkentdagi ayrim HH e’lonlari, qo‘lga tegadigan summa · <a href={hh+'povar_goryachego_cekha'}>oshpaz 300–400 ming/smena</a>, <a href={hh+'sotrudnik-restorana'}>ofitsiant 8–15 mln/oy</a>, <a href={hh+'kassir_v_restoran'}>kassir 4,5–10 mln/oy</a>, <a href={hh+'posudomoyshica'}>idish yuvuvchi 4,5 mln/oy</a>. Takliflar o‘zgaradi.</p>}
       {automatic?null:staff==='Aniqlanmagan'?staff:detailed?<p>Namunaviy jamoa · {staff}. <a href="#report-inputs" onClick={()=>{
         const panel=document.querySelector<HTMLDetailsElement>("#report-inputs")

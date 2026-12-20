@@ -2,18 +2,20 @@ import {useState} from 'react'
 import {places} from './activities'
 import {comparePlans, estimate} from './budget'
 import Catalog from './Catalog'
+import { useMoney } from './currency'
 import './budget.css'
 
 type Request = {budget:number;code:string;region:string;district:string;lang?:'uz'|'ru'|'en'}
-const fmt=(n:number)=>n.toLocaleString('ru-RU')+' so‘m'
 
 function Lines({items}:{items:[string,number][]}){
+  const fmt=useMoney()
   return <dl className="cost-lines">{items.map(([label,value])=>
     <div key={label}><dt>{label}</dt><dd>{fmt(value)}</dd></div>
   )}</dl>
 }
 
 export default function BudgetResult({budget,code,region,district,lang}:Request){
+  const fmt=useMoney()
   const location=district||region
   const plans=comparePlans(budget,location)
   const [choice,choose]=useState(code||plans[0].code)
