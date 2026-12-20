@@ -1,8 +1,10 @@
 # Biznes Kompas
 
-The main page is the **idea-to-report tool**: type a business idea for Tashkent (for example "Coffee shop in Chilanzar") and get a full report. The IT startup planner is at `?view=it-planner` and the older business-register explorer at `?view=stats`.
+The main page is the **idea-to-report tool**: type a business idea for Tashkent (for example "Coffee shop in Chilanzar") and get a full report. The IT startup planner is at `?view=it-planner`. The register-statistics explorer was removed from the React site on 20 Dec 2026 (`?view=stats` now opens the report page); the static register page is still `site/index.html`.
 
-POST /api/idea/report accepts `query` (free text in English, Uzbek or Russian), optional `type` and `district` (to override what the parser found; options at GET /api/idea/options) and optional `inputs` (area_m2, rent_month, rent_usd_m2, rent_zone, deposit_months, usd_to_soum, open_hours, open_days, posts, monthly_revenue, gross_margin, cash, fit_out, equipment, initial_stock, reserve_months, kwh, gas_m3, water_m3, waste_m3, legal_form). It returns 12 sections: district profile, rivals and firms, rent, utilities, staff and wages, startup budget and runway, tax and legal form, registration, licences, support measures, next steps, data warnings. Every item is tagged cited, derived, assumption, user or unknown; unknown items have no value. Pass `lang` (`uz`, `ru` or `en`) to get the report in that language (`backend/api/idea_i18n.py`); figures and notes copied from laws and data files stay in English and carry `source_lang: "en"`. If neither `rent_month` nor `rent_usd_m2` is given, rent uses the district (or Tashkent) asking-rent median and those items carry `average: true`. POST /api/idea/compare with `type` and the same `inputs` runs the report for all 12 districts and returns one row each (Pro feature, open to everyone during the pilot). Code: `backend/api/idea_report.py`; data and formulas: `research/data/tashkent/`.
+Live preview: https://bk-preview-uz7k.pages.dev/ (Cloudflare Pages; the backend's Python report code runs in the browser through Pyodide).
+
+POST /api/idea/report accepts `query` (free text in English, Uzbek or Russian), optional `type` and `district` (to override what the parser found; options at GET /api/idea/options) and optional `inputs` (area_m2, rent_month, rent_usd_m2, rent_zone, deposit_months, usd_to_soum, open_hours, open_days, posts, monthly_revenue, gross_margin, cash, fit_out, equipment, initial_stock, reserve_months, kwh, gas_m3, water_m3, waste_m3, legal_form). It returns a `headline` (startup and monthly cost) and 11 sections in this order: similar places nearby, rent, startup budget and runway, staff and wages, utilities, tax and legal form, registration steps and fees, licences and rules, support measures that fit, about the district, next steps. The "similar places nearby" map is filled in the visitor's browser from OpenStreetMap (Nominatim for the district outline, Overpass for places); its counts are tagged observed, not official. Every item is tagged cited, derived, assumption, user or unknown; unknown items have no value. Pass `lang` (`uz`, `ru` or `en`) to get the report in that language (`backend/api/idea_i18n.py`); figures and notes copied from laws and data files stay in English and carry `source_lang: "en"`. If neither `rent_month` nor `rent_usd_m2` is given, rent uses the district (or Tashkent) asking-rent median and those items carry `average: true`. POST /api/idea/compare with `type` and the same `inputs` runs the report for all 12 districts and returns one row each (Pro feature, open to everyone during the pilot). Code: `backend/api/idea_report.py`; data and formulas: `research/data/tashkent/`.
 
 POST /api/it-plan accepts budget, currency (USD or UZS), track (web, mobile, saas, ai, design, game, cloud, qa), months (1–24), teams (1–10), office (remote or district code) and optional advice (boolean). Monetary outputs are USD. The planner uses a fixed 2025 sector salary and 18 December 2026 exchange rate. Role weights and non-wage costs are assumptions in backend/api/planner.py and it_launchpad.py. No revenue, marketing or taxes are included.
 
@@ -17,7 +19,7 @@ python backend/manage.py runserver 127.0.0.1:8012
 python backend/manage.py test                  # API tests
 python backend/manage.py generate_fixtures     # one real response per endpoint -> backend/fixtures/
 ```
-The API reads `data/` into memory at startup (no database): `/api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/regions/<code>/districts?year=2026`, `/api/national/monthly`, `/api/changelog`, `/api/reported-figures`, `/api/sectors`, and POST `/api/analyze`. Contract in `PLAN.md` section 2.
+The API reads `data/` into memory at startup (no database): `/api/meta`, `/api/regions`, `/api/regions/<code>/annual`, `/api/regions/<code>/districts?year=2026`, `/api/national/monthly`, `/api/changelog`, `/api/reported-figures`, `/api/sectors`, and POST `/api/analyze`.
 
 Optional environment for POST `/api/analyze` (all read at request time, never exposed to the frontend):
 - `GROQ_API_KEY` — enables the Groq AI signal and full report; when unset, the free check still returns sector + region scores and marks AI unavailable.
@@ -32,7 +34,7 @@ npm run dev                            # http://127.0.0.1:5173, proxies /api to 
 npm run build
 npm run lint
 ```
-Start the backend first. The app supports Uzbek / Russian / English, dark and light themes (persisted in `localStorage`), shows the headline operating counts, reported figures, regional annual and flow charts, a business fit check (derived three-signal index + Groq AI free check with demo-code full report), and the full change log. Details in `frontend/README.md`.
+Start the backend first. The app supports Uzbek / Russian / English, dark and light themes (persisted in `localStorage`), shows the headline operating counts, reported figures, regional annual and flow charts, a business fit check (derived three-signal index + Groq AI free check with demo-code full report), and the full change log.
 
 ### Static page and data scripts
 ```

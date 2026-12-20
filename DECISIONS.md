@@ -17,6 +17,11 @@ Newest first. One entry per decision: date, what was decided, why, who. If a dec
 - **Why:** Zareph: "remove unnecessary information after entering business name, add maps and flag other rivals (do not use this word but keep the meaning of it)". SIAT has no district count by activity, so a map of mapped places is the only local signal we can source.
 - **Who:** Claude, per Zareph (20 Dec 2026).
 
+## 2026-12-20 · Repo cleanup
+- **Decision:** Removed planning notes (`PLAN.md`, `TIMETABLE.md`, `pitch/checkpoint-2.md`, `research/data/tashkent/PROGRESS.md`), the out-of-date `frontend/README.md` (run steps are in `README.md`), the generated `backend/fixtures/` (regenerate with `python backend/manage.py generate_fixtures`), and the logo variants nothing uses: `logos/final` keeps `bk-mark.svg`, `bk-mark-reversed.svg` (static page build) and the Latin inline lockup in both colours. Older versions stay in git history.
+- **Why:** Zareph: clean up the files that have no impact on the code, keep the README.
+- **Who:** Claude, per Zareph (19–20 Dec 2026).
+
 ## 2026-12-19 · Brand: the logo is redrawn to fit the site
 - **Decision:** The final logo (logos/final) keeps its chart-bezel mark (compass ring, north marker, trend line, needle) but takes the site's look. Colours: ink `#0e0e10`, bone `#f4f1ea`, needle gold `#c9a86a` on dark and bronze `#8c6a43` on light (the site's dark and light accents). The name lockups are set in Unbounded, the site's display face ("Biznes" bold, "Kompas" regular), converted to outlines, in Latin and Cyrillic. Same 13 file names, so every page that loads them picks up the new logo (favicon, header mark, pitch). The website itself is not restyled. The pitch deck's colours move from teal to the same ink, bone and gold.
 - **Why:** Zareph: "just remake the logo", then chose "Remake logo to fit the site" over restyling the site to the old teal logo.
@@ -53,8 +58,8 @@ Newest first. One entry per decision: date, what was decided, why, who. If a dec
 - **Who:** Teammate's Claude, per Zareph's design choices (Tungi lapis + oltin palette, girih geometry, subtle motion).
 
 ## 2026-12-19 · Backend: Django 5, files loaded into memory, no database
-- **Decision:** `backend/` is a Django 5 project (`biznes_kompas` + `api` app). It loads the files in `data/` once at startup (`api/loader.py`) and serves JSON from memory; no models, no database (`DATABASES = {}`). Tests use Django's test client; `backend/fixtures/` holds one real response per endpoint.
-- **Why:** The API only reads the snapshot CSVs and content files; a database adds nothing and the backend stays thin (PLAN.md section 1).
+- **Decision:** `backend/` is a Django 5 project (`biznes_kompas` + `api` app). It loads the files in `data/` once at startup (`api/loader.py`) and serves JSON from memory; no models, no database (`DATABASES = {}`). Tests use Django's test client; `backend/fixtures/` holds one real response per endpoint (removed from the repo 19 Dec 2026; regenerate with `python backend/manage.py generate_fixtures`).
+- **Why:** The API only reads the snapshot CSVs and content files; a database adds nothing and the backend stays thin.
 - **Who:** Teammate's Claude (Claude D), per Zareph's plan.
 - `SECRET_KEY` comes from `DJANGO_SECRET_KEY` with a dev-only default; `BIZNES_KOMPAS_DATA_DIR` can override the data folder. `/api/reported-figures` returns 404 until Claude R commits `data/reported-figures.json`.
 
