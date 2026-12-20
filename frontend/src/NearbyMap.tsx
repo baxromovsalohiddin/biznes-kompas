@@ -12,7 +12,16 @@ export type MapConfig = { osm: string[]; radius_m: number; district_query: strin
 type Place = { id: string; lat: number; lon: number; name: string | null; kind: string; dist: number };
 
 const NOMINATIM = "https://nominatim.openstreetmap.org/search";
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+// Public Overpass servers listed on the OpenStreetMap wiki. All are asked at once and the first good
+// answer wins, because any single free server can be slow or busy.
+const OVERPASS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
+const PER_SERVER_TIMEOUT_MS = 20000;
+const cache = new Map<string, Place[]>();
 // Map viewport only (not data): Tashkent city centre, used until the district outline loads or if it fails.
 const TASHKENT: L.LatLngTuple = [41.3111, 69.2797];
 const RADII = [500, 1000, 2000];
@@ -134,33 +143,55 @@ function overpassQuery(tags: string[], at: L.LatLngTuple, r: number) {
   return `[out:json][timeout:25];(${parts});out center tags;`;
 }
 
-async function fetchPlaces(tags: string[], at: L.LatLngTuple, r: number, signal: AbortSignal): Promise<Place[]> {
-  const body = "data=" + encodeURIComponent(overpassQuery(tags, at, r));
-  let lastErr: unknown = null;
-  for (const url of OVERPASS) {
-    try {
-      const res = await fetch(url, { method: "POST", body, signal, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = (await res.json()) as { elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[] };
-      const out: Place[] = [];
-      for (const e of json.elements) {
-        const lat = e.lat ?? e.center?.lat;
-        const lon = e.lon ?? e.center?.lon;
-        if (lat === undefined || lon === undefined) continue;
-        const tg = e.tags ?? {};
-        const kind = tags.find((t) => {
-          const [k, v] = t.split("=");
-          return tg[k] === v;
-        });
-        out.push({ id: `${e.type}/${e.id}`, lat, lon, name: tg.name ?? tg["name:uz"] ?? tg["name:ru"] ?? tg["name:en"] ?? tg.brand ?? null, kind: kind ?? tags[0], dist: haversine(at, [lat, lon]) });
-      }
-      return out.sort((a, b) => a.dist - b.dist);
-    } catch (e) {
-      if (signal.aborted) throw e;
-      lastErr = e;
-    }
+type OverpassJson = { elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[] };
+
+async function askOne(url: string, body: string, signal: AbortSignal): Promise<OverpassJson> {
+  const ctl = new AbortController();
+  const stop = () => ctl.abort();
+  signal.addEventListener("abort", stop);
+  const timer = setTimeout(stop, PER_SERVER_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { method: "POST", body, signal: ctl.signal, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = (await res.json()) as OverpassJson;
+    if (!Array.isArray(json.elements)) throw new Error("bad answer");
+    return json;
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener("abort", stop);
   }
-  throw lastErr ?? new Error("overpass");
+}
+
+async function fetchPlaces(tags: string[], at: L.LatLngTuple, r: number, signal: AbortSignal): Promise<Place[]> {
+  const q = overpassQuery(tags, [Number(at[0].toFixed(5)), Number(at[1].toFixed(5))], r);
+  const hit = cache.get(q);
+  if (hit) return hit;
+  const body = "data=" + encodeURIComponent(q);
+  const race = new AbortController();
+  const stopAll = () => race.abort();
+  signal.addEventListener("abort", stopAll);
+  let json: OverpassJson;
+  try {
+    json = await Promise.any(OVERPASS.map((u) => askOne(u, body, race.signal)));
+  } finally {
+    race.abort(); // cancel the slower servers
+    signal.removeEventListener("abort", stopAll);
+  }
+  const out: Place[] = [];
+  for (const e of json.elements) {
+    const lat = e.lat ?? e.center?.lat;
+    const lon = e.lon ?? e.center?.lon;
+    if (lat === undefined || lon === undefined) continue;
+    const tg = e.tags ?? {};
+    const kind = tags.find((t) => {
+      const [k, v] = t.split("=");
+      return tg[k] === v;
+    });
+    out.push({ id: `${e.type}/${e.id}`, lat, lon, name: tg.name ?? tg["name:uz"] ?? tg["name:ru"] ?? tg["name:en"] ?? tg.brand ?? null, kind: kind ?? tags[0], dist: haversine(at, [lat, lon]) });
+  }
+  out.sort((a, b) => a.dist - b.dist);
+  cache.set(q, out);
+  return out;
 }
 
 export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
