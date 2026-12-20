@@ -26,6 +26,8 @@ const activities: Record<string,string[]> = data.activities
 const guides: Record<string,string[]> = data.guides
 const wages: Record<string,number> = data.wages
 const million = 1_000_000
+// Central Bank of Uzbekistan official rate dated 19.12.2026, the same one the report uses (USD_TO_SOUM in backend/api/idea_report.py).
+const USD_RATE = 12118.67
 const rates: Record<string,number> = {
   '1726287':20.84,'1726266':13.78,'1726269':20.53,'1726273':20,'1726290':14.71,
 }
@@ -55,7 +57,7 @@ export function estimate(code:string,budget:number,location:string) {
   const gross=team.reduce((s,r)=>s+r.count*r.pay,0)
   const social=Math.round(gross*0.12)
   const rate=rates[location]??18.75
-  const rent=area ? Math.round(area*(location.startsWith('1726')?rate*12168.34:150000)) : 0
+  const rent=area ? Math.round(area*(location.startsWith('1726')?rate*USD_RATE:150000)) : 0
   const ownerDraw=3*million
   const fixed=gross+social+rent+ownerDraw+Math.round((utilities+overhead)*million)
   const startup=Math.round((equipment+repairs+stock)*million)+rent
@@ -67,7 +69,7 @@ export function estimate(code:string,budget:number,location:string) {
     fixed,startup,required,target,balance:budget-required,
     months:Math.max(0,(budget-startup)/fixed),specific:!!scenarios[code],
     rentBasis:!area?'Ijara olinmaydi':!location.startsWith('1726')?'Shartli ijara · 150 000 so‘m/m²':
-      'Hata.uz · '+(rates[location]?'tuman':'Toshkent shahri')+' medianasi · '+rate+' USD/m² × 12 168,34 so‘m'}
+      'Hata.uz · '+(rates[location]?'tuman':'Toshkent shahri')+' medianasi · '+rate+' USD/m² × '+USD_RATE.toLocaleString('ru-RU')+' so‘m'}
 }
 
 export function comparePlans(budget:number,location:string) {
