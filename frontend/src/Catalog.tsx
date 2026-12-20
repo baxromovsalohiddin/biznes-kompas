@@ -2,6 +2,7 @@ import { useState } from 'react'
 import data from './ifut.json'
 import supportI18n from './support_i18n.json'
 import { SupportSummary } from './supportSummary'
+import { lexLink } from './lexDocs'
 import './catalog.css'
 
 const activities: Record<string,string[]> = data.activities
@@ -22,23 +23,20 @@ type Lang = 'uz'|'ru'|'en'
 const measuresI18n = supportI18n.measures as Record<string,{uz:string[];ru:string[]}>
 const SUPPORT = {
   uz:{title:'Davlat ko‘magi',
-    vat:<>Umumiy ovqatlanishda tegishli shartlar bajarilsa, to‘langan QQSning 40 foizi qaytarilishi mumkin. Soddalashtirilgan 6 foizlik QQS tartibida qaytarish qo‘llanmaydi. <a href="https://lex.uz/uz/docs/8237126">PF-100, 3–6-bandlar</a></>,
+    vat:<>Umumiy ovqatlanishda tegishli shartlar bajarilsa, to‘langan QQSning 40 foizi qaytarilishi mumkin. Soddalashtirilgan 6 foizlik QQS tartibida qaytarish qo‘llanmaydi. <a href={lexLink("https://lex.uz/docs/8237126","uz")}>PF-100, 3–6-bandlar</a></>,
     intro:'Hudud va keng soha bo‘yicha tekshirish uchun hujjatlar. Korxona shakli, muddati va ariza shartlarini manbada tekshiring. Imtiyozlar hisobga avtomatik qo‘shilmaydi.',
     docs:(n:number)=>`Hujjatlar (${n})`, from:'amal qiladi:',
     machine:'Qisqacha mazmun ingliz tilidan Claude tomonidan tarjima qilingan, rasmiy matn emas. Aniq shartlar havoladagi hujjatda.'},
   ru:{title:'Господдержка',
-    vat:<>В общепите при выполнении условий можно вернуть 40% уплаченного НДС. При упрощённом НДС 6% возврат не применяется. <a href="https://lex.uz/ru/docs/8237126">УП-100, пункты 3–6</a></>,
+    vat:<>В общепите при выполнении условий можно вернуть 40% уплаченного НДС. При упрощённом НДС 6% возврат не применяется. <a href={lexLink("https://lex.uz/docs/8237126","ru")}>УП-100, пункты 3–6</a></>,
     intro:'Документы для проверки по региону и широкой отрасли. Проверьте в источнике форму предприятия, сроки и условия заявки. Льготы не добавляются в расчёт автоматически.',
     docs:(n:number)=>`Документы (${n})`, from:'действует:',
     machine:'Краткое содержание переведено Claude с английского, это не официальный текст. Точные условия в документе по ссылке.'},
   en:{title:'State support',
-    vat:<>In public catering, 40% of VAT paid can be refunded if the conditions are met. The refund does not apply under the simplified 6% VAT. <a href="https://lex.uz/en/docs/8237126">PF-100, items 3–6</a></>,
+    vat:<>In public catering, 40% of VAT paid can be refunded if the conditions are met. The refund does not apply under the simplified 6% VAT. <a href={lexLink("https://lex.uz/docs/8237126","en")}>PF-100, items 3–6</a></>,
     intro:'Documents to check for this region and broad sector. Check the business form, dates and application conditions in the source. Benefits are not added to the calculation automatically.',
     docs:(n:number)=>`Documents (${n})`, from:'in force:',
     machine:'Summaries written in English from the source documents. Exact conditions are in the linked document.'},
-}
-function lexLink(url:string,lang:Lang){
-  return url.replace(/^https:\/\/(www\.)?lex\.uz\/(?:(?:en|ru|uz)\/)?(docs|acts)\//,`https://lex.uz/${lang}/$2/`)
 }
 
 function Payroll({staff}:{staff:string}) {
