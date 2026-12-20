@@ -387,7 +387,7 @@ def _district_section(code: str) -> dict:
              "SIAT 2044 ÷ SIAT 246", note=f"Tashkent average {city_per_k:.1f}. Rank {rank} of 12 (1 = most businesses per resident). "
              "Counts where firms are registered, not where they trade."),
     ]
-    return {"id": "district", "title": f"District profile: {name}", "items": items,
+    return {"id": "district", "title": f"About {name}", "items": items,
             "summary": f"{name} has {pop * 1000:,.0f} residents ({pop / pop_city * 100:.1f}% of Tashkent) and {op:,} operating businesses on 1 Jan 2026."}
 
 
@@ -496,7 +496,8 @@ def _rent_section(t, code, inp, fx) -> tuple[dict, float | None, float | None]:
         summary = f"You did not enter a rent, so we used the average for {DISTRICTS[code]['en']}: {area:g} m² at {rate:g} USD/m² comes to {rent_soum:,.0f} soum a month."
     else:
         summary = f"You did not enter a rent, so we used the Tashkent average: {area:g} m² at {rate:g} USD/m² comes to {rent_soum:,.0f} soum a month."
-    return ({"id": "rent", "title": "Rent", "items": items, "summary": summary, "rent_basis": basis}, rent_soum, dep)
+    return ({"id": "rent", "title": "Rent", "items": items, "summary": summary, "rent_basis": basis,
+             "rent_rate": round(rate, 2) if rate else None, "rent_area": area}, rent_soum, dep)
 
 
 def _utilities_section(inp) -> tuple[dict, float | None]:
@@ -832,7 +833,8 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
     sup_s = _measures_section(t)
     reg_fee = F.rate("bhm")
     budget_s, meta = _budget_section(inp, reg_fee, rent_month, deposit, payroll, util_total, tax)
-    sections = [district_s, nearby_s, rent_s, util_s, staff_s, budget_s, tax_s, reg_s, lic_s, sup_s]
+    # The map of similar places opens the report; the district profile is background and comes last.
+    sections = [nearby_s, rent_s, budget_s, staff_s, util_s, tax_s, reg_s, lic_s, sup_s, district_s]
     sections.append(_next_steps(t, dcode, inp, meta, util_total))
     counts = {}
     for s in sections:
@@ -851,6 +853,7 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
         "headline": {
             "monthly_known": meta["monthly_known"], "monthly_includes_utilities": util_total is not None,
             "rent_month": round(rent_month), "rent_basis": rent_s["rent_basis"],
+            "rent_usd_m2": rent_s["rent_rate"], "area_m2": rent_s["rent_area"],
             "startup_known": meta["startup_known"], "startup_complete": meta["startup_complete"],
             "break_even": meta["break_even"], "measures": len([i for i in sup_s["items"] if not (i.get("note") or "").startswith("CHECK FIRST")]),
             "unknowns": counts.get("unknown", 0),

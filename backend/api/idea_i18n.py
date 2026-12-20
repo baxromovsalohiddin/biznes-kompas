@@ -329,6 +329,7 @@ EXACT.update(TITLES)
 # Patterns with named groups. Group values are translated through TERMS when found there.
 PATTERNS = [
     (r"District profile: (?P<d>.+)", "Tuman profili: {d}", "Профиль района: {d}"),
+    (r"About (?P<d>[A-Z][\w' ]+)$", "{d} haqida", "Справка о районе: {d}"),
     (r"Population of (?P<d>.+), 1 Jan 2026", "{d} aholisi, 2026-yil 1-yanvar", "Население: {d}, 1 янв. 2026"),
     (r"Population, (?P<q>\d{4}-Q\d)", "Aholi, {q}", "Население, {q}"),
     (r"Average monthly wage, (?P<d>.+), Jan–Sep 2026", "O'rtacha oylik ish haqi, {d}, 2026-yil yanvar–sentabr", "Средняя зарплата, {d}, янв.–сент. 2026"),
