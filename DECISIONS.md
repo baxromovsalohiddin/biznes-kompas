@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-20 · State support: short summary on top
+- **Decision:** The "Davlat ko‘magi" section opens with a "Qisqacha / Коротко / In short" block: up to seven themes (lower taxes, fewer inspections, loans and guarantees, easier start, premises in Tashkent, young people, women), each a few plain sentences in uz/ru/en with the count of measures and links to the lex.uz documents. A theme shows only if one of its measures applies to the chosen activity and place; youth and women programmes are always considered because they depend on the founder. Every figure comes from the `figures` column of `ifut.json` support; the block says it is our summary, not official text (`frontend/src/supportSummary.tsx`).
+- **Why:** Zareph: "keep the davlat ko'magi tab but fetch some information and add summarized part".
+- **Who:** Claude, per Zareph (20 Dec 2026).
+
 ## 2026-12-20 · State-support section follows the site language
 - **Decision:** The "Davlat ko‘magi" section in the activity catalog (`Catalog.tsx`) follows the uz/ru/en switch: headings and notes in each language; the measure summaries come from `support_i18n.json` (Uzbek and Russian translations by Claude of the English summaries in `ifut.json`, labelled on the page as not official text); lex.uz links open the document under the chosen language prefix (`lex.uz/uz/…`, `lex.uz/ru/…`, `lex.uz/en/…`). The rest of the catalog is still Uzbek.
 - **Why:** Zareph: "there's a tab for davlat ko'magi can you make it adapt to the website language, if it is uzbek switch to uzbek files if russian to russian etc".
