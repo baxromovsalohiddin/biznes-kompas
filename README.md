@@ -1,6 +1,6 @@
 # Biznes Kompas
 
-The main page is the **idea-to-report tool**: type a business idea for Tashkent (for example "Coffee shop in Chilanzar") and get a full report. The IT startup planner is at `?view=it-planner`. The register-statistics explorer was removed from the React site on 20 Dec 2026 (`?view=stats` now opens the report page); the static register page is still `site/index.html`.
+The main page is the **idea-to-report tool**: search 683 IFUT-2 activities by name or code and select a region and district. The national guide includes a manual budget calculator. Supported activities in Tashkent city districts also get the detailed API report and its editable cost model. The IT startup planner is at `?view=it-planner`. The register-statistics explorer was removed from the React site on 20 Dec 2026 (`?view=stats` now opens the report page); the static register page is still `site/index.html`.
 
 Live preview: https://bk-preview-uz7k.pages.dev/ (Cloudflare Pages; the backend's Python report code runs in the browser through Pyodide).
 

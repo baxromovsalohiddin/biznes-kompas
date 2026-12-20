@@ -1,20 +1,37 @@
-.catalog{width:min(1050px,92%);margin:40px auto 100px;font:16px/1.55 "Onest Variable",sans-serif;color:#183933;background:#f5f7f2;padding:clamp(14px,3vw,38px);border-radius:22px;overflow-wrap:anywhere}
-.catalog a,.catalog summary{color:#006953;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.catalog h1,.catalog h2{line-height:1.18;letter-spacing:-.03em;margin:20px 0 12px}
-.catalog h1{font-size:clamp(28px,4vw,46px)}
-.catalog h2{font-size:clamp(22px,3vw,31px)}
-.catalog h3{margin:22px 0 0}
-.catalog p{margin:10px 0 16px}
-.catalog small{font-weight:bold;color:#006953}
-.catalog section{background:white;padding:clamp(16px,3vw,30px);margin-top:18px;border-radius:14px}
-.catalog section h2:first-child{margin-top:0}
-.finder,.catalog .listings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:18px 0}
-.catalog label{font-weight:600;min-width:0}
-.catalog input,.catalog select,.catalog .results button{display:block;background:white;color:#183933;font:inherit;font-weight:400;width:100%;min-width:0;border:1px solid #bdcfc8;padding:11px;border-radius:9px;margin-top:5px;text-overflow:ellipsis;text-align:left}
-.catalog .results button:hover{background:#dcf3eb}
-.catalog .pay{display:grid;grid-template-columns:1.4fr 1fr 1.6fr;gap:8px;align-items:center;margin-bottom:10px}
-.catalog article{padding:16px;border:1px solid #bdcfc8;border-radius:10px}
-.catalog details p{border-top:1px solid #ddd;padding-top:12px}
-.catalog aside{padding:10px 18px;background:#edf6eb;border-radius:12px;margin:12px 0}
-.catalog article button,.catalog aside button{color:white;background:#006953;padding:8px 12px;border-radius:7px;border:0}
-.catalog article button:disabled{opacity:.55;cursor:default}
+.activity-filters, .catalog .cost-fields, .catalog .listings {
+  display:grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap:14px;
+  margin:18px 0;
+}
+.activity-filters label, .catalog label { min-width:0; font-size:.89rem; font-weight:500 }
+.activity-filters select, .catalog input, .activity-suggestions button {
+  display:block; width:100%; min-width:0; background:var(--lapis-lift); color:var(--limestone);
+  font:inherit; border:1px solid var(--hairline); border-radius:4px; padding:12px; margin-top:6px;
+  text-overflow:ellipsis; text-align:left;
+}
+.activity-suggestions button:hover,.activity-filters select:focus { border-color:var(--gold) }
+.catalog { color:var(--limestone); line-height:1.55; overflow-wrap:anywhere; scroll-margin-top:90px }
+.catalog a,.catalog summary { color:var(--gold-bright); text-decoration:underline; text-underline-offset:3px; cursor:pointer }
+.catalog h2 { font-size:clamp(21px,3vw,29px); line-height:1.25; letter-spacing:-.03em; margin:15px 0 }
+.catalog h3 { margin:22px 0 0 }
+.catalog p { margin:10px 0 16px }
+.catalog small { font-weight:bold; color:var(--gold) }
+.catalog section { background:var(--lapis-soft); border:1px solid var(--hairline); padding:clamp(14px,3vw,30px); margin:18px 0; border-radius:6px }
+.catalog section h2:first-child { margin-top:0 }
+.catalog .cost-fields, .catalog .listings { grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)) }
+.catalog .pay { display:grid; grid-template-columns:1.4fr 1fr 1.6fr; gap:8px; align-items:center; margin-bottom:10px }
+.catalog article { padding:16px; border:1px solid var(--hairline); border-radius:6px }
+.catalog details p { border-top:1px solid var(--hairline); padding-top:12px }
+.catalog aside { padding:14px; background:var(--accent-tint-2); margin:12px 0 }
+.catalog button { color:var(--lapis); background:var(--gold); padding:8px 12px; border-radius:4px; border:0 }
+.catalog button:disabled { opacity:.55; cursor:default }
+@media(max-width:780px){
+  .activity-filters { grid-template-columns:1fr 1fr }
+  .activity-filters label:first-child { grid-column:1/-1 }
+  .catalog input { padding:8px }
+}
+@media print {
+  .catalog .listings,.catalog button { display:none }
+  .catalog, .catalog section, .catalog input { color:black; background:white }
+}

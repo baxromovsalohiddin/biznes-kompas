@@ -1,3 +1,5 @@
+import Catalog from './Catalog'
+import {activities,places,regions,matchingCodes,inferCode,inferPlace,modelFor,codeForModel} from './activities'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MotionConfig, motion } from "motion/react";
 import {
@@ -103,9 +105,9 @@ type Lang = "en" | "uz" | "ru";
 /* ---------- Copy ---------- */
 const T = {
   en: {
-    kicker: "Tashkent city · data snapshot 19 Dec 2026",
+    kicker: "Uzbekistan · 683 activities · 14 regions",
     title: "Know what your business will cost before you spend a soum.",
-    lede: "Type your idea. See rent, staff, taxes, licences and the similar places already near you, each number with its source.",
+    lede: "Choose an activity and region to explore locations, wages and support. IFUT guidance is in Uzbek.",
     trust: "Free · No sign-up · Data: SIAT, lex.uz, stat.uz",
     placeholder: "e.g. Coffee shop in Chilanzar",
     go: "Get report",
@@ -143,9 +145,9 @@ const T = {
     disclaimer: "Not financial or legal advice. Check rules with the agency before you sign or pay.",
   },
   uz: {
-    kicker: "Toshkent shahri · ma'lumotlar 2026-yil 19-dekabr holatiga",
+    kicker: "O‘zbekiston · 683 faoliyat turi · 14 hudud",
     title: "Pul sarflashdan oldin biznesingiz qanchaga tushishini biling.",
-    lede: "G'oyangizni yozing. Ijara, xodimlar, soliq, litsenziya va yaqin atrofdagi o'xshash joylarni ko'ring, har bir raqam manbasi bilan.",
+    lede: "Faoliyat va hududni tanlang. Joy, ishchilar, maosh va davlat ko‘magini tekshiring. Xarajatlarni o‘z narxlaringiz bilan hisoblang.",
     trust: "Bepul · Ro'yxatdan o'tish shart emas · Ma'lumot: SIAT, lex.uz, stat.uz",
     placeholder: "masalan: Chilonzorda qahvaxona",
     go: "Hisobot",
@@ -183,9 +185,9 @@ const T = {
     disclaimer: "Moliyaviy yoki yuridik maslahat emas. To'lash yoki imzolashdan oldin idorada tekshiring.",
   },
   ru: {
-    kicker: "Ташкент · данные на 19 декабря 2026",
+    kicker: "Узбекистан · 683 вида деятельности · 14 регионов",
     title: "Узнайте, во сколько обойдётся ваш бизнес, до того как потратите первый сум.",
-    lede: "Напишите идею. Увидите аренду, персонал, налоги, лицензии и похожие места рядом, у каждого числа есть источник.",
+    lede: "Выберите деятельность и регион, чтобы оценить расходы и зарплаты. Материалы IFUT приведены на узбекском.",
     trust: "Бесплатно · Без регистрации · Данные: SIAT, lex.uz, stat.uz",
     placeholder: "например: кофейня в Чиланзаре",
     go: "Отчёт",
@@ -526,7 +528,7 @@ function NumbersPanel({
     return map[k] !== undefined ? String(map[k]) : W[lang].unknown;
   };
   return (
-    <details className="ir-panel-wrap">
+    <details id="report-inputs" className="ir-panel-wrap">
     <summary className="ir-panel-toggle">
       <SlidersHorizontal size={16} /> {T[lang].yourNumbers} <span>{W[lang].optional}</span> <ChevronDown size={14} className="ir-panel-chev" />
     </summary>
@@ -640,9 +642,20 @@ function cleanInputs(inputs: Inputs) {
 }
 
 export default function IdeaApp() {
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("bk-idea-lang") as Lang) || "en");
+  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("bk-idea-lang") as Lang) || "uz");
   const [light, setLight] = useState(() => localStorage.getItem("bk-theme") === "light");
   const [query, setQuery] = useState("");
+  const [code,setCode]=useState("")
+  const [region,setRegion]=useState("1726")
+  const [district,setDistrict]=useState("")
+  const [profile,setProfile]=useState<{code:string;region:string;district:string}|null>(null)
+  const requestId=useRef(0)
+  const matches=useMemo(()=>matchingCodes(code?"":query),[query,code])
+  const labels={
+    uz:["Faoliyat turi","Hudud","Tuman yoki shahar","Barcha tumanlar","Nom yoki IFUT kodi","Faoliyatni ro‘yxatdan tanlang","Joy, jamoa va ijara"],
+    ru:["Вид деятельности","Регион","Район или город","Все районы","Название или код IFUT","Выберите вид деятельности","Место, команда и аренда (UZ)"],
+    en:["Business activity","Region","District or city","All districts","Name or IFUT code","Choose an activity","Location, team and rent (UZ)"]
+  }[lang]
   const [report, setReport] = useState<Report | null>(null);
   const [inputs, setInputs] = useState<Inputs>({});
   const [busy, setBusy] = useState(false);
@@ -679,15 +692,26 @@ export default function IdeaApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
-  async function run(q: string, sel: { type?: string; district?: string }, inp: Inputs, scroll = false) {
+  async function run(q: string, sel: { type?: string; district?: string }, inp: Inputs, scroll = false, activity = code) {
+    const id=++requestId.current
     setBusy(true);
     setError(null);
     try {
       const r = await fetchReport({ query: q, type: sel.type, district: sel.district, inputs: cleanInputs(inp), lang: langRef.current });
+      if(id!==requestId.current) return
       setReport(r);
+      if(r.status!=="ok") setProfile(null)
       if (r.status === "ok") {
         setPick({ type: (r.type as { key: string }).key, district: r.district!.code });
+        const matched=codeForModel((r.type as {key:string}).key, activity)
+        setCode(matched)
+        setRegion("1726")
+        setDistrict(r.district!.code)
+        setProfile(matched?{code:matched,region:"1726",district:r.district!.code}:null)
         const url = new URL(window.location.href);
+        url.searchParams.delete("view")
+        url.searchParams.delete("region")
+        url.searchParams.set("ifut",matched)
         url.searchParams.set("q", q);
         url.searchParams.set("type", (r.type as { key: string }).key);
         url.searchParams.set("district", r.district!.code);
@@ -695,29 +719,66 @@ export default function IdeaApp() {
       }
       if (scroll) setTimeout(() => reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } catch (e) {
+      if(id!==requestId.current) return
       setError(e instanceof Error && e.message !== "Failed to fetch" ? e.message : t.error);
     } finally {
-      setBusy(false);
+      if(id===requestId.current) setBusy(false);
     }
   }
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const q = params.get("q");
-    if (q) {
+    const initial=params.get("ifut")||""
+    if(Object.hasOwn(activities,initial) && !params.has("type")){
+      const area=params.get("region")||"1726"
+      const sub=params.get("district")||""
+      if(regions.includes(area)) openActivity(initial,area,sub.length===7&&sub.startsWith(area)&&Object.hasOwn(places,sub)?sub:"")
+    } else if (q) {
       setQuery(q);
-      run(q, { type: params.get("type") || undefined, district: params.get("district") || undefined }, {}, true);
+      run(q, { type: params.get("type") || undefined, district: params.get("district") || undefined }, {}, true, Object.hasOwn(activities,initial)?initial:"");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const submit = (q: string) => {
-    if (!q.trim()) return;
-    setQuery(q);
-    setInputs({});
-    setPick({});
-    run(q, {}, {}, true);
-  };
+  function openActivity(next:string,area:string,sub:string,text=activities[next][0]){
+    requestId.current++
+    setBusy(false)
+    setError(null)
+    setQuery(text)
+    setCode(next)
+    setRegion(area)
+    setDistrict(sub)
+    setInputs({})
+    setPick({})
+    setView("report")
+    setReport(null)
+    setProfile({code:next,region:area,district:sub})
+    const params=new URLSearchParams({ifut:next,region:area,district:sub})
+    window.history.replaceState(null,"","?"+params)
+    const type=next==="56.10.0" && /coffee|kafe|cafe|qahva|кофе|кафе/i.test(text)?"cafe":modelFor(next)
+    if(area==="1726" && sub && type) run(text,{type,district:sub},{},true,next)
+    else setTimeout(()=>reportRef.current?.scrollIntoView({behavior:"smooth"}),60)
+  }
+
+  const submit = (q:string,example=false)=>{
+    if(!q.trim()) return
+    const next=example?"":code||inferCode(q)
+    const location=example||code?"":inferPlace(q)
+    const area=example?"1726":location.slice(0,4)||region
+    const sub=example?"":location.length===7?location:area===region?district:""
+    if(next) return openActivity(next,area,sub,q)
+    if(area!=="1726" || (matches.length>1 && query===q && !example && !sub)){
+      setError(labels[5])
+      return
+    }
+    setQuery(q)
+    setInputs({})
+    setPick({})
+    setView("report")
+    setProfile(null)
+    run(q,{district:sub||undefined},{},true)
+  }
 
   const ok = report?.status === "ok" ? report : null;
   const typeObj = ok && typeof ok.type === "object" ? ok.type : null;
@@ -760,7 +821,7 @@ export default function IdeaApp() {
             <button className="theme-toggle" aria-label="Theme" onClick={() => setLight(!light)}>
               {light ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <button className="theme-toggle" aria-label={t.print} title={t.print} disabled={!ok} onClick={() => window.print()}>
+            <button className="theme-toggle" aria-label={t.print} title={t.print} disabled={!ok&&!profile} onClick={() => window.print()}>
               <Printer size={16} />
             </button>
           </div>
@@ -777,9 +838,6 @@ export default function IdeaApp() {
             </p>
             <h1 className="hero-title">{t.title}</h1>
             <p className="hero-lede">{t.lede}</p>
-            <a href="?view=ifut" style={{display:"inline-block", marginBottom:20, color:"inherit"}}>
-              {lang === "uz" ? "O‘zbekiston bo‘yicha biznes turlari" : lang === "ru" ? "Виды деятельности Узбекистана" : "Business activities in Uzbekistan"} · IFUT-2 (UZ) →
-            </a>
             <form
               className="ir-search"
               onSubmit={(e) => {
@@ -790,8 +848,8 @@ export default function IdeaApp() {
               <Search size={20} className="ir-search-icon" />
               <input
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t.placeholder}
+                onChange={(e) => {setQuery(e.target.value);setCode("");setError(null)}}
+                placeholder={labels[4]+" · "+t.placeholder}
                 aria-label={t.placeholder}
                 maxLength={300}
                 autoFocus
@@ -800,13 +858,38 @@ export default function IdeaApp() {
                 {t.go} <ArrowRight size={16} />
               </button>
             </form>
+            <div className="activity-filters">
+              <label>{labels[0]} · IFUT-2
+                <select value={code} onChange={e=>{
+                  const key=e.target.value
+                  setCode(key);setQuery(key?activities[key][0]:"");setError(null)
+                }}>
+                  <option value="">{labels[5]} ({matches.length})</option>
+                  {(matches.length?matches:matchingCodes("")).map(k=><option key={k} value={k}>{k} · {activities[k][0]}</option>)}
+                </select>
+              </label>
+              <label>{labels[1]}
+                <select value={region} onChange={e=>{setRegion(e.target.value);setDistrict("")}}>
+                  {regions.map(k=><option key={k} value={k}>{places[k][0]}</option>)}
+                </select>
+              </label>
+              <label>{labels[2]}
+                <select value={district} onChange={e=>setDistrict(e.target.value)}>
+                  <option value="">{labels[3]}</option>
+                  {Object.keys(places).filter(k=>k.length===7&&k.startsWith(region)).map(k=><option key={k} value={k}>{places[k][0]}</option>)}
+                </select>
+              </label>
+            </div>
+            {!code&&query.trim().length>=2&&matches.length>0&&<div className="activity-suggestions">
+              {matches.slice(0,4).map(k=><button key={k} onClick={()=>{setCode(k);setQuery(activities[k][0]);setError(null)}}>{k} · {activities[k][0]}</button>)}
+            </div>}
             <p className="ir-trust">
               <ShieldCheck size={14} /> {t.trust}
             </p>
             <div className="ir-examples">
               <span>{t.try}:</span>
               {examples.slice(0, 4).map((ex) => (
-                <button key={ex} onClick={() => submit(ex)}>
+                <button key={ex} onClick={() => submit(ex,true)}>
                   {ex}
                 </button>
               ))}
@@ -837,6 +920,7 @@ export default function IdeaApp() {
             </div>
           )}
           {error && <p className="ir-error">{error}</p>}
+          {profile&&!ok&&!busy&&<Catalog key={profile.code+profile.region+profile.district} {...profile}/>}
 
           {report && report.status !== "ok" && report.options && (
             <div className="ir-pick">
@@ -1035,6 +1119,7 @@ export default function IdeaApp() {
                         <span>{String(i + 1).padStart(2, "0")}</span> {s.title}
                       </a>
                     ))}
+                    {profile&&<a href="#activity-detail"><span>IFUT</span>{labels[6]}</a>}
                   </nav>
                   <NumbersPanel
                     report={ok}
@@ -1049,6 +1134,7 @@ export default function IdeaApp() {
                   {ok.sections!.map((s, i) => (
                     <SectionCard key={s.id} s={s} lang={lang} index={i} />
                   ))}
+                  {profile&&<Catalog detailed key={profile.code+profile.region+profile.district} {...profile}/>}
                   <p className="ir-foot">
                     {t.kicker}. {t.disclaimer}
                   </p>
