@@ -1032,8 +1032,8 @@ export default function IdeaApp() {
               <span className="sk sk-line short" />
             </div>
           )}
-          {plan&&<BudgetResult key={[plan.code,plan.budget,plan.region,plan.district].join("-")} {...plan}/>}
-          {profile&&!ok&&!busy&&<Catalog key={profile.code+profile.region+profile.district} {...profile}/>}
+          {plan&&<BudgetResult key={[plan.code,plan.budget,plan.region,plan.district].join("-")} {...plan} lang={lang}/>}
+          {profile&&!ok&&!busy&&<Catalog key={profile.code+profile.region+profile.district} {...profile} lang={lang}/>}
 
           {report && report.status !== "ok" && report.options && (
             <div className="ir-pick">
@@ -1248,7 +1248,7 @@ export default function IdeaApp() {
                   {ok.sections!.map((s, i) => (
                     <SectionCard key={s.id} s={s} lang={lang} index={i} />
                   ))}
-                  {profile&&<Catalog detailed key={profile.code+profile.region+profile.district} {...profile}/>}
+                  {profile&&<Catalog detailed key={profile.code+profile.region+profile.district} {...profile} lang={lang}/>}
                   <p className="ir-foot">
                     {t.kicker}. {t.disclaimer}
                   </p>

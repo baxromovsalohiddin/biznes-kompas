@@ -35,3 +35,4 @@
   .catalog .listings,.catalog button { display:none }
   .catalog, .catalog section, .catalog input { color:black; background:white }
 }
+.catalog .support-note {font-size:.85rem;opacity:.75}
