@@ -44,6 +44,10 @@ OVERPASS = [
 ]
 
 
+# OSM spells Bektemir "Бектимирский", so the Russian name finds a street-level object instead (20 Dec 2026).
+QUERY_OVERRIDES = {"1726264": "Bektemir tumani, Toshkent"}
+
+
 def literal(name: str):
     tree = ast.parse(REPORT_PY.read_text(encoding="utf-8"))
     for node in tree.body:
@@ -64,7 +68,8 @@ def outline(query: str) -> dict:
     rows = get_json(f"{NOMINATIM}?{q}")
     time.sleep(1.1)  # Nominatim policy: at most one request a second
     # The first hit can be a street named after the district (seen for Bektemir): take the boundary relation.
-    row = next((r for r in rows if r.get("osm_type") == "relation" and r.get("category") == "boundary"), None)
+    row = next((r for r in rows if r.get("osm_type") == "relation" and r.get("category") == "boundary"
+                and r.get("place_rank") == 12), None)
     if row is None:
         raise SystemExit(f"Nominatim found no district boundary for {query!r}")
     gj = row["geojson"]
@@ -137,7 +142,7 @@ def main() -> None:
     outlines = {}
     for code, d in districts.items():
         print(f"outline {d['en']}", file=sys.stderr)
-        outlines[code] = outline(f"{d['ru']}, Ташкент")
+        outlines[code] = outline(QUERY_OVERRIDES.get(code, f"{d['ru']}, Ташкент"))
 
     filters = "".join(f'nwr["{k}"="{v}"](area.a);' for k, v in (t.split("=", 1) for t in tags))
     places = []
