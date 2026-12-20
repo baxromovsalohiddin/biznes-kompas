@@ -672,6 +672,22 @@ def _licence_section(t) -> dict:
             "summary": f"{sum(1 for i in items if i['tag'] == 'cited')} sourced rules found for this activity; gaps are listed as unknown."}
 
 
+KIND_ORDER = ["tax", "loan", "interest", "guarantee", "grant", "space", "rules", "obligation", "info", "other"]
+NOT_BENEFIT = {"obligation", "info", "other"}
+
+
+def _measure_item(m, check=False):
+    draft = m["in_force"] == "draft"
+    it = item(m["measure"], m["figures"] or None, "cited", None, m["document"], "draft" if draft else m["status"],
+              ("CHECK FIRST: may not apply in Tashkent. " if check else "") + (m["note"][:220] if m["note"] else "") or None,
+              url=m["source_url"] or None)
+    it.update({"kind": m["kind"], "where": m["where"], "types": m["business_types"].split(";"), "who": m["applies_to"] or None,
+               "when": m["effective_from"] or None})
+    if check:
+        it["check"] = True
+    return it
+
+
 def _measures_section(t) -> dict:
     types = set(t["measures"]) | {"all"}
     fits, unclear = [], []
@@ -684,19 +700,27 @@ def _measures_section(t) -> dict:
 
     def key(m):
         specific = 0 if set(m["business_types"].split(";")) & set(t["measures"]) else 1
-        return (specific, order.get(m["status"], 2))
+        return (KIND_ORDER.index(m["kind"]), specific, order.get(m["status"], 2))
 
-    def to_item(m, check=False):
-        draft = m["in_force"] == "draft"
-        return item(m["measure"], m["figures"] or None, "cited", None, m["document"], "draft" if draft else m["status"],
-                    ("CHECK FIRST: may not apply in Tashkent. " if check else "") + (m["note"][:220] if m["note"] else "") or None,
-                    url=m["source_url"] or None)
+    items = [_measure_item(m) for m in sorted(fits, key=key)] + [_measure_item(m, True) for m in sorted(unclear, key=key)]
+    benefits = [m for m in fits if m["kind"] not in NOT_BENEFIT]
+    duties = [m for m in fits if m["kind"] in NOT_BENEFIT]
+    total = sum(1 for m in data()["measures"] if m["kind"] not in NOT_BENEFIT)
+    return {"id": "support", "title": "Benefits and support that fit", "items": items,
+            "summary": f"{len(benefits)} benefits fit this activity in Tashkent ({sum(1 for m in benefits if m['status'] == 'confirmed')} confirmed on lex.uz), "
+                       f"plus {len(duties)} rule or cost changes to know; {len(unclear)} more may not apply and are marked 'check first'.",
+            "note": "Matching by business type and place is our own judgement from each measure's text, not a source.",
+            "catalog_total": total}
 
-    items = [to_item(m) for m in sorted(fits, key=key)] + [to_item(m, True) for m in unclear]
-    return {"id": "support", "title": "Support measures that fit", "items": items,
-            "summary": f"{len(fits)} measures fit this activity in Tashkent ({sum(1 for m in fits if m['status'] == 'confirmed')} confirmed on lex.uz); "
-                       f"{len(unclear)} more may not apply and are marked 'check first'. Rural and remote-district schemes are left out.",
-            "note": "Matching by business type is our own judgement from each measure's text, not a source."}
+
+def benefits_catalog() -> dict:
+    """Every measure in government_measures.csv, for the full-list view."""
+    rows = sorted(data()["measures"], key=lambda m: (KIND_ORDER.index(m["kind"]), m["tashkent_fit"] != "yes", m["status"] != "confirmed"))
+    items = [_measure_item(m) | {"tashkent_fit": m["tashkent_fit"]} for m in rows]
+    return {"id": "benefits", "title": "All benefits and support measures", "items": items,
+            "summary": f"{sum(1 for m in rows if m['kind'] not in NOT_BENEFIT)} benefits and {sum(1 for m in rows if m['kind'] in NOT_BENEFIT)} "
+                       f"rule or cost changes, each with who it is for, where it applies and its source.",
+            "note": "Matching by business type and place is our own judgement from each measure's text, not a source."}
 
 
 def _budget_section(inp, reg_fee, rent_month, deposit, payroll, utilities, tax) -> tuple[dict, dict]:
@@ -793,6 +817,14 @@ def options() -> dict:
     }
 
 
+def benefits(lang: str = "en") -> dict:
+    from .idea_i18n import translate_report
+    r = {"sections": [benefits_catalog()], "lang": lang if lang in ("en", "uz", "ru") else "en"}
+    if lang in ("uz", "ru"):
+        translate_report(r, lang)
+    return r
+
+
 def build_report(query: str, type_key: str | None = None, district: str | None = None, raw_inputs: dict | None = None,
                  lang: str = "en") -> dict:
     from .idea_i18n import TERMS, translate_report
@@ -855,7 +887,7 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
             "rent_month": round(rent_month), "rent_basis": rent_s["rent_basis"],
             "rent_usd_m2": rent_s["rent_rate"], "area_m2": rent_s["rent_area"],
             "startup_known": meta["startup_known"], "startup_complete": meta["startup_complete"],
-            "break_even": meta["break_even"], "measures": len([i for i in sup_s["items"] if not (i.get("note") or "").startswith("CHECK FIRST")]),
+            "break_even": meta["break_even"], "measures": len([i for i in sup_s["items"] if not i.get("check") and i["kind"] not in NOT_BENEFIT]),
             "unknowns": counts.get("unknown", 0),
         },
         "tag_counts": counts,

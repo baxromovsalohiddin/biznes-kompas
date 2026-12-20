@@ -342,3 +342,45 @@
 .ir-panel-chev { margin-left: auto; transition: transform 0.2s; }
 .ir-panel-wrap[open] .ir-panel-chev { transform: rotate(180deg); }
 @media print { .ir-rent, .ir-legend-box { display: none !important; } }
+
+/* ---------- Benefits (support section and full list) ---------- */
+.bn-groups { display: grid; gap: 18px; }
+.bn-group-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-on-dark); margin: 0 0 2px; display: flex; gap: 8px; align-items: center; }
+.bn-group-obligation .bn-group-title, .bn-group-check .bn-group-title { color: #e07a5f; }
+.bn-count { font-size: 0.68rem; border: 1px solid var(--hairline); border-radius: 10px; padding: 0 7px; letter-spacing: 0; }
+.bn-meta { display: grid; gap: 4px; margin-top: 7px; font-size: 0.76rem; }
+.bn-row { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: baseline; }
+.bn-k { color: var(--muted-on-dark-soft); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.bn-chips { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.bn-chip { border: 1px solid var(--hairline); border-radius: 3px; padding: 0 6px; font-size: 0.72rem; line-height: 1.6; }
+.bn-type { color: var(--limestone); }
+.bn-all { opacity: 0.75; }
+.bn-where-tashkent_city, .bn-fit-yes { color: #7fc48a; border-color: rgba(127, 196, 138, 0.5); }
+.bn-where-outside_tashkent, .bn-where-rural_remote, .bn-where-special_zones, .bn-where-listed_areas, .bn-where-districts_cat5, .bn-where-districts_cat4_5, .bn-fit-no { color: #e07a5f; border-color: rgba(224, 122, 95, 0.5); }
+.bn-fit-unclear, .bn-where-by_location { color: #e0b252; border-color: rgba(224, 178, 82, 0.5); }
+:root[data-theme='light'] .bn-where-tashkent_city, :root[data-theme='light'] .bn-fit-yes { color: #2f6b3a; }
+:root[data-theme='light'] .bn-fit-unclear, :root[data-theme='light'] .bn-where-by_location { color: #8a5a00; }
+:root[data-theme='light'] .bn-fit-no, :root[data-theme='light'] [class*='bn-where-outside'], :root[data-theme='light'] .bn-where-rural_remote,
+:root[data-theme='light'] .bn-where-special_zones, :root[data-theme='light'] .bn-where-listed_areas, :root[data-theme='light'] [class*='bn-where-districts'] { color: #a8442a; }
+.bn-when { color: var(--muted-on-dark-soft); font-size: 0.72rem; }
+.bn-who { color: var(--muted-on-dark); }
+.bn-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.bn-open { border-color: var(--gold); color: var(--gold); }
+.bn-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: flex-start; padding: 4vh 12px; overflow-y: auto; }
+.bn-panel { width: min(920px, 100%); background: var(--lapis); color: var(--limestone); border: 1px solid var(--hairline); border-radius: 6px; padding: clamp(16px, 3vw, 28px); }
+.bn-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.bn-head h2 { margin: 0 0 4px; }
+.bn-close { background: transparent; border: 1px solid var(--hairline); color: inherit; border-radius: 3px; padding: 4px; cursor: pointer; }
+.bn-filters { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin: 16px 0 6px; font-size: 0.8rem; }
+.bn-filters label { display: grid; gap: 3px; }
+.bn-filters label span { color: var(--muted-on-dark-soft); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.bn-filters select, .bn-search { background: transparent; color: inherit; border: 1px solid var(--hairline); border-radius: 3px; padding: 6px 8px; font: inherit; }
+.bn-filters select option { color: #111; }
+.bn-search { flex: 1 1 220px; }
+.bn-filters .bn-check { display: flex; gap: 6px; align-items: center; }
+.bn-filters .bn-check span { text-transform: none; letter-spacing: 0; font-size: 0.8rem; color: inherit; }
+.bn-disclaimer { font-size: 0.72rem; color: var(--muted-on-dark-soft); margin: 4px 0 10px; }
+.bn-shown { font-size: 0.75rem; color: var(--muted-on-dark); }
+.bn-body .bn-group { margin-top: 16px; }
+@media (max-width: 560px) { .bn-row { grid-template-columns: 1fr; gap: 2px; } }
+@media print { .bn-actions, .bn-overlay { display: none !important; } }

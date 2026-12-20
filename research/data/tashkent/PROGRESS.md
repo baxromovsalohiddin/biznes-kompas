@@ -2,6 +2,10 @@
 
 Newest first. Each entry: what was collected, where it is, what is still missing.
 
+## 20 Dec 2026, full benefits list
+
+- `government_measures.csv` now 99 rows and 14 columns. New columns `kind` and `where` (my judgement from each row's text, not sourced; review them). Added 15 reported rows: Law No. 1205 via Daryo 16 Dec 2026 (culture and creative businesses tax exemption 2026-09-01 to 2036; 1% taxes for private supplementary education in remote and rural areas; tax exemption for registered social care providers; 90% social tax for self-employed electric-car taxi drivers), disability child-care entrepreneurs tax exemption to 2030 (Kun.uz 21 Apr 2026), PF-4 leather/footwear/fur exemption and PQ-87 silk rates (gov.uz/adli 9 Sep 2026), textile 2% profit and 1% social tax, electrical engineering 50% cut to 1 Jan 2027, free economic zones, FDI relief outside Tashkent city, Fergana listed areas, exporters' 50% rent and advertising compensation (PwC tax summaries, reviewed 27 Aug 2026), TIFC regime UP-48 (EY, May 2026), IT Park Zero-Risk start-up support (IT Park page, undated). None read on lex.uz yet. The report's support section groups measures by kind with who/where lines, and `/api/idea/benefits` serves the full list.
+
 ## 19 Dec 2026, licence-free entry regime
 
 - Added Law O'RQ-1164 (13 Aug 2026): up to 3 months to start a licensed activity after a free notification. Not yet usable: the Cabinet list of covered activities and a start date were not found. Gap: find that list.

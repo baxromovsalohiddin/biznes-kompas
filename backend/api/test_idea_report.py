@@ -81,3 +81,24 @@ class CompareTests(SimpleTestCase):
         yak = next(r for r in rows if r["code"] == "1726287")
         self.assertEqual(yak["rent_basis"], "average_district")
         self.assertEqual(self.client.post("/api/idea/compare", {"type": "nope"}, content_type="application/json").status_code, 400)
+
+    def test_support_items_say_who_and_where(self):
+        r = build_report("cafe", "cafe", "1726294")
+        sup = next(s for s in r["sections"] if s["id"] == "support")
+        self.assertGreater(len(sup["items"]), 10)
+        for i in sup["items"]:
+            self.assertIn(i["kind"], ("tax", "loan", "guarantee", "interest", "grant", "space", "rules", "obligation", "info", "other"))
+            self.assertTrue(i["where"])
+            self.assertTrue(i["types"])
+            self.assertTrue(i.get("url"), i["label"])
+        self.assertTrue(any(i["label"] == "Catering VAT refund" for i in sup["items"]))
+
+    def test_benefits_catalog(self):
+        from .idea_report import data
+        res = self.client.get("/api/idea/benefits?lang=uz")
+        self.assertEqual(res.status_code, 200)
+        body = res.json()
+        items = body["sections"][0]["items"]
+        self.assertEqual(len(items), len(data()["measures"]))
+        self.assertTrue(all(i["tashkent_fit"] in ("yes", "no", "unclear") for i in items))
+        self.assertIn("Barcha imtiyozlar", body["sections"][0]["title"])
