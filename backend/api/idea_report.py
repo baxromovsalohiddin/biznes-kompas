@@ -32,8 +32,8 @@ TAGS = ("cited", "derived", "assumption", "user", "unknown")
 SIAT = "https://siat.stat.uz/data/{}/?lang=en"
 
 # CBU official rate, 18 Dec 2026, as recorded in backend/api/planner.py. The user can change it.
-USD_TO_SOUM = {"value": 12168.34, "source": "Central Bank of Uzbekistan official rate, 18 Dec 2026 (as used in planner.py); change it to the rate on your day",
-               "status": "reported"}
+USD_TO_SOUM = {"value": 12118.67, "source": "Central Bank of Uzbekistan official rate dated 19.12.2026, https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/ (read 20 Dec 2026)",
+               "status": "reported", "date": "2026-12-19"}
 
 
 # ---------------------------------------------------------------------------
@@ -392,16 +392,18 @@ def _district_section(code: str) -> dict:
 
 
 def _nearby_section(t: dict, code: str) -> dict:
-    """Places like the user's, mapped on OpenStreetMap. The browser asks the
-    Overpass API for them live, so nothing here is a count: the section only
-    says what to look for and where to start."""
+    """Places like the user's, mapped on OpenStreetMap. The browser reads them from
+    the dated snapshot in frontend/public/places/tashkent.json (built by
+    scripts/collect_osm_places.py) and asks the Overpass API live only if that
+    file is missing, so nothing here is a count: the section only says what to
+    look for and where to start."""
     name = DISTRICTS[code]["en"]
     return {"id": "nearby", "title": "Similar places nearby", "items": [],
             "summary": f"Places already doing this across {name}, as mapped on OpenStreetMap. Mark your spot to see the nearest ones.",
             "note": "OpenStreetMap is filled in by volunteers and misses places, so a low count is not proof of a gap. "
                     "No official count of firms by activity per district exists (SIAT activity series are national only).",
             "map": {"osm": t["osm"], "radius_m": 1000, "district_query": f"{DISTRICTS[code]['ru']}, Ташкент",
-                    "district_name": {k: DISTRICTS[code][k] for k in ("en", "uz", "ru")}}}
+                    "district_name": {k: DISTRICTS[code][k] for k in ("en", "uz", "ru")}, "district_code": code}}
 
 
 def _rent_floor_rows(use: str) -> list[dict]:
@@ -891,6 +893,8 @@ def _build_report(query, type_key=None, district=None, raw_inputs=None) -> dict:
             "break_even": meta["break_even"], "measures": len([i for i in sup_s["items"] if not i.get("check") and i["kind"] not in NOT_BENEFIT]),
             "unknowns": counts.get("unknown", 0),
         },
+        "fx": {"usd_to_soum": USD_TO_SOUM["value"], "source": USD_TO_SOUM["source"], "status": USD_TO_SOUM["status"],
+               "date": USD_TO_SOUM["date"]},
         "tag_counts": counts,
         "sections": sections,
         "generated": "Data snapshot 19 Dec 2026. Not financial or legal advice.",

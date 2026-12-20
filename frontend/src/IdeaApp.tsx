@@ -28,7 +28,7 @@ import {
 import { GirihField } from "./components/Girih";
 import mark from "./assets/bk-mark-reversed.svg";
 import "./idea.css";
-import { NearbyMap, type MapConfig } from "./NearbyMap";
+import { NearbyMap, longDate, type MapConfig } from "./NearbyMap";
 import { SupportBody } from "./Benefits";
 import { ComparePanel, SavedList, loadSaved, removeSaved, saveReport, type Saved } from "./ProFeatures";
 
@@ -96,6 +96,7 @@ type Report = {
     measures: number;
     unknowns: number;
   };
+  fx?: { usd_to_soum: number; source: string; status: string; date?: string };
   tag_counts?: Partial<Record<Tag, number>>;
   sections?: Section[];
   generated?: string;
@@ -132,7 +133,7 @@ const T = {
     measures: "Benefits and support that fit",
     unknowns: "Values left unknown",
     yourNumbers: "Your numbers",
-    yourNumbersHint: "Blank fields use the tagged starting values or stay unknown. Amounts in soum.",
+    yourNumbersHint: "Blank fields use the tagged starting values or stay unknown.",
     update: "Update report",
     reset: "Clear my numbers",
     showAll: "Show all",
@@ -172,7 +173,7 @@ const T = {
     measures: "Mos imtiyozlar va davlat yordami",
     unknowns: "Noma'lum qiymatlar",
     yourNumbers: "Sizning raqamlaringiz",
-    yourNumbersHint: "Bo'sh maydonlar belgilangan boshlang'ich qiymatni oladi yoki noma'lum qoladi. Summalar so'mda.",
+    yourNumbersHint: "Bo'sh maydonlar belgilangan boshlang'ich qiymatni oladi yoki noma'lum qoladi.",
     update: "Hisobotni yangilash",
     reset: "Raqamlarni tozalash",
     showAll: "Hammasini ko'rsatish",
@@ -212,7 +213,7 @@ const T = {
     measures: "Подходящие льготы и меры поддержки",
     unknowns: "Неизвестных значений",
     yourNumbers: "Ваши числа",
-    yourNumbersHint: "Пустые поля берут отмеченные начальные значения или остаются неизвестными. Суммы в сумах.",
+    yourNumbersHint: "Пустые поля берут отмеченные начальные значения или остаются неизвестными.",
     update: "Обновить отчёт",
     reset: "Очистить мои числа",
     showAll: "Показать все",
@@ -251,7 +252,7 @@ const W = {
 
 const FIELDS: { key: string; en: string; uz: string; ru: string; step?: string; group: string }[] = [
   { key: "area_m2", en: "Floor area, m²", uz: "Maydon, m²", ru: "Площадь, м²", group: "place" },
-  { key: "rent_month", en: "Monthly rent, soum", uz: "Oylik ijara, so'm", ru: "Аренда в месяц, сум", group: "place" },
+  { key: "rent_month", en: "Monthly rent", uz: "Oylik ijara", ru: "Аренда в месяц", group: "place" },
   { key: "open_hours", en: "Open hours a day", uz: "Kunlik ish soati", ru: "Часов работы в день", group: "staff" },
   { key: "open_days", en: "Open days a week", uz: "Haftalik ish kuni", ru: "Дней работы в неделю", group: "staff" },
   { key: "monthly_revenue", en: "Expected sales a month", uz: "Oylik savdo", ru: "Ожидаемые продажи в месяц", group: "money" },
@@ -283,6 +284,64 @@ function soum(n: number | null | undefined, lang: Lang = "en") {
   if (Math.abs(n) >= 1e9) return `${(n / 1e9).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${W[lang].bn}`;
   if (Math.abs(n) >= 1e6) return `${(n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 })} ${W[lang].mn}`;
   return n.toLocaleString("en-US");
+}
+
+/* ---------- Soum or USD ---------- */
+// Money can be typed in soum or USD. The report always works in soum: USD amounts are converted at the
+// Central Bank's official rate that the report itself returns (report.fx), never at a rate made up here.
+type Cur = "UZS" | "USD";
+const MONEY = ["rent_month", "monthly_revenue", "cash", "fit_out", "equipment", "initial_stock"];
+let FX_RATE: number | null = null;
+const CUR = {
+  en: { enterIn: "Amounts in", uzs: "soum", rate: (r: string, d: string) => `1 USD = ${r} soum, Central Bank of Uzbekistan official rate${d ? `, ${d}` : ""}. USD amounts are converted to soum at this rate.`, approx: (v: string) => `≈ ${v} soum` },
+  uz: { enterIn: "Summalar", uzs: "so'm", rate: (r: string, d: string) => `1 USD = ${r} so'm, O'zbekiston Markaziy banki rasmiy kursi${d ? `, ${d}` : ""}. USD summalar shu kurs bo'yicha so'mga o'giriladi.`, approx: (v: string) => `≈ ${v} so'm` },
+  ru: { enterIn: "Суммы в", uzs: "сумах", rate: (r: string, d: string) => `1 USD = ${r} сум, официальный курс Центрального банка Узбекистана${d ? `, ${d}` : ""}. Суммы в USD переводятся в сумы по этому курсу.`, approx: (v: string) => `≈ ${v} сум` },
+} as const;
+function curOf(inputs: Inputs): Cur {
+  return inputs.currency === "USD" ? "USD" : "UZS";
+}
+function convertAmount(v: number, to: Cur, rate: number) {
+  return to === "USD" ? Math.round((v / rate) * 100) / 100 : Math.round(v * rate);
+}
+/** Switch every money value in the inputs to the other currency at the official rate. */
+function convertInputs(inputs: Inputs, to: Cur, rate: number): Inputs {
+  if (curOf(inputs) === to) return inputs;
+  const next: Inputs = { ...inputs, currency: to };
+  for (const k of MONEY) {
+    const v = Number(inputs[k]);
+    if (inputs[k] !== undefined && inputs[k] !== "" && Number.isFinite(v)) next[k] = String(convertAmount(v, to, rate));
+  }
+  if (Array.isArray(inputs.posts))
+    next.posts = (inputs.posts as Post[]).map((p) => ({ ...p, wage: p.wage === null || p.wage === undefined ? p.wage : convertAmount(Number(p.wage), to, rate) }));
+  return next;
+}
+function fxDate(r: Report, lang: Lang) {
+  const d = r.fx?.date;
+  if (!d) return "";
+  return longDate(d, lang);
+}
+function usd(n: number) {
+  return "$" + Math.round(n / (FX_RATE ?? 1)).toLocaleString("en-US");
+}
+
+function CurrencySwitch({ report, inputs, setInputs, lang }: { report: Report; inputs: Inputs; setInputs: (v: Inputs) => void; lang: Lang }) {
+  const rate = report.fx?.usd_to_soum;
+  if (!rate) return null;
+  const cur = curOf(inputs);
+  const c = CUR[lang];
+  return (
+    <div className="ir-cur">
+      <span>{c.enterIn}</span>
+      <div className="ir-cur-btns" role="group" aria-label={c.enterIn}>
+        {(["UZS", "USD"] as Cur[]).map((k) => (
+          <button key={k} type="button" className={cur === k ? "on" : ""} aria-pressed={cur === k} onClick={() => setInputs(convertInputs(inputs, k, rate))}>
+            {k === "UZS" ? c.uzs : "USD"}
+          </button>
+        ))}
+      </div>
+      <small title={report.fx?.source}>{c.rate(nf.format(rate), fxDate(report, lang))}</small>
+    </div>
+  );
 }
 
 async function fetchReport(body: object): Promise<Report> {
@@ -370,17 +429,18 @@ function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number
 
 
 /* ---------- Hook line and rent question ---------- */
-function hookLine(r: Report, ty: { en: string; uz: string; ru: string }, lang: Lang): string {
+function hookLine(r: Report, ty: { en: string; uz: string; ru: string }, lang: Lang, showUsd = false): string {
   const h = r.headline!;
   const d = r.district![lang];
-  const up = soum(h.startup_known, lang);
-  const mo = soum(h.monthly_known, lang);
+  const amt = (n: number) => `${soum(n, lang)} ${W[lang].soum}${showUsd ? ` (${usd(n)})` : ""}`;
+  const up = amt(h.startup_known);
+  const mo = amt(h.monthly_known);
   const least = !h.startup_complete;
   if (lang === "uz")
-    return `${d}da «${ty.uz}» ochish uchun ${least ? "kamida " : ""}${up} so'm boshlang'ich mablag' va oyiga ${mo} so'm kerak${h.monthly_includes_utilities ? "" : " (kommunal to'lovlarsiz)"}.`;
+    return `${d}da «${ty.uz}» ochish uchun ${least ? "kamida " : ""}${up} boshlang'ich mablag' va oyiga ${mo} kerak${h.monthly_includes_utilities ? "" : " (kommunal to'lovlarsiz)"}.`;
   if (lang === "ru")
-    return `Чтобы открыть «${ty.ru}» (${d}), нужно ${least ? "минимум " : ""}${up} сум на старт и ${mo} сум в месяц${h.monthly_includes_utilities ? "" : " (без коммунальных)"}.`;
-  return `To open a ${ty.en.toLowerCase()} in ${d} you need ${least ? "at least " : ""}${up} soum up front and ${mo} soum a month${h.monthly_includes_utilities ? "" : " before utilities"}.`;
+    return `Чтобы открыть «${ty.ru}» (${d}), нужно ${least ? "минимум " : ""}${up} на старт и ${mo} в месяц${h.monthly_includes_utilities ? "" : " (без коммунальных)"}.`;
+  return `To open a ${ty.en.toLowerCase()} in ${d} you need ${least ? "at least " : ""}${up} up front and ${mo} a month${h.monthly_includes_utilities ? "" : " before utilities"}.`;
 }
 
 const RA = {
@@ -391,7 +451,7 @@ const RA = {
     city: "Tashkent",
     yes: "Yes, I have a price",
     no: "No, keep the average",
-    month: "Monthly rent, soum",
+    month: "Monthly rent",
     apply: "Use my price",
     yours: (month: string) => `Using your rent: ${month} soum a month.`,
     change: "Change",
@@ -404,7 +464,7 @@ const RA = {
     city: "Toshkent",
     yes: "Ha, narxim bor",
     no: "Yo'q, o'rtacha qolsin",
-    month: "Oylik ijara, so'm",
+    month: "Oylik ijara",
     apply: "Narximni qo'llash",
     yours: (month: string) => `Sizning ijarangiz: oyiga ${month} so'm.`,
     change: "O'zgartirish",
@@ -417,7 +477,7 @@ const RA = {
     city: "Ташкент",
     yes: "Да, есть цена",
     no: "Нет, оставить среднюю",
-    month: "Аренда в месяц, сум",
+    month: "Аренда в месяц",
     apply: "Применить мою цену",
     yours: (month: string) => `Ваша аренда: ${month} сум в месяц.`,
     change: "Изменить",
@@ -430,12 +490,14 @@ function RentAsk({ report, inputs, lang, busy, onApply }: { report: Report; inpu
   const c = RA[lang];
   const [mode, setMode] = useState<"ask" | "form" | "kept">("ask");
   const [month, setMonth] = useState("");
+  const [cur, setCur] = useState<Cur>(curOf(inputs));
+  const rate = report.fx?.usd_to_soum;
   const isAvg = h.rent_basis.startsWith("average");
   if (!isAvg) {
     return (
       <div className="ir-rent ir-rent-done">
         <Check size={16} /> <span>{c.yours(nf.format(h.rent_month))}</span>
-        <button className="ir-linkbtn" onClick={() => onApply({ ...cleanInputs(inputs), rent_month: undefined, rent_usd_m2: undefined })}>
+        <button className="ir-linkbtn" onClick={() => onApply({ ...inputs, rent_month: undefined, rent_usd_m2: undefined })}>
           {c.change}
         </button>
       </div>
@@ -476,14 +538,37 @@ function RentAsk({ report, inputs, lang, busy, onApply }: { report: Report; inpu
             delete next.rent_month;
             delete next.rent_usd_m2;
             if (!month) return;
-            next.rent_month = month;
+            // Typed in soum or USD; stored in the currency the other amounts use.
+            const typedSoum = cur === "USD" && rate ? convertAmount(Number(month), "UZS", rate) : Number(month);
+            next.rent_month = String(curOf(inputs) === "USD" && rate ? convertAmount(typedSoum, "USD", rate) : typedSoum);
             onApply(next);
           }}
         >
           <label className="ir-field">
-            <span>{c.month}</span>
+            <span>
+              {c.month}, {cur === "USD" ? "USD" : W[lang].soum}
+            </span>
             <input type="number" inputMode="decimal" min={0} value={month} autoFocus onChange={(e) => setMonth(e.target.value)} />
+            {cur === "USD" && rate && month !== "" && <em className="ir-approx">{CUR[lang].approx(soum(convertAmount(Number(month), "UZS", rate), lang))}</em>}
           </label>
+          {rate && (
+            <div className="ir-cur-btns ir-cur-mini" role="group" aria-label={CUR[lang].enterIn}>
+              {(["UZS", "USD"] as Cur[]).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={cur === k ? "on" : ""}
+                  aria-pressed={cur === k}
+                  onClick={() => {
+                    if (k !== cur && month !== "") setMonth(String(convertAmount(Number(month), k, rate)));
+                    setCur(k);
+                  }}
+                >
+                  {k === "UZS" ? CUR[lang].uzs : "USD"}
+                </button>
+              ))}
+            </div>
+          )}
           <button type="submit" className="ir-btn" disabled={busy || !month}>
             {c.apply}
           </button>
@@ -517,6 +602,8 @@ function NumbersPanel({
     setInputs(next);
   };
   const setPosts = (p: Post[]) => setInputs({ ...inputs, posts: p });
+  const cur = curOf(inputs);
+  const rate = report.fx?.usd_to_soum;
   const placeholder = (k: string) => {
     const map: Record<string, number | string | undefined> = {
       area_m2: d.area_m2,
@@ -541,6 +628,7 @@ function NumbersPanel({
       }}
     >
       <p className="ir-panel-hint">{T[lang].yourNumbersHint}</p>
+      <CurrencySwitch report={report} inputs={inputs} setInputs={setInputs} lang={lang} />
       <label className="ir-field">
         <span>{W[lang].legal}</span>
         <select value={(inputs.legal_form as string) ?? ""} onChange={(e) => setField("legal_form", e.target.value)}>
@@ -554,7 +642,10 @@ function NumbersPanel({
           <legend>{gl[lang]}</legend>
           {FIELDS.filter((f) => f.group === g).map((f) => (
             <label key={f.key} className="ir-field">
-              <span>{f[lang]}</span>
+              <span>
+                {f[lang]}
+                {MONEY.includes(f.key) && `, ${cur === "USD" ? "USD" : W[lang].soum}`}
+              </span>
               <input
                 type="number"
                 inputMode="decimal"
@@ -563,6 +654,9 @@ function NumbersPanel({
                 placeholder={placeholder(f.key)}
                 onChange={(e) => setField(f.key, e.target.value)}
               />
+              {cur === "USD" && MONEY.includes(f.key) && rate && inputs[f.key] !== undefined && inputs[f.key] !== "" && (
+                <em className="ir-approx">{CUR[lang].approx(soum(convertAmount(Number(inputs[f.key]), "UZS", rate), lang))}</em>
+              )}
             </label>
           ))}
           {g === "staff" && (
@@ -570,7 +664,9 @@ function NumbersPanel({
               <div className="ir-posts-head">
                 <span>{W[lang].post}</span>
                 <span>{W[lang].atOnce}</span>
-                <span>{W[lang].wage}</span>
+                <span>
+                  {W[lang].wage}, {cur === "USD" ? "USD" : W[lang].soum}
+                </span>
                 <span />
               </div>
               {posts.map((p, i) => (
@@ -633,10 +729,12 @@ function NumbersPanel({
   );
 }
 
+/** Inputs as the report expects them: blanks dropped, every amount in soum. */
 function cleanInputs(inputs: Inputs) {
+  const src = curOf(inputs) === "USD" && FX_RATE ? convertInputs(inputs, "UZS", FX_RATE) : inputs;
   const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(inputs)) {
-    if (v === undefined || v === "") continue;
+  for (const [k, v] of Object.entries(src)) {
+    if (v === undefined || v === "" || k === "currency") continue;
     out[k] = v;
   }
   return out;
@@ -709,6 +807,7 @@ export default function IdeaApp() {
     try {
       const r = await fetchReport({ query: q, type: sel.type, district: sel.district, inputs: cleanInputs(inp), lang: langRef.current });
       if(id!==requestId.current) return
+      if (r.fx?.usd_to_soum) FX_RATE = r.fx.usd_to_soum;
       setReport(r);
       if(r.status!=="ok") setProfile(null)
       if (r.status === "ok") {
@@ -793,6 +892,7 @@ export default function IdeaApp() {
 
   const ok = report?.status === "ok" ? report : null;
   const typeObj = ok && typeof ok.type === "object" ? ok.type : null;
+  const showUsd = curOf(inputs) === "USD" && !!FX_RATE;
   function calculate(){
     if(!Number(amount)) return
     const selected=manual?code||inferCode(query):""
@@ -1053,7 +1153,7 @@ export default function IdeaApp() {
                 </div>
               </div>
 
-              <p className="ir-hook">{hookLine(ok, typeObj, lang)}</p>
+              <p className="ir-hook">{hookLine(ok, typeObj, lang, showUsd)}</p>
               <RentAsk key={`${ok.query}-${pick.type}-${pick.district}`} report={ok} inputs={inputs} lang={lang} busy={busy}
                 onApply={(v) => { setInputs(v); run(ok.query, pick, v); }} />
 
@@ -1063,6 +1163,7 @@ export default function IdeaApp() {
                   <strong>{soum(ok.headline.monthly_known, lang)}</strong>
                   <em>
                     {W[lang].soum}
+                    {showUsd && ` · ${usd(ok.headline.monthly_known)}`}
                     {!ok.headline.monthly_includes_utilities && ` · ${t.monthlyNoUtil}`}
                     {ok.headline.rent_basis.startsWith("average") && <b className="ir-avg"> {W[lang].rentAvg}</b>}
                   </em>
@@ -1070,12 +1171,12 @@ export default function IdeaApp() {
                 <div className="ir-card">
                   <span>{t.startup}</span>
                   <strong>{soum(ok.headline.startup_known, lang)}</strong>
-                  <em>{W[lang].soum}{!ok.headline.startup_complete && ` · ${t.startupPartial}`}</em>
+                  <em>{W[lang].soum}{showUsd && ` · ${usd(ok.headline.startup_known)}`}{!ok.headline.startup_complete && ` · ${t.startupPartial}`}</em>
                 </div>
                 <div className="ir-card">
                   <span>{t.breakEven}</span>
                   <strong>{ok.headline.break_even ? soum(ok.headline.break_even, lang) : W[lang].unknown}</strong>
-                  <em>{ok.headline.break_even ? W[lang].soum : t.breakEvenNeed}</em>
+                  <em>{ok.headline.break_even ? `${W[lang].soum}${showUsd ? ` · ${usd(ok.headline.break_even)}` : ""}` : t.breakEvenNeed}</em>
                 </div>
                 <div className="ir-card">
                   <span>{t.measures}</span>

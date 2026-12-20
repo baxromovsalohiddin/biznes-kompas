@@ -3,12 +3,28 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { MapPin } from "lucide-react";
 
-/* Places like the visitor's, mapped on OpenStreetMap, fetched live in the browser.
-   Nominatim finds the district outline, Overpass finds the places around the chosen spot.
+/* Places like the visitor's, mapped on OpenStreetMap.
+   They come from a dated snapshot saved in the site (public/places/tashkent.json, built by
+   scripts/collect_osm_places.py), so the map works when the free Overpass servers are busy.
+   Only if that file cannot be read does the browser ask Nominatim and Overpass live.
    Every count here is "observed on OpenStreetMap", never an official statistic. */
 
 type Lang = "en" | "uz" | "ru";
-export type MapConfig = { osm: string[]; radius_m: number; district_query: string; district_name?: { en: string; uz: string; ru: string } };
+export type MapConfig = { osm: string[]; radius_m: number; district_query: string; district_name?: { en: string; uz: string; ru: string }; district_code?: string };
+type Snapshot = {
+  date: string;
+  districts: Record<string, { centre: [number, number]; osm_relation: number; outline: GeoJSON.Polygon | GeoJSON.MultiPolygon }>;
+  places: [string, number, number, string | null, string][];
+};
+let snapshot: Promise<Snapshot | null> | null = null;
+function loadSnapshot(): Promise<Snapshot | null> {
+  if (!snapshot)
+    snapshot = fetch(`${import.meta.env.BASE_URL}places/tashkent.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<Snapshot>) : null))
+      .then((j) => (j && j.districts && Array.isArray(j.places) ? j : null))
+      .catch(() => null);
+  return snapshot;
+}
 type Place = { id: string; lat: number; lon: number; name: string | null; kind: string; dist: number };
 
 const NOMINATIM = "https://nominatim.openstreetmap.org/search";
@@ -91,6 +107,7 @@ const C = {
     error: "The map servers did not answer. Try again in a minute.",
     retry: "Try again",
     source: "OpenStreetMap contributors, live via Overpass API (ODbL). Observed, not an official count.",
+    saved: (d: string) => `OpenStreetMap contributors, saved ${d} (ODbL). Observed, not an official count.`,
     more: (n: number) => `and ${n} more on the map`,
   },
   uz: {
@@ -112,6 +129,7 @@ const C = {
     error: "Xarita serverlari javob bermadi. Bir daqiqadan keyin qayta urinib ko'ring.",
     retry: "Qayta urinish",
     source: "OpenStreetMap ishtirokchilari, Overpass API orqali jonli (ODbL). Kuzatuv, rasmiy son emas.",
+    saved: (d: string) => `OpenStreetMap ishtirokchilari, ${d} holatiga saqlangan (ODbL). Kuzatuv, rasmiy son emas.`,
     more: (n: number) => `va xaritada yana ${n} ta`,
   },
   ru: {
@@ -133,9 +151,18 @@ const C = {
     error: "Серверы карт не ответили. Попробуйте через минуту.",
     retry: "Повторить",
     source: "Участники OpenStreetMap, онлайн через Overpass API (ODbL). Наблюдение, не официальный подсчёт.",
+    saved: (d: string) => `Участники OpenStreetMap, сохранено ${d} (ODbL). Наблюдение, не официальный подсчёт.`,
     more: (n: number) => `и ещё ${n} на карте`,
   },
 } as const;
+
+export const UZ_MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+export function longDate(iso: string, lang: "en" | "uz" | "ru") {
+  const d = new Date(iso + "T00:00:00");
+  // Browsers have no Uzbek month names for uz-Latn, so they are written out here.
+  if (lang === "uz") return `${d.getFullYear()}-yil ${d.getDate()}-${UZ_MONTHS[d.getMonth()]}`;
+  return d.toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
 
 const LI = { en: 0, uz: 1, ru: 2 } as const;
 
@@ -168,7 +195,7 @@ function overpassQuery(tags: string[], scope: Scope) {
   return `[out:json][timeout:25];${pre}(${parts});out center tags;`;
 }
 
-type OverpassJson = { elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[] };
+type OverpassJson = { remark?: string; elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[] };
 
 async function askOne(url: string, body: string, signal: AbortSignal): Promise<OverpassJson> {
   const ctl = new AbortController();
@@ -180,6 +207,8 @@ async function askOne(url: string, body: string, signal: AbortSignal): Promise<O
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = (await res.json()) as OverpassJson;
     if (!Array.isArray(json.elements)) throw new Error("bad answer");
+    // Some servers answer 200 with a remark when their database is missing or the query timed out.
+    if (json.remark && /error|no such file|timed out|out of memory/i.test(json.remark)) throw new Error(json.remark);
     return json;
   } finally {
     clearTimeout(timer);
@@ -228,6 +257,7 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
   const modeRef = useRef<"district" | "spot">("district");
   const [mode, setMode] = useState<"district" | "spot">("district");
   const [district, setDistrict] = useState<{ centre: L.LatLngTuple; areaId: number | null; name: string } | null>(null);
+  const [snap, setSnap] = useState<Snapshot | null>(null);
   const [spot, setSpot] = useState<L.LatLngTuple | null>(null);
   const [radius, setRadius] = useState(cfg.radius_m);
   const [places, setPlaces] = useState<Place[] | null>(null);
@@ -273,6 +303,23 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
     setPlaces(null);
     setDistrict(null);
     setState("loading");
+    const draw = (gj: GeoJSON.GeoJsonObject) => {
+      outline.current?.remove();
+      outline.current = m ? L.geoJSON(gj, { style: { color: "#c9a86a", weight: 2, fillOpacity: 0.05, dashArray: "4 4" }, interactive: false }).addTo(m) : null;
+    };
+    loadSnapshot().then((sn) => {
+      if (ctl.signal.aborted) return;
+      const sd = sn && cfg.district_code ? sn.districts[cfg.district_code] : undefined;
+      if (sn && sd) {
+        setSnap(sn);
+        draw(sd.outline);
+        setDistrict({ centre: sd.centre, areaId: 3600000000 + sd.osm_relation, name: cfg.district_query });
+        return;
+      }
+      setSnap(null);
+      live();
+    });
+    const live = () => {
     const url = `${NOMINATIM}?format=jsonv2&limit=1&polygon_geojson=1&countrycodes=uz&q=${encodeURIComponent(cfg.district_query)}`;
     fetch(url, { signal: ctl.signal, headers: { "Accept-Language": lang } })
       .then((r) => (r.ok ? r.json() : []))
@@ -285,15 +332,14 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
           setDistrict({ centre: TASHKENT, areaId: null, name: cfg.district_query });
           return;
         }
-        if (row.geojson && (row.geojson.type === "Polygon" || row.geojson.type === "MultiPolygon")) {
-          outline.current = L.geoJSON(row.geojson, { style: { color: "#c9a86a", weight: 2, fillOpacity: 0.05, dashArray: "4 4" }, interactive: false }).addTo(m);
-        }
+        if (row.geojson && (row.geojson.type === "Polygon" || row.geojson.type === "MultiPolygon")) draw(row.geojson);
         const areaId = row.osm_type === "relation" && row.osm_id ? 3600000000 + row.osm_id : null;
         setDistrict({ centre: [parseFloat(row.lat), parseFloat(row.lon)], areaId, name: row.name ?? cfg.district_query });
       })
       .catch(() => {
         if (!ctl.signal.aborted) setDistrict({ centre: TASHKENT, areaId: null, name: cfg.district_query });
       });
+    };
     return () => ctl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cfg.district_query]);
@@ -311,6 +357,22 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
         : district.areaId
           ? { kind: "area", areaId: district.areaId }
           : { kind: "around", at: district.centre, r: 3000 };
+    if (snap) {
+      const want = new Set(cfg.osm);
+      const from: L.LatLngTuple = mode === "spot" && spot ? spot : district.centre;
+      const out: Place[] = [];
+      snap.places.forEach(([tag, lat, lon, name, code], i) => {
+        if (!want.has(tag)) return;
+        if (mode !== "spot" && code !== cfg.district_code) return;
+        const dist = haversine(from, [lat, lon]);
+        if (mode === "spot" && dist > radius) return;
+        out.push({ id: `s${i}`, lat, lon, name, kind: tag, dist });
+      });
+      out.sort((a, b) => a.dist - b.dist);
+      setPlaces(out);
+      setState("idle");
+      return;
+    }
     const ctl = new AbortController();
     setState("loading");
     const slow = setTimeout(() => setState((s) => (s === "loading" ? "slow" : s)), 6000);
@@ -328,7 +390,7 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
       ctl.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [district, mode, spot, radius, tagsKey, attempt]);
+  }, [district, mode, spot, radius, tagsKey, attempt, snap]);
 
   // Draw.
   useEffect(() => {
@@ -426,7 +488,7 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
               </div>
               <div className="ir-item-meta">
                 <span className="ir-tag ir-tag-cited">{lang === "en" ? "observed" : lang === "uz" ? "kuzatuv" : "наблюдение"}</span>
-                <span className="ir-source">{c.source}</span>
+                <span className="ir-source">{snap ? c.saved(longDate(snap.date, lang)) : c.source}</span>
               </div>
             </div>
             {places.length === 0 ? (

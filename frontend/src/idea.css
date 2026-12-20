@@ -397,3 +397,13 @@
 .bn-body .bn-group { margin-top: 16px; }
 @media (max-width: 560px) { .bn-row { grid-template-columns: 1fr; gap: 2px; } }
 @media print { .bn-actions, .bn-overlay { display: none !important; } }
+
+/* Soum or USD switch */
+.ir-cur { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 14px; }
+.ir-cur > span { font-size: 0.85rem; opacity: 0.8; }
+.ir-cur small { flex-basis: 100%; font-size: 0.78rem; opacity: 0.7; line-height: 1.4; }
+.ir-cur-btns { display: inline-flex; border: 1px solid var(--gold-line); border-radius: 4px; overflow: hidden; }
+.ir-cur-btns button { background: transparent; color: inherit; border: 0; padding: 6px 14px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.ir-cur-btns button.on { background: var(--accent-tint-2); color: var(--gold); font-weight: 600; }
+.ir-cur-mini { align-self: end; margin-bottom: 2px; }
+.ir-approx { display: block; font-style: normal; font-size: 0.78rem; opacity: 0.7; margin-top: 4px; }
