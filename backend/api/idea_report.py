@@ -397,10 +397,11 @@ def _nearby_section(t: dict, code: str) -> dict:
     says what to look for and where to start."""
     name = DISTRICTS[code]["en"]
     return {"id": "nearby", "title": "Similar places nearby", "items": [],
-            "summary": f"Places already doing this in {name}, as mapped on OpenStreetMap. Click the map to move your spot.",
+            "summary": f"Places already doing this across {name}, as mapped on OpenStreetMap. Mark your spot to see the nearest ones.",
             "note": "OpenStreetMap is filled in by volunteers and misses places, so a low count is not proof of a gap. "
                     "No official count of firms by activity per district exists (SIAT activity series are national only).",
-            "map": {"osm": t["osm"], "radius_m": 1000, "district_query": f"{DISTRICTS[code]['ru']}, Ташкент"}}
+            "map": {"osm": t["osm"], "radius_m": 1000, "district_query": f"{DISTRICTS[code]['ru']}, Ташкент",
+                    "district_name": {k: DISTRICTS[code][k] for k in ("en", "uz", "ru")}}}
 
 
 def _rent_floor_rows(use: str) -> list[dict]:

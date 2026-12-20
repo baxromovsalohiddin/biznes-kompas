@@ -8,7 +8,7 @@ import { MapPin } from "lucide-react";
    Every count here is "observed on OpenStreetMap", never an official statistic. */
 
 type Lang = "en" | "uz" | "ru";
-export type MapConfig = { osm: string[]; radius_m: number; district_query: string };
+export type MapConfig = { osm: string[]; radius_m: number; district_query: string; district_name?: { en: string; uz: string; ru: string } };
 type Place = { id: string; lat: number; lon: number; name: string | null; kind: string; dist: number };
 
 const NOMINATIM = "https://nominatim.openstreetmap.org/search";
@@ -73,43 +73,64 @@ const KIND: Record<string, [string, string, string]> = {
 
 const C = {
   en: {
-    within: (n: number, r: string) => `${n} similar ${n === 1 ? "place" : "places"} mapped within ${r}`,
-    nearest: "Nearest",
+    ask: "Do you know your exact location?",
+    askYes: "Yes, I'll mark it",
+    askNo: "No, show the whole district",
+    district: (n: number, d: string) => `${n} similar ${n === 1 ? "place" : "places"} mapped across ${d}`,
+    within: (n: number, r: string) => `${n} similar ${n === 1 ? "place" : "places"} mapped within ${r} of your spot`,
+    named: "Some of them",
+    nearest: "Nearest to your spot",
+    noneDistrict: "None mapped in this district. That can mean a gap or just a gap in the map: check on foot.",
     none: "None mapped within this distance. That can mean a gap or just a gap in the map: check on foot.",
     unnamed: "No name on the map",
     radius: "Distance",
-    you: "Your spot",
+    clickToMark: "Click the map where you plan to open.",
     hint: "Click the map to move your spot.",
-    loading: "Looking up places on OpenStreetMap…",
-    error: "OpenStreetMap did not answer. Try again in a minute.",
+    loading: "Finding similar places on the map…",
+    loadingSlow: "Still loading. The free map servers can take up to half a minute.",
+    error: "The map servers did not answer. Try again in a minute.",
     retry: "Try again",
     source: "OpenStreetMap contributors, live via Overpass API (ODbL). Observed, not an official count.",
     more: (n: number) => `and ${n} more on the map`,
   },
   uz: {
-    within: (n: number, r: string) => `${r} ichida xaritada ${n} ta o'xshash joy`,
-    nearest: "Eng yaqinlari",
+    ask: "Joyingiz aniq ma'lummi?",
+    askYes: "Ha, xaritada belgilayman",
+    askNo: "Yo'q, butun tumanni ko'rsat",
+    district: (n: number, d: string) => `${d} bo'ylab xaritada ${n} ta o'xshash joy`,
+    within: (n: number, r: string) => `Joyingizdan ${r} ichida xaritada ${n} ta o'xshash joy`,
+    named: "Ulardan ba'zilari",
+    nearest: "Joyingizga eng yaqinlari",
+    noneDistrict: "Bu tumanda xaritada hech narsa yo'q. Bu bo'sh o'rin yoki xaritadagi kamchilik bo'lishi mumkin: joyida tekshiring.",
     none: "Bu masofada xaritada hech narsa yo'q. Bu bo'sh o'rin yoki xaritadagi kamchilik bo'lishi mumkin: joyida tekshiring.",
     unnamed: "Xaritada nomi yo'q",
     radius: "Masofa",
-    you: "Sizning joyingiz",
+    clickToMark: "Ochmoqchi bo'lgan joyingizni xaritada bosing.",
     hint: "Joyingizni o'zgartirish uchun xaritani bosing.",
-    loading: "OpenStreetMap'dan joylar qidirilmoqda…",
-    error: "OpenStreetMap javob bermadi. Bir daqiqadan keyin qayta urinib ko'ring.",
+    loading: "Xaritadan o'xshash joylar qidirilmoqda…",
+    loadingSlow: "Hali yuklanmoqda. Bepul xarita serverlari yarim daqiqagacha vaqt olishi mumkin.",
+    error: "Xarita serverlari javob bermadi. Bir daqiqadan keyin qayta urinib ko'ring.",
     retry: "Qayta urinish",
     source: "OpenStreetMap ishtirokchilari, Overpass API orqali jonli (ODbL). Kuzatuv, rasmiy son emas.",
     more: (n: number) => `va xaritada yana ${n} ta`,
   },
   ru: {
-    within: (n: number, r: string) => `Похожих мест на карте в радиусе ${r}: ${n}`,
-    nearest: "Ближайшие",
+    ask: "Вы знаете точное место?",
+    askYes: "Да, отмечу на карте",
+    askNo: "Нет, показать весь район",
+    district: (n: number, d: string) => `Похожих мест на карте по всему району (${d}): ${n}`,
+    within: (n: number, r: string) => `Похожих мест на карте в радиусе ${r} от вашей точки: ${n}`,
+    named: "Некоторые из них",
+    nearest: "Ближайшие к вашей точке",
+    noneDistrict: "В этом районе на карте ничего нет. Это может быть свободная ниша или пробел карты: проверьте на месте.",
     none: "В этом радиусе на карте ничего нет. Это может быть свободная ниша или пробел карты: проверьте на месте.",
     unnamed: "Без названия на карте",
     radius: "Радиус",
-    you: "Ваша точка",
+    clickToMark: "Нажмите на карту там, где хотите открыться.",
     hint: "Нажмите на карту, чтобы сдвинуть свою точку.",
-    loading: "Ищем места в OpenStreetMap…",
-    error: "OpenStreetMap не ответил. Попробуйте через минуту.",
+    loading: "Ищем похожие места на карте…",
+    loadingSlow: "Ещё загружается. Бесплатным серверам карт может понадобиться до полминуты.",
+    error: "Серверы карт не ответили. Попробуйте через минуту.",
     retry: "Повторить",
     source: "Участники OpenStreetMap, онлайн через Overpass API (ODbL). Наблюдение, не официальный подсчёт.",
     more: (n: number) => `и ещё ${n} на карте`,
@@ -133,14 +154,18 @@ function haversine(a: L.LatLngTuple, b: L.LatLngTuple) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-function overpassQuery(tags: string[], at: L.LatLngTuple, r: number) {
+type Scope = { kind: "area"; areaId: number } | { kind: "around"; at: L.LatLngTuple; r: number };
+
+function overpassQuery(tags: string[], scope: Scope) {
+  const filt = scope.kind === "area" ? "(area.a)" : `(around:${scope.r},${scope.at[0].toFixed(5)},${scope.at[1].toFixed(5)})`;
   const parts = tags
     .map((t) => {
       const [k, v] = t.split("=");
-      return `nwr["${k}"="${v}"](around:${r},${at[0]},${at[1]});`;
+      return `nwr["${k}"="${v}"]${filt};`;
     })
     .join("");
-  return `[out:json][timeout:25];(${parts});out center tags;`;
+  const pre = scope.kind === "area" ? `area(id:${scope.areaId})->.a;` : "";
+  return `[out:json][timeout:25];${pre}(${parts});out center tags;`;
 }
 
 type OverpassJson = { elements: { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }[] };
@@ -162,36 +187,36 @@ async function askOne(url: string, body: string, signal: AbortSignal): Promise<O
   }
 }
 
-async function fetchPlaces(tags: string[], at: L.LatLngTuple, r: number, signal: AbortSignal): Promise<Place[]> {
-  const q = overpassQuery(tags, [Number(at[0].toFixed(5)), Number(at[1].toFixed(5))], r);
-  const hit = cache.get(q);
-  if (hit) return hit;
-  const body = "data=" + encodeURIComponent(q);
-  const race = new AbortController();
-  const stopAll = () => race.abort();
-  signal.addEventListener("abort", stopAll);
-  let json: OverpassJson;
-  try {
-    json = await Promise.any(OVERPASS.map((u) => askOne(u, body, race.signal)));
-  } finally {
-    race.abort(); // cancel the slower servers
-    signal.removeEventListener("abort", stopAll);
+async function fetchPlaces(tags: string[], scope: Scope, from: L.LatLngTuple, signal: AbortSignal): Promise<Place[]> {
+  const q = overpassQuery(tags, scope);
+  let raw = cache.get(q);
+  if (!raw) {
+    const body = "data=" + encodeURIComponent(q);
+    const race = new AbortController();
+    const stopAll = () => race.abort();
+    signal.addEventListener("abort", stopAll);
+    let json: OverpassJson;
+    try {
+      json = await Promise.any(OVERPASS.map((u) => askOne(u, body, race.signal)));
+    } finally {
+      race.abort(); // cancel the slower servers
+      signal.removeEventListener("abort", stopAll);
+    }
+    raw = [];
+    for (const e of json.elements) {
+      const lat = e.lat ?? e.center?.lat;
+      const lon = e.lon ?? e.center?.lon;
+      if (lat === undefined || lon === undefined) continue;
+      const tg = e.tags ?? {};
+      const kind = tags.find((t) => {
+        const [k, v] = t.split("=");
+        return tg[k] === v;
+      });
+      raw.push({ id: `${e.type}/${e.id}`, lat, lon, name: tg.name ?? tg["name:uz"] ?? tg["name:ru"] ?? tg["name:en"] ?? tg.brand ?? null, kind: kind ?? tags[0], dist: 0 });
+    }
+    cache.set(q, raw);
   }
-  const out: Place[] = [];
-  for (const e of json.elements) {
-    const lat = e.lat ?? e.center?.lat;
-    const lon = e.lon ?? e.center?.lon;
-    if (lat === undefined || lon === undefined) continue;
-    const tg = e.tags ?? {};
-    const kind = tags.find((t) => {
-      const [k, v] = t.split("=");
-      return tg[k] === v;
-    });
-    out.push({ id: `${e.type}/${e.id}`, lat, lon, name: tg.name ?? tg["name:uz"] ?? tg["name:ru"] ?? tg["name:en"] ?? tg.brand ?? null, kind: kind ?? tags[0], dist: haversine(at, [lat, lon]) });
-  }
-  out.sort((a, b) => a.dist - b.dist);
-  cache.set(q, out);
-  return out;
+  return raw.map((p) => ({ ...p, dist: haversine(from, [p.lat, p.lon]) })).sort((a, b) => a.dist - b.dist);
 }
 
 export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
@@ -200,22 +225,27 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
   const tiles = useRef<L.TileLayer | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
   const outline = useRef<L.GeoJSON | null>(null);
+  const modeRef = useRef<"district" | "spot">("district");
+  const [mode, setMode] = useState<"district" | "spot">("district");
+  const [district, setDistrict] = useState<{ centre: L.LatLngTuple; areaId: number | null; name: string } | null>(null);
   const [spot, setSpot] = useState<L.LatLngTuple | null>(null);
   const [radius, setRadius] = useState(cfg.radius_m);
   const [places, setPlaces] = useState<Place[] | null>(null);
-  const [state, setState] = useState<"idle" | "loading" | "error">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "slow" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
   const c = C[lang];
   const li = LI[lang];
   const tagsKey = cfg.osm.join("|");
 
-  // Create the map once.
+  // Create the map once. Clicks only place a spot in "I know my location" mode.
   useEffect(() => {
     if (!box.current || map.current) return;
     const m = L.map(box.current, { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView(TASHKENT, 12);
     map.current = m;
     layer.current = L.layerGroup().addTo(m);
-    m.on("click", (e: L.LeafletMouseEvent) => setSpot([e.latlng.lat, e.latlng.lng]));
+    m.on("click", (e: L.LeafletMouseEvent) => {
+      if (modeRef.current === "spot") setSpot([e.latlng.lat, e.latlng.lng]);
+    });
     return () => {
       m.remove();
       map.current = null;
@@ -236,93 +266,149 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
     };
   }, []);
 
-  // Find the district: outline + starting spot.
+  // Find the district: outline, centre and the OSM area id used to search the whole district.
   useEffect(() => {
     const ctl = new AbortController();
     const m = map.current;
     setPlaces(null);
+    setDistrict(null);
+    setState("loading");
     const url = `${NOMINATIM}?format=jsonv2&limit=1&polygon_geojson=1&countrycodes=uz&q=${encodeURIComponent(cfg.district_query)}`;
     fetch(url, { signal: ctl.signal, headers: { "Accept-Language": lang } })
       .then((r) => (r.ok ? r.json() : []))
-      .then((rows: { lat: string; lon: string; geojson?: GeoJSON.GeoJsonObject }[]) => {
+      .then((rows: { lat: string; lon: string; osm_type?: string; osm_id?: number; name?: string; geojson?: GeoJSON.GeoJsonObject }[]) => {
         if (!m) return;
         outline.current?.remove();
         outline.current = null;
         const row = rows[0];
         if (!row) {
-          setSpot(TASHKENT);
+          setDistrict({ centre: TASHKENT, areaId: null, name: cfg.district_query });
           return;
         }
         if (row.geojson && (row.geojson.type === "Polygon" || row.geojson.type === "MultiPolygon")) {
-          outline.current = L.geoJSON(row.geojson, { style: { color: "#c9a86a", weight: 1.5, fillOpacity: 0.04, dashArray: "4 4" }, interactive: false }).addTo(m);
+          outline.current = L.geoJSON(row.geojson, { style: { color: "#c9a86a", weight: 2, fillOpacity: 0.05, dashArray: "4 4" }, interactive: false }).addTo(m);
         }
-        setSpot([parseFloat(row.lat), parseFloat(row.lon)]);
+        const areaId = row.osm_type === "relation" && row.osm_id ? 3600000000 + row.osm_id : null;
+        setDistrict({ centre: [parseFloat(row.lat), parseFloat(row.lon)], areaId, name: row.name ?? cfg.district_query });
       })
       .catch(() => {
-        if (!ctl.signal.aborted) setSpot(TASHKENT);
+        if (!ctl.signal.aborted) setDistrict({ centre: TASHKENT, areaId: null, name: cfg.district_query });
       });
     return () => ctl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cfg.district_query]);
 
-  // Load places around the spot.
+  // Load places: the whole district by default, or around the visitor's spot.
   useEffect(() => {
-    if (!spot) return;
+    if (!district) return;
+    if (mode === "spot" && !spot) {
+      setState("idle");
+      return;
+    }
+    const scope: Scope =
+      mode === "spot" && spot
+        ? { kind: "around", at: spot, r: radius }
+        : district.areaId
+          ? { kind: "area", areaId: district.areaId }
+          : { kind: "around", at: district.centre, r: 3000 };
     const ctl = new AbortController();
     setState("loading");
-    fetchPlaces(cfg.osm, spot, radius, ctl.signal)
+    const slow = setTimeout(() => setState((s) => (s === "loading" ? "slow" : s)), 6000);
+    fetchPlaces(cfg.osm, scope, mode === "spot" && spot ? spot : district.centre, ctl.signal)
       .then((p) => {
         setPlaces(p);
         setState("idle");
       })
       .catch(() => {
         if (!ctl.signal.aborted) setState("error");
-      });
-    return () => ctl.abort();
+      })
+      .finally(() => clearTimeout(slow));
+    return () => {
+      clearTimeout(slow);
+      ctl.abort();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spot, radius, tagsKey, attempt]);
+  }, [district, mode, spot, radius, tagsKey, attempt]);
 
   // Draw.
   useEffect(() => {
     const m = map.current;
     const g = layer.current;
-    if (!m || !g || !spot) return;
+    if (!m || !g) return;
     g.clearLayers();
-    const circle = L.circle(spot, { radius, color: "#c9a86a", weight: 1, fillColor: "#c9a86a", fillOpacity: 0.06, interactive: false }).addTo(g);
     for (const p of places ?? []) {
-      const label = `${p.name ?? c.unnamed}<br><span>${KIND[p.kind]?.[li] ?? p.kind} · ${metres(p.dist, lang)}</span>`;
+      const label = `${p.name ?? c.unnamed}<br><span>${KIND[p.kind]?.[li] ?? p.kind}${mode === "spot" ? ` · ${metres(p.dist, lang)}` : ""}</span>`;
       L.circleMarker([p.lat, p.lon], { radius: 6, color: "#0e0e10", weight: 1.5, fillColor: "#e07a5f", fillOpacity: 0.95 })
         .bindTooltip(label, { direction: "top", className: "nm-tip" })
         .addTo(g);
     }
-    L.marker(spot, {
-      icon: L.divIcon({ className: "nm-you", html: '<span class="nm-you-dot"></span>', iconSize: [22, 22], iconAnchor: [11, 11] }),
-      keyboard: false,
-      interactive: false,
-    }).addTo(g);
-    m.fitBounds(circle.getBounds(), { padding: [12, 12], animate: false });
+    if (mode === "spot" && spot) {
+      const circle = L.circle(spot, { radius, color: "#c9a86a", weight: 1, fillColor: "#c9a86a", fillOpacity: 0.06, interactive: false }).addTo(g);
+      L.marker(spot, {
+        icon: L.divIcon({ className: "nm-you", html: '<span class="nm-you-dot"></span>', iconSize: [22, 22], iconAnchor: [11, 11] }),
+        keyboard: false,
+        interactive: false,
+      }).addTo(g);
+      m.fitBounds(circle.getBounds(), { padding: [12, 12], animate: false });
+    } else if (outline.current) {
+      m.fitBounds(outline.current.getBounds(), { padding: [8, 8], animate: false });
+    } else if (district) {
+      m.setView(district.centre, 13, { animate: false });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [places, spot, radius, lang]);
+  }, [places, spot, radius, lang, mode, district]);
 
-  const top = (places ?? []).slice(0, 6);
+  const choose = (m: "district" | "spot") => {
+    modeRef.current = m;
+    setMode(m);
+    if (m === "district") setSpot(null);
+  };
+  const busy = state === "loading" || state === "slow";
+  const top = (places ?? []).filter((p) => mode === "spot" || p.name).slice(0, 6);
+  const dname = cfg.district_name?.[lang] ?? cfg.district_query.split(",")[0];
   return (
     <div className="nm">
-      <div className="nm-bar">
-        <span className="nm-bar-label">{c.radius}</span>
-        <div className="nm-radii" role="group" aria-label={c.radius}>
-          {RADII.map((r) => (
-            <button key={r} className={r === radius ? "on" : ""} onClick={() => setRadius(r)}>
-              {metres(r, lang)}
-            </button>
-          ))}
+      <div className="nm-ask">
+        <strong>{c.ask}</strong>
+        <div className="nm-ask-btns" role="group" aria-label={c.ask}>
+          <button className={mode === "spot" ? "on" : ""} onClick={() => choose("spot")}>
+            {c.askYes}
+          </button>
+          <button className={mode === "district" ? "on" : ""} onClick={() => choose("district")}>
+            {c.askNo}
+          </button>
         </div>
-        <span className="nm-hint">
-          <MapPin size={13} /> {c.hint}
-        </span>
       </div>
-      <div className="nm-map" ref={box} aria-label={cfg.district_query} />
+      {mode === "spot" && (
+        <div className="nm-bar">
+          <span className="nm-bar-label">{c.radius}</span>
+          <div className="nm-radii" role="group" aria-label={c.radius}>
+            {RADII.map((r) => (
+              <button key={r} className={r === radius ? "on" : ""} onClick={() => setRadius(r)}>
+                {metres(r, lang)}
+              </button>
+            ))}
+          </div>
+          <span className="nm-hint">
+            <MapPin size={13} /> {spot ? c.hint : c.clickToMark}
+          </span>
+        </div>
+      )}
+      <div className={`nm-map-wrap${mode === "spot" ? " nm-picking" : ""}`}>
+        <div className="nm-map" ref={box} aria-label={cfg.district_query} />
+        {busy && (
+          <div className="nm-loading" role="status" aria-live="polite">
+            <span className="nm-spinner" aria-hidden="true" />
+            <span>{state === "slow" ? c.loadingSlow : c.loading}</span>
+          </div>
+        )}
+        {mode === "spot" && !spot && !busy && (
+          <div className="nm-pick-hint">
+            <MapPin size={16} /> {c.clickToMark}
+          </div>
+        )}
+      </div>
       <div className="nm-result" aria-live="polite">
-        {state === "loading" && <p className="nm-status">{c.loading}</p>}
         {state === "error" && (
           <p className="nm-status nm-error">
             {c.error}{" "}
@@ -331,11 +417,11 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
             </button>
           </p>
         )}
-        {state === "idle" && places && (
+        {state === "idle" && places && !(mode === "spot" && !spot) && (
           <>
             <div className="ir-item">
               <div className="ir-item-main">
-                <div className="ir-item-label">{c.within(places.length, metres(radius, lang))}</div>
+                <div className="ir-item-label">{mode === "spot" ? c.within(places.length, metres(radius, lang)) : c.district(places.length, dname)}</div>
                 <div className="ir-item-value">{places.length}</div>
               </div>
               <div className="ir-item-meta">
@@ -344,21 +430,23 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
               </div>
             </div>
             {places.length === 0 ? (
-              <p className="nm-status">{c.none}</p>
+              <p className="nm-status">{mode === "spot" ? c.none : c.noneDistrict}</p>
             ) : (
-              <>
-                <h4 className="nm-h">{c.nearest}</h4>
-                <ol className="nm-list">
-                  {top.map((p) => (
-                    <li key={p.id}>
-                      <span className="nm-name">{p.name ?? <em>{c.unnamed}</em>}</span>
-                      <span className="nm-kind">{KIND[p.kind]?.[li] ?? p.kind}</span>
-                      <span className="nm-dist">{metres(p.dist, lang)}</span>
-                    </li>
-                  ))}
-                </ol>
-                {places.length > top.length && <p className="nm-more">{c.more(places.length - top.length)}</p>}
-              </>
+              top.length > 0 && (
+                <>
+                  <h4 className="nm-h">{mode === "spot" ? c.nearest : c.named}</h4>
+                  <ol className="nm-list">
+                    {top.map((p) => (
+                      <li key={p.id}>
+                        <span className="nm-name">{p.name ?? <em>{c.unnamed}</em>}</span>
+                        <span className="nm-kind">{KIND[p.kind]?.[li] ?? p.kind}</span>
+                        <span className="nm-dist">{mode === "spot" ? metres(p.dist, lang) : ""}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  {places.length > top.length && <p className="nm-more">{c.more(places.length - top.length)}</p>}
+                </>
+              )
             )}
           </>
         )}

@@ -27,7 +27,7 @@ import mark from "./assets/bk-mark-reversed.svg";
 import "./idea.css";
 import { NearbyMap, type MapConfig } from "./NearbyMap";
 import { SupportBody } from "./Benefits";
-import { ComparePanel, Pricing, SavedList, loadSaved, removeSaved, saveReport, type Saved } from "./ProFeatures";
+import { ComparePanel, SavedList, loadSaved, removeSaved, saveReport, type Saved } from "./ProFeatures";
 
 /* ---------- Types (mirror backend/api/idea_report.py) ---------- */
 type Tag = "cited" | "derived" | "assumption" | "user" | "unknown";
@@ -249,10 +249,6 @@ const W = {
 const FIELDS: { key: string; en: string; uz: string; ru: string; step?: string; group: string }[] = [
   { key: "area_m2", en: "Floor area, m²", uz: "Maydon, m²", ru: "Площадь, м²", group: "place" },
   { key: "rent_month", en: "Monthly rent, soum", uz: "Oylik ijara, so'm", ru: "Аренда в месяц, сум", group: "place" },
-  { key: "rent_usd_m2", en: "Rent quote, USD per m²", uz: "Ijara, USD/m²", ru: "Аренда, USD за м²", step: "0.1", group: "place" },
-  { key: "rent_zone", en: "Land-tax zone (1–5)", uz: "Yer solig'i zonasi (1–5)", ru: "Зона земельного налога (1–5)", group: "place" },
-  { key: "deposit_months", en: "Rent deposit, months", uz: "Depozit, oy", ru: "Депозит, мес.", group: "place" },
-  { key: "usd_to_soum", en: "Soum per USD", uz: "1 USD = so'm", ru: "Сумов за 1 USD", step: "0.01", group: "place" },
   { key: "open_hours", en: "Open hours a day", uz: "Kunlik ish soati", ru: "Часов работы в день", group: "staff" },
   { key: "open_days", en: "Open days a week", uz: "Haftalik ish kuni", ru: "Дней работы в неделю", group: "staff" },
   { key: "monthly_revenue", en: "Expected sales a month", uz: "Oylik savdo", ru: "Ожидаемые продажи в месяц", group: "money" },
@@ -261,17 +257,11 @@ const FIELDS: { key: string; en: string; uz: string; ru: string; step?: string; 
   { key: "fit_out", en: "Fit-out and repairs", uz: "Ta'mir", ru: "Ремонт и отделка", group: "money" },
   { key: "equipment", en: "Equipment", uz: "Jihozlar", ru: "Оборудование", group: "money" },
   { key: "initial_stock", en: "First stock", uz: "Boshlang'ich tovar", ru: "Первый товар", group: "money" },
-  { key: "reserve_months", en: "Cash reserve, months", uz: "Zaxira, oy", ru: "Резерв, мес.", group: "money" },
-  { key: "kwh", en: "Electricity, kWh a month", uz: "Elektr, kVt·soat/oy", ru: "Электроэнергия, кВт·ч в месяц", group: "util" },
-  { key: "gas_m3", en: "Gas, m³ a month", uz: "Gaz, m³/oy", ru: "Газ, м³ в месяц", group: "util" },
-  { key: "water_m3", en: "Water, m³ a month", uz: "Suv, m³/oy", ru: "Вода, м³ в месяц", group: "util" },
-  { key: "waste_m3", en: "Solid waste, m³ a month", uz: "Chiqindi, m³/oy", ru: "Твёрдые отходы, м³ в месяц", group: "util" },
 ];
 const GROUPS: Record<string, { en: string; uz: string; ru: string }> = {
   place: { en: "Premises", uz: "Joy", ru: "Помещение" },
   staff: { en: "Hours and staff", uz: "Ish vaqti va xodimlar", ru: "Часы и персонал" },
   money: { en: "Money", uz: "Pul", ru: "Деньги" },
-  util: { en: "Utilities usage", uz: "Kommunal iste'mol", ru: "Потребление коммунальных" },
 };
 
 /* ---------- Helpers ---------- */
@@ -399,7 +389,6 @@ const RA = {
     yes: "Yes, I have a price",
     no: "No, keep the average",
     month: "Monthly rent, soum",
-    rate: "or USD per m² a month",
     apply: "Use my price",
     yours: (month: string) => `Using your rent: ${month} soum a month.`,
     change: "Change",
@@ -413,7 +402,6 @@ const RA = {
     yes: "Ha, narxim bor",
     no: "Yo'q, o'rtacha qolsin",
     month: "Oylik ijara, so'm",
-    rate: "yoki oyiga 1 m² uchun USD",
     apply: "Narximni qo'llash",
     yours: (month: string) => `Sizning ijarangiz: oyiga ${month} so'm.`,
     change: "O'zgartirish",
@@ -427,7 +415,6 @@ const RA = {
     yes: "Да, есть цена",
     no: "Нет, оставить среднюю",
     month: "Аренда в месяц, сум",
-    rate: "или USD за м² в месяц",
     apply: "Применить мою цену",
     yours: (month: string) => `Ваша аренда: ${month} сум в месяц.`,
     change: "Изменить",
@@ -440,7 +427,6 @@ function RentAsk({ report, inputs, lang, busy, onApply }: { report: Report; inpu
   const c = RA[lang];
   const [mode, setMode] = useState<"ask" | "form" | "kept">("ask");
   const [month, setMonth] = useState("");
-  const [rate, setRate] = useState("");
   const isAvg = h.rent_basis.startsWith("average");
   if (!isAvg) {
     return (
@@ -486,21 +472,16 @@ function RentAsk({ report, inputs, lang, busy, onApply }: { report: Report; inpu
             const next: Inputs = { ...inputs };
             delete next.rent_month;
             delete next.rent_usd_m2;
-            if (month) next.rent_month = month;
-            else if (rate) next.rent_usd_m2 = rate;
-            else return;
+            if (!month) return;
+            next.rent_month = month;
             onApply(next);
           }}
         >
           <label className="ir-field">
             <span>{c.month}</span>
-            <input type="number" inputMode="decimal" min={0} value={month} autoFocus onChange={(e) => { setMonth(e.target.value); if (e.target.value) setRate(""); }} />
+            <input type="number" inputMode="decimal" min={0} value={month} autoFocus onChange={(e) => setMonth(e.target.value)} />
           </label>
-          <label className="ir-field">
-            <span>{c.rate}</span>
-            <input type="number" inputMode="decimal" min={0} step="0.1" value={rate} onChange={(e) => { setRate(e.target.value); if (e.target.value) setMonth(""); }} />
-          </label>
-          <button type="submit" className="ir-btn" disabled={busy || (!month && !rate)}>
+          <button type="submit" className="ir-btn" disabled={busy || !month}>
             {c.apply}
           </button>
         </form>
@@ -1010,7 +991,7 @@ export default function IdeaApp() {
                   <FileText size={15} /> {W[lang].tabReport}
                 </button>
                 <button role="tab" aria-selected={view === "compare"} className={view === "compare" ? "on" : ""} onClick={() => setView("compare")}>
-                  <Columns3 size={15} /> {W[lang].tabCompare} <span className="pro-pill">PRO</span>
+                  <Columns3 size={15} /> {W[lang].tabCompare}
                 </button>
               </div>
 
@@ -1073,17 +1054,6 @@ export default function IdeaApp() {
             </motion.div>
           )}
 
-          <Pricing
-            lang={lang}
-            onCompare={
-              ok
-                ? () => {
-                    setView("compare");
-                    reportRef.current?.scrollIntoView({ behavior: "smooth" });
-                  }
-                : undefined
-            }
-          />
         </div>
       </main>
       <footer className="ir-footer">
