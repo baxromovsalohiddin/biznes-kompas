@@ -296,6 +296,7 @@
 .nm-hint { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--muted-on-dark-soft); }
 .nm-map { height: 380px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--lapis-deep); z-index: 0; cursor: crosshair; }
 .nm-map .leaflet-container { font: inherit; }
+:root:not([data-theme="light"]) .nm-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.6); }
 .nm-tip { font-size: 0.8rem; }
 .nm-tip span { color: #666; }
 .nm-you-dot { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); border: 3px solid var(--lapis); box-shadow: 0 0 0 2px var(--gold); }
