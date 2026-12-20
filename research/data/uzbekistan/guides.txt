@@ -1,0 +1,56 @@
+01|Tuproq tahlili, suv manbai va ulgurji bozorgacha yo‘l vaqtini solishtiring|Sug‘orish, texnika ijarasi, hosil ombori|Agronom, mexanizator, mavsumiy ishchi
+01.4|Yem bazasi, veterinariya xizmati va suvga yaqinlikni tekshiring|Yem ombori, ichimlik suvi, alohida saqlash joyi|Zootexnik, veterinar, parvarishchi
+02|O‘rmon uchastkasidan foydalanish huquqi va tashish yo‘lini tekshiring|Inventar, transport, himoya vositalari|O‘rmonchi, texnik
+03|Suv sifati, mavsumiy harorat va sovuq zanjirni tekshiring|Suv nazorati, sovutish, transport|Baliqchilik mutaxassisi, operator
+05 06 07 08 09|Kon hududi va mavjud infratuzilmani mutaxassis bilan baholang|Geologik xulosa, loyiha, ekologik ekspertiza masalasini aniqlash|Geolog, muhandis, mehnat muhofazasi mutaxassisi
+10 11|Xomashyo yetkazuvchisi, toza suv va tarqatish yo‘lini tekshiring|Ishlov liniyasi, qadoqlash, sifat nazorati|Texnolog, operator, sifat nazoratchisi
+10.71|Ertalab mahalla va bekatdagi oqimni sanang, pech quvvatini tekshiring|Pech, xamir qorish uskunasi, sovitish tokchasi|Novvoy, yordamchi, sotuvchi
+12|Maxsus tartib va distribyutor talablarini oldindan aniqlang|Markirovka va hisob tizimi|Texnolog, hisobchi
+13 14 15|Ishchi transporti, material ta’minoti va elektr yukini solishtiring|Kesish, tikish yoki ishlov uskunalari, namuna stoli|Konstruktor, operator, sifat nazoratchisi
+16 31|Yuk mashinasi kirishi, chang yig‘ish va shovqinni tekshiring|Material ombori, yig‘ish stoli, aspiratsiya|Duradgor, dizayner, yig‘uvchi
+17 18|Quruq ombor va buyurtmachilargacha yo‘lni baholang|Qog‘oz, kesish, bosma yoki qadoqlash uskunasi|Texnolog, operator, dizayner
+19 20 21|Sanoat zonasi, ekologik talablar va maxsus saqlashni ekspert bilan tekshiring|Tasdiqlangan loyiha, nazorat laboratoriyasi|Texnolog, muhandis, sifat mutaxassisi
+22 23 24 25|Elektr limiti, sanoat zonasi va yuklash maydonini tekshiring|Ishlab chiqarish liniyasi, o‘lchov asboblari|Muhandis, operator, sifat nazoratchisi
+26 27 28 29 30 32|Butlovchi qismlar yetkazilishi, servis va sinov maydonini tekshiring|Yig‘ish stoli, sinov stendi, ombor|Konstruktor, montajchi, sifat nazoratchisi
+33|Sanoat mijozlari va ehtiyot qismlar omboriga yo‘lni o‘lchang|Diagnostika asboblari, servis transporti|Servis muhandisi, usta
+35|Tarmoqqa ulanish imkoniyati va iste’molchi yukini tekshiring|Texnik shart, hisoblagichlar, dispetcherlik|Energetik, texnik, dispetcher
+36 37|Suv manbai, tarmoq va oqova yo‘nalishini tekshiring|Tarmoq loyihasi, nazorat asboblari|Gidrotexnik, operator
+38 39|Chiqindi manbalari va qabul punktlarigacha masofani o‘lchang|Maxsus transport, ajratilgan maydon, hisob tizimi|Ekolog, operator, haydovchi
+41 42 43|Obyektga material keltirish va brigada qatnovini hisoblang|Loyiha, smeta, texnika ijarasi|Muhandis, smetachi, brigadir, usta
+45|Avtomobillar qayrilishi, navbat va oqova suvni tekshiring|Servis posti, diagnostika yoki yuvish uskunasi|Usta, qabulchi, ehtiyot qismlar mutaxassisi
+46|Yuk tushirish va magistralga chiqish vaqtini o‘lchang|Ombor, stellaj, tovar hisobi|Xaridchi, omborchi, savdo menejeri
+47|Piyoda 5–10 daqiqalik hududda xaridorlar oqimi va raqib narxini o‘lchang|Vitrina, kassa, qoldiq hisobi|Sotuvchi, kassir, xaridchi
+47.11|Mahalla kirishida ertalab va kechqurun xaridorlarni sanang|Sovutkich, tarozi, yaroqlilik nazorati|Kassir, sotuvchi, omborchi
+47.73|Poliklinika, mahalla va yaqin dorixonalar ish vaqtini solishtiring|Saqlash harorati nazorati, dorixona dasturi, litsenziya tekshiruvi|Farmatsevt, mudir
+49 50 51|Yo‘nalish bo‘yicha ikki tomonlama yuk yoki yo‘lovchi oqimini tekshiring|Transport ijarasi, servis, qatnov jadvali|Dispetcher, transport operatori, texnik
+52|Magistral va yuk terminaliga navbat vaqtini o‘lchang|Yuklash maydoni, stellaj, ombor hisobi|Logist, omborchi, operator
+53|Buyurtma zichligi va bir soatda yetkaziladigan jo‘natmalarni sinang|Saralash joyi, transport, kuzatuv dasturi|Kuryer, saralovchi, dispetcher
+55|Vokzal, turistik obyekt yoki biznes markazigacha vaqtni o‘lchang, past mavsumni hisoblang|Xonalar, kir yuvish, bron tizimi|Resepsionist, xona tozalovchi, administrator
+56|Ofislar yonida tushlikni, turar joy yonida kechki oqimni solishtiring. Ish va dam olish kunlari 12–14 va 18–21 da odamlar va band stollarni sanang. Yetkazish, parking, dudburon yo‘li, elektr va oqovani tekshiring|Issiq sex, sovutkich, alohida saqlash va yuvish joyi, kassa, menyu tannarxi|Oshpaz, ofitsiant, kassir, idish yuvuvchi, administrator
+56.21|Buyurtmachiga tig‘iz vaqtda yetkazish yo‘lini sinang|Tayyorlash sexi, termokonteyner, transport|Oshpaz, qadoqlovchi, haydovchi
+56.30|Bekat va ofislar yonida ertalabki oqimni o‘lchang|Suv filtri, ichimlik uskunasi, sovutkich|Barista, kassir
+58 59 60|Studiyada shovqin va internetni sinang, tarqatish kanalini aniqlang|Kontent huquqlari, tahrir dasturi, arxiv|Muharrir, prodyuser, texnik
+61|Qamrov, ulanish yo‘li va zaxira quvvatni tekshiring|Tarmoq loyihasi, monitoring|Tarmoq muhandisi, montajchi
+62 63|Masofaviy ish va ofis xarajatlarini solishtiring, zaxira internetni sinang|Kompyuter, hosting, test muhiti|Dasturchi, testchi, loyiha menejeri
+64 65 66|Regulyator talablari va mijoz kanalini avval aniqlang|Kapital rejasi, hisob va ichki nazorat|Tahlilchi, yurist, risk mutaxassisi
+68|Tanlangan mahalladagi bitimlar va bo‘sh turish muddatini solishtiring|Obyekt bazasi, shartnomalar|Agent, baholovchi, yurist
+69 70|Mijozlarga qatnov va maxfiy uchrashuv joyini baholang|Hujjat arxivi, hisob dasturi|Konsultant, hisobchi, yurist
+71 72|Sinov maydoni va malakali kadrlar mavjudligini tekshiring|Loyiha dasturi, o‘lchov vositalari|Muhandis, tadqiqotchi
+73 74|Mijoz segmentini kichik buyurtmada sinang|Portfolio, ijodiy dasturlar|Dizayner, menejer, tahlilchi
+75|Chorva xo‘jaliklari yoki uy hayvonlari egalari qatnovini baholang|Ko‘rik xonasi va saqlash joyi|Veterinar, yordamchi
+77|Qaytarish punkti, saqlash va servis xarajatini hisoblang|Ijara hisobi, inventar|Qabulchi, texnik
+78|Yirik ish beruvchilar va nomzodlar oqimini tekshiring|Nomzodlar bazasi, suhbat joyi|Rekruter, menejer
+79|Turistik yo‘nalish va mavsumiy talabni tekshiring|Bron tizimi, hamkorlar shartnomasi|Turagent, gid
+80|Faoliyatga ruxsat va buyurtmachi talablarini aniqlang|Shartnoma va xodimlar hisobi|Administrator, yurist
+81|Obyektlar orasidagi qatnov va suv manbaini tekshiring|Tozalash inventari, transport|Brigadir, xizmat xodimi
+82|Mijozlar ish vaqti va aloqa sifatini tekshiring|CRM, ish stansiyalari|Operator, administrator
+84 97 98 99|Institutsional yoki uy xo‘jaligi faoliyati. Xususiy biznes sifatida mosligini alohida tekshiring|Aniqlanmagan|Aniqlanmagan
+85|Maktab va bekatlardan piyoda yo‘lni, kechki guruh talabini tekshiring|Sinf, doska, o‘quv dasturi|O‘qituvchi, administrator
+86|Bemorlar uchun qulay kirish, muhandislik tarmoqlari va xona rejasini tekshiring|Xizmatga mos jihoz, sterilizatsiya va tibbiy chiqindi rejasi|Shifokor, hamshira, administrator
+87 88|Parvarish oluvchilar uchun to‘siqsiz kirish va transportni tekshiring|Moslashtirilgan xona, navbatchilik rejasi|Ijtimoiy xodim, parvarishchi
+90 91 93|Tomoshabin yoki a’zolar oqimi, sig‘im va shovqinni tekshiring|Zal, inventar, chiptalar tizimi|Administrator, instruktor, texnik
+92|Faoliyatning qonuniyligi va cheklovlarini regulyatordan aniqlang|Maxsus tekshiruv kerak|Yurist
+94|A’zolar geografiyasi va tashkilot shaklini aniqlang|A’zolik hisobi, uchrashuv joyi|Koordinator, hisobchi
+95|Mahalla va ehtiyot qismlar ta’minotini tekshiring|Usta stoli, diagnostika jihozi|Usta, qabulchi
+96|Mahalladagi qayta tashriflar va suv ta’minotini tekshiring|Qabul joyi, xizmat inventari|Usta, administrator
+96.02|Turar joy yaqinida kechki bronlar va raqib ustalar yukini tekshiring|Ko‘zgu, kreslo, yuvish va dezinfeksiya vositalari|Sartarosh, administrator

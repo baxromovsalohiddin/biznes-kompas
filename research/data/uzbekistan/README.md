@@ -1,0 +1,9 @@
+# O‘zbekiston faoliyat katalogi
+
+Saytda `?view=ifut` orqali ochiladi. Ma’lumotlar 2026-12-20 kuni jamlandi.
+
+- [Milliy statistika qo‘mitasi IFUT-2](https://stat.uz/uz/interaktiv-xizmatlar/statistik-klassifikasiyalar), [Word arxivi](https://www.stat.uz/uploads/docs/OKED_2_uzb.zip). O‘zDT 005-2011 asosiy jadvalidagi 683 kichik sinf, 615 sinf va 88 bo‘lim. Kodlar amaldagi ro‘yxatdan o‘tkazish portaliga solishtirilmagan. 16.29.0 va 46.42.2 izohlarda 16.29.1 va 46.42.9 tarzida kelgan. Asosiy jadval olindi. Lotincha qidiruv transliteratsiyasi norasmiy. 595 sinf uchun o‘zbekcha kirill izoh ajratildi. 19 bo‘sh izoh va 28.12 dagi buzilgan matn chiqarilmadi.
+- [SIAT 522](https://siat.stat.uz/data/522/) choraklik faylining 2026-Q3 ustuni. Dastlabki hududiy ko‘rsatkich, kichik biznes va qishloq xo‘jaligi kirmaydi. [SIAT 506](https://siat.stat.uz/data/506/) respublika sektorlari, [SIAT 2044](https://siat.stat.uz/data/2044/) yil boshidagi jami faol biznes subyektlari. Sektor va tuman kesimlarini o‘zaro ko‘paytirmang.
+- guides.txt satrlari muharrirlik taxminlari. Kod prefiksi, joy tekshiruvi, jihozlar va namunaviy rollar berilgan. Torroq prefiks ustun. Kasbiy yoki huquqiy talablar ro‘yxati sifatida ishlatmang.
+- Toshkent papkasidagi hukumat choralari bazasidan manbali confirmed yozuvlar hudud va umumiy toifa bo‘yicha saralanadi. Muddat va benefisiar maqomi avtomatik tekshirilmaydi. Hata.uz namunasida faqat jami yoki m² uchun aniq ko‘rsatilgan, maydoni mavjud, noodatiy narx sifatida belgilanmagan takliflar olinadi. 7689651 nuqtasi e’londan, 7551286 esa faqat tuman markazi. HH misollari 20.12.2026 da ko‘rilgan alohida takliflar.
+- JSON fayllarini qayta yaratish uchun loyiha ildizidan `python3 scripts/build_ifut.py /path/to/OKED_2_uzb.doc` ishlating. Mavjud CSV va tavsiyalarni qayta yig‘ish uchun `python3 scripts/build_ifut.py` yetarli.

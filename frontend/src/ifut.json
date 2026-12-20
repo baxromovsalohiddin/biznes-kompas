@@ -1,0 +1,6029 @@
+{
+ "localWages": {
+  "1700": 7274102,
+  "1735": 5676763,
+  "1735401": 7558385,
+  "1735204": 3762721,
+  "1735207": 4118558,
+  "1735209": 3906580,
+  "1735211": 4119648,
+  "1735212": 4367757,
+  "1735215": 6443492,
+  "1735218": 4945719,
+  "1735222": 5876586,
+  "1735225": 5502332,
+  "1735228": 7129285,
+  "1735230": 3968107,
+  "1735233": 4448897,
+  "1735236": 5169737,
+  "1735240": 4709318,
+  "1735243": 4191970,
+  "1735250": 4273505,
+  "1703": 5765424,
+  "1703401": 7470423,
+  "1703408": 5474087,
+  "1703202": 4608588,
+  "1703203": 4582591,
+  "1703206": 3583375,
+  "1703209": 4447058,
+  "1703210": 4181342,
+  "1703211": 4160685,
+  "1703214": 4926158,
+  "1703217": 3736980,
+  "1703220": 4604034,
+  "1703224": 7384649,
+  "1703227": 5198177,
+  "1703230": 4482310,
+  "1703232": 4383784,
+  "1703236": 3934279,
+  "1706": 5840852,
+  "1706401": 7300836,
+  "1706403": 8325735,
+  "1706204": 4026758,
+  "1706207": 4484961,
+  "1706212": 3707822,
+  "1706215": 4312700,
+  "1706219": 5818251,
+  "1706230": 4615702,
+  "1706232": 8979000,
+  "1706240": 4223567,
+  "1706242": 4893470,
+  "1706246": 3720208,
+  "1706258": 3836575,
+  "1708": 5506352,
+  "1708401": 7408022,
+  "1708201": 4451092,
+  "1708204": 4256169,
+  "1708209": 5693279,
+  "1708212": 4167652,
+  "1708215": 4017246,
+  "1708218": 4612176,
+  "1708220": 4893070,
+  "1708223": 4169350,
+  "1708225": 4716714,
+  "1708228": 4485512,
+  "1708235": 4073165,
+  "1708237": 3993748,
+  "1710": 4969726,
+  "1710401": 6838708,
+  "1710405": 4969173,
+  "1710240": 3779278,
+  "1710207": 4861556,
+  "1710212": 4724239,
+  "1710220": 3433023,
+  "1710224": 3748687,
+  "1710229": 3890950,
+  "1710232": 4409844,
+  "1710233": 3535498,
+  "1710234": 5362822,
+  "1710235": 7680576,
+  "1710237": 3965364,
+  "1710242": 3813698,
+  "1710245": 3626950,
+  "1710250": 3777106,
+  "1712": 8820535,
+  "1712401": 9359332,
+  "1712408": 12200949,
+  "1712412": 4354011,
+  "1712211": 9654091,
+  "1712216": 3863852,
+  "1712230": 4279887,
+  "1712234": 6721468,
+  "1712238": 3924582,
+  "1712244": 9434671,
+  "1712248": 13324764,
+  "1712251": 4289886,
+  "1714": 5395911,
+  "1714401": 6634810,
+  "1714204": 4143238,
+  "1714207": 4191994,
+  "1714212": 4502003,
+  "1714216": 4761483,
+  "1714219": 4900932,
+  "1714224": 5203430,
+  "1714229": 4374180,
+  "1714234": 4271948,
+  "1714236": 5616766,
+  "1714237": 4651214,
+  "1714242": 4735990,
+  "1718": 5373418,
+  "1718401": 7030035,
+  "1718406": 4910544,
+  "1718203": 4126370,
+  "1718206": 4156558,
+  "1718209": 4935379,
+  "1718212": 4269152,
+  "1718215": 4575520,
+  "1718216": 3819777,
+  "1718218": 4458718,
+  "1718224": 3969607,
+  "1718227": 4330065,
+  "1718230": 4317813,
+  "1718233": 5373589,
+  "1718235": 4658789,
+  "1718236": 4453678,
+  "1718238": 4759129,
+  "1722": 4988882,
+  "1722401": 7248461,
+  "1722201": 3471230,
+  "1722202": 4108052,
+  "1722203": 3766039,
+  "1722204": 5382066,
+  "1722207": 4125086,
+  "1722210": 4698756,
+  "1722212": 4427077,
+  "1722214": 4108832,
+  "1722215": 3904872,
+  "1722217": 4495681,
+  "1722220": 4951933,
+  "1722221": 3807283,
+  "1722223": 3816256,
+  "1722226": 4076565,
+  "1724": 5736031,
+  "1724401": 6936666,
+  "1724410": 9079180,
+  "1724413": 5705003,
+  "1724206": 4287931,
+  "1724212": 6251569,
+  "1724216": 4417882,
+  "1724220": 3779873,
+  "1724226": 4933974,
+  "1724228": 3959865,
+  "1724231": 5186801,
+  "1724235": 4459705,
+  "1727": 6889870,
+  "1727401": 8533444,
+  "1727404": 10177724,
+  "1727407": 6403584,
+  "1727413": 6466258,
+  "1727419": 6434426,
+  "1727415": 6189340,
+  "1727424": 4981898,
+  "1727206": 4152941,
+  "1727212": 6138358,
+  "1727220": 3956198,
+  "1727224": 6102917,
+  "1727228": 4012896,
+  "1727233": 4504652,
+  "1727237": 5760082,
+  "1727239": 5660456,
+  "1727248": 8918078,
+  "1727249": 4141441,
+  "1727250": 6804377,
+  "1727253": 5781894,
+  "1727256": 4391292,
+  "1727259": 6092540,
+  "1727265": 5401110,
+  "1730": 5383270,
+  "1730401": 7027037,
+  "1730405": 5977333,
+  "1730408": 5579739,
+  "1730412": 4636253,
+  "1730203": 4197172,
+  "1730206": 4576764,
+  "1730209": 4088682,
+  "1730212": 4423755,
+  "1730215": 4846416,
+  "1730218": 4250625,
+  "1730221": 4508217,
+  "1730224": 4712858,
+  "1730226": 3995708,
+  "1730227": 5778141,
+  "1730230": 4231046,
+  "1730233": 4760730,
+  "1730236": 4437432,
+  "1730238": 4262329,
+  "1730242": 4110339,
+  "1733": 5623203,
+  "1733401": 7620526,
+  "1733406": 6552932,
+  "1733204": 4311923,
+  "1733208": 3954206,
+  "1733212": 4029940,
+  "1733217": 4679608,
+  "1733220": 4148405,
+  "1733221": 6753071,
+  "1733223": 4201405,
+  "1733226": 4435359,
+  "1733230": 4497344,
+  "1733233": 5411481,
+  "1733236": 4339157,
+  "1726": 12300801,
+  "1726262": 6495458,
+  "1726264": 8001561,
+  "1726266": 15195541,
+  "1726269": 13960444,
+  "1726273": 14401892,
+  "1726277": 14007159,
+  "1726280": 9458124,
+  "1726283": 10672734,
+  "1726287": 12315517,
+  "1726290": 11718797,
+  "1726292": 6716133,
+  "1726294": 10676878
+ },
+ "support": [
+  {
+   "measure": "Turnover-tax ceiling raised",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Small businesses on turnover tax",
+   "source_url": "https://lex.uz/en/docs/8237126",
+   "effective_from": "2026-06-01",
+   "figures": "12000 x BHM a year (5.28 bn soum at BHM 440000 - derived)"
+  },
+  {
+   "measure": "Optional simplified VAT",
+   "where": "national",
+   "business_types": "catering;retail;services",
+   "applies_to": "Businesses mainly in catering, trade or services (not 50%+ state-owned, not large taxpayers)",
+   "source_url": "https://lex.uz/en/docs/8237126",
+   "effective_from": "2026-06-01 to 2030-01-01",
+   "figures": "VAT 6% on turnover; profit tax 0%; no input VAT credit; no tax returns"
+  },
+  {
+   "measure": "Rent for land next to catering/trade/service premises",
+   "where": "national",
+   "business_types": "catering;retail;services",
+   "applies_to": "Catering, trade and service businesses",
+   "source_url": "https://lex.uz/en/docs/8237126",
+   "effective_from": "2026-06-01",
+   "figures": "Rent = 1 x land tax for adjacent areas"
+  },
+  {
+   "measure": "Catering VAT refund",
+   "where": "national",
+   "business_types": "catering",
+   "applies_to": "Public catering businesses",
+   "source_url": "https://lex.uz/en/docs/8237126",
+   "effective_from": "2026-06-01",
+   "figures": "40% of VAT paid refunded regardless of non-cash revenue share"
+  },
+  {
+   "measure": "Alcohol fees consolidated",
+   "where": "national",
+   "business_types": "catering;retail",
+   "applies_to": "Retail alcohol sellers and catering selling alcohol",
+   "source_url": "https://lex.uz/en/docs/8237126",
+   "effective_from": "2027-01-01",
+   "figures": "10% of BHM"
+  },
+  {
+   "measure": "Double deduction of accounting and tax-adviser fees",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Small businesses",
+   "source_url": "https://lex.uz/en/docs/8237126",
+   "effective_from": "2027-01-01",
+   "figures": "Deduct 2x the fees paid"
+  },
+  {
+   "measure": "No tax audit for low risk",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Small businesses",
+   "source_url": "https://lex.uz/en/docs/8237126",
+   "effective_from": "until 2028-01-01",
+   "figures": "No audit if risk <= 500 mn soum; no field inspection if <= 100 mn soum"
+  },
+  {
+   "measure": "Automatic small VAT refunds",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "VAT payers",
+   "source_url": "https://lex.uz/en/docs/8237126",
+   "effective_from": "2026-05-28",
+   "figures": "Negative VAT differences up to 10 mn soum refunded automatically"
+  },
+  {
+   "measure": "Inspection moratorium",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Small businesses",
+   "source_url": "https://lex.uz/docs/-8442717",
+   "effective_from": "2026-08-28",
+   "figures": "3 years; exceptions: criminal cases, health, labour law, complaints, VAT refunds, liquidation"
+  },
+  {
+   "measure": "First-offence warning instead of fine",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "All businesses",
+   "source_url": "https://lex.uz/docs/-8442717",
+   "effective_from": "2027-01-01",
+   "figures": "10 days to fix a first harmless violation"
+  },
+  {
+   "measure": "Second Chance tax amnesty",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Small and medium businesses",
+   "source_url": "https://lex.uz/docs/-8442717",
+   "effective_from": "until 2026-12-31",
+   "figures": "Penalties written off if tax debt paid in full"
+  },
+  {
+   "measure": "Utility prepayment cut",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Businesses with remote electricity/gas meters",
+   "source_url": "https://lex.uz/docs/-8442717",
+   "effective_from": "2026-11-01",
+   "figures": "15% prepayment of monthly use"
+  },
+  {
+   "measure": "Cash settlement cap raised",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Businesses",
+   "source_url": "https://lex.uz/docs/-8442717",
+   "effective_from": "not stated",
+   "figures": "400 x BHM per settlement (176 mn soum at BHM 440000 - derived)"
+  },
+  {
+   "measure": "Loan guarantees (Entrepreneurship Development Company)",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Businesses",
+   "source_url": "https://lex.uz/docs/-8442717",
+   "effective_from": "not stated",
+   "figures": "Up to 75% of loan/lease/guarantee; cap 10 bn soum"
+  },
+  {
+   "measure": "Preferential loans for disciplined businesses",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Businesses with good tax/credit discipline",
+   "source_url": "https://lex.uz/docs/-8442717",
+   "effective_from": "not stated",
+   "figures": "Up to 5 bn soum; base rate minus 2 pp (12% at 14% base - derived); up to 120 months"
+  },
+  {
+   "measure": "Kelajak tadbirkori startup fund (UzVC)",
+   "where": "national",
+   "business_types": "startup",
+   "applies_to": "Startups in 8 priority areas",
+   "source_url": "https://lex.uz/docs/-8442717",
+   "effective_from": "2027 to 2030",
+   "figures": "Up to 30 startups x 5 bn soum; interest-free loan or SAFE; state stake <= 49%"
+  },
+  {
+   "measure": "Refinancing of micro-project loans",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Firms operating >= 1 year with >= 2 staff, creating >= 5 jobs",
+   "source_url": "https://www.lex.uz/acts/7746045",
+   "effective_from": "2025-11-01",
+   "figures": "Up to 500 mn soum; rate cap stated as 6% and no more than base + 4 pp"
+  },
+  {
+   "measure": "Loans for \"champion\" entrepreneurs",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Selected entrepreneurs",
+   "source_url": "https://www.lex.uz/acts/7746045",
+   "effective_from": "2025-11-01",
+   "figures": "Commercial bank loans up to 10 bn soum"
+  },
+  {
+   "measure": "Lower refinancing rate for hiring Social Register family members",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Businesses hiring from the Social Register",
+   "source_url": "https://www.lex.uz/acts/7746045",
+   "effective_from": "not stated",
+   "figures": "Up to 2% (5 staff), 4% (10), 6% (20)"
+  },
+  {
+   "measure": "Youth Business microloans (Aloqabank)",
+   "where": "national",
+   "business_types": "youth",
+   "applies_to": "People under 31",
+   "source_url": "https://lex.uz/docs/-8239691",
+   "effective_from": "2026-06-02",
+   "figures": "Up to 100 mn soum (insurance/guarantor) or 300 mn (collateral); base + 4 pp (18% at 14% base - derived); up to 7 years; 1 year principal grace"
+  },
+  {
+   "measure": "Youth Jobs loans",
+   "where": "national",
+   "business_types": "youth",
+   "applies_to": "Businesses hiring unemployed youth",
+   "source_url": "https://lex.uz/docs/-8239691",
+   "effective_from": "2026-06-02",
+   "figures": "Sole proprietors up to 2 bn soum (>= 2 youth jobs); legal entities up to 10 bn (2 youth per 1 bn); base + 4 pp; 7 years; 2 years grace"
+  },
+  {
+   "measure": "Kelajakka qadam (Uzmilliybank)",
+   "where": "national",
+   "business_types": "youth",
+   "applies_to": "Students and graduates under 31",
+   "source_url": "https://lex.uz/docs/-8239691",
+   "effective_from": "2026-06-02",
+   "figures": "Unsecured up to 20 mn soum (18 months); up to 300 mn (5 years) or 2 bn (7 years); base + 1 pp (15% - derived)"
+  },
+  {
+   "measure": "Youth business incubator in Tashkent city",
+   "where": "tashkent_city",
+   "business_types": "youth",
+   "applies_to": "Young entrepreneurs",
+   "source_url": "https://lex.uz/docs/-8239691",
+   "effective_from": "by 2026-12-31",
+   "figures": "Incubator to be set up by end-2026"
+  },
+  {
+   "measure": "Youth Entrepreneurship Fund loans",
+   "where": "national",
+   "business_types": "youth",
+   "applies_to": "Certified youth (top graduates of the programme)",
+   "source_url": "https://lex.uz/docs/-8154679",
+   "effective_from": "not stated",
+   "figures": "Up to 500 x BHM (220 mn soum - derived); 50% of base rate (7% - derived); 3 years; 6 months grace"
+  },
+  {
+   "measure": "Utility connection costs covered",
+   "where": "national",
+   "business_types": "youth",
+   "applies_to": "Youth-run firms registered <= 6 months, head under 30, founder >= 50%",
+   "source_url": "https://lex.uz/docs/-8154679",
+   "effective_from": "2026-07-01",
+   "figures": "Up to 10 x BHM (4.4 mn soum - derived) for electricity/water/sewerage connection"
+  },
+  {
+   "measure": "Industrial Development Fund loans to buy space in multi-storey industrial buildings",
+   "where": "tashkent_city",
+   "business_types": "manufacturing",
+   "applies_to": "Businesses in Tashkent buying up to 1000 m2 in multi-storey industrial facilities",
+   "source_url": "https://lex.uz/ru/docs/-8361482",
+   "effective_from": "2026-07-29",
+   "figures": "7 years, up to 2 years grace, 10% a year in soum, bank margin 4%"
+  },
+  {
+   "measure": "Vacant space in social facilities for private use",
+   "where": "tashkent_city",
+   "business_types": "all",
+   "applies_to": "Private businesses in Tashkent",
+   "source_url": "https://lex.uz/ru/docs/-8361482",
+   "effective_from": "2026-07-29",
+   "figures": "Up to 5 years use"
+  },
+  {
+   "measure": "Free use of technical-school buildings",
+   "where": "tashkent_city",
+   "business_types": "education",
+   "applies_to": "Businesses in Tashkent training 3000+ people a year through dual education",
+   "source_url": "https://lex.uz/ru/docs/-8361482",
+   "effective_from": "2026-07-29",
+   "figures": "Free use"
+  },
+  {
+   "measure": "Tourist streets programme",
+   "where": "tashkent_city",
+   "business_types": "tourism;catering",
+   "applies_to": "Tashkent tourist streets (service businesses on them indirectly)",
+   "source_url": "https://lex.uz/ru/docs/-8361482",
+   "effective_from": "2026-07-29",
+   "figures": "175 bn soum"
+  },
+  {
+   "measure": "Credit lines for women's projects via Xalq banki, Mikrokreditbank and Hamroh",
+   "where": "national",
+   "business_types": "women",
+   "applies_to": "Women entrepreneurs (through partner banks)",
+   "source_url": "https://lex.uz/ru/docs/-7422410",
+   "effective_from": "2025-03-08",
+   "figures": "USD 100 mn from the Restoration and Development Fund: 7 years, 3 years grace, at CBU base rate to banks; Hamroh on-lends at base + 2 pp (16% at the current 14% base rate, derived)"
+  },
+  {
+   "measure": "Free tax reporting for new businesses",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Newly registered businesses (optional)",
+   "source_url": "https://lex.uz/uz/docs/-8210422",
+   "effective_from": "2026-07-01",
+   "figures": "Soliq-servis files tax and financial reports free for the first 6 months"
+  },
+  {
+   "measure": "No audit if medium risks fixed",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Taxpayers with medium tax risk",
+   "source_url": "https://lex.uz/uz/docs/-8210422",
+   "effective_from": "2026-07-01",
+   "figures": "Notice of risks; no audit if fixed within 1 month"
+  },
+  {
+   "measure": "Fast VAT refunds for low-risk taxpayers",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Low-risk VAT payers",
+   "source_url": "https://lex.uz/uz/docs/-8210422",
+   "effective_from": "2027-01-01",
+   "figures": "Automated refund of negative VAT within 3 days"
+  },
+  {
+   "measure": "State-owned market space leased only by e-auction",
+   "where": "national",
+   "business_types": "retail",
+   "applies_to": "Tenants of dehqon markets and trade complexes with 50%+ state share",
+   "source_url": "https://lex.uz/uz/docs/-8210422",
+   "effective_from": "2026-07-01",
+   "figures": "Lease via E-auksion only"
+  },
+  {
+   "measure": "Online registration, automatic tax, e-wallet instead of bank account",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "Sole proprietors and self-employed",
+   "source_url": "https://lex.uz/docs/7681520",
+   "effective_from": "",
+   "figures": "E-wallet on a digital platform counts as a bank account; bank account optional; remote biometric registration from 1 Nov 2025; QR code for digital payments mandatory in retail from 1 Jan 2026"
+  },
+  {
+   "measure": "Women-led SME loans",
+   "where": "national",
+   "business_types": "women",
+   "applies_to": "SMEs where women hold 50%+ of founders' shares and/or a woman heads the business, and the project creates at least 10 jobs",
+   "source_url": "https://lex.uz/docs/7878175",
+   "effective_from": "2025-12-04",
+   "figures": "Up to 25,000 x BHM (11 bn soum at BHM 440000, derived) at up to CBU base + 10 pp; guarantee up to 70% of the loan"
+  },
+  {
+   "measure": "Interest compensation on commercial bank loans ('2+3' rule)",
+   "where": "national",
+   "business_types": "all",
+   "applies_to": "All categories of business entities, regardless of stability rating",
+   "source_url": "https://lex.uz/en/docs/-7807664",
+   "effective_from": "loans issued 2025-12-10 to 2030-12-31",
+   "figures": "Soum loans: the part of the rate above base + 4 pp, up to 10 pp, is compensated (rate above 18% at base 14%, derived). FX loans: the part above 8%, up to 4 pp. Working-capital loans: on up to 3 bn soum, up to 18 months, up to 6 months grace. Project loans: on up to 5 bn soum, up to 84 months, up to 24 months grace; first 2 years compensated, next 3 years only if sales grow 15%+ a year. Guarantee up to 50% of the loan, max 10 bn soum"
+  }
+ ],
+ "activities": {
+  "01.11.1": [
+   "Donli ekinlar (sholidan tashqari) yetishtirish",
+   "Донли экинлар (шолидан ташқари) етиштириш",
+   "A"
+  ],
+  "01.11.2": [
+   "Dukkakli ekinlar yetishtirish",
+   "Дуккакли экинлар етиштириш",
+   "A"
+  ],
+  "01.11.3": [
+   "Moyli ekinlar va ularning urug‘ini yetishtirish",
+   "Мойли экинлар ва уларнинг уруғини етиштириш",
+   "A"
+  ],
+  "01.12.0": [
+   "Sholi yetishtirish",
+   "Шоли етиштириш",
+   "A"
+  ],
+  "01.13.1": [
+   "Sabzavotlar yetishtirish",
+   "Сабзавотлар етиштириш",
+   "A"
+  ],
+  "01.13.2": [
+   "Poliz ekinlari yetishtirish",
+   "Полиз экинлари етиштириш",
+   "A"
+  ],
+  "01.13.3": [
+   "Kraxmal va inulinga boy ildizmevali ekinlar va ularning urug‘larini yetishtirish",
+   "Крахмал ва инулинга бой илдизмевали экинлар ва уларнинг уруғларини етиштириш",
+   "A"
+  ],
+  "01.13.9": [
+   "Boshqa ildizmevali ekinlar va ularning urug‘larini, qo‘ziqorinlar va tryufellarni yetishtirish",
+   "Бошқа илдизмевали экинлар ва уларнинг уруғларини, қўзиқоринлар ва трюфелларни етиштириш",
+   "A"
+  ],
+  "01.14.0": [
+   "Shakarqamish yetishtirish",
+   "Шакарқамиш етиштириш",
+   "A"
+  ],
+  "01.15.0": [
+   "Tamaki yetishtirish",
+   "Тамаки етиштириш",
+   "A"
+  ],
+  "01.16.1": [
+   "Paxta yetishtirish",
+   "Пахта етиштириш",
+   "A"
+  ],
+  "01.16.2": [
+   "Zig‘ir yetishtirish",
+   "Зиғир етиштириш",
+   "A"
+  ],
+  "01.16.9": [
+   "Boshqa yigiriluvchi (tolali) ekinlarni yetishtirish",
+   "Бошқа йигирилувчи (толали) экинларни етиштириш",
+   "A"
+  ],
+  "01.19.1": [
+   "Yem-xashak ekinlari va ularning urug‘larini yetishtirish",
+   "Ем-хашак экинлари ва уларнинг уруғларини етиштириш",
+   "A"
+  ],
+  "01.19.2": [
+   "Gullar va ularning urug‘larini yetishtirish",
+   "Гуллар ва уларнинг уруғларини етиштириш",
+   "A"
+  ],
+  "01.19.9": [
+   "Boshqa toifalarga kiritilmagan ko‘p yillik bo‘lmagan ekinlarni yetishtirish",
+   "Бошқа тоифаларга киритилмаган кўп йиллик бўлмаган экинларни етиштириш",
+   "A"
+  ],
+  "01.21.0": [
+   "Uzum yetishtirish",
+   "Узум етиштириш",
+   "A"
+  ],
+  "01.22.0": [
+   "Tropik va subtropik mevalar yetishtirish",
+   "Тропик ва субтропик мевалар етиштириш",
+   "A"
+  ],
+  "01.23.0": [
+   "Tsitrus mevalar yetishtirish",
+   "Цитрус мевалар етиштириш",
+   "A"
+  ],
+  "01.24.0": [
+   "Danakli va po‘choqli urug‘i bo‘lgan mevalar yetishtirish",
+   "Данакли ва пўчоқли уруғи бўлган мевалар етиштириш",
+   "A"
+  ],
+  "01.25.0": [
+   "Mevali daraxtlar, butalar va yong‘oqlarning boshqa turlarini yetishtirish",
+   "Мевали дарахтлар, буталар ва ёнғоқларнинг бошқа турларини етиштириш",
+   "A"
+  ],
+  "01.26.0": [
+   "Moyli mevalar yetishtirish",
+   "Мойли мевалар етиштириш",
+   "A"
+  ],
+  "01.27.0": [
+   "Ichimlik ishlab chiqarish uchun ekinlar yetishtirish",
+   "Ичимлик ишлаб чиқариш учун экинлар етиштириш",
+   "A"
+  ],
+  "01.28.0": [
+   "Ziravorlar, xushbo‘y, kuchli narkotik va farmatsevtika ekinlarini yetishtirish",
+   "Зираворлар, хушбўй, кучли наркотик ва фармацевтика экинларини етиштириш",
+   "A"
+  ],
+  "01.29.0": [
+   "Boshqa ko‘p yillik ekinlarni yetishtirish",
+   "Бошқа кўп йиллик экинларни етиштириш",
+   "A"
+  ],
+  "01.30.0": [
+   "Ko‘chatxona mahsulotlari ishlab chiqarish",
+   "Кўчатхона маҳсулотлари ишлаб чиқариш",
+   "A"
+  ],
+  "01.41.0": [
+   "Yirik shoxli qoramollarning sut beradigan zotlarini ko‘paytirish",
+   "Йирик шохли қорамолларнинг сут берадиган зотларини кўпайтириш",
+   "A"
+  ],
+  "01.42.0": [
+   "Yirik shoxli qoramollarning boshqa zotlarini va buyvollarni ko‘paytirish",
+   "Йирик шохли қорамолларнинг бошқа зотларини ва буйволларни кўпайтириш",
+   "A"
+  ],
+  "01.43.1": [
+   "Otlarni ko‘paytirish",
+   "Отларни кўпайтириш",
+   "A"
+  ],
+  "01.43.2": [
+   "Eshaklar, xachirlar va boshqa tuyoqli zotlarni ko‘paytirish",
+   "Эшаклар, хачирлар ва бошқа туёқли зотларни кўпайтириш",
+   "A"
+  ],
+  "01.44.0": [
+   "Tuyalar va tuyasimonlarni ko‘paytirish",
+   "Туялар ва туясимонларни кўпайтириш",
+   "A"
+  ],
+  "01.45.1": [
+   "Qorako‘l zotli qo‘ylarni ko‘paytirish",
+   "Қоракўл зотли қўйларни кўпайтириш",
+   "A"
+  ],
+  "01.45.2": [
+   "Qorako‘l zotlilardan tashqari qo‘ylarni ko‘paytirish",
+   "Қоракўл зотлилардан ташқари қўйларни кўпайтириш",
+   "A"
+  ],
+  "01.45.3": [
+   "Echkilarni ko‘paytirish",
+   "Эчкиларни кўпайтириш",
+   "A"
+  ],
+  "01.46.0": [
+   "Cho‘chqalar va cho‘chqa bolalarini ko‘paytirish",
+   "Чўчқалар ва чўчқа болаларини кўпайтириш",
+   "A"
+  ],
+  "01.47.0": [
+   "Parrandachilik",
+   "Паррандачилик",
+   "A"
+  ],
+  "01.49.1": [
+   "Ipak qurtini ko‘paytirish",
+   "Ипак қуртини кўпайтириш",
+   "A"
+  ],
+  "01.49.2": [
+   "Asalarilarni ko‘paytirish",
+   "Асалариларни кўпайтириш",
+   "A"
+  ],
+  "01.49.3": [
+   "Quyonlar va boshqa mo‘ynali hayvonlarni ko‘paytirish",
+   "Қуёнлар ва бошқа мўйнали ҳайвонларни кўпайтириш",
+   "A"
+  ],
+  "01.49.9": [
+   "Boshqa toifalarga kiritilmagan hayvonlarni ko‘paytirish",
+   "Бошқа тоифаларга киритилмаган ҳайвонларни кўпайтириш",
+   "A"
+  ],
+  "01.50.0": [
+   "Aralash qishloq xo‘jaligi",
+   "Аралаш қишлоқ хўжалиги",
+   "A"
+  ],
+  "01.61.1": [
+   "Qishloq xo‘jalik texnikasini operatori va texnik xodimi bilan berish",
+   "Қишлоқ хўжалик техникасини оператори ва техник ходими билан бериш",
+   "A"
+  ],
+  "01.61.2": [
+   "O‘simliklarni kasallik va zararkunanda hashoratlardan, shuningdek kemiruvchilardan himoya qilish",
+   "Ўсимликларни касаллик ва зараркунанда ҳашоратлардан, шунингдек кемирувчилардан ҳимоя қилиш",
+   "A"
+  ],
+  "01.61.3": [
+   "Qishloq xo‘jalik sug‘orish uskunalariga xizmat ko‘rsatish",
+   "Қишлоқ хўжалик суғориш ускуналарига хизмат кўрсатиш",
+   "A"
+  ],
+  "01.61.9": [
+   "Dehqonchilik sohasida boshqa xizmatlar ko‘rsatish",
+   "Деҳқончилик соҳасида бошқа хизматлар кўрсатиш",
+   "A"
+  ],
+  "01.62.0": [
+   "Hayvonlarni ko‘paytirish sohasidagi yordamchi faoliyat turlari",
+   "Ҳайвонларни кўпайтириш соҳасидаги ёрдамчи фаолият турлари",
+   "A"
+  ],
+  "01.63.0": [
+   "Hosil yig‘ilgandan keyingi qishloq xo‘jalik faoliyati",
+   "Ҳосил йиғилгандан кейинги қишлоқ хўжалик фаолияти",
+   "A"
+  ],
+  "01.64.0": [
+   "Urug‘larga ishlov berish va ekishga tayyorlash",
+   "Уруғларга ишлов бериш ва экишга тайёрлаш",
+   "A"
+  ],
+  "01.70.0": [
+   "Ovchilik va yovvoyi hayvonlarni tutish, bu sohalarda xizmat ko‘rsatish",
+   "Овчилик ва ёввойи ҳайвонларни тутиш, бу соҳаларда хизмат кўрсатиш",
+   "A"
+  ],
+  "02.10.0": [
+   "O‘rmonchilik va boshqa o‘rmon xo‘jaligi faoliyati",
+   "Ўрмончилик ва бошқа ўрмон хўжалиги фаолияти",
+   "A"
+  ],
+  "02.20.0": [
+   "Yog‘och tayyorlash",
+   "Ёғоч тайёрлаш",
+   "A"
+  ],
+  "02.30.0": [
+   "Yog‘ochdan tashqari o‘rmon mahsulotlarini yig‘ish",
+   "Ёғочдан ташқари ўрмон маҳсулотларини йиғиш",
+   "A"
+  ],
+  "02.40.0": [
+   "O‘rmonchilik sohasidagi texnik xizmatlar",
+   "Ўрмончилик соҳасидаги техник хизматлар",
+   "A"
+  ],
+  "03.11.0": [
+   "Dengizlarda baliq ovlash",
+   "Денгизларда балиқ овлаш",
+   "A"
+  ],
+  "03.12.0": [
+   "Chuchuk suvlarda baliq ovlash",
+   "Чучук сувларда балиқ овлаш",
+   "A"
+  ],
+  "03.21.0": [
+   "Dengiz akvakulturasi",
+   "Денгиз аквакультураси",
+   "A"
+  ],
+  "03.22.0": [
+   "Chuchuk suv akvakulturasi",
+   "Чучук сув аквакультураси",
+   "A"
+  ],
+  "05.10.0": [
+   "Toshko‘mir qazib olish",
+   "Тошкўмир қазиб олиш",
+   "B"
+  ],
+  "05.20.0": [
+   "Lignit qazib olish",
+   "Лигнит қазиб олиш",
+   "B"
+  ],
+  "06.10.0": [
+   "Xom neft qazib olish",
+   "Хом нефт қазиб олиш",
+   "B"
+  ],
+  "06.20.0": [
+   "Tabiiy gaz qazib olish",
+   "Табиий газ қазиб олиш",
+   "B"
+  ],
+  "07.10.0": [
+   "Temir rudasini qazib olish",
+   "Темир рудасини қазиб олиш",
+   "B"
+  ],
+  "07.21.0": [
+   "Uran va toriy rudalarini qazib olish",
+   "Уран ва торий рудаларини қазиб олиш",
+   "B"
+  ],
+  "07.29.0": [
+   "Boshqa rangli metall rudalarini qazib olish",
+   "Бошқа рангли металл рудаларини қазиб олиш",
+   "B"
+  ],
+  "08.11.0": [
+   "Qurilish va pardozlash uchun tosh, ohaktosh, gips, bo‘r va slanetslar qazib olish",
+   "Қурилиш ва пардозлаш учун тош, оҳактош, гипс, бўр ва сланецлар қазиб олиш",
+   "B"
+  ],
+  "08.12.0": [
+   "Ochiq shag‘al va qum konlarini ishlash, tuproq va kaolin qazib olish",
+   "Очиқ шағал ва қум конларини ишлаш, тупроқ ва каолин қазиб олиш",
+   "B"
+  ],
+  "08.91.0": [
+   "Kimyo sanoati va o‘g‘itlar ishlab chiqarish uchun mineral xom ashyolar qazib olish",
+   "Кимё саноати ва ўғитлар ишлаб чиқариш учун минерал хом ашёлар қазиб олиш",
+   "B"
+  ],
+  "08.92.0": [
+   "Torf qazib olish",
+   "Торф қазиб олиш",
+   "B"
+  ],
+  "08.93.0": [
+   "Tuz qazib olish",
+   "Туз қазиб олиш",
+   "B"
+  ],
+  "08.99.0": [
+   "Boshqa toifalarga kiritilmagan tog‘-kon sanoati bilan bog‘liq faoliyat",
+   "Бошқа тоифаларга киритилмаган тоғ-кон саноати билан боғлиқ фаолият",
+   "B"
+  ],
+  "09.10.0": [
+   "Neft va tabiiy gaz qazib olish sohasidagi texnik xizmatlar",
+   "Нефт ва табиий газ қазиб олиш соҳасидаги техник хизматлар",
+   "B"
+  ],
+  "09.90.0": [
+   "Tog‘-kon sanoatining boshqa sohalari va yopiq usulda qazishga texnik yordam ko‘rsatish",
+   "Тоғ-кон саноатининг бошқа соҳалари ва ёпиқ усулда қазишга техник ёрдам кўрсатиш",
+   "B"
+  ],
+  "10.11.1": [
+   "Qushxonalarda mol so‘yish, go‘shtga ishlov berish yoki qadoqlash",
+   "Қушхоналарда мол сўйиш, гўштга ишлов бериш ёки қадоқлаш",
+   "C"
+  ],
+  "10.11.2": [
+   "Yangi, sovitilgan va muzlatilgan go‘sht ishlab chiqarish",
+   "Янги, совитилган ва музлатилган гўшт ишлаб чиқариш",
+   "C"
+  ],
+  "10.11.9": [
+   "Go‘shtni qayta ishlash bo‘yicha boshqa faoliyat",
+   "Гўштни қайта ишлаш бўйича бошқа фаолият",
+   "C"
+  ],
+  "10.12.0": [
+   "Uy parrandalari go‘shtini qayta ishlash",
+   "Уй паррандалари гўштини қайта ишлаш",
+   "C"
+  ],
+  "10.13.1": [
+   "Tuzlangan, quritilgan yoki dudlangan go‘sht, parranda go‘shti va ozuqaviy submahsulotlar ishlab chiqarish",
+   "Тузланган, қуритилган ёки дудланган гўшт, парранда гўшти ва озуқавий субмаҳсулотлар ишлаб чиқариш",
+   "C"
+  ],
+  "10.13.2": [
+   "Kolbasa mahsulotlari ishlab chiqarish",
+   "Колбаса маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "10.13.9": [
+   "Boshqa toifalarga kiritilmagan go‘sht mahsulotlari ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган гўшт маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "10.20.0": [
+   "Baliq, qisqichbaqasimonlar va mollyuskalarni qayta ishlash va konservalash",
+   "Балиқ, қисқичбақасимонлар ва моллюскаларни қайта ишлаш ва консервалаш",
+   "C"
+  ],
+  "10.31.0": [
+   "Kartoshkani qayta ishlash va konservalash",
+   "Картошкани қайта ишлаш ва консервалаш",
+   "C"
+  ],
+  "10.32.0": [
+   "Meva va sabzavot sharbatlarini ishlab chiqarish",
+   "Мева ва сабзавот шарбатларини ишлаб чиқариш",
+   "C"
+  ],
+  "10.39.0": [
+   "Mevalar va sabzavotlarni qayta ishlash va konservalashning boshqa turlari",
+   "Мевалар ва сабзавотларни қайта ишлаш ва консервалашнинг бошқа турлари",
+   "C"
+  ],
+  "10.41.0": [
+   "O‘simlik va hayvonlar yog‘lari va moylarini ishlab chiqarish",
+   "Ўсимлик ва ҳайвонлар ёғлари ва мойларини ишлаб чиқариш",
+   "C"
+  ],
+  "10.42.0": [
+   "Margarin va ovqatga ishlatiladigan aralash yog‘lar ishlab chiqarish",
+   "Маргарин ва овқатга ишлатиладиган аралаш ёғлар ишлаб чиқариш",
+   "C"
+  ],
+  "10.51.0": [
+   "Sutni qayta ishlash va pishloq ishlab chiqarish",
+   "Сутни қайта ишлаш ва пишлоқ ишлаб чиқариш",
+   "C"
+  ],
+  "10.52.0": [
+   "Muzqaymoq ishlab chiqarish",
+   "Музқаймоқ ишлаб чиқариш",
+   "C"
+  ],
+  "10.61.0": [
+   "Tegirmon-yorma sanoati mahsulotlari ishlab chiqarish",
+   "Тегирмон-ёрма саноати маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "10.62.0": [
+   "Kraxmal va kraxmalli mahsulotlar ishlab chiqarish",
+   "Крахмал ва крахмалли маҳсулотлар ишлаб чиқариш",
+   "C"
+  ],
+  "10.71.0": [
+   "Non, xamirdan yangi tayyorlangan qandolat mahsulotlari, tort va pirojnoye ishlab chiqarish",
+   "Нон, хамирдан янги тайёрланган қандолат маҳсулотлари, торт ва пирожное ишлаб чиқариш",
+   "C"
+  ],
+  "10.72.0": [
+   "Suxari va pechene, xamirdan tayyorlangan uzoq saqlanadigan qandolat mahsulotlari ishlab chiqarish",
+   "Сухари ва печенье, хамирдан тайёрланган узоқ сақланадиган қандолат маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "10.73.0": [
+   "Makaron mahsulotlari va shunga o‘xshash unli mahsulotlar ishlab chiqarish",
+   "Макарон маҳсулотлари ва шунга ўхшаш унли маҳсулотлар ишлаб чиқариш",
+   "C"
+  ],
+  "10.81.0": [
+   "Shakar ishlab chiqarish",
+   "Шакар ишлаб чиқариш",
+   "C"
+  ],
+  "10.82.0": [
+   "Kakao, shokolad va sershakar qandolat mahsulotlari ishlab chiqarish",
+   "Какао, шоколад ва сершакар қандолат маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "10.83.0": [
+   "Choy va qahva ishlab chiqarish",
+   "Чой ва қаҳва ишлаб чиқариш",
+   "C"
+  ],
+  "10.84.0": [
+   "Ziravor va dorivorlar ishlab chiqarish",
+   "Зиравор ва дориворлар ишлаб чиқариш",
+   "C"
+  ],
+  "10.85.0": [
+   "Tayyor oziq-ovqat mahsulotlari ishlab chiqarish",
+   "Тайёр озиқ-овқат маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "10.86.0": [
+   "Bolalar ovqati va parhez oziq-ovqat mahsulotlari ishlab chiqarish",
+   "Болалар овқати ва парҳез озиқ-овқат маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "10.89.0": [
+   "Boshqa toifalarga kiritilmagan oziq-ovqat mahsulotlari ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган озиқ-овқат маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "10.91.0": [
+   "Fermalarda boqiladigan hayvonlar uchun tayyor ozuqa ishlab chiqarish",
+   "Фермаларда боқиладиган ҳайвонлар учун тайёр озуқа ишлаб чиқариш",
+   "C"
+  ],
+  "10.92.0": [
+   "Uy hayvonlari uchun tayyor ozuqa ishlab chiqarish",
+   "Уй ҳайвонлари учун тайёр озуқа ишлаб чиқариш",
+   "C"
+  ],
+  "11.01.0": [
+   "Spirtli ichimliklarni distillash, tozalash va aralashtirish",
+   "Спиртли ичимликларни дистиллаш, тозалаш ва аралаштириш",
+   "C"
+  ],
+  "11.02.0": [
+   "Uzumdan vino ishlab chiqarish",
+   "Узумдан вино ишлаб чиқариш",
+   "C"
+  ],
+  "11.03.0": [
+   "Sidr (olma vinosi) va boshqa meva vinolari ishlab chiqarish",
+   "Сидр (олма виноси) ва бошқа мева винолари ишлаб чиқариш",
+   "C"
+  ],
+  "11.04.0": [
+   "Boshqa distillanmagan fermentlangan (bijg‘itilgan) ichimliklar ishlab chiqarish",
+   "Бошқа дистилланмаган ферментланган (бижғитилган) ичимликлар ишлаб чиқариш",
+   "C"
+  ],
+  "11.05.0": [
+   "Pivo ishlab chiqarish",
+   "Пиво ишлаб чиқариш",
+   "C"
+  ],
+  "11.06.0": [
+   "Colod (undirib yanchilgan bug‘doy, arpa va sh.k.) ishlab chiqarish",
+   "Cолод (ундириб янчилган буғдой, арпа ва ш.к.) ишлаб чиқариш",
+   "C"
+  ],
+  "11.07.0": [
+   "Spirtsiz ichimliklar ishlab chiqarish; butilkada mineral suvlar va boshqa suvlar ishlab chiqarish",
+   "Спиртсиз ичимликлар ишлаб чиқариш; бутилкада минерал сувлар ва бошқа сувлар ишлаб чиқариш",
+   "C"
+  ],
+  "12.00.0": [
+   "Tamaki mahsulotlari ishlab chiqarish",
+   "Тамаки маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "13.10.1": [
+   "Paxta tolalarini tayyorlash va yigirish",
+   "Пахта толаларини тайёрлаш ва йигириш",
+   "C"
+  ],
+  "13.10.2": [
+   "Jun tolalarni tayyorlash va yigirish",
+   "Жун толаларни тайёрлаш ва йигириш",
+   "C"
+  ],
+  "13.10.3": [
+   "Ipak tolalarini tayyorlash va yigirish",
+   "Ипак толаларини тайёрлаш ва йигириш",
+   "C"
+  ],
+  "13.10.9": [
+   "Boshqa tolalarni tayyorlash va yigirish",
+   "Бошқа толаларни тайёрлаш ва йигириш",
+   "C"
+  ],
+  "13.20.1": [
+   "Ip gazlama ishlab chiqarish",
+   "Ип газлама ишлаб чиқариш",
+   "C"
+  ],
+  "13.20.2": [
+   "Jun gazlama ishlab chiqarish",
+   "Жун газлама ишлаб чиқариш",
+   "C"
+  ],
+  "13.20.3": [
+   "Ipak gazlama ishlab chiqarish",
+   "Ипак газлама ишлаб чиқариш",
+   "C"
+  ],
+  "13.20.9": [
+   "Boshqa gazlamalar ishlab chiqarish",
+   "Бошқа газламалар ишлаб чиқариш",
+   "C"
+  ],
+  "13.30.0": [
+   "To‘qimachilik mahsulotlarini bezash",
+   "Тўқимачилик маҳсулотларини безаш",
+   "C"
+  ],
+  "13.91.0": [
+   "To‘qilgan va trikotaj polotno ishlab chiqarish",
+   "Тўқилган ва трикотаж полотно ишлаб чиқариш",
+   "C"
+  ],
+  "13.92.0": [
+   "Kiyimdan tashqari tayyor to‘qimachilik mahsulotlari ishlab chiqarish",
+   "Кийимдан ташқари тайёр тўқимачилик маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "13.93.0": [
+   "Gilam va gilam mahsulotlari ishlab chiqarish",
+   "Гилам ва гилам маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "13.94.0": [
+   "Arqon, kanat, chilvir, bog‘ichlar ishlab chiqarish va to‘r to‘qish",
+   "Арқон, канат, чилвир, боғичлар ишлаб чиқариш ва тўр тўқиш",
+   "C"
+  ],
+  "13.95.0": [
+   "Kiyimdan tashqari noto‘qima mahsulotlar ishlab chiqarish",
+   "Кийимдан ташқари нотўқима маҳсулотлар ишлаб чиқариш",
+   "C"
+  ],
+  "13.96.0": [
+   "Boshqa texnik va sanoat to‘qimachilik mahsulotlari ishlab chiqarish",
+   "Бошқа техник ва саноат тўқимачилик маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "13.99.0": [
+   "Boshqa toifalarga kiritilmagan to‘qimachilik mahsulotlari ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган тўқимачилик маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "14.11.0": [
+   "Charmdan kiyimlar ishlab chiqarish",
+   "Чармдан кийимлар ишлаб чиқариш",
+   "C"
+  ],
+  "14.12.0": [
+   "Korjomalar ishlab chiqarish",
+   "Коржомалар ишлаб чиқариш",
+   "C"
+  ],
+  "14.13.0": [
+   "Boshqa ustki kiyimlar ishlab chiqarish",
+   "Бошқа устки кийимлар ишлаб чиқариш",
+   "C"
+  ],
+  "14.14.0": [
+   "Ichki kiyimlar ishlab chiqarish",
+   "Ички кийимлар ишлаб чиқариш",
+   "C"
+  ],
+  "14.19.0": [
+   "Boshqa kiyimlar va aksessuarlar ishlab chiqarish",
+   "Бошқа кийимлар ва аксессуарлар ишлаб чиқариш",
+   "C"
+  ],
+  "14.20.0": [
+   "Mo‘ynali mahsulotlar ishlab chiqarish",
+   "Мўйнали маҳсулотлар ишлаб чиқариш",
+   "C"
+  ],
+  "14.31.0": [
+   "To‘qilgan va trikotaj paypoq-noski mahsulotlari ishlab chiqarish",
+   "Тўқилган ва трикотаж пайпоқ-носки маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "14.39.0": [
+   "Boshqa to‘qilgan va trikotaj mahsulotlar ishlab chiqarish",
+   "Бошқа тўқилган ва трикотаж маҳсулотлар ишлаб чиқариш",
+   "C"
+  ],
+  "15.11.0": [
+   "Terini oshlash va ishlov berish; mo‘ynaga ishlov berish va bo‘yash",
+   "Терини ошлаш ва ишлов бериш; мўйнага ишлов бериш ва бўяш",
+   "C"
+  ],
+  "15.12.0": [
+   "Chemodanlar, ayollar sumkalari va teridan boshqa buyumlar ishlab chiqarish",
+   "Чемоданлар, аёллар сумкалари ва теридан бошқа буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "15.20.0": [
+   "Poyafzal ishlab chiqarish",
+   "Пойафзал ишлаб чиқариш",
+   "C"
+  ],
+  "16.10.0": [
+   "Taxta tilish va randalash sanoati",
+   "Тахта тилиш ва рандалаш саноати",
+   "C"
+  ],
+  "16.21.0": [
+   "Shpon, faner, yog‘ochdan plita va panellar ishlab chiqarish",
+   "Шпон, фанер, ёғочдан плита ва панеллар ишлаб чиқариш",
+   "C"
+  ],
+  "16.22.0": [
+   "Yig‘ma parket qoplamalar ishlab chiqarish",
+   "Йиғма паркет қопламалар ишлаб чиқариш",
+   "C"
+  ],
+  "16.23.0": [
+   "Boshqa yog‘och qurilish konstruktsiyalari va duradgorlik buyumlari ishlab chiqarish",
+   "Бошқа ёғоч қурилиш конструкциялари ва дурадгорлик буюмлари ишлаб чиқариш",
+   "C"
+  ],
+  "16.24.0": [
+   "Yog‘och idishlar ishlab chiqarish",
+   "Ёғоч идишлар ишлаб чиқариш",
+   "C"
+  ],
+  "16.29.0": [
+   "Boshqa yog‘och buyumlar ishlab chiqarish; po‘kak, pohol va to‘qish uchun materiallardan buyumlar ishlab chiqarish",
+   "Бошқа ёғоч буюмлар ишлаб чиқариш; пўкак, поҳол ва тўқиш учун материаллардан буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "17.11.0": [
+   "Qog‘oz massasi va tsellyuloza ishlab chiqarish",
+   "Қоғоз массаси ва целлюлоза ишлаб чиқариш",
+   "C"
+  ],
+  "17.12.0": [
+   "Qog‘oz va karton ishlab chiqarish",
+   "Қоғоз ва картон ишлаб чиқариш",
+   "C"
+  ],
+  "17.21.0": [
+   "Gofrirovka qilingan qog‘oz va karton, qog‘oz va karton tara (idish)lar ishlab chiqarish",
+   "Гофрировка қилинган қоғоз ва картон, қоғоз ва картон тара (идиш)лар ишлаб чиқариш",
+   "C"
+  ],
+  "17.22.0": [
+   "Xo‘jalik-maishiy va sanitariya-gigiyenaga mo‘ljallangan qog‘oz buyumlar ishlab chiqarish",
+   "Хўжалик-маиший ва санитария-гигиенага мўлжалланган қоғоз буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "17.23.0": [
+   "Yozuv qog‘ozi ishlab chiqarish",
+   "Ёзув қоғози ишлаб чиқариш",
+   "C"
+  ],
+  "17.24.0": [
+   "Gulqog‘oz ishlab chiqarish",
+   "Гулқоғоз ишлаб чиқариш",
+   "C"
+  ],
+  "17.29.0": [
+   "Qog‘oz va kartondan boshqa buyumlar ishlab chiqarish",
+   "Қоғоз ва картондан бошқа буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "18.11.0": [
+   "Gazetalar nashr qilish",
+   "Газеталар нашр қилиш",
+   "C"
+  ],
+  "18.12.0": [
+   "Matbaa faoliyatining boshqa turlari",
+   "Матбаа фаолиятининг бошқа турлари",
+   "C"
+  ],
+  "18.13.0": [
+   "Bosma shakllarni tayyorlash va informatsion faoliyat",
+   "Босма шаклларни тайёрлаш ва информацион фаолият",
+   "C"
+  ],
+  "18.14.0": [
+   "Broshyuralash-muqovalash va pardozlash faoliyati va ular bilan bog‘liq xizmatlar",
+   "Брошюралаш-муқовалаш ва пардозлаш фаолияти ва улар билан боғлиқ хизматлар",
+   "C"
+  ],
+  "18.20.0": [
+   "Axborot tarqatuvchilardagi yozuvlarni aks ettirish",
+   "Ахборот тарқатувчилардаги ёзувларни акс эттириш",
+   "C"
+  ],
+  "19.10.0": [
+   "Koks pechlari mahsulotlari ishlab chiqarish",
+   "Кокс печлари маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "19.20.0": [
+   "Neftni qayta ishlash mahsulotlari ishlab chiqarish",
+   "Нефтни қайта ишлаш маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "20.11.0": [
+   "Sanoat gazlari ishlab chiqarish",
+   "Саноат газлари ишлаб чиқариш",
+   "C"
+  ],
+  "20.12.0": [
+   "Bo‘yoq moddalar va pigmentlar ishlab chiqarish",
+   "Бўёқ моддалар ва пигментлар ишлаб чиқариш",
+   "C"
+  ],
+  "20.13.0": [
+   "Boshqa asosiy noorganik kimyoviy moddalar ishlab chiqarish",
+   "Бошқа асосий ноорганик кимёвий моддалар ишлаб чиқариш",
+   "C"
+  ],
+  "20.14.0": [
+   "Boshqa asosiy organik kimyoviy moddalar ishlab chiqarish",
+   "Бошқа асосий органик кимёвий моддалар ишлаб чиқариш",
+   "C"
+  ],
+  "20.15.1": [
+   "O‘g‘itlar ishlab chiqarish",
+   "Ўғитлар ишлаб чиқариш",
+   "C"
+  ],
+  "20.15.2": [
+   "Azotli birikmalar ishlab chiqarish",
+   "Азотли бирикмалар ишлаб чиқариш",
+   "C"
+  ],
+  "20.16.0": [
+   "Birlamchi formalarda plastmassa ishlab chiqarish",
+   "Бирламчи формаларда пластмасса ишлаб чиқариш",
+   "C"
+  ],
+  "20.17.0": [
+   "Birlamchi formalarda sintetik kauchuk ishlab chiqarish",
+   "Бирламчи формаларда синтетик каучук ишлаб чиқариш",
+   "C"
+  ],
+  "20.20.0": [
+   "Pestitsidlar va boshqa agrokimyoviy moddalar ishlab chiqarish",
+   "Пестицидлар ва бошқа агрокимёвий моддалар ишлаб чиқариш",
+   "C"
+  ],
+  "20.30.0": [
+   "Bo‘yoqlar, laklar va shu kabi bo‘yovchi moddalar, bosmaxona bo‘yoqlari va mastikalar ishlab chiqarish",
+   "Бўёқлар, лаклар ва шу каби бўёвчи моддалар, босмахона бўёқлари ва мастикалар ишлаб чиқариш",
+   "C"
+  ],
+  "20.41.0": [
+   "Sovun va yuvish vositalari, tozalash va sayqallash preparatlari ishlab chiqarish",
+   "Совун ва ювиш воситалари, тозалаш ва сайқаллаш препаратлари ишлаб чиқариш",
+   "C"
+  ],
+  "20.42.0": [
+   "Parfyumeriya va pardoz vositalari ishlab chiqarish",
+   "Парфюмерия ва пардоз воситалари ишлаб чиқариш",
+   "C"
+  ],
+  "20.51.0": [
+   "Portlovchi moddalar ishlab chiqarish",
+   "Портловчи моддалар ишлаб чиқариш",
+   "C"
+  ],
+  "20.52.0": [
+   "Yelim ishlab chiqarish",
+   "Елим ишлаб чиқариш",
+   "C"
+  ],
+  "20.53.0": [
+   "Efir moylari ishlab chiqarish",
+   "Эфир мойлари ишлаб чиқариш",
+   "C"
+  ],
+  "20.59.0": [
+   "Boshqa toifalarga kiritilmagan kimyoviy moddalar ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган кимёвий моддалар ишлаб чиқариш",
+   "C"
+  ],
+  "20.60.0": [
+   "Sun’iy tolalar ishlab chiqarish",
+   "Сунъий толалар ишлаб чиқариш",
+   "C"
+  ],
+  "21.10.0": [
+   "Asosiy farmatsevtika mahsulotlarini ishlab chiqarish",
+   "Асосий фармацевтика маҳсулотларини ишлаб чиқариш",
+   "C"
+  ],
+  "21.20.0": [
+   "Farmatsevtika preparatlarini ishlab chiqarish",
+   "Фармацевтика препаратларини ишлаб чиқариш",
+   "C"
+  ],
+  "22.11.1": [
+   "Rezina shina, pokrishka va kameralar ishlab chiqarish",
+   "Резина шина, покришка ва камералар ишлаб чиқариш",
+   "C"
+  ],
+  "22.11.2": [
+   "Rezina shina va pokrishkalarni tiklash",
+   "Резина шина ва покришкаларни тиклаш",
+   "C"
+  ],
+  "22.19.0": [
+   "Boshqa rezina buyumlar ishlab chiqarish",
+   "Бошқа резина буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "22.21.0": [
+   "Plastmassa plitalar, tasmalar, quvurlar va profillar ishlab chiqarish",
+   "Пластмасса плиталар, тасмалар, қувурлар ва профиллар ишлаб чиқариш",
+   "C"
+  ],
+  "22.22.0": [
+   "Tovarlar uchun plastik qadoqlash mahsulotlari ishlab chiqarish",
+   "Товарлар учун пластик қадоқлаш маҳсулотлари ишлаб чиқариш",
+   "C"
+  ],
+  "22.23.0": [
+   "Qurilish uchun plastik buyumlar ishlab chiqarish",
+   "Қурилиш учун пластик буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "22.29.0": [
+   "Boshqa plastmassa buyumlar ishlab chiqarish",
+   "Бошқа пластмасса буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.11.0": [
+   "Listlangan shisha ishlab chiqarish",
+   "Листланган шиша ишлаб чиқариш",
+   "C"
+  ],
+  "23.12.0": [
+   "Listlangan shishani qoliplash va ishlov berish",
+   "Листланган шишани қолиплаш ва ишлов бериш",
+   "C"
+  ],
+  "23.13.0": [
+   "Kovak shisha buyumlar ishlab chiqarish",
+   "Ковак шиша буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.14.0": [
+   "Shisha tola ishlab chiqarish",
+   "Шиша тола ишлаб чиқариш",
+   "C"
+  ],
+  "23.19.0": [
+   "Boshqa shisha buyumlarni, jumladan texnik buyumlarni, ishlab chiqarish va ishlov berish",
+   "Бошқа шиша буюмларни, жумладан техник буюмларни, ишлаб чиқариш ва ишлов бериш",
+   "C"
+  ],
+  "23.20.0": [
+   "O‘tga chidamli buyumlar ishlab chiqarish",
+   "Ўтга чидамли буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.31.0": [
+   "Keramik qoplama va plitalar ishlab chiqarish",
+   "Керамик қоплама ва плиталар ишлаб чиқариш",
+   "C"
+  ],
+  "23.32.0": [
+   "G‘isht, cherepitsa va pishirilgan loydan boshqa qurilish materiallari ishlab chiqarish",
+   "Ғишт, черепица ва пиширилган лойдан бошқа қурилиш материаллари ишлаб чиқариш",
+   "C"
+  ],
+  "23.41.0": [
+   "Maishiy va dekorativ keramik buyumlar ishlab chiqarish",
+   "Маиший ва декоратив керамик буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.42.0": [
+   "Keramikadan gigiyenik sanitariya-texnika buyumlari ishlab chiqarish",
+   "Керамикадан гигиеник санитария-техника буюмлари ишлаб чиқариш",
+   "C"
+  ],
+  "23.43.0": [
+   "Keramik izolyatsiyalovchi materiallar va garnituralar ishlab chiqarish",
+   "Керамик изоляцияловчи материаллар ва гарнитуралар ишлаб чиқариш",
+   "C"
+  ],
+  "23.44.0": [
+   "Boshqa texnik keramik buyumlar ishlab chiqarish",
+   "Бошқа техник керамик буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.49.0": [
+   "Boshqa keramik buyumlar ishlab chiqarish",
+   "Бошқа керамик буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.51.0": [
+   "Tsement ishlab chiqarish",
+   "Цемент ишлаб чиқариш",
+   "C"
+  ],
+  "23.52.0": [
+   "Ohak va qurilish uchun gips ishlab chiqarish",
+   "Оҳак ва қурилиш учун гипс ишлаб чиқариш",
+   "C"
+  ],
+  "23.61.0": [
+   "Betondan qurilish uchun buyumlar ishlab chiqarish",
+   "Бетондан қурилиш учун буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.62.0": [
+   "Qurilish maqsadlariga mo‘ljallangan gips buyumlar ishlab chiqarish",
+   "Қурилиш мақсадларига мўлжалланган гипс буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.63.0": [
+   "Tayyor beton ishlab chiqarish",
+   "Тайёр бетон ишлаб чиқариш",
+   "C"
+  ],
+  "23.64.0": [
+   "Quruq beton qorishmalari ishlab chiqarish",
+   "Қуруқ бетон қоришмалари ишлаб чиқариш",
+   "C"
+  ],
+  "23.65.0": [
+   "Tolali tsement ishlab chiqarish",
+   "Толали цемент ишлаб чиқариш",
+   "C"
+  ],
+  "23.69.0": [
+   "Beton, qurilish gipsi va tsementdan boshqa buyumlar ishlab chiqarish",
+   "Бетон, қурилиш гипси ва цементдан бошқа буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.70.0": [
+   "Toshni kesish, ishlov berish va pardozlash",
+   "Тошни кесиш, ишлов бериш ва пардозлаш",
+   "C"
+  ],
+  "23.91.0": [
+   "Abraziv buyumlar ishlab chiqarish",
+   "Абразив буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "23.99.0": [
+   "Boshqa toifalarga kiritilmagan nometall mineral mahsulotlar ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган нометалл минерал маҳсулотлар ишлаб чиқариш",
+   "C"
+  ],
+  "24.10.0": [
+   "Cho‘yan, po‘lat va temir qotishmalarni ishlab chiqarish",
+   "Чўян, пўлат ва темир қотишмаларни ишлаб чиқариш",
+   "C"
+  ],
+  "24.20.0": [
+   "Po‘lat quvur, quvuro‘tkazgich, profil, fitinglar ishlab chiqarish",
+   "Пўлат қувур, қувурўтказгич, профил, фитинглар ишлаб чиқариш",
+   "C"
+  ],
+  "24.31.0": [
+   "Sovuq holda cho‘zish",
+   "Совуқ ҳолда чўзиш",
+   "C"
+  ],
+  "24.32.0": [
+   "Tasma va tor tasmalarni sovuq holda prokatka qilish (yoyish)",
+   "Тасма ва тор тасмаларни совуқ ҳолда прокатка қилиш (ёйиш)",
+   "C"
+  ],
+  "24.33.0": [
+   "Sovuq holda qoliplash va faltsovka qilish",
+   "Совуқ ҳолда қолиплаш ва фальцовка қилиш",
+   "C"
+  ],
+  "24.34.0": [
+   "Sovuq holda cho‘zib tortish yo‘li bilan sim ishlab chiqarish",
+   "Совуқ ҳолда чўзиб тортиш йўли билан сим ишлаб чиқариш",
+   "C"
+  ],
+  "24.41.0": [
+   "Asl (qimmatbaho) metallar ishlab chiqarish",
+   "Асл (қимматбаҳо) металлар ишлаб чиқариш",
+   "C"
+  ],
+  "24.42.0": [
+   "Alyuminiy ishlab chiqarish",
+   "Алюминий ишлаб чиқариш",
+   "C"
+  ],
+  "24.43.0": [
+   "Qo‘rg‘oshin, rux, qalay ishlab chiqarish",
+   "Қўрғошин, рух, қалай ишлаб чиқариш",
+   "C"
+  ],
+  "24.44.0": [
+   "Mis ishlab chiqarish",
+   "Мис ишлаб чиқариш",
+   "C"
+  ],
+  "24.45.0": [
+   "Boshqa rangli metallar ishlab chiqarish",
+   "Бошқа рангли металлар ишлаб чиқариш",
+   "C"
+  ],
+  "24.46.0": [
+   "Yadro yonilg‘ilari ishlab chiqarish",
+   "Ядро ёнилғилари ишлаб чиқариш",
+   "C"
+  ],
+  "24.51.0": [
+   "Cho‘yan quyish",
+   "Чўян қуйиш",
+   "C"
+  ],
+  "24.52.0": [
+   "Po‘lat quyish",
+   "Пўлат қуйиш",
+   "C"
+  ],
+  "24.53.0": [
+   "Yengil metallar quyish",
+   "Енгил металлар қуйиш",
+   "C"
+  ],
+  "24.54.0": [
+   "Boshqa rangli metallar quyish",
+   "Бошқа рангли металлар қуйиш",
+   "C"
+  ],
+  "25.11.0": [
+   "Qurilish metall konstruktsiyalari va buyumlari ishlab chiqarish",
+   "Қурилиш металл конструкциялари ва буюмлари ишлаб чиқариш",
+   "C"
+  ],
+  "25.12.0": [
+   "Metall eshik va derazalar ishlab chiqarish",
+   "Металл эшик ва деразалар ишлаб чиқариш",
+   "C"
+  ],
+  "25.21.0": [
+   "Radiatorlar va markaziy isitish qozonlari ishlab chiqarish",
+   "Радиаторлар ва марказий иситиш қозонлари ишлаб чиқариш",
+   "C"
+  ],
+  "25.29.0": [
+   "Boshqa metall tsisterna, rezervuar va konteynerlar ishlab chiqarish",
+   "Бошқа металл цистерна, резервуар ва контейнерлар ишлаб чиқариш",
+   "C"
+  ],
+  "25.30.0": [
+   "Markaziy isitish qozonlaridan tashqari bug‘ qozonlari ishlab chiqarish",
+   "Марказий иситиш қозонларидан ташқари буғ қозонлари ишлаб чиқариш",
+   "C"
+  ],
+  "25.40.0": [
+   "Qurol va o‘q-dorilar ishlab chiqarish",
+   "Қурол ва ўқ-дорилар ишлаб чиқариш",
+   "C"
+  ],
+  "25.50.0": [
+   "Listlangan metallni bolg‘alash, iskanjalash, qoliplash, rolikli egish mashinalarida listlangan metallni profillash; poroshok metallurgiya",
+   "Листланган металлни болғалаш, исканжалаш, қолиплаш, роликли эгиш машиналарида листланган металлни профиллаш; порошок металлургия",
+   "C"
+  ],
+  "25.61.0": [
+   "Metallarga ishlov berish va metallarni qoplamalar bilan qoplash",
+   "Металларга ишлов бериш ва металларни қопламалар билан қоплаш",
+   "C"
+  ],
+  "25.62.0": [
+   "Mashinasozlikning asosiy texnologik jarayonlari",
+   "Машинасозликнинг асосий технологик жараёнлари",
+   "C"
+  ],
+  "25.71.0": [
+   "Ovqatlanish anjomlari ishlab chiqarish",
+   "Овқатланиш анжомлари ишлаб чиқариш",
+   "C"
+  ],
+  "25.72.0": [
+   "Qulf, ilmoq va oshiq-moshiqlar ishlab chiqarish",
+   "Қулф, илмоқ ва ошиқ-мошиқлар ишлаб чиқариш",
+   "C"
+  ],
+  "25.73.0": [
+   "Asboblar ishlab chiqarish",
+   "Асбоблар ишлаб чиқариш",
+   "C"
+  ],
+  "25.91.0": [
+   "Metall bochkalar va shu kabi idishlar ishlab chiqarish",
+   "Металл бочкалар ва шу каби идишлар ишлаб чиқариш",
+   "C"
+  ],
+  "25.92.0": [
+   "Yengil metallardan upakovka materiallari ishlab chiqarish",
+   "Енгил металлардан упаковка материаллари ишлаб чиқариш",
+   "C"
+  ],
+  "25.93.0": [
+   "Simdan buyumlar, zanjirlar va prujinalar ishlab chiqarish",
+   "Симдан буюмлар, занжирлар ва пружиналар ишлаб чиқариш",
+   "C"
+  ],
+  "25.94.0": [
+   "Mahkamlash uchun va rezbali buyumlar ishlab chiqarish",
+   "Маҳкамлаш учун ва резбали буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "25.99.0": [
+   "Boshqa toifalarga kiritilmagan tayyor metall buyumlar ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган тайёр металл буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "26.11.0": [
+   "Elektron qismlar ishlab chiqarish",
+   "Электрон қисмлар ишлаб чиқариш",
+   "C"
+  ],
+  "26.12.0": [
+   "Elektron yuklash panellari ishlab chiqarish",
+   "Электрон юклаш панеллари ишлаб чиқариш",
+   "C"
+  ],
+  "26.20.0": [
+   "Kompyuterlar va periferik uskunalar ishlab chiqarish",
+   "Компьютерлар ва периферик ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "26.30.0": [
+   "Kommunikatsiya uskunalari ishlab chiqarish",
+   "Коммуникация ускуналари ишлаб чиқариш",
+   "C"
+  ],
+  "26.40.0": [
+   "Maishiy elektronika asboblari ishlab chiqarish",
+   "Маиший электроника асбоблари ишлаб чиқариш",
+   "C"
+  ],
+  "26.51.0": [
+   "O‘lchash, nazorat, sinash va navigatsiya uchun asbob-uskunalar ishlab chiqarish",
+   "Ўлчаш, назорат, синаш ва навигация учун асбоб-ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "26.52.0": [
+   "Soatlar ishlab chiqarish",
+   "Соатлар ишлаб чиқариш",
+   "C"
+  ],
+  "26.60.0": [
+   "Nurlantiruvchi, elektr meditsina va elektr terapiya uskunalari ishlab chiqarish",
+   "Нурлантирувчи, электр медицина ва электр терапия ускуналари ишлаб чиқариш",
+   "C"
+  ],
+  "26.70.0": [
+   "Optika asboblari va fotografiya uskunalari ishlab chiqarish",
+   "Оптика асбоблари ва фотография ускуналари ишлаб чиқариш",
+   "C"
+  ],
+  "26.80.0": [
+   "Axborot uzatishning magnit va optik vositalarini ishlab chiqarish",
+   "Ахборот узатишнинг магнит ва оптик воситаларини ишлаб чиқариш",
+   "C"
+  ],
+  "27.11.0": [
+   "Elektr dvigatellar, generatorlar va transformatorlar ishlab chiqarish",
+   "Электр двигателлар, генераторлар ва трансформаторлар ишлаб чиқариш",
+   "C"
+  ],
+  "27.12.0": [
+   "Elektr taqsimlovchi va boshqaruv apparaturalari ishlab chiqarish",
+   "Электр тақсимловчи ва бошқарув аппаратуралари ишлаб чиқариш",
+   "C"
+  ],
+  "27.20.0": [
+   "Batareya va akkumulyatorlar ishlab chiqarish",
+   "Батарея ва аккумуляторлар ишлаб чиқариш",
+   "C"
+  ],
+  "27.31.0": [
+   "Optik tolali kabel ishlab chiqarish",
+   "Оптик толали кабель ишлаб чиқариш",
+   "C"
+  ],
+  "27.32.0": [
+   "Elektr simlari va kabelning boshqa turlarini ishlab chiqarish",
+   "Электр симлари ва кабелнинг бошқа турларини ишлаб чиқариш",
+   "C"
+  ],
+  "27.33.0": [
+   "Elektr asboblar ishlab chiqarish",
+   "Электр асбоблар ишлаб чиқариш",
+   "C"
+  ],
+  "27.40.0": [
+   "Elektr yoritish uskunalari ishlab chiqarish",
+   "Электр ёритиш ускуналари ишлаб чиқариш",
+   "C"
+  ],
+  "27.51.0": [
+   "Maishiy elektr asboblar ishlab chiqarish",
+   "Маиший электр асбоблар ишлаб чиқариш",
+   "C"
+  ],
+  "27.52.0": [
+   "Maishiy noelektr asboblar ishlab chiqarish",
+   "Маиший ноэлектр асбоблар ишлаб чиқариш",
+   "C"
+  ],
+  "27.90.0": [
+   "Boshqa elektr asboblar ishlab chiqarish",
+   "Бошқа электр асбоблар ишлаб чиқариш",
+   "C"
+  ],
+  "28.11.0": [
+   "Aviatsiya uchun mo‘ljallanganidan tashqari dvigatellar va turbinalar, avtomobil va mototsikllar dvigatellari ishlab chiqarish",
+   "Авиация учун мўлжалланганидан ташқари двигателлар ва турбиналар, автомобил ва мотоцикллар двигателлари ишлаб чиқариш",
+   "C"
+  ],
+  "28.12.0": [
+   "Gidravlik va pnevmatik uskunalar ishlab chiqarish",
+   "Гидравлик ва пневматик ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "28.13.0": [
+   "Boshqa nasos va kompressorlar ishlab chiqarish",
+   "Бошқа насос ва компрессорлар ишлаб чиқариш",
+   "C"
+  ],
+  "28.14.0": [
+   "Boshqa jo‘mrak va ventillar ishlab chiqarish",
+   "Бошқа жўмрак ва вентиллар ишлаб чиқариш",
+   "C"
+  ],
+  "28.15.0": [
+   "Podshipniklar, tishli g‘ildiraklar, tishli uzatma va yuritmalarning elementlarini ishlab chiqarish",
+   "Подшипниклар, тишли ғилдираклар, тишли узатма ва юритмаларнинг элементларини ишлаб чиқариш",
+   "C"
+  ],
+  "28.21.0": [
+   "Plita, pechka va pechka gorelkalari ishlab chiqarish",
+   "Плита, печка ва печка горелкалари ишлаб чиқариш",
+   "C"
+  ],
+  "28.22.0": [
+   "Ko‘tarma-transport uskunalari ishlab chiqarish",
+   "Кўтарма-транспорт ускуналари ишлаб чиқариш",
+   "C"
+  ],
+  "28.23.0": [
+   "Ofis texnikasi va jihozlari ishlab chiqarish (kompyuterlar va periferik uskunalardan tashqari)",
+   "Офис техникаси ва жиҳозлари ишлаб чиқариш (компьютерлар ва периферик ускуналардан ташқари)",
+   "C"
+  ],
+  "28.24.0": [
+   "Qo‘l elektr asboblari ishlab chiqarish",
+   "Қўл электр асбоблари ишлаб чиқариш",
+   "C"
+  ],
+  "28.25.0": [
+   "Sanoat sovitish va ventilyatsiya uskunalari ishlab chiqarish",
+   "Саноат совитиш ва вентиляция ускуналари ишлаб чиқариш",
+   "C"
+  ],
+  "28.29.0": [
+   "Boshqa toifalarga kiritilmagan umumiy foydalanishga mo‘ljallangan mashina va uskunalarni ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган умумий фойдаланишга мўлжалланган машина ва ускуналарни ишлаб чиқариш",
+   "C"
+  ],
+  "28.30.0": [
+   "Qishloq xo‘jaligi va o‘rmon xo‘jaligi texnikalarini ishlab chiqarish",
+   "Қишлоқ хўжалиги ва ўрмон хўжалиги техникаларини ишлаб чиқариш",
+   "C"
+  ],
+  "28.41.0": [
+   "Bosim ostida metallarga ishlov berish uchun uskunalar ishlab chiqarish",
+   "Босим остида металларга ишлов бериш учун ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "28.49.0": [
+   "Boshqa metallga ishlov beradigan dastgohlar ishlab chiqarish",
+   "Бошқа металлга ишлов берадиган дастгоҳлар ишлаб чиқариш",
+   "C"
+  ],
+  "28.91.0": [
+   "Metallurgiya uchun mashina va uskunalar ishlab chiqarish",
+   "Металлургия учун машина ва ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "28.92.0": [
+   "Tog‘-kon sanoati va yerosti konlari uchun texnika ishlab chiqarish",
+   "Тоғ-кон саноати ва ерости конлари учун техника ишлаб чиқариш",
+   "C"
+  ],
+  "28.93.0": [
+   "Oziq-ovqat mahsulotlari, ichimliklar va tamaki mahsulotlarini ishlab chiqarish va qayta ishlash uchun uskunalar ishlab chiqarish",
+   "Озиқ-овқат маҳсулотлари, ичимликлар ва тамаки маҳсулотларини ишлаб чиқариш ва қайта ишлаш учун ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "28.94.0": [
+   "To‘qimachilik, tikuvchilik, mo‘ynali va charm buyumlarni tayyorlash uchun mashina va uskunalar ishlab chiqarish",
+   "Тўқимачилик, тикувчилик, мўйнали ва чарм буюмларни тайёрлаш учун машина ва ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "28.95.0": [
+   "Qog‘oz va karton tayyorlash uchun mashina va uskunalar ishlab chiqarish",
+   "Қоғоз ва картон тайёрлаш учун машина ва ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "28.96.0": [
+   "Plastmassa va rezinani qayta ishlash uchun uskunalar ishlab chiqarish",
+   "Пластмасса ва резинани қайта ишлаш учун ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "28.99.0": [
+   "Boshqa toifalarga kiritilmagan, maxsus vazifalarga mo‘ljallangan boshqa mashina va uskunalar ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган, махсус вазифаларга мўлжалланган бошқа машина ва ускуналар ишлаб чиқариш",
+   "C"
+  ],
+  "29.10.0": [
+   "Motorli transport vositalari ishlab chiqarish",
+   "Моторли транспорт воситалари ишлаб чиқариш",
+   "C"
+  ],
+  "29.20.0": [
+   "Avtotransport vositalari uchun kuzovlar ishlab chiqarish; treylerlar va yarim pritseplar ishlab chiqarish",
+   "Автотранспорт воситалари учун кузовлар ишлаб чиқариш; трейлерлар ва ярим прицеплар ишлаб чиқариш",
+   "C"
+  ],
+  "29.31.0": [
+   "Avtotransport vositalari uchun elektr va elektron butlovchi qismlar ishlab chiqarish",
+   "Автотранспорт воситалари учун электр ва электрон бутловчи қисмлар ишлаб чиқариш",
+   "C"
+  ],
+  "29.32.0": [
+   "Avtotransport vositalari uchun boshqa butlovchi qismlar va aksessuarlar ishlab chiqarish",
+   "Автотранспорт воситалари учун бошқа бутловчи қисмлар ва аксессуарлар ишлаб чиқариш",
+   "C"
+  ],
+  "30.11.0": [
+   "Kemalar va suzuvchi konstruktsiyalar qurish",
+   "Кемалар ва сузувчи конструкциялар қуриш",
+   "C"
+  ],
+  "30.12.0": [
+   "Sayr va sport qayiqlari qurish",
+   "Сайр ва спорт қайиқлари қуриш",
+   "C"
+  ],
+  "30.20.0": [
+   "Temir yo‘l lokomotivlari va harakatdagi sostavlar ishlab chiqarish",
+   "Темир йўл локомотивлари ва ҳаракатдаги составлар ишлаб чиқариш",
+   "C"
+  ],
+  "30.30.0": [
+   "Uchish apparatlari, jumladan kosmik apparatlar, ishlab chiqarish",
+   "Учиш аппаратлари, жумладан космик аппаратлар, ишлаб чиқариш",
+   "C"
+  ],
+  "30.40.0": [
+   "Harbiy jangovor transport vositalari ishlab chiqarish",
+   "Ҳарбий жанговор транспорт воситалари ишлаб чиқариш",
+   "C"
+  ],
+  "30.91.0": [
+   "Mototsikllar ishlab chiqarish",
+   "Мотоцикллар ишлаб чиқариш",
+   "C"
+  ],
+  "30.92.0": [
+   "Velosipedlar va nogironlar aravachalari/kreslolari ishlab chiqarish",
+   "Велосипедлар ва ногиронлар аравачалари/креслолари ишлаб чиқариш",
+   "C"
+  ],
+  "30.99.0": [
+   "Boshqa toifalarga kiritilmagan boshqa transport vositalari va uskunalari ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган бошқа транспорт воситалари ва ускуналари ишлаб чиқариш",
+   "C"
+  ],
+  "31.01.0": [
+   "Ofis va magazinlar uchun mebel ishlab chiqarish",
+   "Офис ва магазинлар учун мебел ишлаб чиқариш",
+   "C"
+  ],
+  "31.02.0": [
+   "Oshxona uchun mebel ishlab chiqarish",
+   "Ошхона учун мебел ишлаб чиқариш",
+   "C"
+  ],
+  "31.03.0": [
+   "To‘shaklar ishlab chiqarish",
+   "Тўшаклар ишлаб чиқариш",
+   "C"
+  ],
+  "31.09.0": [
+   "Boshqa mebellar ishlab chiqarish",
+   "Бошқа мебеллар ишлаб чиқариш",
+   "C"
+  ],
+  "32.11.0": [
+   "Tanga zarb qilish",
+   "Танга зарб қилиш",
+   "C"
+  ],
+  "32.12.0": [
+   "Zargarlik buyumlari va shu kabi buyumlar ishlab chiqarish",
+   "Заргарлик буюмлари ва шу каби буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "32.13.0": [
+   "Bijuteriya va shu kabi buyumlar ishlab chiqarish",
+   "Бижутерия ва шу каби буюмлар ишлаб чиқариш",
+   "C"
+  ],
+  "32.20.0": [
+   "Musiqa asboblari ishlab chiqarish",
+   "Мусиқа асбоблари ишлаб чиқариш",
+   "C"
+  ],
+  "32.30.0": [
+   "Sport tovarlari ishlab chiqarish",
+   "Спорт товарлари ишлаб чиқариш",
+   "C"
+  ],
+  "32.40.0": [
+   "O‘yin va o‘yinchoqlar ishlab chiqarish",
+   "Ўйин ва ўйинчоқлар ишлаб чиқариш",
+   "C"
+  ],
+  "32.50.0": [
+   "Meditsina va stomatologiya asboblari va jihozlari ishlab chiqarish",
+   "Медицина ва стоматология асбоблари ва жиҳозлари ишлаб чиқариш",
+   "C"
+  ],
+  "32.91.0": [
+   "Supurgi va cho‘tkalar ishlab chiqarish",
+   "Супурги ва чўткалар ишлаб чиқариш",
+   "C"
+  ],
+  "32.99.0": [
+   "Boshqa toifalarga kiritilmagan boshqa mahsulotlar ishlab chiqarish",
+   "Бошқа тоифаларга киритилмаган бошқа маҳсулотлар ишлаб чиқариш",
+   "C"
+  ],
+  "33.11.0": [
+   "Tayyor metall buyumlarni ta’mirlash",
+   "Тайёр металл буюмларни таъмирлаш",
+   "C"
+  ],
+  "33.12.0": [
+   "Mashina va uskunalarni ta’mirlash",
+   "Машина ва ускуналарни таъмирлаш",
+   "C"
+  ],
+  "33.13.0": [
+   "Elektron va optik uskunalarni ta’mirlash",
+   "Электрон ва оптик ускуналарни таъмирлаш",
+   "C"
+  ],
+  "33.14.0": [
+   "Elektr uskunalarni ta’mirlash",
+   "Электр ускуналарни таъмирлаш",
+   "C"
+  ],
+  "33.15.0": [
+   "Kemalar va qayiqlarni ta’mirlash, texnik xizmat ko‘rsatish",
+   "Кемалар ва қайиқларни таъмирлаш, техник хизмат кўрсатиш",
+   "C"
+  ],
+  "33.16.0": [
+   "Havo kemalari va kosmik kemalarni ta’mirlash, texnik xizmat ko‘rsatish",
+   "Ҳаво кемалари ва космик кемаларни таъмирлаш, техник хизмат кўрсатиш",
+   "C"
+  ],
+  "33.17.1": [
+   "Temir yo‘l lokomotivlari va harakatdagi sostavlar, jumladan tramvaylar, metro vagonlari va trolleybuslarni ta’mirlash, texnik xizmat ko‘rsatish",
+   "Темир йўл локомотивлари ва ҳаракатдаги составлар, жумладан трамвайлар, метро вагонлари ва троллейбусларни таъмирлаш, техник хизмат кўрсатиш",
+   "C"
+  ],
+  "33.17.9": [
+   "Boshqa toifalarga kiritilmagan transport uskunalarining boshqa turlarini ta’mirlash va texnik xizmat ko‘rsatish",
+   "Бошқа тоифаларга киритилмаган транспорт ускуналарининг бошқа турларини таъмирлаш ва техник хизмат кўрсатиш",
+   "C"
+  ],
+  "33.19.0": [
+   "Boshqa uskunalarni ta’mirlash",
+   "Бошқа ускуналарни таъмирлаш",
+   "C"
+  ],
+  "33.20.0": [
+   "Sanoat texnika va uskunalarini montaj qilish (yig‘ish)",
+   "Саноат техника ва ускуналарини монтаж қилиш (йиғиш)",
+   "C"
+  ],
+  "35.11.1": [
+   "Issiqlik elektr stantsiyalari tomonidan elektr energiyasi ishlab chiqarish",
+   "Иссиқлик электр станциялари томонидан электр энергияси ишлаб чиқариш",
+   "D"
+  ],
+  "35.11.2": [
+   "Gidro elektr stantsiyalari tomonidan elektr energiyasi ishlab chiqarish",
+   "Гидро электр станциялари томонидан электр энергияси ишлаб чиқариш",
+   "D"
+  ],
+  "35.11.9": [
+   "Boshqa elektr stantsiyalari tomonidan elektr energiyasi ishlab chiqarish",
+   "Бошқа электр станциялари томонидан электр энергияси ишлаб чиқариш",
+   "D"
+  ],
+  "35.12.0": [
+   "Elektr energiyasini uzatish",
+   "Электр энергиясини узатиш",
+   "D"
+  ],
+  "35.13.0": [
+   "Elektr energiyasini taqsimlash",
+   "Электр энергиясини тақсимлаш",
+   "D"
+  ],
+  "35.14.0": [
+   "Elektr energiyasini sotish",
+   "Электр энергиясини сотиш",
+   "D"
+  ],
+  "35.21.0": [
+   "Gaz ishlab chiqarish",
+   "Газ ишлаб чиқариш",
+   "D"
+  ],
+  "35.22.0": [
+   "Gaz bilan ta’minlash tizimi orqali gazsimon yoqilg‘ini taqsimlash",
+   "Газ билан таъминлаш тизими орқали газсимон ёқилғини тақсимлаш",
+   "D"
+  ],
+  "35.23.0": [
+   "Uzatish quvurlari orqali gazsimon yoqilg‘ini sotish",
+   "Узатиш қувурлари орқали газсимон ёқилғини сотиш",
+   "D"
+  ],
+  "35.30.0": [
+   "Bug‘ uzatish va havoni konditsiyalash tizimlari",
+   "Буғ узатиш ва ҳавони кондициялаш тизимлари",
+   "D"
+  ],
+  "36.00.0": [
+   "Suvni yig‘ish, qayta ishlash va taqsimlash",
+   "Сувни йиғиш, қайта ишлаш ва тақсимлаш",
+   "E"
+  ],
+  "37.00.0": [
+   "Kanalizatsiya tizimi",
+   "Канализация тизими",
+   "E"
+  ],
+  "38.11.0": [
+   "Zararsiz chiqindilarni yig‘ish",
+   "Зарарсиз чиқиндиларни йиғиш",
+   "E"
+  ],
+  "38.12.0": [
+   "Zararli chiqindilarni yig‘ish",
+   "Зарарли чиқиндиларни йиғиш",
+   "E"
+  ],
+  "38.21.0": [
+   "Zararsiz chiqindilarga ishlov berish va yo‘qotish",
+   "Зарарсиз чиқиндиларга ишлов бериш ва йўқотиш",
+   "E"
+  ],
+  "38.22.0": [
+   "Zararli chiqindilarga ishlov berish va yo‘qotish",
+   "Зарарли чиқиндиларга ишлов бериш ва йўқотиш",
+   "E"
+  ],
+  "38.31.0": [
+   "Siniq bo‘laklarni yo‘qotish",
+   "Синиқ бўлакларни йўқотиш",
+   "E"
+  ],
+  "38.32.1": [
+   "Ikkilamchi xom ashyo olish uchun metall chiqindilarni saralash va qayta ishlash",
+   "Иккиламчи хом ашё олиш учун металл чиқиндиларни саралаш ва қайта ишлаш",
+   "E"
+  ],
+  "38.32.2": [
+   "Ikkilamchi xom ashyo olish uchun nometall chiqindilarni saralash va qayta ishlash",
+   "Иккиламчи хом ашё олиш учун нометалл чиқиндиларни саралаш ва қайта ишлаш",
+   "E"
+  ],
+  "39.00.0": [
+   "Tiklash va chiqindilarni yo‘qotish sohasidagi boshqa xizmatlar",
+   "Тиклаш ва чиқиндиларни йўқотиш соҳасидаги бошқа хизматлар",
+   "E"
+  ],
+  "41.10.0": [
+   "Qurilish loyihalarini ishlab chiqish",
+   "Қурилиш лойиҳаларини ишлаб чиқиш",
+   "F"
+  ],
+  "41.20.1": [
+   "Turar joy binolarini qurish",
+   "Турар жой биноларини қуриш",
+   "F"
+  ],
+  "41.20.2": [
+   "Yashash uchun mo‘ljallanmagan binolar qurish",
+   "Яшаш учун мўлжалланмаган бинолар қуриш",
+   "F"
+  ],
+  "42.11.0": [
+   "Yo‘llar va shosselar qurish",
+   "Йўллар ва шосселар қуриш",
+   "F"
+  ],
+  "42.12.0": [
+   "Temir yo‘llar va metro liniyalari qurish",
+   "Темир йўллар ва метро линиялари қуриш",
+   "F"
+  ],
+  "42.13.0": [
+   "Ko‘priklar va tunnellar qurish",
+   "Кўприклар ва туннеллар қуриш",
+   "F"
+  ],
+  "42.21.0": [
+   "Taqsimlovchi muhandislik ob’yektlari qurish",
+   "Тақсимловчи муҳандислик объектлари қуриш",
+   "F"
+  ],
+  "42.22.0": [
+   "Elektr energiyasi va telekommunikatsiya bilan ta’minlash uchun taqsimlovchi ob’yektlar qurish",
+   "Электр энергияси ва телекоммуникация билан таъминлаш учун тақсимловчи объектлар қуриш",
+   "F"
+  ],
+  "42.91.0": [
+   "Suv inshootlari qurish",
+   "Сув иншоотлари қуриш",
+   "F"
+  ],
+  "42.99.0": [
+   "Boshqa toifalarga kiritilmagan boshqa muhandislik inshootlari qurish",
+   "Бошқа тоифаларга киритилмаган бошқа муҳандислик иншоотлари қуриш",
+   "F"
+  ],
+  "43.11.0": [
+   "Binolarni qismlarga ajratish va buzish",
+   "Биноларни қисмларга ажратиш ва бузиш",
+   "F"
+  ],
+  "43.12.0": [
+   "Qurilish maydonchalaridagi tayyorgarlik ishlari",
+   "Қурилиш майдончаларидаги тайёргарлик ишлари",
+   "F"
+  ],
+  "43.13.0": [
+   "Qidiruv burg‘ulash",
+   "Қидирув бурғулаш",
+   "F"
+  ],
+  "43.21.0": [
+   "Elektrotexnik va montaj ishlari",
+   "Электротехник ва монтаж ишлари",
+   "F"
+  ],
+  "43.22.0": [
+   "Suv bilan ta’minlash, isitish va havoni konditsiyalash tizimlarini montaj qilish",
+   "Сув билан таъминлаш, иситиш ва ҳавони кондициялаш тизимларини монтаж қилиш",
+   "F"
+  ],
+  "43.29.1": [
+   "Izolyatsiyalash ishlari",
+   "Изоляциялаш ишлари",
+   "F"
+  ],
+  "43.29.9": [
+   "Boshqa toifalarga kiritilmagan qurilish-montaj ishlari",
+   "Бошқа тоифаларга киритилмаган қурилиш-монтаж ишлари",
+   "F"
+  ],
+  "43.31.0": [
+   "Suvoq ishlari",
+   "Сувоқ ишлари",
+   "F"
+  ],
+  "43.32.0": [
+   "Duradgorlik ishlari",
+   "Дурадгорлик ишлари",
+   "F"
+  ],
+  "43.33.0": [
+   "Pollarni qoplash va devor sirtini qoplash",
+   "Полларни қоплаш ва девор сиртини қоплаш",
+   "F"
+  ],
+  "43.34.0": [
+   "Bo‘yoqchilik va oyna solish ishlari",
+   "Бўёқчилик ва ойна солиш ишлари",
+   "F"
+  ],
+  "43.39.0": [
+   "Boshqa pardozlash ishlari",
+   "Бошқа пардозлаш ишлари",
+   "F"
+  ],
+  "43.91.0": [
+   "Tom yopish ishlari",
+   "Том ёпиш ишлари",
+   "F"
+  ],
+  "43.99.0": [
+   "Boshqa toifalarga kiritilmagan boshqa ixtisoslashtirilgan qurilish ishlari",
+   "Бошқа тоифаларга киритилмаган бошқа ихтисослаштирилган қурилиш ишлари",
+   "F"
+  ],
+  "45.11.1": [
+   "Avtomobillar va yengil motorli transport vositalarining ulgurji savdosi",
+   "Автомобиллар ва енгил моторли транспорт воситаларининг улгуржи савдоси",
+   "G"
+  ],
+  "45.11.2": [
+   "Avtomobillar va yengil motorli transport vositalarining chakana savdosi",
+   "Автомобиллар ва енгил моторли транспорт воситаларининг чакана савдоси",
+   "G"
+  ],
+  "45.19.1": [
+   "Boshqa motorli transport vositalarining ulgurji savdosi",
+   "Бошқа моторли транспорт воситаларининг улгуржи савдоси",
+   "G"
+  ],
+  "45.19.2": [
+   "Boshqa motorli transport vositalarining chakana savdosi",
+   "Бошқа моторли транспорт воситаларининг чакана савдоси",
+   "G"
+  ],
+  "45.20.1": [
+   "Yengil avtomobillarga texnik xizmat ko‘rsatish va ta’mirlash",
+   "Енгил автомобилларга техник хизмат кўрсатиш ва таъмирлаш",
+   "G"
+  ],
+  "45.20.2": [
+   "Boshqa avtomobillarga texnik xizmat ko‘rsatish va ta’mirlash",
+   "Бошқа автомобилларга техник хизмат кўрсатиш ва таъмирлаш",
+   "G"
+  ],
+  "45.20.3": [
+   "Avtomobillarni yuvish, sayqallash va shu kabi faoliyat",
+   "Автомобилларни ювиш, сайқаллаш ва шу каби фаолият",
+   "G"
+  ],
+  "45.20.9": [
+   "Boshqa toifalarga kiritilmagan, motorli transport vositalariga texnik xizmat ko‘rsatish va ta’mirlash turlari",
+   "Бошқа тоифаларга киритилмаган, моторли транспорт воситаларига техник хизмат кўрсатиш ва таъмирлаш турлари",
+   "G"
+  ],
+  "45.31.0": [
+   "Avtomobil detallari, uzellari va jihozlarining ulgurji savdosi",
+   "Автомобил деталлари, узеллари ва жиҳозларининг улгуржи савдоси",
+   "G"
+  ],
+  "45.32.0": [
+   "Avtomobil detallari, uzellari va jihozlarining chakana savdosi",
+   "Автомобил деталлари, узеллари ва жиҳозларининг чакана савдоси",
+   "G"
+  ],
+  "45.40.1": [
+   "Mototsikllar, ularning detallari, uzellari va jihozlarining ulgurji savdosi",
+   "Мотоцикллар, уларнинг деталлари, узеллари ва жиҳозларининг улгуржи савдоси",
+   "G"
+  ],
+  "45.40.2": [
+   "Mototsikllar, ularning detallari, uzellari va jihozlarining chakana savdosi",
+   "Мотоцикллар, уларнинг деталлари, узеллари ва жиҳозларининг чакана савдоси",
+   "G"
+  ],
+  "45.40.3": [
+   "Mototsikllarga texnik xizmat ko‘rsatish va ta’mirlash",
+   "Мотоциклларга техник хизмат кўрсатиш ва таъмирлаш",
+   "G"
+  ],
+  "46.11.0": [
+   "Qishloq xo‘jalik xom ashyosi, tirik hayvonlar, to‘qimachilik xom ashyosi va yarim fabrikatlar ulgurji savdosi bo‘yicha agentlar faoliyati",
+   "Қишлоқ хўжалик хом ашёси, тирик ҳайвонлар, тўқимачилик хом ашёси ва ярим фабрикатлар улгуржи савдоси бўйича агентлар фаолияти",
+   "G"
+  ],
+  "46.12.0": [
+   "Yoqilg‘i, rudalar, metallar va kimyoviy moddalar ulgurji savdosi bo‘yicha agentlar faoliyati",
+   "Ёқилғи, рудалар, металлар ва кимёвий моддалар улгуржи савдоси бўйича агентлар фаолияти",
+   "G"
+  ],
+  "46.13.0": [
+   "Yog‘och va qurilish materiallari ulgurji savdosi bo‘yicha agentlar faoliyati",
+   "Ёғоч ва қурилиш материаллари улгуржи савдоси бўйича агентлар фаолияти",
+   "G"
+  ],
+  "46.14.0": [
+   "Mashinalar, uskunalar, sanoat uskunalari, suv kemalari va havo kemalari ulgurji savdosi bo‘yicha agentlar faoliyati",
+   "Машиналар, ускуналар, саноат ускуналари, сув кемалари ва ҳаво кемалари улгуржи савдоси бўйича агентлар фаолияти",
+   "G"
+  ],
+  "46.15.0": [
+   "Mebel, maishiy tovarlar, temir-metall buyumlar va boshqa metall buyumlar ulgurji savdosi bo‘yicha agentlar faoliyati",
+   "Мебель, маиший товарлар, темир-металл буюмлар ва бошқа металл буюмлар улгуржи савдоси бўйича агентлар фаолияти",
+   "G"
+  ],
+  "46.16.0": [
+   "To‘qimachilik mahsulotlari, kiyim-kechak, poyafzal, mo‘ynali va charm buyumlar ulgurji savdosi bo‘yicha agentlar faoliyati",
+   "Тўқимачилик маҳсулотлари, кийим-кечак, пойафзал, мўйнали ва чарм буюмлар улгуржи савдоси бўйича агентлар фаолияти",
+   "G"
+  ],
+  "46.17.0": [
+   "Oziq-ovqat mahsulotlari, jumladan ichimliklar, va tamaki mahsulotlari ulgurji savdosi bo‘yicha agentlar faoliyati",
+   "Озиқ-овқат маҳсулотлари, жумладан ичимликлар, ва тамаки маҳсулотлари улгуржи савдоси бўйича агентлар фаолияти",
+   "G"
+  ],
+  "46.18.0": [
+   "Boshqa toifalarga kiritilmagan, tovarlarning alohida turlari yoki bir guruh tovarlar ulgurji savdosiga ixtisoslashgan agentlar faoliyati",
+   "Бошқа тоифаларга киритилмаган, товарларнинг алоҳида турлари ёки бир гуруҳ товарлар улгуржи савдосига ихтисослашган агентлар фаолияти",
+   "G"
+  ],
+  "46.19.0": [
+   "Keng assortimentdagi tovarlar ulgurji savdosi bo‘yicha agentlar faoliyati",
+   "Кенг ассортиментдаги товарлар улгуржи савдоси бўйича агентлар фаолияти",
+   "G"
+  ],
+  "46.21.1": [
+   "G‘alla, urug‘lar va hayvonlar uchun ozuqalarning ulgurji savdosi",
+   "Ғалла, уруғлар ва ҳайвонлар учун озуқаларнинг улгуржи савдоси",
+   "G"
+  ],
+  "46.21.2": [
+   "Ishlov berilmagan tamakining ulgurji savdosi",
+   "Ишлов берилмаган тамакининг улгуржи савдоси",
+   "G"
+  ],
+  "46.22.0": [
+   "Gullar va boshqa o‘simliklarning ulgurji savdosi",
+   "Гуллар ва бошқа ўсимликларнинг улгуржи савдоси",
+   "G"
+  ],
+  "46.23.0": [
+   "Tirik hayvonlar ulgurji savdosi",
+   "Тирик ҳайвонлар улгуржи савдоси",
+   "G"
+  ],
+  "46.24.0": [
+   "Teri va charmlarning ulgurji savdosi",
+   "Тери ва чармларнинг улгуржи савдоси",
+   "G"
+  ],
+  "46.31.0": [
+   "Mevalar va sabzavotlar ulgurji savdosi",
+   "Мевалар ва сабзавотлар улгуржи савдоси",
+   "G"
+  ],
+  "46.32.0": [
+   "Go‘sht va go‘sht mahsulotlari ulgurji savdosi",
+   "Гўшт ва гўшт маҳсулотлари улгуржи савдоси",
+   "G"
+  ],
+  "46.33.0": [
+   "Sut mahsulotlari, tuxum, ovqatga ishlatiladigan yog‘ va moylar ulgurji savdosi",
+   "Сут маҳсулотлари, тухум, овқатга ишлатиладиган ёғ ва мойлар улгуржи савдоси",
+   "G"
+  ],
+  "46.34.1": [
+   "Spirtli ichimliklar ulgurji savdosi",
+   "Спиртли ичимликлар улгуржи савдоси",
+   "G"
+  ],
+  "46.34.2": [
+   "Spirtsiz ichimliklar va pivoning ulgurji savdosi",
+   "Спиртсиз ичимликлар ва пивонинг улгуржи савдоси",
+   "G"
+  ],
+  "46.35.0": [
+   "Tamaki mahsulotlari ulgurji savdosi",
+   "Тамаки маҳсулотлари улгуржи савдоси",
+   "G"
+  ],
+  "46.36.0": [
+   "Shakar, shokolad va shakarli qandolat mahsulotlari ulgurji savdosi",
+   "Шакар, шоколад ва шакарли қандолат маҳсулотлари улгуржи савдоси",
+   "G"
+  ],
+  "46.37.0": [
+   "Qahva, choy, kakao va ziravorlar ulgurji savdosi",
+   "Қаҳва, чой, какао ва зираворлар улгуржи савдоси",
+   "G"
+  ],
+  "46.38.0": [
+   "Boshqa oziq-ovqat mahsulotlari, jumladan baliq, qisqichbaqasimonlar va mollyuskalar ulgurji savdosi",
+   "Бошқа озиқ-овқат маҳсулотлари, жумладан балиқ, қисқичбақасимонлар ва моллюскалар улгуржи савдоси",
+   "G"
+  ],
+  "46.39.0": [
+   "Oziq-ovqat mahsulotlari, jumladan ichimliklar, va tamaki mahsulotlari ixtisoslashmagan ulgurji savdosi",
+   "Озиқ-овқат маҳсулотлари, жумладан ичимликлар, ва тамаки маҳсулотлари ихтисослашмаган улгуржи савдоси",
+   "G"
+  ],
+  "46.41.0": [
+   "To‘qimachilik tovarlari ulgurji savdosi",
+   "Тўқимачилик товарлари улгуржи савдоси",
+   "G"
+  ],
+  "46.42.1": [
+   "Kiyimlar ulgurji savdosi",
+   "Кийимлар улгуржи савдоси",
+   "G"
+  ],
+  "46.42.2": [
+   "Poyafzallar ulgurji savdosi",
+   "Пойафзаллар улгуржи савдоси",
+   "G"
+  ],
+  "46.43.1": [
+   "Maishiy radio- va teleapparaturalar ulgurji savdosi",
+   "Маиший радио- ва телеаппаратуралар улгуржи савдоси",
+   "G"
+  ],
+  "46.43.2": [
+   "Audio va video tasmalar, yozuvli sd va dvd disklari ulgurji savdosi",
+   "Аудио ва видео тасмалар, ёзувли СD ва DVD дисклари улгуржи савдоси",
+   "G"
+  ],
+  "46.43.9": [
+   "Boshqa maishiy elektr tovarlar ulgurji savdosi",
+   "Бошқа маиший электр товарлар улгуржи савдоси",
+   "G"
+  ],
+  "46.44.0": [
+   "Chinni buyumlar, shisha idishlar va tozalash vositalari ulgurji savdosi",
+   "Чинни буюмлар, шиша идишлар ва тозалаш воситалари улгуржи савдоси",
+   "G"
+  ],
+  "46.45.0": [
+   "Parfyumeriya va pardoz tovarlari ulgurji savdosi",
+   "Парфюмерия ва пардоз товарлари улгуржи савдоси",
+   "G"
+  ],
+  "46.46.0": [
+   "Farmatsevtika tovarlari ulgurji savdosi",
+   "Фармацевтика товарлари улгуржи савдоси",
+   "G"
+  ],
+  "46.47.1": [
+   "Maishiy mebellar va gilamlar ulgurji savdosi",
+   "Маиший мебеллар ва гиламлар улгуржи савдоси",
+   "G"
+  ],
+  "46.47.2": [
+   "Yoritish uskunalari ulgurji savdosi",
+   "Ёритиш ускуналари улгуржи савдоси",
+   "G"
+  ],
+  "46.48.0": [
+   "Soatlar va zargarlik buyumlari ulgurji savdosi",
+   "Соатлар ва заргарлик буюмлари улгуржи савдоси",
+   "G"
+  ],
+  "46.49.0": [
+   "Boshqa maishiy tovarlar ulgurji savdosi",
+   "Бошқа маиший товарлар улгуржи савдоси",
+   "G"
+  ],
+  "46.51.0": [
+   "Kompyuterlar, kompyuter periferik uskunalari va dasturiy ta’minot ulgurji savdosi",
+   "Компьютерлар, компьютер периферик ускуналари ва дастурий таъминот улгуржи савдоси",
+   "G"
+  ],
+  "46.52.0": [
+   "Elektron va telekommunikatsion uskunalar va ularning ehtiyot qismlari ulgurji savdosi",
+   "Электрон ва телекоммуникацион ускуналар ва уларнинг эҳтиёт қисмлари улгуржи савдоси",
+   "G"
+  ],
+  "46.61.0": [
+   "Qishloq xo‘jaligi texnikalari, uskunalari va ehtiyot qismlari ulgurji savdosi",
+   "Қишлоқ хўжалиги техникалари, ускуналари ва эҳтиёт қисмлари улгуржи савдоси",
+   "G"
+  ],
+  "46.62.0": [
+   "Mexanik dastgohlar ulgurji savdosi",
+   "Механик дастгоҳлар улгуржи савдоси",
+   "G"
+  ],
+  "46.63.0": [
+   "Tog‘-kon sanoati va fuqarolik qurilishi uchun texnikalar ulgurji savdosi",
+   "Тоғ-кон саноати ва фуқаролик қурилиши учун техникалар улгуржи савдоси",
+   "G"
+  ],
+  "46.64.0": [
+   "To‘qimachilik, tikuvchilik va trikotaj sanoati uchun texnikalar ulgurji savdosi",
+   "Тўқимачилик, тикувчилик ва трикотаж саноати учун техникалар улгуржи савдоси",
+   "G"
+  ],
+  "46.65.0": [
+   "Ofis mebellari ulgurji savdosi",
+   "Офис мебеллари улгуржи савдоси",
+   "G"
+  ],
+  "46.66.0": [
+   "Boshqa ofis texnikasi va uskunalari ulgurji savdosi",
+   "Бошқа офис техникаси ва ускуналари улгуржи савдоси",
+   "G"
+  ],
+  "46.69.0": [
+   "Boshqa texnika va uskunalar ulgurji savdosi",
+   "Бошқа техника ва ускуналар улгуржи савдоси",
+   "G"
+  ],
+  "46.71.0": [
+   "Qattiq, suyuq va gazsimon yoqilg‘i va shu kabi mahsulotlar ulgurji savdosi",
+   "Қаттиқ, суюқ ва газсимон ёқилғи ва шу каби маҳсулотлар улгуржи савдоси",
+   "G"
+  ],
+  "46.72.0": [
+   "Metall va metall rudalari ulgurji savdosi",
+   "Металл ва металл рудалари улгуржи савдоси",
+   "G"
+  ],
+  "46.73.0": [
+   "Yog‘och, qurilish materiallari va sanitariya-texnik uskunalar ulgurji savdosi",
+   "Ёғоч, қурилиш материаллари ва санитария-техник ускуналар улгуржи савдоси",
+   "G"
+  ],
+  "46.74.0": [
+   "Metall buyumlar, suv quvurlari va isitish uskunalari va inventarlari ulgurji savdosi",
+   "Металл буюмлар, сув қувурлари ва иситиш ускуналари ва инвентарлари улгуржи савдоси",
+   "G"
+  ],
+  "46.75.0": [
+   "Kimyoviy mahsulotlar ulgurji savdosi",
+   "Кимёвий маҳсулотлар улгуржи савдоси",
+   "G"
+  ],
+  "46.76.0": [
+   "Boshqa oraliq mahsulotlar ulgurji savdosi",
+   "Бошқа оралиқ маҳсулотлар улгуржи савдоси",
+   "G"
+  ],
+  "46.77.0": [
+   "Chiqindi va siniq parchalar ulgurji savdosi",
+   "Чиқинди ва синиқ парчалар улгуржи савдоси",
+   "G"
+  ],
+  "46.90.0": [
+   "Ixtisoslashmagan ulgurji savdo",
+   "Ихтисослашмаган улгуржи савдо",
+   "G"
+  ],
+  "47.11.0": [
+   "Ixtisoslashmagan do‘konlarda asosan oziq-ovqat mahsulotlari, jumladan ichimliklar, va tamaki mahsulotlari chakana savdosi",
+   "Ихтисослашмаган дўконларда асосан озиқ-овқат маҳсулотлари, жумладан ичимликлар, ва тамаки маҳсулотлари чакана савдоси",
+   "G"
+  ],
+  "47.19.0": [
+   "Ixtisoslashmagan do‘konlarda boshqa tovarlar chakana savdosi",
+   "Ихтисослашмаган дўконларда бошқа товарлар чакана савдоси",
+   "G"
+  ],
+  "47.21.0": [
+   "Ixtisoslashgan do‘konlarda mevalar va sabzavotlar chakana savdosi",
+   "Ихтисослашган дўконларда мевалар ва сабзавотлар чакана савдоси",
+   "G"
+  ],
+  "47.22.0": [
+   "Ixtisoslashgan do‘konlarda go‘sht va go‘sht mahsulotlari chakana savdosi",
+   "Ихтисослашган дўконларда гўшт ва гўшт маҳсулотлари чакана савдоси",
+   "G"
+  ],
+  "47.23.0": [
+   "Ixtisoslashgan do‘konlarda baliq, qisqichbaqasimonlar va mollyuskalar chakana savdosi",
+   "Ихтисослашган дўконларда балиқ, қисқичбақасимонлар ва моллюскалар чакана савдоси",
+   "G"
+  ],
+  "47.24.0": [
+   "Ixtisoslashgan do‘konlarda non mahsulotlari, undan tayyorlangan va shakarli qandolat mahsulotlari chakana savdosi",
+   "Ихтисослашган дўконларда нон маҳсулотлари, ундан тайёрланган ва шакарли қандолат маҳсулотлари чакана савдоси",
+   "G"
+  ],
+  "47.25.1": [
+   "Spirtli ichimliklar chakana savdosi",
+   "Спиртли ичимликлар чакана савдоси",
+   "G"
+  ],
+  "47.25.2": [
+   "Spirtsiz ichimliklar va pivoning chakana savdosi",
+   "Спиртсиз ичимликлар ва пивонинг чакана савдоси",
+   "G"
+  ],
+  "47.26.0": [
+   "Ixtisoslashgan do‘konlarda tamaki mahsulotlari chakana savdosi",
+   "Ихтисослашган дўконларда тамаки маҳсулотлари чакана савдоси",
+   "G"
+  ],
+  "47.29.0": [
+   "Ixtisoslashgan do‘konlarda boshqa oziq-ovqat mahsulotlari chakana savdosi",
+   "Ихтисослашган дўконларда бошқа озиқ-овқат маҳсулотлари чакана савдоси",
+   "G"
+  ],
+  "47.30.0": [
+   "Ixtisoslashgan do‘konlarda motor yoqilg‘isi chakana savdosi",
+   "Ихтисослашган дўконларда мотор ёқилғиси чакана савдоси",
+   "G"
+  ],
+  "47.41.0": [
+   "Ixtisoslashgan do‘konlarda kompyuterlar, periferik uskunalar va dasturiy ta’minot chakana savdosi",
+   "Ихтисослашган дўконларда компьютерлар, периферик ускуналар ва дастурий таъминот чакана савдоси",
+   "G"
+  ],
+  "47.42.0": [
+   "Ixtisoslashgan do‘konlarda telekommunikatsiya uskunalari chakana savdosi",
+   "Ихтисослашган дўконларда телекоммуникация ускуналари чакана савдоси",
+   "G"
+  ],
+  "47.43.0": [
+   "Ixtisoslashgan do‘konlarda audio- va videoapparaturalar chakana savdosi",
+   "Ихтисослашган дўконларда аудио- ва видеоаппаратуралар чакана савдоси",
+   "G"
+  ],
+  "47.51.0": [
+   "Ixtisoslashgan do‘konlarda to‘qimachilik buyumlari chakana savdosi",
+   "Ихтисослашган дўконларда тўқимачилик буюмлари чакана савдоси",
+   "G"
+  ],
+  "47.52.0": [
+   "Ixtisoslashgan do‘konlarda mayda-chuyda metall buyumlar, lok-bo‘yoq materiallari va shishalar chakana savdosi",
+   "Ихтисослашган дўконларда майда-чуйда металл буюмлар, лок-бўёқ материаллари ва шишалар чакана савдоси",
+   "G"
+  ],
+  "47.53.1": [
+   "Ixtisoslashgan do‘konlarda gilamlar va gilam mahsulotlari chakana savdosi",
+   "Ихтисослашган дўконларда гиламлар ва гилам маҳсулотлари чакана савдоси",
+   "G"
+  ],
+  "47.53.9": [
+   "Ixtisoslashgan do‘konlarda boshqa devor va pol qoplamalari chakana savdosi",
+   "Ихтисослашган дўконларда бошқа девор ва пол қопламалари чакана савдоси",
+   "G"
+  ],
+  "47.54.0": [
+   "Ixtisoslashgan do‘konlarda maishiy elektr tovarlari chakana savdosi",
+   "Ихтисослашган дўконларда маиший электр товарлари чакана савдоси",
+   "G"
+  ],
+  "47.59.1": [
+   "Ixtisoslashgan do‘konlarda mebellar chakana savdosi",
+   "Ихтисослашган дўконларда мебеллар чакана савдоси",
+   "G"
+  ],
+  "47.59.9": [
+   "Ixtisoslashgan do‘konlarda yoritish uskunalari va boshqa maishiy jihozlar chakana savdosi",
+   "Ихтисослашган дўконларда ёритиш ускуналари ва бошқа маиший жиҳозлар чакана савдоси",
+   "G"
+  ],
+  "47.61.0": [
+   "Ixtisoslashgan do‘konlarda kitoblar chakana savdosi",
+   "Ихтисослашган дўконларда китоблар чакана савдоси",
+   "G"
+  ],
+  "47.62.0": [
+   "Ixtisoslashgan do‘konlarda gazetalar, jurnallar va kantselyariya tovarlari chakana savdosi",
+   "Ихтисослашган дўконларда газеталар, журналлар ва канцелярия товарлари чакана савдоси",
+   "G"
+  ],
+  "47.63.0": [
+   "Ixtisoslashgan do‘konlarda video va audio yozuvlar chakana savdosi",
+   "Ихтисослашган дўконларда видео ва аудио ёзувлар чакана савдоси",
+   "G"
+  ],
+  "47.64.0": [
+   "Ixtisoslashgan do‘konlarda sport tovarlari chakana savdosi",
+   "Ихтисослашган дўконларда спорт товарлари чакана савдоси",
+   "G"
+  ],
+  "47.65.0": [
+   "Ixtisoslashgan do‘konlarda o‘yin va o‘yinchoqlar chakana savdosi",
+   "Ихтисослашган дўконларда ўйин ва ўйинчоқлар чакана савдоси",
+   "G"
+  ],
+  "47.71.1": [
+   "Ixtisoslashgan do‘konlarda trikotaj va paypoq-noski buyumlari chakana savdosi",
+   "Ихтисослашган дўконларда трикотаж ва пайпоқ-носки буюмлари чакана савдоси",
+   "G"
+  ],
+  "47.71.2": [
+   "Ixtisoslashgan do‘konlarda kiyimlar chakana savdosi (trikotaj va paypoq-noski buyumlaridan tashqari)",
+   "Ихтисослашган дўконларда кийимлар чакана савдоси (трикотаж ва пайпоқ-носки буюмларидан ташқари)",
+   "G"
+  ],
+  "47.72.1": [
+   "Ixtisoslashgan do‘konlarda poyafzal chakana savdosi",
+   "Ихтисослашган дўконларда пойафзал чакана савдоси",
+   "G"
+  ],
+  "47.72.2": [
+   "Ixtisoslashgan do‘konlarda charm buyumlar chakana savdosi",
+   "Ихтисослашган дўконларда чарм буюмлар чакана савдоси",
+   "G"
+  ],
+  "47.73.0": [
+   "Ixtisoslashgan do‘konlarda farmatsevtika tovarlari chakana savdosi",
+   "Ихтисослашган дўконларда фармацевтика товарлари чакана савдоси",
+   "G"
+  ],
+  "47.74.0": [
+   "Ixtisoslashgan do‘konlarda meditsina va ortopedik tovarlar chakana savdosi",
+   "Ихтисослашган дўконларда медицина ва ортопедик товарлар чакана савдоси",
+   "G"
+  ],
+  "47.75.0": [
+   "Ixtisoslashgan do‘konlarda pardoz tovarlari va gigiyena predmetlari chakana savdosi",
+   "Ихтисослашган дўконларда пардоз товарлари ва гигиена предметлари чакана савдоси",
+   "G"
+  ],
+  "47.76.0": [
+   "Ixtisoslashgan do‘konlarda gullar va boshqa o‘simliklar, urug‘lar, o‘g‘itlar, uy hayvonlari va ular uchun ozuqalar chakana savdosi",
+   "Ихтисослашган дўконларда гуллар ва бошқа ўсимликлар, уруғлар, ўғитлар, уй ҳайвонлари ва улар учун озуқалар чакана савдоси",
+   "G"
+  ],
+  "47.77.0": [
+   "Ixtisoslashgan do‘konlarda soatlar va zargarlik buyumlari chakana savdosi",
+   "Ихтисослашган дўконларда соатлар ва заргарлик буюмлари чакана савдоси",
+   "G"
+  ],
+  "47.78.0": [
+   "Ixtisoslashgan do‘konlarda boshqa yangi tovarlar chakana savdosi",
+   "Ихтисослашган дўконларда бошқа янги товарлар чакана савдоси",
+   "G"
+  ],
+  "47.79.0": [
+   "Ilgari iste’molda bo‘lgan tovarlar chakana savdosi",
+   "Илгари истеъмолда бўлган товарлар чакана савдоси",
+   "G"
+  ],
+  "47.81.0": [
+   "Chodirlar va bozorlarda oziq-ovqat mahsulotlari, ichimliklar va tamaki mahsulotlari chakana savdosi",
+   "Чодирлар ва бозорларда озиқ-овқат маҳсулотлари, ичимликлар ва тамаки маҳсулотлари чакана савдоси",
+   "G"
+  ],
+  "47.82.0": [
+   "Chodirlar va bozorlarda to‘qimachilik mahsulotlari, kiyim va poyafzallar chakana savdosi",
+   "Чодирлар ва бозорларда тўқимачилик маҳсулотлари, кийим ва пойафзаллар чакана савдоси",
+   "G"
+  ],
+  "47.89.0": [
+   "Chodirlar va bozorlarda boshqa tovarlar chakana savdosi",
+   "Чодирлар ва бозорларда бошқа товарлар чакана савдоси",
+   "G"
+  ],
+  "47.91.0": [
+   "Pochta va internet orqali chakana savdo",
+   "Почта ва Интернет орқали чакана савдо",
+   "G"
+  ],
+  "47.99.0": [
+   "Do‘konlar, chodirlar va bozorlardan tashqaridagi boshqa chakana savdo",
+   "Дўконлар, чодирлар ва бозорлардан ташқаридаги бошқа чакана савдо",
+   "G"
+  ],
+  "49.10.0": [
+   "Temir yo‘l yo‘lovchi transporti, shaharlararo",
+   "Темир йўл йўловчи транспорти, шаҳарлараро",
+   "H"
+  ],
+  "49.20.0": [
+   "Temir yo‘l yuk transporti",
+   "Темир йўл юк транспорти",
+   "H"
+  ],
+  "49.31.0": [
+   "Shahar va shahar atrofiga qatnaydigan quruqlikdagi yo‘lovchi transporti",
+   "Шаҳар ва шаҳар атрофига қатнайдиган қуруқликдаги йўловчи транспорти",
+   "H"
+  ],
+  "49.32.0": [
+   "Taksi faoliyati",
+   "Такси фаолияти",
+   "H"
+  ],
+  "49.39.0": [
+   "Boshqa toifalarga kiritilmagan quruqlikdagi yo‘lovchi tashishning boshqa turlari",
+   "Бошқа тоифаларга киритилмаган қуруқликдаги йўловчи ташишнинг бошқа турлари",
+   "H"
+  ],
+  "49.41.0": [
+   "Avtomobil transportida yuk tashish",
+   "Автомобил транспортида юк ташиш",
+   "H"
+  ],
+  "49.42.0": [
+   "Ko‘chish bo‘yicha xizmat ko‘rsatish",
+   "Кўчиш бўйича хизмат кўрсатиш",
+   "H"
+  ],
+  "49.50.0": [
+   "Quvurlar orqali yuk tashish",
+   "Қувурлар орқали юк ташиш",
+   "H"
+  ],
+  "50.10.0": [
+   "Dengiz va qirg‘oqbo‘yi yo‘lovchi transporti",
+   "Денгиз ва қирғоқбўйи йўловчи транспорти",
+   "H"
+  ],
+  "50.20.0": [
+   "Dengiz va qirg‘oqbo‘yi yuk transporti",
+   "Денгиз ва қирғоқбўйи юк транспорти",
+   "H"
+  ],
+  "50.30.0": [
+   "Daryo yo‘lovchi transporti",
+   "Дарё йўловчи транспорти",
+   "H"
+  ],
+  "50.40.0": [
+   "Daryo yuk transporti",
+   "Дарё юк транспорти",
+   "H"
+  ],
+  "51.10.0": [
+   "Havo yo‘lovchi transporti",
+   "Ҳаво йўловчи транспорти",
+   "H"
+  ],
+  "51.21.0": [
+   "Havo yuk transporti",
+   "Ҳаво юк транспорти",
+   "H"
+  ],
+  "51.22.0": [
+   "Kosmik transport tizimi",
+   "Космик транспорт тизими",
+   "H"
+  ],
+  "52.10.0": [
+   "Omborlarga joylash va saqlash",
+   "Омборларга жойлаш ва сақлаш",
+   "H"
+  ],
+  "52.21.0": [
+   "Quruqlik transporti sohasidagi xizmatlar",
+   "Қуруқлик транспорти соҳасидаги хизматлар",
+   "H"
+  ],
+  "52.22.0": [
+   "Suv transporti sohasidagi xizmatlar",
+   "Сув транспорти соҳасидаги хизматлар",
+   "H"
+  ],
+  "52.23.0": [
+   "Havo transporti sohasidagi xizmatlar",
+   "Ҳаво транспорти соҳасидаги хизматлар",
+   "H"
+  ],
+  "52.24.0": [
+   "Yuklarga ishlov berish",
+   "Юкларга ишлов бериш",
+   "H"
+  ],
+  "52.29.1": [
+   "Temir yo‘l, avtotransport, dengiz yoki havo orqali transportda tashishni tashkil qilish",
+   "Темир йўл, автотранспорт, денгиз ёки ҳаво орқали транспортда ташишни ташкил қилиш",
+   "H"
+  ],
+  "52.29.2": [
+   "Bojxona agentlarining xizmatlari",
+   "Божхона агентларининг хизматлари",
+   "H"
+  ],
+  "52.29.9": [
+   "Boshqa toifalarga kiritilmagan, tashish jarayonidagi boshqa kuzatib borish xizmatlari",
+   "Бошқа тоифаларга киритилмаган, ташиш жараёнидаги бошқа кузатиб бориш хизматлари",
+   "H"
+  ],
+  "53.10.0": [
+   "Ommaviy qamrov zonasida xizmat ko‘rsatish bo‘yicha majburiyatlar asosidagi pochta xizmati",
+   "Оммавий қамров зонасида хизмат кўрсатиш бўйича мажбуриятлар асосидаги почта хизмати",
+   "H"
+  ],
+  "53.20.0": [
+   "Boshqa pochta va kurerlik faoliyati",
+   "Бошқа почта ва курьерлик фаолияти",
+   "H"
+  ],
+  "55.10.0": [
+   "Mehmonxonalar va shunga o‘xshash yashash joylari",
+   "Меҳмонхоналар ва шунга ўхшаш яшаш жойлари",
+   "I"
+  ],
+  "55.20.0": [
+   "Dam olish kunlarida va boshqa qisqa yashash muddatlarida turar joy bilan ta’minlash",
+   "Дам олиш кунларида ва бошқа қисқа яшаш муддатларида турар жой билан таъминлаш",
+   "I"
+  ],
+  "55.30.0": [
+   "Turistik oromgohlar, dam olish va ko‘ngilochar parklar va shaharchalar",
+   "Туристик оромгоҳлар, дам олиш ва кўнгилочар парклар ва шаҳарчалар",
+   "I"
+  ],
+  "55.90.0": [
+   "Yashash uchun boshqa joylar xizmatlari",
+   "Яшаш учун бошқа жойлар хизматлари",
+   "I"
+  ],
+  "56.10.0": [
+   "Restoranlar va oziq-ovqat mahsulotlari yetkazish bo‘yicha xizmatlar",
+   "Ресторанлар ва озиқ-овқат маҳсулотлари етказиш бўйича хизматлар",
+   "I"
+  ],
+  "56.21.0": [
+   "Buyurtma bo‘yicha ovqat yetkazib berish",
+   "Буюртма бўйича овқат етказиб бериш",
+   "I"
+  ],
+  "56.29.0": [
+   "Ovqatlanishni tashkil qilishning boshqa turlari",
+   "Овқатланишни ташкил қилишнинг бошқа турлари",
+   "I"
+  ],
+  "56.30.0": [
+   "Ichimlik yetkazish",
+   "Ичимлик етказиш",
+   "I"
+  ],
+  "58.11.0": [
+   "Kitoblar nashr qilish",
+   "Китоблар нашр қилиш",
+   "J"
+  ],
+  "58.12.0": [
+   "Ma’lumotnoma va ro‘yxatlar nashr qilish",
+   "Маълумотнома ва рўйхатлар нашр қилиш",
+   "J"
+  ],
+  "58.13.0": [
+   "Gazetalar nashr qilish",
+   "Газеталар нашр қилиш",
+   "J"
+  ],
+  "58.14.0": [
+   "Jurnallar va davriy nashrlar nashr qilish",
+   "Журналлар ва даврий нашрлар нашр қилиш",
+   "J"
+  ],
+  "58.19.0": [
+   "Nashriyotchilik faoliyatining boshqa turlari",
+   "Нашриётчилик фаолиятининг бошқа турлари",
+   "J"
+  ],
+  "58.21.0": [
+   "Kompyuter o‘yinlarini chiqarish",
+   "Компьютер ўйинларини чиқариш",
+   "J"
+  ],
+  "58.29.0": [
+   "Boshqa dasturiy ta’minotlarni chiqarish",
+   "Бошқа дастурий таъминотларни чиқариш",
+   "J"
+  ],
+  "59.11.0": [
+   "Kino- videofilmlar va televizion dasturlar ishlab chiqarish",
+   "Кино- видеофильмлар ва телевизион дастурлар ишлаб чиқариш",
+   "J"
+  ],
+  "59.12.0": [
+   "Kino- videofilmlar va televizion dasturlarni ishlab chiqarishdan keyingi bosqich",
+   "Кино- видеофильмлар ва телевизион дастурларни ишлаб чиқаришдан кейинги босқич",
+   "J"
+  ],
+  "59.13.0": [
+   "Kinofilmlar, video va televizion dasturlarni tarqatish",
+   "Кинофильмлар, видео ва телевизион дастурларни тарқатиш",
+   "J"
+  ],
+  "59.14.0": [
+   "Kinofilmlar namoyish qilish",
+   "Кинофильмлар намойиш қилиш",
+   "J"
+  ],
+  "59.20.0": [
+   "Fonogrammalar va musiqali yozuvlarni nashr qilish bo‘yicha faoliyat",
+   "Фонограммалар ва мусиқали ёзувларни нашр қилиш бўйича фаолият",
+   "J"
+  ],
+  "60.10.0": [
+   "Radioeshittirish",
+   "Радиоэшиттириш",
+   "J"
+  ],
+  "60.20.0": [
+   "Televizion dasturlarni yaratish va namoyish qilish bo‘yicha faoliyat",
+   "Телевизион дастурларни яратиш ва намойиш қилиш бўйича фаолият",
+   "J"
+  ],
+  "61.10.0": [
+   "Simli aloqa xizmatlari ko‘rsatish",
+   "Симли алоқа хизматлари кўрсатиш",
+   "J"
+  ],
+  "61.20.0": [
+   "Simsiz aloqa xizmatlari ko‘rsatish",
+   "Симсиз алоқа хизматлари кўрсатиш",
+   "J"
+  ],
+  "61.30.0": [
+   "Yo‘ldosh vositasidagi aloqa xizmatlari ko‘rsatish",
+   "Йўлдош воситасидаги алоқа хизматлари кўрсатиш",
+   "J"
+  ],
+  "61.90.0": [
+   "Boshqa telekommunikatsiya xizmatlari ko‘rsatish",
+   "Бошқа телекоммуникация хизматлари кўрсатиш",
+   "J"
+  ],
+  "62.01.0": [
+   "Kompyuter dasturlashtirish sohasidagi faoliyat",
+   "Компьютер дастурлаштириш соҳасидаги фаолият",
+   "J"
+  ],
+  "62.02.0": [
+   "Kompyuter texnologiyalari sohasidagi maslahat xizmatlari",
+   "Компьютер технологиялари соҳасидаги маслаҳат хизматлари",
+   "J"
+  ],
+  "62.03.0": [
+   "Kompyuter uskunalarini boshqarish bo‘yicha faoliyat",
+   "Компьютер ускуналарини бошқариш бўйича фаолият",
+   "J"
+  ],
+  "62.09.0": [
+   "Axborot texnologiyalari va kompyuter tizimlari sohasidagi boshqa faoliyat turlari",
+   "Ахборот технологиялари ва компьютер тизимлари соҳасидаги бошқа фаолият турлари",
+   "J"
+  ],
+  "63.11.0": [
+   "Ma’lumotlarni joylashtirish va ishlov berish bo‘yicha xizmatlar",
+   "Маълумотларни жойлаштириш ва ишлов бериш бўйича хизматлар",
+   "J"
+  ],
+  "63.12.0": [
+   "Web-portallar",
+   "Web-порталлар",
+   "J"
+  ],
+  "63.91.0": [
+   "Axborot agentliklari faoliyati",
+   "Ахборот агентликлари фаолияти",
+   "J"
+  ],
+  "63.99.0": [
+   "Boshqa toifalarga kiritilmagan, axborot xizmati ko‘rsatish bo‘yicha boshqa faoliyat",
+   "Бошқа тоифаларга киритилмаган, ахборот хизмати кўрсатиш бўйича бошқа фаолият",
+   "J"
+  ],
+  "64.11.0": [
+   "Markaziy bank faoliyati",
+   "Марказий банк фаолияти",
+   "K"
+  ],
+  "64.19.0": [
+   "Pul-kredit vositachiligining boshqa turlari",
+   "Пул-кредит воситачилигининг бошқа турлари",
+   "K"
+  ],
+  "64.20.0": [
+   "Holding kompaniyalari faoliyati",
+   "Ҳолдинг компаниялари фаолияти",
+   "K"
+  ],
+  "64.30.0": [
+   "Trestlar, jamg‘armalar va shu kabi moliyaviy tashkilotlar",
+   "Трестлар, жамғармалар ва шу каби молиявий ташкилотлар",
+   "K"
+  ],
+  "64.91.0": [
+   "Moliyaviy lizing",
+   "Молиявий лизинг",
+   "K"
+  ],
+  "64.92.0": [
+   "Kredit berishning boshqa turlari",
+   "Кредит беришнинг бошқа турлари",
+   "K"
+  ],
+  "64.99.0": [
+   "Boshqa toifalarga kiritilmagan, sug‘urtalash va nafaqa jamg‘armalari xizmatlaridan tashqari moliyaviy xizmatlarning boshqa turlari",
+   "Бошқа тоифаларга киритилмаган, суғурталаш ва нафақа жамғармалари хизматларидан ташқари молиявий хизматларнинг бошқа турлари",
+   "K"
+  ],
+  "65.11.0": [
+   "Hayotni sug‘urtalash",
+   "Ҳаётни суғурталаш",
+   "K"
+  ],
+  "65.12.0": [
+   "Hayotni sug‘urtalashdan tashqari sug‘urtalash",
+   "Ҳаётни суғурталашдан ташқари суғурталаш",
+   "K"
+  ],
+  "65.20.0": [
+   "Qayta sug‘urtalash",
+   "Қайта суғурталаш",
+   "K"
+  ],
+  "65.30.0": [
+   "Nafaqa jamg‘armalari faoliyati",
+   "Нафақа жамғармалари фаолияти",
+   "K"
+  ],
+  "66.11.0": [
+   "Moliyaviy bozorlarni boshqarish",
+   "Молиявий бозорларни бошқариш",
+   "K"
+  ],
+  "66.12.0": [
+   "Qimmatli qog‘ozlar va tovarlarga shartnomalar bo‘yicha brokerlik xizmati",
+   "Қимматли қоғозлар ва товарларга шартномалар бўйича брокерлик хизмати",
+   "K"
+  ],
+  "66.19.0": [
+   "Sug‘urtalash va nafaqa ta’minotidan tashqari moliyaviy xizmatlar ko‘rsatish bo‘yicha boshqa yordamchi faoliyat",
+   "Суғурталаш ва нафақа таъминотидан ташқари молиявий хизматлар кўрсатиш бўйича бошқа ёрдамчи фаолият",
+   "K"
+  ],
+  "66.21.0": [
+   "Sug‘urta tavakkali va zararini baholash bo‘yicha faoliyat",
+   "Суғурта таваккали ва зарарини баҳолаш бўйича фаолият",
+   "K"
+  ],
+  "66.22.0": [
+   "Sug‘urta agentlari va brokerlar faoliyati",
+   "Суғурта агентлари ва брокерлар фаолияти",
+   "K"
+  ],
+  "66.29.0": [
+   "Sug‘urtalash va nafaqa ta’minoti sohasidagi boshqa yordamchi faoliyat",
+   "Суғурталаш ва нафақа таъминоти соҳасидаги бошқа ёрдамчи фаолият",
+   "K"
+  ],
+  "66.30.0": [
+   "Jamg‘armalarni boshqarish",
+   "Жамғармаларни бошқариш",
+   "K"
+  ],
+  "68.10.0": [
+   "Ko‘chmas mulkni sotib olish va sotish",
+   "Кўчмас мулкни сотиб олиш ва сотиш",
+   "L"
+  ],
+  "68.20.1": [
+   "Savdoni tashkil qilish uchun maydonlarni ijaraga berish va boshqarish",
+   "Савдони ташкил қилиш учун майдонларни ижарага бериш ва бошқариш",
+   "L"
+  ],
+  "68.20.2": [
+   "Yashashga yaroqsiz joylarni ijaraga berish va boshqarish",
+   "Яшашга яроқсиз жойларни ижарага бериш ва бошқариш",
+   "L"
+  ],
+  "68.20.3": [
+   "Ko‘p kvartirali uylar va turar joylarni ijaraga berish va boshqarish",
+   "Кўп квартирали уйлар ва турар жойларни ижарага бериш ва бошқариш",
+   "L"
+  ],
+  "68.20.4": [
+   "Yerni ijaraga berish va boshqarish",
+   "Ерни ижарага бериш ва бошқариш",
+   "L"
+  ],
+  "68.31.0": [
+   "Ko‘chmas mulk bilan operatsiyalar bo‘yicha agentliklar faoliyati",
+   "Кўчмас мулк билан операциялар бўйича агентликлар фаолияти",
+   "L"
+  ],
+  "68.32.1": [
+   "Ishlab chiqarish maqsadlariga mo‘ljallangan yoki mo‘ljallanmagan yashashga yaroqsiz ko‘chmas mulkni boshqarish",
+   "Ишлаб чиқариш мақсадларига мўлжалланган ёки мўлжалланмаган яшашга яроқсиз кўчмас мулкни бошқариш",
+   "L"
+  ],
+  "68.32.2": [
+   "Xususiy uy-joy mulkdorlari shirkatlari faoliyati",
+   "Хусусий уй-жой мулкдорлари ширкатлари фаолияти",
+   "L"
+  ],
+  "68.32.9": [
+   "Boshqa toifalarga kiritilmagan ko‘chmas mulkni boshqarish bo‘yicha xizmatlar",
+   "Бошқа тоифаларга киритилмаган кўчмас мулкни бошқариш бўйича хизматлар",
+   "L"
+  ],
+  "69.10.1": [
+   "Advokatlar tuzilmalarining faoliyati",
+   "Адвокатлар тузилмаларининг фаолияти",
+   "M"
+  ],
+  "69.10.2": [
+   "Notariuslar faoliyati",
+   "Нотариуслар фаолияти",
+   "M"
+  ],
+  "69.10.9": [
+   "Boshqa yuridik xizmatlar",
+   "Бошқа юридик хизматлар",
+   "M"
+  ],
+  "69.20.1": [
+   "Buxgalterlik hisobi sohasidagi faoliyat",
+   "Бухгалтерлик ҳисоби соҳасидаги фаолият",
+   "M"
+  ],
+  "69.20.2": [
+   "Auditorlik faoliyati",
+   "Аудиторлик фаолияти",
+   "M"
+  ],
+  "69.20.3": [
+   "Soliq solish masalalari bo‘yicha maslahatchilar xizmati",
+   "Солиқ солиш масалалари бўйича маслаҳатчилар хизмати",
+   "M"
+  ],
+  "70.10.0": [
+   "Bosh kompaniyalar faoliyati",
+   "Бош компаниялар фаолияти",
+   "M"
+  ],
+  "70.21.0": [
+   "Jamoatchilik bilan o‘zaro munosabatlar va aloqalar bo‘yicha faoliyat",
+   "Жамоатчилик билан ўзаро муносабатлар ва алоқалар бўйича фаолият",
+   "M"
+  ],
+  "70.22.0": [
+   "Tijorat faoliyati va boshqaruv masalalari bo‘yicha maslahat berish",
+   "Тижорат фаолияти ва бошқарув масалалари бўйича маслаҳат бериш",
+   "M"
+  ],
+  "71.11.0": [
+   "Me’morchilik sohasidagi faoliyat",
+   "Меъморчилик соҳасидаги фаолият",
+   "M"
+  ],
+  "71.12.0": [
+   "Muhandislik izlanishlari sohasidagi faoliyat va bu sohalarda texnik maslahatlar berish",
+   "Муҳандислик изланишлари соҳасидаги фаолият ва бу соҳаларда техник маслаҳатлар бериш",
+   "M"
+  ],
+  "71.20.0": [
+   "Texnik sinovlar va tahlillar",
+   "Техник синовлар ва таҳлиллар",
+   "M"
+  ],
+  "72.11.0": [
+   "Biotexnologiyalar sohasidagi ilmiy tadqiqotlar va eksperimental ishlanmalar",
+   "Биотехнологиялар соҳасидаги илмий тадқиқотлар ва экспериментал ишланмалар",
+   "M"
+  ],
+  "72.19.0": [
+   "Tabiiy fanlar va injeneriya sohasidagi boshqa tadqiqotlar va ishlanmalar",
+   "Табиий фанлар ва инженерия соҳасидаги бошқа тадқиқотлар ва ишланмалар",
+   "M"
+  ],
+  "72.20.0": [
+   "Ijtimoiy va gumanitar fanlar sohasidagi tadqiqotlar va eksperimental ishlanmalar",
+   "Ижтимоий ва гуманитар фанлар соҳасидаги тадқиқотлар ва экспериментал ишланмалар",
+   "M"
+  ],
+  "73.11.0": [
+   "Reklama agentliklari",
+   "Реклама агентликлари",
+   "M"
+  ],
+  "73.12.0": [
+   "Ommaviy axborot vositalarida reklama berish",
+   "Оммавий ахборот воситаларида реклама бериш",
+   "M"
+  ],
+  "73.20.0": [
+   "Bozor kon’yunkturasini tadqiq qilish va jamoatchilik fikrini o‘rganish",
+   "Бозор конъюнктурасини тадқиқ қилиш ва жамоатчилик фикрини ўрганиш",
+   "M"
+  ],
+  "74.10.0": [
+   "Ixtisoslashgan dizaynerlik faoliyati",
+   "Ихтисослашган дизайнерлик фаолияти",
+   "M"
+  ],
+  "74.20.0": [
+   "Fotografiya sohasidagi faoliyat",
+   "Фотография соҳасидаги фаолият",
+   "M"
+  ],
+  "74.30.0": [
+   "Yozma va og‘zaki tarjima",
+   "Ёзма ва оғзаки таржима",
+   "M"
+  ],
+  "74.90.0": [
+   "Boshqa toifalarga kiritilmagan professional, ilmiy va texnik faoliyat",
+   "Бошқа тоифаларга киритилмаган профессионал, илмий ва техник фаолият",
+   "M"
+  ],
+  "75.00.0": [
+   "Veterinariya faoliyati",
+   "Ветеринария фаолияти",
+   "M"
+  ],
+  "77.11.0": [
+   "Yengil avtomobillar va yengil motorli transport vositalari ijarasi va lizingi",
+   "Енгил автомобиллар ва енгил моторли транспорт воситалари ижараси ва лизинги",
+   "N"
+  ],
+  "77.12.0": [
+   "Yuk tashuvchi transport vositalari ijarasi va lizingi",
+   "Юк ташувчи транспорт воситалари ижараси ва лизинги",
+   "N"
+  ],
+  "77.21.0": [
+   "Ko‘ngil ochish va sport uchun jihozlar ijarasi va lizingi",
+   "Кўнгил очиш ва спорт учун жиҳозлар ижараси ва лизинги",
+   "N"
+  ],
+  "77.22.0": [
+   "Videoyozuvlar va disklar prokati",
+   "Видеоёзувлар ва дисклар прокати",
+   "N"
+  ],
+  "77.29.0": [
+   "Boshqa shaxsiy foydalanish buyumlari va maishiy tovarlar ijarasi va lizingi",
+   "Бошқа шахсий фойдаланиш буюмлари ва маиший товарлар ижараси ва лизинги",
+   "N"
+  ],
+  "77.31.0": [
+   "Qishloq xo‘jalik texnikasi va uskunalari ijarasi va lizingi",
+   "Қишлоқ хўжалик техникаси ва ускуналари ижараси ва лизинги",
+   "N"
+  ],
+  "77.32.0": [
+   "Fuqarolik ob’yektlari qurish uchun mo‘ljallangan qurilish texnikasi va uskunalari ijarasi va lizingi",
+   "Фуқаролик объектлари қуриш учун мўлжалланган қурилиш техникаси ва ускуналари ижараси ва лизинги",
+   "N"
+  ],
+  "77.33.0": [
+   "Ofis mashinalari va uskunalari, jumladan hisoblash texnikasi, ijarasi va lizingi",
+   "Офис машиналари ва ускуналари, жумладан ҳисоблаш техникаси, ижараси ва лизинги",
+   "N"
+  ],
+  "77.34.0": [
+   "Suv transporti vositalari va uskunalari ijarasi va lizingi",
+   "Сув транспорти воситалари ва ускуналари ижараси ва лизинги",
+   "N"
+  ],
+  "77.35.0": [
+   "Havo transporti vositalari va uskunalari ijarasi va lizingi",
+   "Ҳаво транспорти воситалари ва ускуналари ижараси ва лизинги",
+   "N"
+  ],
+  "77.39.0": [
+   "Boshqa toifalarga kiritilmagan, boshqa mashina, uskuna va moddiy mablag‘lar ijarasi va lizingi",
+   "Бошқа тоифаларга киритилмаган, бошқа машина, ускуна ва моддий маблағлар ижараси ва лизинги",
+   "N"
+  ],
+  "77.40.0": [
+   "Mualliflik huquqi himoyalangan ishlardan tashqari, intellektual mulk va shu kabi mahsulotlar ijarasi va lizingi",
+   "Муаллифлик ҳуқуқи ҳимояланган ишлардан ташқари, интеллектуал мулк ва шу каби маҳсулотлар ижараси ва лизинги",
+   "N"
+  ],
+  "78.10.0": [
+   "Ishga joylashtirish bo‘yicha agentliklar faoliyati",
+   "Ишга жойлаштириш бўйича агентликлар фаолияти",
+   "N"
+  ],
+  "78.20.0": [
+   "Vaqtincha ishga joylashtirish bo‘yicha agentliklar faoliyati",
+   "Вақтинча ишга жойлаштириш бўйича агентликлар фаолияти",
+   "N"
+  ],
+  "78.30.0": [
+   "Xodimlar bilan ishlash bo‘yicha boshqa tashkilotlar faoliyati",
+   "Ходимлар билан ишлаш бўйича бошқа ташкилотлар фаолияти",
+   "N"
+  ],
+  "79.11.0": [
+   "Turistik agentliklar faoliyati",
+   "Туристик агентликлар фаолияти",
+   "N"
+  ],
+  "79.12.0": [
+   "Turoperatorlar faoliyati",
+   "Туроператорлар фаолияти",
+   "N"
+  ],
+  "79.90.0": [
+   "Joy bron qilish bo‘yicha xizmatlarning boshqa turlari va ular bilan bog‘liq xizmatlar",
+   "Жой бронь қилиш бўйича хизматларнинг бошқа турлари ва улар билан боғлиқ хизматлар",
+   "N"
+  ],
+  "80.10.0": [
+   "Xususiy soqchilar xizmati faoliyati",
+   "Хусусий соқчилар хизмати фаолияти",
+   "N"
+  ],
+  "80.20.0": [
+   "Qo‘riqlash tizimlari sohasidagi faoliyat",
+   "Қўриқлаш тизимлари соҳасидаги фаолият",
+   "N"
+  ],
+  "80.30.0": [
+   "Surishtiruv o‘tkazish",
+   "Суриштирув ўтказиш",
+   "N"
+  ],
+  "81.10.0": [
+   "Ob’yektlarga kompleks xizmat ko‘rsatish",
+   "Объектларга комплекс хизмат кўрсатиш",
+   "N"
+  ],
+  "81.21.0": [
+   "Binolarni umumiy yig‘ishtirish",
+   "Биноларни умумий йиғиштириш",
+   "N"
+  ],
+  "81.22.0": [
+   "Binolarni va sanoat ob’yektlarini yig‘ishtirish bo‘yicha boshqa faoliyat",
+   "Биноларни ва саноат объектларини йиғиштириш бўйича бошқа фаолият",
+   "N"
+  ],
+  "81.29.0": [
+   "Yig‘ishtirish bo‘yicha xizmatlarning boshqa turlari",
+   "Йиғиштириш бўйича хизматларнинг бошқа турлари",
+   "N"
+  ],
+  "81.30.0": [
+   "Obodonlashtirish bo‘yicha faoliyat; landshaftni rejalashtirish",
+   "Ободонлаштириш бўйича фаолият; ландшафтни режалаштириш",
+   "N"
+  ],
+  "82.11.0": [
+   "Kompleks ma’muriy-boshqaruv xizmati ko‘rsatish",
+   "Комплекс маъмурий-бошқарув хизмати кўрсатиш",
+   "N"
+  ],
+  "82.19.0": [
+   "Suratlardan nusxa ko‘chirish ishlari, xujjatlar tayyorlash va ixtisoslashgan idora xizmatining boshqa turlari",
+   "Суратлардан нусха кўчириш ишлари, хужжатлар тайёрлаш ва ихтисослашган идора хизматининг бошқа турлари",
+   "N"
+  ],
+  "82.20.0": [
+   "Axborot-ma’lumotnoma xizmati faoliyati",
+   "Ахборот-маълумотнома хизмати фаолияти",
+   "N"
+  ],
+  "82.30.0": [
+   "Konferentsiyalar va savdo ko‘rgazmalari tashkil qilish",
+   "Конференциялар ва савдо кўргазмалари ташкил қилиш",
+   "N"
+  ],
+  "82.91.0": [
+   "To‘lovlarni yig‘ish bo‘yicha agentliklar va kredit byurolari faoliyati",
+   "Тўловларни йиғиш бўйича агентликлар ва кредит бюролари фаолияти",
+   "N"
+  ],
+  "82.92.0": [
+   "O‘rash-joylashtirish faoliyati",
+   "Ўраш-жойлаштириш фаолияти",
+   "N"
+  ],
+  "82.99.0": [
+   "Boshqa toifalarga kiritilmagan, xo‘jalik faoliyatiga yordamchi xizmat ko‘rsatishning boshqa turlari",
+   "Бошқа тоифаларга киритилмаган, хўжалик фаолиятига ёрдамчи хизмат кўрсатишнинг бошқа турлари",
+   "N"
+  ],
+  "84.11.1": [
+   "Davlat hokimiyati va boshqaruvining respublika idoralari faoliyati",
+   "Давлат ҳокимияти ва бошқарувининг республика идоралари фаолияти",
+   "O"
+  ],
+  "84.11.2": [
+   "Davlat hokimiyati va boshqaruvining hududiy idoralari faoliyati",
+   "Давлат ҳокимияти ва бошқарувининг ҳудудий идоралари фаолияти",
+   "O"
+  ],
+  "84.11.3": [
+   "Mahalliy boshqaruv idoralari faoliyati",
+   "Маҳаллий бошқарув идоралари фаолияти",
+   "O"
+  ],
+  "84.11.9": [
+   "Boshqa toifalarga kiritilmagan davlat xizmatlarini boshqarish",
+   "Бошқа тоифаларга киритилмаган давлат хизматларини бошқариш",
+   "O"
+  ],
+  "84.12.0": [
+   "Meditsina va madaniy xizmatlar ko‘rsatishni ta’minlovchi muassasalar faoliyatini boshqarish, ijtimoiy ta’minotdan tashqari boshqa ijtimoiy xizmatlar",
+   "Медицина ва маданий хизматлар кўрсатишни таъминловчи муассасалар фаолиятини бошқариш, ижтимоий таъминотдан ташқари бошқа ижтимоий хизматлар",
+   "O"
+  ],
+  "84.13.0": [
+   "Iqtisodiy faoliyatni samarali olib borishga ko‘maklashish va boshqarish",
+   "Иқтисодий фаолиятни самарали олиб боришга кўмаклашиш ва бошқариш",
+   "O"
+  ],
+  "84.21.0": [
+   "Xalqaro faoliyat",
+   "Халқаро фаолият",
+   "O"
+  ],
+  "84.22.0": [
+   "Mudofaa faoliyati",
+   "Мудофаа фаолияти",
+   "O"
+  ],
+  "84.23.0": [
+   "Adliya va sud sohasidagi faoliyat",
+   "Адлия ва суд соҳасидаги фаолият",
+   "O"
+  ],
+  "84.24.0": [
+   "Jamoat tartibi va xavfsizligini ta’minlash sohasidagi faoliyat",
+   "Жамоат тартиби ва хавфсизлигини таъминлаш соҳасидаги фаолият",
+   "O"
+  ],
+  "84.25.0": [
+   "Favqulodda vaziyatlarda xavfsizlikni ta’minlash bo‘yicha faoliyat",
+   "Фавқулодда вазиятларда хавфсизликни таъминлаш бўйича фаолият",
+   "O"
+  ],
+  "84.30.0": [
+   "Majburiy ijtimoiy ta’minot sohasidagi faoliyat",
+   "Мажбурий ижтимоий таъминот соҳасидаги фаолият",
+   "O"
+  ],
+  "85.10.0": [
+   "Maktabgacha ta’lim",
+   "Мактабгача таълим",
+   "P"
+  ],
+  "85.20.0": [
+   "Boshlang‘ich ta’lim",
+   "Бошланғич таълим",
+   "P"
+  ],
+  "85.31.0": [
+   "Umumiy o‘rta ta’lim",
+   "Умумий ўрта таълим",
+   "P"
+  ],
+  "85.32.0": [
+   "Texnik va professional o‘rta ta’lim",
+   "Техник ва профессионал ўрта таълим",
+   "P"
+  ],
+  "85.41.0": [
+   "O‘rta ta’limdan keyingi ta’lim",
+   "Ўрта таълимдан кейинги таълим",
+   "P"
+  ],
+  "85.42.0": [
+   "Oliy ta’lim",
+   "Олий таълим",
+   "P"
+  ],
+  "85.51.0": [
+   "Sport ta’limi, jumladan ko‘ngil ochish maqsadidagi ta’lim",
+   "Спорт таълими, жумладан кўнгил очиш мақсадидаги таълим",
+   "P"
+  ],
+  "85.52.0": [
+   "Madaniyat sohasidagi ta’lim",
+   "Маданият соҳасидаги таълим",
+   "P"
+  ],
+  "85.53.0": [
+   "Transport vositalari xaydovchilarini tayyorlash maktablari faoliyati",
+   "Транспорт воситалари хайдовчиларини тайёрлаш мактаблари фаолияти",
+   "P"
+  ],
+  "85.59.0": [
+   "Boshqa toifalarga kiritilmagan ta’limning boshqa turlari",
+   "Бошқа тоифаларга киритилмаган таълимнинг бошқа турлари",
+   "P"
+  ],
+  "85.60.0": [
+   "Ta’lim sohasidagi yordamchi faoliyat",
+   "Таълим соҳасидаги ёрдамчи фаолият",
+   "P"
+  ],
+  "86.10.0": [
+   "Shifoxona muassasalari faoliyati",
+   "Шифохона муассасалари фаолияти",
+   "Q"
+  ],
+  "86.21.0": [
+   "Umumiy shifokorlik amaliyoti sohasidagi faoliyat",
+   "Умумий шифокорлик амалиёти соҳасидаги фаолият",
+   "Q"
+  ],
+  "86.22.0": [
+   "Maxsus shifokorlik amaliyoti sohasidagi faoliyat",
+   "Махсус шифокорлик амалиёти соҳасидаги фаолият",
+   "Q"
+  ],
+  "86.23.0": [
+   "Stomatologiya sohasidagi faoliyat",
+   "Стоматология соҳасидаги фаолият",
+   "Q"
+  ],
+  "86.90.0": [
+   "Sog‘liqni saqlash sohasidagi boshqa faoliyat",
+   "Соғлиқни сақлаш соҳасидаги бошқа фаолият",
+   "Q"
+  ],
+  "87.10.0": [
+   "Yashash uchun joy bilan ta’minlagan holda meditsina xizmati ko‘rsatish",
+   "Яшаш учун жой билан таъминлаган ҳолда медицина хизмати кўрсатиш",
+   "Q"
+  ],
+  "87.20.0": [
+   "Aqliy va jismoniy nuqsonli, ruhiy va narkologik kasalligi bo‘lgan shaxslarning yashashi bilan bog‘liq faoliyat",
+   "Ақлий ва жисмоний нуқсонли, руҳий ва наркологик касаллиги бўлган шахсларнинг яшаши билан боғлиқ фаолият",
+   "Q"
+  ],
+  "87.30.0": [
+   "Yashash uchun joy bilan ta’minlagan holda keksa yoshdagilar va nogironlarni parvarishlash bo‘yicha faoliyat",
+   "Яшаш учун жой билан таъминлаган ҳолда кекса ёшдагилар ва ногиронларни парваришлаш бўйича фаолият",
+   "Q"
+  ],
+  "87.90.0": [
+   "Yashash uchun joy bilan ta’minlagan holda parvarishlash faoliyatining boshqa turlari",
+   "Яшаш учун жой билан таъминлаган ҳолда парваришлаш фаолиятининг бошқа турлари",
+   "Q"
+  ],
+  "88.10.0": [
+   "Yashash uchun joy bilan ta’minlamagan holda keksa yoshdagilar va nogironlarga ijtimoiy xizmatlar ko‘rsatish",
+   "Яшаш учун жой билан таъминламаган ҳолда кекса ёшдагилар ва ногиронларга ижтимоий хизматлар кўрсатиш",
+   "Q"
+  ],
+  "88.91.0": [
+   "Bolalarni kunduzgi parvarishlash",
+   "Болаларни кундузги парваришлаш",
+   "Q"
+  ],
+  "88.99.0": [
+   "Boshqa toifalarga kiritilmagan, yashash uchun joy bilan ta’minlamagan holda boshqa ijtimoiy xizmatlar ko‘rsatish",
+   "Бошқа тоифаларга киритилмаган, яшаш учун жой билан таъминламаган ҳолда бошқа ижтимоий хизматлар кўрсатиш",
+   "Q"
+  ],
+  "90.01.0": [
+   "Teatrlar faoliyati",
+   "Театрлар фаолияти",
+   "R"
+  ],
+  "90.02.0": [
+   "Spektakllar namoyishini texnik jihatdan qo‘llab-quvvatlash",
+   "Спектакллар намойишини техник жиҳатдан қўллаб-қувватлаш",
+   "R"
+  ],
+  "90.03.0": [
+   "San’at sohasidagi faoliyat",
+   "Санъат соҳасидаги фаолият",
+   "R"
+  ],
+  "90.04.0": [
+   "Teatr va kontsert zallari faoliyati",
+   "Театр ва концерт заллари фаолияти",
+   "R"
+  ],
+  "91.01.0": [
+   "Kutubxonalar va arxivlar faoliyati",
+   "Кутубхоналар ва архивлар фаолияти",
+   "R"
+  ],
+  "91.02.0": [
+   "Muzeylar faoliyati",
+   "Музейлар фаолияти",
+   "R"
+  ],
+  "91.03.0": [
+   "Tarixiy joylar va binolarni, madaniyat yodgorliklarini asrash bo‘yicha faoliyat",
+   "Тарихий жойлар ва биноларни, маданият ёдгорликларини асраш бўйича фаолият",
+   "R"
+  ],
+  "91.04.0": [
+   "Botanika bog‘lari, hayvonot bog‘lari va qo‘riqxonalar faoliyati",
+   "Ботаника боғлари, ҳайвонот боғлари ва қўриқхоналар фаолияти",
+   "R"
+  ],
+  "92.00.0": [
+   "Azartli o‘yinlarni tashkil qilish va garov tuzish bo‘yicha xizmatlar",
+   "Азартли ўйинларни ташкил қилиш ва гаров тузиш бўйича хизматлар",
+   "R"
+  ],
+  "93.11.0": [
+   "Sport ob’yektlari faoliyati",
+   "Спорт объектлари фаолияти",
+   "R"
+  ],
+  "93.12.0": [
+   "Sport klublari faoliyati",
+   "Спорт клублари фаолияти",
+   "R"
+  ],
+  "93.13.0": [
+   "Fitness-klublar faoliyati",
+   "Фитнесс-клублар фаолияти",
+   "R"
+  ],
+  "93.19.0": [
+   "Sport sohasidagi boshqa faoliyat",
+   "Спорт соҳасидаги бошқа фаолият",
+   "R"
+  ],
+  "93.21.0": [
+   "Istirohat bog‘lari va tematik bog‘lar faoliyati",
+   "Истироҳат боғлари ва тематик боғлар фаолияти",
+   "R"
+  ],
+  "93.29.0": [
+   "Dam olish va ko‘ngil ochishni tashkil etish bo‘yicha boshqa faoliyat",
+   "Дам олиш ва кўнгил очишни ташкил этиш бўйича бошқа фаолият",
+   "R"
+  ],
+  "94.11.0": [
+   "Tijorat va tadbirkorlik a’zolik tashkilotlari faoliyati",
+   "Тижорат ва тадбиркорлик аъзолик ташкилотлари фаолияти",
+   "S"
+  ],
+  "94.12.0": [
+   "Professional a’zolik tashkilotlari faoliyati",
+   "Профессионал аъзолик ташкилотлари фаолияти",
+   "S"
+  ],
+  "94.20.0": [
+   "Kasaba uyushmalari faoliyati",
+   "Касаба уюшмалари фаолияти",
+   "S"
+  ],
+  "94.91.0": [
+   "Diniy tashkilotlar faoliyati",
+   "Диний ташкилотлар фаолияти",
+   "S"
+  ],
+  "94.92.0": [
+   "Siyosiy tashkilotlar faoliyati",
+   "Сиёсий ташкилотлар фаолияти",
+   "S"
+  ],
+  "94.99.0": [
+   "Boshqa toifalarga kiritilmagan a’zolik tashkilotlari faoliyati",
+   "Бошқа тоифаларга киритилмаган аъзолик ташкилотлари фаолияти",
+   "S"
+  ],
+  "95.11.0": [
+   "Kompyuterlar va periferik uskunalarni ta’mirlash",
+   "Компьютерлар ва периферик ускуналарни таъмирлаш",
+   "S"
+  ],
+  "95.12.0": [
+   "Kommunikatsiya uskunalarini ta’mirlash",
+   "Коммуникация ускуналарини таъмирлаш",
+   "S"
+  ],
+  "95.21.0": [
+   "Maishiy elektronika jihozlarini ta’mirlash",
+   "Маиший электроника жиҳозларини таъмирлаш",
+   "S"
+  ],
+  "95.22.0": [
+   "Maishiy tovarlar, uy va bog‘ inventarlarini ta’mirlash",
+   "Маиший товарлар, уй ва боғ инвентарларини таъмирлаш",
+   "S"
+  ],
+  "95.23.0": [
+   "Poyafzal va charm buyumlarni ta’mirlash",
+   "Пойафзал ва чарм буюмларни таъмирлаш",
+   "S"
+  ],
+  "95.24.0": [
+   "Mebellar va uy-ro‘zg‘or anjomlarini ta’mirlash",
+   "Мебеллар ва уй-рўзғор анжомларини таъмирлаш",
+   "S"
+  ],
+  "95.25.0": [
+   "Soatlar va zargarlik buyumlarini ta’mirlash",
+   "Соатлар ва заргарлик буюмларини таъмирлаш",
+   "S"
+  ],
+  "95.29.0": [
+   "Boshqa shaxsiy foydalanish buyumlari va maishiy tovarlarni ta’mirlash",
+   "Бошқа шахсий фойдаланиш буюмлари ва маиший товарларни таъмирлаш",
+   "S"
+  ],
+  "96.01.0": [
+   "To‘qimachilik buyumlari va mo‘ynali buyumlarni yuvish va kimyoviy tozalash",
+   "Тўқимачилик буюмлари ва мўйнали буюмларни ювиш ва кимёвий тозалаш",
+   "S"
+  ],
+  "96.02.0": [
+   "Sartaroshxonalar va go‘zallik salonlari xizmatlari",
+   "Сартарошхоналар ва гўзаллик салонлари хизматлари",
+   "S"
+  ],
+  "96.03.0": [
+   "Dafn marosimlarini tashkil qilish va shu bilan bog‘liq faoliyat",
+   "Дафн маросимларини ташкил қилиш ва шу билан боғлиқ фаолият",
+   "S"
+  ],
+  "96.04.0": [
+   "Jismoniy komfortni ta’minlash bo‘yicha faoliyat",
+   "Жисмоний комфортни таъминлаш бўйича фаолият",
+   "S"
+  ],
+  "96.09.0": [
+   "Boshqa toifalarga kiritilmagan shaxsiy xizmatlar",
+   "Бошқа тоифаларга киритилмаган шахсий хизматлар",
+   "S"
+  ],
+  "97.00.0": [
+   "Uy xizmatchilari yollovchi uy xo‘jaliklari faoliyati",
+   "Уй хизматчилари ёлловчи уй хўжаликлари фаолияти",
+   "T"
+  ],
+  "98.10.0": [
+   "Uy xo‘jaliklari tomonidan o‘z iste’moli uchun turli tovarlar ishlab chiqarish",
+   "Уй хўжаликлари томонидан ўз истеъмоли учун турли товарлар ишлаб чиқариш",
+   "T"
+  ],
+  "98.20.0": [
+   "Uy xo‘jaliklari tomonidan o‘z iste’moli uchun turli xizmatlar ishlab chiqarish",
+   "Уй хўжаликлари томонидан ўз истеъмоли учун турли хизматлар ишлаб чиқариш",
+   "T"
+  ],
+  "99.00.0": [
+   "Eksterritorial tashkilotlar faoliyati",
+   "Экстерриториал ташкилотлар фаолияти",
+   "U"
+  ]
+ },
+ "guides": {
+  "01": [
+   "Tuproq tahlili, suv manbai va ulgurji bozorgacha yo‘l vaqtini solishtiring",
+   "Sug‘orish, texnika ijarasi, hosil ombori",
+   "Agronom, mexanizator, mavsumiy ishchi"
+  ],
+  "01.4": [
+   "Yem bazasi, veterinariya xizmati va suvga yaqinlikni tekshiring",
+   "Yem ombori, ichimlik suvi, alohida saqlash joyi",
+   "Zootexnik, veterinar, parvarishchi"
+  ],
+  "02": [
+   "O‘rmon uchastkasidan foydalanish huquqi va tashish yo‘lini tekshiring",
+   "Inventar, transport, himoya vositalari",
+   "O‘rmonchi, texnik"
+  ],
+  "03": [
+   "Suv sifati, mavsumiy harorat va sovuq zanjirni tekshiring",
+   "Suv nazorati, sovutish, transport",
+   "Baliqchilik mutaxassisi, operator"
+  ],
+  "05": [
+   "Kon hududi va mavjud infratuzilmani mutaxassis bilan baholang",
+   "Geologik xulosa, loyiha, ekologik ekspertiza masalasini aniqlash",
+   "Geolog, muhandis, mehnat muhofazasi mutaxassisi"
+  ],
+  "06": [
+   "Kon hududi va mavjud infratuzilmani mutaxassis bilan baholang",
+   "Geologik xulosa, loyiha, ekologik ekspertiza masalasini aniqlash",
+   "Geolog, muhandis, mehnat muhofazasi mutaxassisi"
+  ],
+  "07": [
+   "Kon hududi va mavjud infratuzilmani mutaxassis bilan baholang",
+   "Geologik xulosa, loyiha, ekologik ekspertiza masalasini aniqlash",
+   "Geolog, muhandis, mehnat muhofazasi mutaxassisi"
+  ],
+  "08": [
+   "Kon hududi va mavjud infratuzilmani mutaxassis bilan baholang",
+   "Geologik xulosa, loyiha, ekologik ekspertiza masalasini aniqlash",
+   "Geolog, muhandis, mehnat muhofazasi mutaxassisi"
+  ],
+  "09": [
+   "Kon hududi va mavjud infratuzilmani mutaxassis bilan baholang",
+   "Geologik xulosa, loyiha, ekologik ekspertiza masalasini aniqlash",
+   "Geolog, muhandis, mehnat muhofazasi mutaxassisi"
+  ],
+  "10": [
+   "Xomashyo yetkazuvchisi, toza suv va tarqatish yo‘lini tekshiring",
+   "Ishlov liniyasi, qadoqlash, sifat nazorati",
+   "Texnolog, operator, sifat nazoratchisi"
+  ],
+  "11": [
+   "Xomashyo yetkazuvchisi, toza suv va tarqatish yo‘lini tekshiring",
+   "Ishlov liniyasi, qadoqlash, sifat nazorati",
+   "Texnolog, operator, sifat nazoratchisi"
+  ],
+  "10.71": [
+   "Ertalab mahalla va bekatdagi oqimni sanang, pech quvvatini tekshiring",
+   "Pech, xamir qorish uskunasi, sovitish tokchasi",
+   "Novvoy, yordamchi, sotuvchi"
+  ],
+  "12": [
+   "Maxsus tartib va distribyutor talablarini oldindan aniqlang",
+   "Markirovka va hisob tizimi",
+   "Texnolog, hisobchi"
+  ],
+  "13": [
+   "Ishchi transporti, material ta’minoti va elektr yukini solishtiring",
+   "Kesish, tikish yoki ishlov uskunalari, namuna stoli",
+   "Konstruktor, operator, sifat nazoratchisi"
+  ],
+  "14": [
+   "Ishchi transporti, material ta’minoti va elektr yukini solishtiring",
+   "Kesish, tikish yoki ishlov uskunalari, namuna stoli",
+   "Konstruktor, operator, sifat nazoratchisi"
+  ],
+  "15": [
+   "Ishchi transporti, material ta’minoti va elektr yukini solishtiring",
+   "Kesish, tikish yoki ishlov uskunalari, namuna stoli",
+   "Konstruktor, operator, sifat nazoratchisi"
+  ],
+  "16": [
+   "Yuk mashinasi kirishi, chang yig‘ish va shovqinni tekshiring",
+   "Material ombori, yig‘ish stoli, aspiratsiya",
+   "Duradgor, dizayner, yig‘uvchi"
+  ],
+  "31": [
+   "Yuk mashinasi kirishi, chang yig‘ish va shovqinni tekshiring",
+   "Material ombori, yig‘ish stoli, aspiratsiya",
+   "Duradgor, dizayner, yig‘uvchi"
+  ],
+  "17": [
+   "Quruq ombor va buyurtmachilargacha yo‘lni baholang",
+   "Qog‘oz, kesish, bosma yoki qadoqlash uskunasi",
+   "Texnolog, operator, dizayner"
+  ],
+  "18": [
+   "Quruq ombor va buyurtmachilargacha yo‘lni baholang",
+   "Qog‘oz, kesish, bosma yoki qadoqlash uskunasi",
+   "Texnolog, operator, dizayner"
+  ],
+  "19": [
+   "Sanoat zonasi, ekologik talablar va maxsus saqlashni ekspert bilan tekshiring",
+   "Tasdiqlangan loyiha, nazorat laboratoriyasi",
+   "Texnolog, muhandis, sifat mutaxassisi"
+  ],
+  "20": [
+   "Sanoat zonasi, ekologik talablar va maxsus saqlashni ekspert bilan tekshiring",
+   "Tasdiqlangan loyiha, nazorat laboratoriyasi",
+   "Texnolog, muhandis, sifat mutaxassisi"
+  ],
+  "21": [
+   "Sanoat zonasi, ekologik talablar va maxsus saqlashni ekspert bilan tekshiring",
+   "Tasdiqlangan loyiha, nazorat laboratoriyasi",
+   "Texnolog, muhandis, sifat mutaxassisi"
+  ],
+  "22": [
+   "Elektr limiti, sanoat zonasi va yuklash maydonini tekshiring",
+   "Ishlab chiqarish liniyasi, o‘lchov asboblari",
+   "Muhandis, operator, sifat nazoratchisi"
+  ],
+  "23": [
+   "Elektr limiti, sanoat zonasi va yuklash maydonini tekshiring",
+   "Ishlab chiqarish liniyasi, o‘lchov asboblari",
+   "Muhandis, operator, sifat nazoratchisi"
+  ],
+  "24": [
+   "Elektr limiti, sanoat zonasi va yuklash maydonini tekshiring",
+   "Ishlab chiqarish liniyasi, o‘lchov asboblari",
+   "Muhandis, operator, sifat nazoratchisi"
+  ],
+  "25": [
+   "Elektr limiti, sanoat zonasi va yuklash maydonini tekshiring",
+   "Ishlab chiqarish liniyasi, o‘lchov asboblari",
+   "Muhandis, operator, sifat nazoratchisi"
+  ],
+  "26": [
+   "Butlovchi qismlar yetkazilishi, servis va sinov maydonini tekshiring",
+   "Yig‘ish stoli, sinov stendi, ombor",
+   "Konstruktor, montajchi, sifat nazoratchisi"
+  ],
+  "27": [
+   "Butlovchi qismlar yetkazilishi, servis va sinov maydonini tekshiring",
+   "Yig‘ish stoli, sinov stendi, ombor",
+   "Konstruktor, montajchi, sifat nazoratchisi"
+  ],
+  "28": [
+   "Butlovchi qismlar yetkazilishi, servis va sinov maydonini tekshiring",
+   "Yig‘ish stoli, sinov stendi, ombor",
+   "Konstruktor, montajchi, sifat nazoratchisi"
+  ],
+  "29": [
+   "Butlovchi qismlar yetkazilishi, servis va sinov maydonini tekshiring",
+   "Yig‘ish stoli, sinov stendi, ombor",
+   "Konstruktor, montajchi, sifat nazoratchisi"
+  ],
+  "30": [
+   "Butlovchi qismlar yetkazilishi, servis va sinov maydonini tekshiring",
+   "Yig‘ish stoli, sinov stendi, ombor",
+   "Konstruktor, montajchi, sifat nazoratchisi"
+  ],
+  "32": [
+   "Butlovchi qismlar yetkazilishi, servis va sinov maydonini tekshiring",
+   "Yig‘ish stoli, sinov stendi, ombor",
+   "Konstruktor, montajchi, sifat nazoratchisi"
+  ],
+  "33": [
+   "Sanoat mijozlari va ehtiyot qismlar omboriga yo‘lni o‘lchang",
+   "Diagnostika asboblari, servis transporti",
+   "Servis muhandisi, usta"
+  ],
+  "35": [
+   "Tarmoqqa ulanish imkoniyati va iste’molchi yukini tekshiring",
+   "Texnik shart, hisoblagichlar, dispetcherlik",
+   "Energetik, texnik, dispetcher"
+  ],
+  "36": [
+   "Suv manbai, tarmoq va oqova yo‘nalishini tekshiring",
+   "Tarmoq loyihasi, nazorat asboblari",
+   "Gidrotexnik, operator"
+  ],
+  "37": [
+   "Suv manbai, tarmoq va oqova yo‘nalishini tekshiring",
+   "Tarmoq loyihasi, nazorat asboblari",
+   "Gidrotexnik, operator"
+  ],
+  "38": [
+   "Chiqindi manbalari va qabul punktlarigacha masofani o‘lchang",
+   "Maxsus transport, ajratilgan maydon, hisob tizimi",
+   "Ekolog, operator, haydovchi"
+  ],
+  "39": [
+   "Chiqindi manbalari va qabul punktlarigacha masofani o‘lchang",
+   "Maxsus transport, ajratilgan maydon, hisob tizimi",
+   "Ekolog, operator, haydovchi"
+  ],
+  "41": [
+   "Obyektga material keltirish va brigada qatnovini hisoblang",
+   "Loyiha, smeta, texnika ijarasi",
+   "Muhandis, smetachi, brigadir, usta"
+  ],
+  "42": [
+   "Obyektga material keltirish va brigada qatnovini hisoblang",
+   "Loyiha, smeta, texnika ijarasi",
+   "Muhandis, smetachi, brigadir, usta"
+  ],
+  "43": [
+   "Obyektga material keltirish va brigada qatnovini hisoblang",
+   "Loyiha, smeta, texnika ijarasi",
+   "Muhandis, smetachi, brigadir, usta"
+  ],
+  "45": [
+   "Avtomobillar qayrilishi, navbat va oqova suvni tekshiring",
+   "Servis posti, diagnostika yoki yuvish uskunasi",
+   "Usta, qabulchi, ehtiyot qismlar mutaxassisi"
+  ],
+  "46": [
+   "Yuk tushirish va magistralga chiqish vaqtini o‘lchang",
+   "Ombor, stellaj, tovar hisobi",
+   "Xaridchi, omborchi, savdo menejeri"
+  ],
+  "47": [
+   "Piyoda 5–10 daqiqalik hududda xaridorlar oqimi va raqib narxini o‘lchang",
+   "Vitrina, kassa, qoldiq hisobi",
+   "Sotuvchi, kassir, xaridchi"
+  ],
+  "47.11": [
+   "Mahalla kirishida ertalab va kechqurun xaridorlarni sanang",
+   "Sovutkich, tarozi, yaroqlilik nazorati",
+   "Kassir, sotuvchi, omborchi"
+  ],
+  "47.73": [
+   "Poliklinika, mahalla va yaqin dorixonalar ish vaqtini solishtiring",
+   "Saqlash harorati nazorati, dorixona dasturi, litsenziya tekshiruvi",
+   "Farmatsevt, mudir"
+  ],
+  "49": [
+   "Yo‘nalish bo‘yicha ikki tomonlama yuk yoki yo‘lovchi oqimini tekshiring",
+   "Transport ijarasi, servis, qatnov jadvali",
+   "Dispetcher, transport operatori, texnik"
+  ],
+  "50": [
+   "Yo‘nalish bo‘yicha ikki tomonlama yuk yoki yo‘lovchi oqimini tekshiring",
+   "Transport ijarasi, servis, qatnov jadvali",
+   "Dispetcher, transport operatori, texnik"
+  ],
+  "51": [
+   "Yo‘nalish bo‘yicha ikki tomonlama yuk yoki yo‘lovchi oqimini tekshiring",
+   "Transport ijarasi, servis, qatnov jadvali",
+   "Dispetcher, transport operatori, texnik"
+  ],
+  "52": [
+   "Magistral va yuk terminaliga navbat vaqtini o‘lchang",
+   "Yuklash maydoni, stellaj, ombor hisobi",
+   "Logist, omborchi, operator"
+  ],
+  "53": [
+   "Buyurtma zichligi va bir soatda yetkaziladigan jo‘natmalarni sinang",
+   "Saralash joyi, transport, kuzatuv dasturi",
+   "Kuryer, saralovchi, dispetcher"
+  ],
+  "55": [
+   "Vokzal, turistik obyekt yoki biznes markazigacha vaqtni o‘lchang, past mavsumni hisoblang",
+   "Xonalar, kir yuvish, bron tizimi",
+   "Resepsionist, xona tozalovchi, administrator"
+  ],
+  "56": [
+   "Ofislar yonida tushlikni, turar joy yonida kechki oqimni solishtiring. Ish va dam olish kunlari 12–14 va 18–21 da odamlar va band stollarni sanang. Yetkazish, parking, dudburon yo‘li, elektr va oqovani tekshiring",
+   "Issiq sex, sovutkich, alohida saqlash va yuvish joyi, kassa, menyu tannarxi",
+   "Oshpaz, ofitsiant, kassir, idish yuvuvchi, administrator"
+  ],
+  "56.21": [
+   "Buyurtmachiga tig‘iz vaqtda yetkazish yo‘lini sinang",
+   "Tayyorlash sexi, termokonteyner, transport",
+   "Oshpaz, qadoqlovchi, haydovchi"
+  ],
+  "56.30": [
+   "Bekat va ofislar yonida ertalabki oqimni o‘lchang",
+   "Suv filtri, ichimlik uskunasi, sovutkich",
+   "Barista, kassir"
+  ],
+  "58": [
+   "Studiyada shovqin va internetni sinang, tarqatish kanalini aniqlang",
+   "Kontent huquqlari, tahrir dasturi, arxiv",
+   "Muharrir, prodyuser, texnik"
+  ],
+  "59": [
+   "Studiyada shovqin va internetni sinang, tarqatish kanalini aniqlang",
+   "Kontent huquqlari, tahrir dasturi, arxiv",
+   "Muharrir, prodyuser, texnik"
+  ],
+  "60": [
+   "Studiyada shovqin va internetni sinang, tarqatish kanalini aniqlang",
+   "Kontent huquqlari, tahrir dasturi, arxiv",
+   "Muharrir, prodyuser, texnik"
+  ],
+  "61": [
+   "Qamrov, ulanish yo‘li va zaxira quvvatni tekshiring",
+   "Tarmoq loyihasi, monitoring",
+   "Tarmoq muhandisi, montajchi"
+  ],
+  "62": [
+   "Masofaviy ish va ofis xarajatlarini solishtiring, zaxira internetni sinang",
+   "Kompyuter, hosting, test muhiti",
+   "Dasturchi, testchi, loyiha menejeri"
+  ],
+  "63": [
+   "Masofaviy ish va ofis xarajatlarini solishtiring, zaxira internetni sinang",
+   "Kompyuter, hosting, test muhiti",
+   "Dasturchi, testchi, loyiha menejeri"
+  ],
+  "64": [
+   "Regulyator talablari va mijoz kanalini avval aniqlang",
+   "Kapital rejasi, hisob va ichki nazorat",
+   "Tahlilchi, yurist, risk mutaxassisi"
+  ],
+  "65": [
+   "Regulyator talablari va mijoz kanalini avval aniqlang",
+   "Kapital rejasi, hisob va ichki nazorat",
+   "Tahlilchi, yurist, risk mutaxassisi"
+  ],
+  "66": [
+   "Regulyator talablari va mijoz kanalini avval aniqlang",
+   "Kapital rejasi, hisob va ichki nazorat",
+   "Tahlilchi, yurist, risk mutaxassisi"
+  ],
+  "68": [
+   "Tanlangan mahalladagi bitimlar va bo‘sh turish muddatini solishtiring",
+   "Obyekt bazasi, shartnomalar",
+   "Agent, baholovchi, yurist"
+  ],
+  "69": [
+   "Mijozlarga qatnov va maxfiy uchrashuv joyini baholang",
+   "Hujjat arxivi, hisob dasturi",
+   "Konsultant, hisobchi, yurist"
+  ],
+  "70": [
+   "Mijozlarga qatnov va maxfiy uchrashuv joyini baholang",
+   "Hujjat arxivi, hisob dasturi",
+   "Konsultant, hisobchi, yurist"
+  ],
+  "71": [
+   "Sinov maydoni va malakali kadrlar mavjudligini tekshiring",
+   "Loyiha dasturi, o‘lchov vositalari",
+   "Muhandis, tadqiqotchi"
+  ],
+  "72": [
+   "Sinov maydoni va malakali kadrlar mavjudligini tekshiring",
+   "Loyiha dasturi, o‘lchov vositalari",
+   "Muhandis, tadqiqotchi"
+  ],
+  "73": [
+   "Mijoz segmentini kichik buyurtmada sinang",
+   "Portfolio, ijodiy dasturlar",
+   "Dizayner, menejer, tahlilchi"
+  ],
+  "74": [
+   "Mijoz segmentini kichik buyurtmada sinang",
+   "Portfolio, ijodiy dasturlar",
+   "Dizayner, menejer, tahlilchi"
+  ],
+  "75": [
+   "Chorva xo‘jaliklari yoki uy hayvonlari egalari qatnovini baholang",
+   "Ko‘rik xonasi va saqlash joyi",
+   "Veterinar, yordamchi"
+  ],
+  "77": [
+   "Qaytarish punkti, saqlash va servis xarajatini hisoblang",
+   "Ijara hisobi, inventar",
+   "Qabulchi, texnik"
+  ],
+  "78": [
+   "Yirik ish beruvchilar va nomzodlar oqimini tekshiring",
+   "Nomzodlar bazasi, suhbat joyi",
+   "Rekruter, menejer"
+  ],
+  "79": [
+   "Turistik yo‘nalish va mavsumiy talabni tekshiring",
+   "Bron tizimi, hamkorlar shartnomasi",
+   "Turagent, gid"
+  ],
+  "80": [
+   "Faoliyatga ruxsat va buyurtmachi talablarini aniqlang",
+   "Shartnoma va xodimlar hisobi",
+   "Administrator, yurist"
+  ],
+  "81": [
+   "Obyektlar orasidagi qatnov va suv manbaini tekshiring",
+   "Tozalash inventari, transport",
+   "Brigadir, xizmat xodimi"
+  ],
+  "82": [
+   "Mijozlar ish vaqti va aloqa sifatini tekshiring",
+   "CRM, ish stansiyalari",
+   "Operator, administrator"
+  ],
+  "84": [
+   "Institutsional yoki uy xo‘jaligi faoliyati. Xususiy biznes sifatida mosligini alohida tekshiring",
+   "Aniqlanmagan",
+   "Aniqlanmagan"
+  ],
+  "97": [
+   "Institutsional yoki uy xo‘jaligi faoliyati. Xususiy biznes sifatida mosligini alohida tekshiring",
+   "Aniqlanmagan",
+   "Aniqlanmagan"
+  ],
+  "98": [
+   "Institutsional yoki uy xo‘jaligi faoliyati. Xususiy biznes sifatida mosligini alohida tekshiring",
+   "Aniqlanmagan",
+   "Aniqlanmagan"
+  ],
+  "99": [
+   "Institutsional yoki uy xo‘jaligi faoliyati. Xususiy biznes sifatida mosligini alohida tekshiring",
+   "Aniqlanmagan",
+   "Aniqlanmagan"
+  ],
+  "85": [
+   "Maktab va bekatlardan piyoda yo‘lni, kechki guruh talabini tekshiring",
+   "Sinf, doska, o‘quv dasturi",
+   "O‘qituvchi, administrator"
+  ],
+  "86": [
+   "Bemorlar uchun qulay kirish, muhandislik tarmoqlari va xona rejasini tekshiring",
+   "Xizmatga mos jihoz, sterilizatsiya va tibbiy chiqindi rejasi",
+   "Shifokor, hamshira, administrator"
+  ],
+  "87": [
+   "Parvarish oluvchilar uchun to‘siqsiz kirish va transportni tekshiring",
+   "Moslashtirilgan xona, navbatchilik rejasi",
+   "Ijtimoiy xodim, parvarishchi"
+  ],
+  "88": [
+   "Parvarish oluvchilar uchun to‘siqsiz kirish va transportni tekshiring",
+   "Moslashtirilgan xona, navbatchilik rejasi",
+   "Ijtimoiy xodim, parvarishchi"
+  ],
+  "90": [
+   "Tomoshabin yoki a’zolar oqimi, sig‘im va shovqinni tekshiring",
+   "Zal, inventar, chiptalar tizimi",
+   "Administrator, instruktor, texnik"
+  ],
+  "91": [
+   "Tomoshabin yoki a’zolar oqimi, sig‘im va shovqinni tekshiring",
+   "Zal, inventar, chiptalar tizimi",
+   "Administrator, instruktor, texnik"
+  ],
+  "93": [
+   "Tomoshabin yoki a’zolar oqimi, sig‘im va shovqinni tekshiring",
+   "Zal, inventar, chiptalar tizimi",
+   "Administrator, instruktor, texnik"
+  ],
+  "92": [
+   "Faoliyatning qonuniyligi va cheklovlarini regulyatordan aniqlang",
+   "Maxsus tekshiruv kerak",
+   "Yurist"
+  ],
+  "94": [
+   "A’zolar geografiyasi va tashkilot shaklini aniqlang",
+   "A’zolik hisobi, uchrashuv joyi",
+   "Koordinator, hisobchi"
+  ],
+  "95": [
+   "Mahalla va ehtiyot qismlar ta’minotini tekshiring",
+   "Usta stoli, diagnostika jihozi",
+   "Usta, qabulchi"
+  ],
+  "96": [
+   "Mahalladagi qayta tashriflar va suv ta’minotini tekshiring",
+   "Qabul joyi, xizmat inventari",
+   "Usta, administrator"
+  ],
+  "96.02": [
+   "Turar joy yaqinida kechki bronlar va raqib ustalar yukini tekshiring",
+   "Ko‘zgu, kreslo, yuvish va dezinfeksiya vositalari",
+   "Sartarosh, administrator"
+  ]
+ },
+ "places": {
+  "1735": [
+   "Qoraqalpog‘iston Respublikasi",
+   "1735",
+   19704
+  ],
+  "1735401": [
+   "Nukus shahri",
+   "1735",
+   5451
+  ],
+  "1735204": [
+   "Amudaryo tumani",
+   "1735",
+   1572
+  ],
+  "1735207": [
+   "Beruniy tumani",
+   "1735",
+   1752
+  ],
+  "1735209": [
+   "Bo‘zatov tumani",
+   "1735",
+   315
+  ],
+  "1735211": [
+   "Qorao‘zak tumani",
+   "1735",
+   442
+  ],
+  "1735212": [
+   "Kegeyli tumani",
+   "1735",
+   626
+  ],
+  "1735215": [
+   "Qo‘ng‘irot tumani",
+   "1735",
+   1101
+  ],
+  "1735218": [
+   "Qanliko‘l tumani",
+   "1735",
+   536
+  ],
+  "1735222": [
+   "Mo‘ynoq tumani",
+   "1735",
+   566
+  ],
+  "1735225": [
+   "Nukus tumani",
+   "1735",
+   778
+  ],
+  "1735228": [
+   "Taxiatosh tumani",
+   "1735",
+   583
+  ],
+  "1735230": [
+   "Taxtako‘pir tumani",
+   "1735",
+   267
+  ],
+  "1735233": [
+   "To‘rtko‘l tumani",
+   "1735",
+   2088
+  ],
+  "1735236": [
+   "Xo‘jayli tumani",
+   "1735",
+   980
+  ],
+  "1735240": [
+   "Chimboy tumani",
+   "1735",
+   828
+  ],
+  "1735243": [
+   "Shumanay tumani",
+   "1735",
+   469
+  ],
+  "1735250": [
+   "Ellikkala tumani",
+   "1735",
+   1350
+  ],
+  "1703": [
+   "Andijon viloyati",
+   "1703",
+   21643
+  ],
+  "1703401": [
+   "Andijon shahri",
+   "1703",
+   6112
+  ],
+  "1703408": [
+   "Xonobod shahri",
+   "1703",
+   394
+  ],
+  "1703202": [
+   "Oltinko‘l tumani",
+   "1703",
+   1150
+  ],
+  "1703203": [
+   "Andijon tumani",
+   "1703",
+   1891
+  ],
+  "1703206": [
+   "Baliqchi tumani",
+   "1703",
+   1237
+  ],
+  "1703209": [
+   "Bo‘ston tumani",
+   "1703",
+   753
+  ],
+  "1703210": [
+   "Buloqboshi tumani",
+   "1703",
+   599
+  ],
+  "1703211": [
+   "Jalaquduq tumani",
+   "1703",
+   835
+  ],
+  "1703214": [
+   "Izboskan tumani",
+   "1703",
+   1103
+  ],
+  "1703217": [
+   "Ulug‘nor tumani",
+   "1703",
+   659
+  ],
+  "1703220": [
+   "Qo‘rg‘ontepa tumani",
+   "1703",
+   1002
+  ],
+  "1703224": [
+   "Asaka tumani",
+   "1703",
+   1673
+  ],
+  "1703227": [
+   "Marxamat tumani",
+   "1703",
+   982
+  ],
+  "1703230": [
+   "Shaxrixon tumani",
+   "1703",
+   1468
+  ],
+  "1703232": [
+   "Paxtaobod tumani",
+   "1703",
+   845
+  ],
+  "1703236": [
+   "Xo‘jaobod tumani",
+   "1703",
+   940
+  ],
+  "1706": [
+   "Buxoro viloyati",
+   "1706",
+   25094
+  ],
+  "1706401": [
+   "Buxoro shahri",
+   "1706",
+   6849
+  ],
+  "1706403": [
+   "Kogon shahri",
+   "1706",
+   874
+  ],
+  "1706204": [
+   "Olot tumani",
+   "1706",
+   1047
+  ],
+  "1706207": [
+   "Buxoro tumani",
+   "1706",
+   1916
+  ],
+  "1706212": [
+   "Vobkent tumani",
+   "1706",
+   1521
+  ],
+  "1706215": [
+   "G‘ijduvon tumani",
+   "1706",
+   2567
+  ],
+  "1706219": [
+   "Kogon tumani",
+   "1706",
+   1397
+  ],
+  "1706230": [
+   "Qorako‘l tumani",
+   "1706",
+   1112
+  ],
+  "1706232": [
+   "Qorovulbozor tumani",
+   "1706",
+   553
+  ],
+  "1706240": [
+   "Peshku tumani",
+   "1706",
+   1330
+  ],
+  "1706242": [
+   "Romitan tumani",
+   "1706",
+   2329
+  ],
+  "1706246": [
+   "Jondor tumani",
+   "1706",
+   2084
+  ],
+  "1706258": [
+   "Shofirkon tumani",
+   "1706",
+   1515
+  ],
+  "1708": [
+   "Jizzax viloyati",
+   "1708",
+   15300
+  ],
+  "1708401": [
+   "Jizzax shahri",
+   "1708",
+   4212
+  ],
+  "1708201": [
+   "Arnasoy tumani",
+   "1708",
+   786
+  ],
+  "1708204": [
+   "Baxmal tumani",
+   "1708",
+   1098
+  ],
+  "1708209": [
+   "G‘allaorol tumani",
+   "1708",
+   1332
+  ],
+  "1708212": [
+   "Sharof Rashidov tumani",
+   "1708",
+   2382
+  ],
+  "1708215": [
+   "Do‘stlik tumani",
+   "1708",
+   462
+  ],
+  "1708218": [
+   "Zomin tumani",
+   "1708",
+   1313
+  ],
+  "1708220": [
+   "Zarbdor tumani",
+   "1708",
+   705
+  ],
+  "1708223": [
+   "Mirzacho‘l tumani",
+   "1708",
+   430
+  ],
+  "1708225": [
+   "Zafarobod tumani",
+   "1708",
+   477
+  ],
+  "1708228": [
+   "Paxtakor tumani",
+   "1708",
+   735
+  ],
+  "1708235": [
+   "Forish tumani",
+   "1708",
+   1003
+  ],
+  "1708237": [
+   "Yangiobod tumani",
+   "1708",
+   365
+  ],
+  "1710": [
+   "Qashqadaryo viloyati",
+   "1710",
+   25224
+  ],
+  "1710401": [
+   "Qarshi  shahri",
+   "1710",
+   5241
+  ],
+  "1710405": [
+   "Shahrisabz shahri",
+   "1710",
+   1487
+  ],
+  "1710240": [
+   "Ko‘kdala tumani",
+   "1710",
+   1113
+  ],
+  "1710207": [
+   "G‘uzor tumani",
+   "1710",
+   1153
+  ],
+  "1710212": [
+   "Dehqonobod tumani",
+   "1710",
+   942
+  ],
+  "1710220": [
+   "Qamashi tumani",
+   "1710",
+   1548
+  ],
+  "1710224": [
+   "Qarshi tumani",
+   "1710",
+   1965
+  ],
+  "1710229": [
+   "Koson tumani",
+   "1710",
+   1705
+  ],
+  "1710232": [
+   "Kitob tumani",
+   "1710",
+   1766
+  ],
+  "1710233": [
+   "Mirishkor tumani",
+   "1710",
+   860
+  ],
+  "1710234": [
+   "Muborak tumani",
+   "1710",
+   820
+  ],
+  "1710235": [
+   "Nishon tumani",
+   "1710",
+   1263
+  ],
+  "1710237": [
+   "Kasbi tumani",
+   "1710",
+   1076
+  ],
+  "1710242": [
+   "Chiroqchi tumani",
+   "1710",
+   1333
+  ],
+  "1710245": [
+   "Shahrisabz tumani",
+   "1710",
+   1259
+  ],
+  "1710250": [
+   "Yakkabog‘ tumani",
+   "1710",
+   1693
+  ],
+  "1712": [
+   "Navoiy viloyati",
+   "1712",
+   18498
+  ],
+  "1712401": [
+   "Navoiy shahri",
+   "1712",
+   4647
+  ],
+  "1712408": [
+   "Zarafshon shahri",
+   "1712",
+   1255
+  ],
+  "1712412": [
+   "G‘ozg‘on shahri",
+   "1712",
+   425
+  ],
+  "1712211": [
+   "Konimex tumani",
+   "1712",
+   834
+  ],
+  "1712216": [
+   "Qiziltepa tumani",
+   "1712",
+   2482
+  ],
+  "1712230": [
+   "Navbahor tumani",
+   "1712",
+   1761
+  ],
+  "1712234": [
+   "Karmana tumani",
+   "1712",
+   3127
+  ],
+  "1712238": [
+   "Nurota tumani",
+   "1712",
+   1211
+  ],
+  "1712244": [
+   "Tomdi tumani",
+   "1712",
+   385
+  ],
+  "1712248": [
+   "Uchquduq tumani",
+   "1712",
+   586
+  ],
+  "1712251": [
+   "Xatirchi tumani",
+   "1712",
+   1785
+  ],
+  "1714": [
+   "Namangan viloyati",
+   "1714",
+   22650
+  ],
+  "1714401": [
+   "Namangan shahri",
+   "1714",
+   7202
+  ],
+  "1714204": [
+   "Mingbuloq tumani",
+   "1714",
+   1240
+  ],
+  "1714207": [
+   "Kosonsoy tumani",
+   "1714",
+   1269
+  ],
+  "1714212": [
+   "Namangan tumani",
+   "1714",
+   1319
+  ],
+  "1714216": [
+   "Norin tumani",
+   "1714",
+   1236
+  ],
+  "1714219": [
+   "Pop tumani",
+   "1714",
+   1632
+  ],
+  "1714224": [
+   "To‘raqo‘rg‘on tumani",
+   "1714",
+   1419
+  ],
+  "1714229": [
+   "Uychi tumani",
+   "1714",
+   1309
+  ],
+  "1714234": [
+   "Uchqo‘rg‘on tumani",
+   "1714",
+   1356
+  ],
+  "1714236": [
+   "Chortoq tumani",
+   "1714",
+   1454
+  ],
+  "1714237": [
+   "Chust tumani",
+   "1714",
+   1927
+  ],
+  "1714242": [
+   "Yangiqo‘rg‘on tumani",
+   "1714",
+   1287
+  ],
+  "1718": [
+   "Samarqand viloyati",
+   "1718",
+   34722
+  ],
+  "1718401": [
+   "Samarqand shahri",
+   "1718",
+   10922
+  ],
+  "1718406": [
+   "Kattaqo'rg'on shahar",
+   "1718",
+   1141
+  ],
+  "1718203": [
+   "Oqdaryo tumani",
+   "1718",
+   1366
+  ],
+  "1718206": [
+   "Bulung‘ur tumani",
+   "1718",
+   1425
+  ],
+  "1718209": [
+   "Jomboy tumani",
+   "1718",
+   1304
+  ],
+  "1718212": [
+   "Ishtixon tumani",
+   "1718",
+   1587
+  ],
+  "1718215": [
+   "Kattaqo‘rg‘on tumani",
+   "1718",
+   1624
+  ],
+  "1718216": [
+   "Qo‘shrabot tumani",
+   "1718",
+   934
+  ],
+  "1718218": [
+   "Narpay tumani",
+   "1718",
+   1145
+  ],
+  "1718224": [
+   "Payariq tumani",
+   "1718",
+   1616
+  ],
+  "1718227": [
+   "Pastdarg‘om tumani",
+   "1718",
+   2513
+  ],
+  "1718230": [
+   "Paxtachi tumani",
+   "1718",
+   893
+  ],
+  "1718233": [
+   "Samarqand tumani",
+   "1718",
+   3037
+  ],
+  "1718235": [
+   "Nurobod tumani",
+   "1718",
+   1126
+  ],
+  "1718236": [
+   "Urgut tumani",
+   "1718",
+   2626
+  ],
+  "1718238": [
+   "Tayloq tumani",
+   "1718",
+   1463
+  ],
+  "1722": [
+   "Surxondaryo viloyati",
+   "1722",
+   20841
+  ],
+  "1722401": [
+   "Termiz shahri",
+   "1722",
+   4396
+  ],
+  "1722201": [
+   "Oltinsoy tumani",
+   "1722",
+   990
+  ],
+  "1722202": [
+   "Angor tumani",
+   "1722",
+   1083
+  ],
+  "1722203": [
+   "Bandixon tumani",
+   "1722",
+   506
+  ],
+  "1722204": [
+   "Boysun tumani",
+   "1722",
+   721
+  ],
+  "1722207": [
+   "Muzrabot tumani",
+   "1722",
+   809
+  ],
+  "1722210": [
+   "Denov tumani",
+   "1722",
+   2329
+  ],
+  "1722212": [
+   "Jarqo‘rg‘on tumani",
+   "1722",
+   1575
+  ],
+  "1722214": [
+   "Qumqo‘rg‘on tumani",
+   "1722",
+   1290
+  ],
+  "1722215": [
+   "Qiziriq tumani",
+   "1722",
+   869
+  ],
+  "1722217": [
+   "Sariosiyo tumani",
+   "1722",
+   1069
+  ],
+  "1722220": [
+   "Termiz tumani",
+   "1722",
+   1464
+  ],
+  "1722221": [
+   "Uzun tumani",
+   "1722",
+   943
+  ],
+  "1722223": [
+   "Sherobod tumani",
+   "1722",
+   1476
+  ],
+  "1722226": [
+   "Sho‘rchi tumani",
+   "1722",
+   1321
+  ],
+  "1724": [
+   "Sirdaryo viloyati",
+   "1724",
+   10049
+  ],
+  "1724401": [
+   "Guliston shahri",
+   "1724",
+   2427
+  ],
+  "1724410": [
+   "Shirin shahri",
+   "1724",
+   232
+  ],
+  "1724413": [
+   "Yangiyer shahri",
+   "1724",
+   819
+  ],
+  "1724206": [
+   "Oqoltin tumani",
+   "1724",
+   654
+  ],
+  "1724212": [
+   "Boyovut tumani",
+   "1724",
+   868
+  ],
+  "1724216": [
+   "Sayxunobod tumani",
+   "1724",
+   619
+  ],
+  "1724220": [
+   "Guliston tumani",
+   "1724",
+   719
+  ],
+  "1724226": [
+   "Sardoba tumani",
+   "1724",
+   963
+  ],
+  "1724228": [
+   "Mirzaobod tumani",
+   "1724",
+   911
+  ],
+  "1724231": [
+   "Sirdaryo tumani",
+   "1724",
+   1244
+  ],
+  "1724235": [
+   "Xovos tumani",
+   "1724",
+   593
+  ],
+  "1727": [
+   "Toshkent viloyati",
+   "1727",
+   40524
+  ],
+  "1727401": [
+   "Nurafshon shahri",
+   "1727",
+   937
+  ],
+  "1727404": [
+   "Olmaliq shahri",
+   "1727",
+   1686
+  ],
+  "1727407": [
+   "Angren shahri",
+   "1727",
+   2134
+  ],
+  "1727413": [
+   "Bekobod shahri",
+   "1727",
+   1259
+  ],
+  "1727419": [
+   "Chirchiq shahri",
+   "1727",
+   2697
+  ],
+  "1727415": [
+   "Ohangaron shahri",
+   "1727",
+   916
+  ],
+  "1727424": [
+   "Yangiyo‘lshahri",
+   "1727",
+   1358
+  ],
+  "1727206": [
+   "Oqqo‘rg‘on tumani",
+   "1727",
+   984
+  ],
+  "1727212": [
+   "Ohangaron tumani",
+   "1727",
+   1114
+  ],
+  "1727220": [
+   "Bekobod tumani",
+   "1727",
+   1180
+  ],
+  "1727224": [
+   "Bo‘stonliq tumani",
+   "1727",
+   2172
+  ],
+  "1727228": [
+   "Bo‘ka tumani",
+   "1727",
+   1080
+  ],
+  "1727233": [
+   "Quyichirchiq tumani",
+   "1727",
+   1241
+  ],
+  "1727237": [
+   "Zangiota tumani",
+   "1727",
+   4962
+  ],
+  "1727239": [
+   "Yuqorichirchiq tumani",
+   "1727",
+   2049
+  ],
+  "1727248": [
+   "Qibray tumani",
+   "1727",
+   3590
+  ],
+  "1727249": [
+   "Parkent tumani",
+   "1727",
+   2597
+  ],
+  "1727250": [
+   "Piskent tumani",
+   "1727",
+   920
+  ],
+  "1727253": [
+   "O‘rtachirchiq tumani",
+   "1727",
+   1765
+  ],
+  "1727256": [
+   "Chinoz tumani",
+   "1727",
+   1023
+  ],
+  "1727259": [
+   "Yangiyo‘l tumani",
+   "1727",
+   1912
+  ],
+  "1727265": [
+   "Toshkent tumani",
+   "1727",
+   2948
+  ],
+  "1730": [
+   "Farg‘ona  viloyati",
+   "1730",
+   31519
+  ],
+  "1730401": [
+   "Farg‘ona shahri",
+   "1730",
+   5728
+  ],
+  "1730405": [
+   "Qo‘qon shahri",
+   "1730",
+   3311
+  ],
+  "1730408": [
+   "Quvasoy shahri",
+   "1730",
+   1274
+  ],
+  "1730412": [
+   "Marg‘ilon shahri",
+   "1730",
+   2431
+  ],
+  "1730203": [
+   "Oltiariq tumani",
+   "1730",
+   1922
+  ],
+  "1730206": [
+   "Qo‘shtepa tumani",
+   "1730",
+   1075
+  ],
+  "1730209": [
+   "Bog‘dod tumani",
+   "1730",
+   1105
+  ],
+  "1730212": [
+   "Buvayda tumani",
+   "1730",
+   1186
+  ],
+  "1730215": [
+   "Beshariq tumani",
+   "1730",
+   1031
+  ],
+  "1730218": [
+   "Quva tumani",
+   "1730",
+   1365
+  ],
+  "1730221": [
+   "Uchko‘prik tumani",
+   "1730",
+   1665
+  ],
+  "1730224": [
+   "Rishton tumani",
+   "1730",
+   1280
+  ],
+  "1730226": [
+   "So‘x tumani",
+   "1730",
+   942
+  ],
+  "1730227": [
+   "Toshloq tumani",
+   "1730",
+   1251
+  ],
+  "1730230": [
+   "O‘zbekiston tumani",
+   "1730",
+   1377
+  ],
+  "1730233": [
+   "Farg‘ona tumani",
+   "1730",
+   1426
+  ],
+  "1730236": [
+   "Dang‘ara tumani",
+   "1730",
+   1290
+  ],
+  "1730238": [
+   "Furqat tumani",
+   "1730",
+   745
+  ],
+  "1730242": [
+   "Yozyovon tumani",
+   "1730",
+   1115
+  ],
+  "1733": [
+   "Xorazm viloyati",
+   "1733",
+   23597
+  ],
+  "1733401": [
+   "Urganch shahri",
+   "1733",
+   4647
+  ],
+  "1733406": [
+   "Xiva shahri",
+   "1733",
+   1708
+  ],
+  "1733204": [
+   "Bog‘ot tumani",
+   "1733",
+   1545
+  ],
+  "1733208": [
+   "Gurlan tumani",
+   "1733",
+   1406
+  ],
+  "1733212": [
+   "Qo‘shko‘pir tumani",
+   "1733",
+   1775
+  ],
+  "1733217": [
+   "Urganch tumani",
+   "1733",
+   2697
+  ],
+  "1733220": [
+   "Xazorasp tumani",
+   "1733",
+   1516
+  ],
+  "1733221": [
+   "Tuproqqal’a tumani",
+   "1733",
+   646
+  ],
+  "1733223": [
+   "Xonqa tumani",
+   "1733",
+   1948
+  ],
+  "1733226": [
+   "Xiva tumani",
+   "1733",
+   1510
+  ],
+  "1733230": [
+   "Shovot tumani",
+   "1733",
+   1437
+  ],
+  "1733233": [
+   "Yangiariq tumani",
+   "1733",
+   1707
+  ],
+  "1733236": [
+   "Yangibozor tumani",
+   "1733",
+   1055
+  ],
+  "1726": [
+   "Toshkent shahri",
+   "1726",
+   98485
+  ],
+  "1726262": [
+   "Uchtepa tumani",
+   "1726",
+   7421
+  ],
+  "1726264": [
+   "Bektemir tumani",
+   "1726",
+   2911
+  ],
+  "1726266": [
+   "Yunusobod tumani",
+   "1726",
+   11592
+  ],
+  "1726269": [
+   "Mirzo Ulug‘bek tumani",
+   "1726",
+   11538
+  ],
+  "1726273": [
+   "Mirobod tumani",
+   "1726",
+   8067
+  ],
+  "1726277": [
+   "Shayxontoxur tumani",
+   "1726",
+   8730
+  ],
+  "1726280": [
+   "Olmazor tumani",
+   "1726",
+   8723
+  ],
+  "1726283": [
+   "Sirg‘ali tumani",
+   "1726",
+   6095
+  ],
+  "1726287": [
+   "Yakkasaroy tumani",
+   "1726",
+   9034
+  ],
+  "1726290": [
+   "Yashnobod tumani",
+   "1726",
+   9211
+  ],
+  "1726292": [
+   "Yangihayot tumani",
+   "1726",
+   4120
+  ],
+  "1726294": [
+   "Chilonzor tumani",
+   "1726",
+   11043
+  ]
+ },
+ "wages": {
+  "A": 3671460,
+  "B": 11719303,
+  "C": 7937736,
+  "D": 10582520,
+  "E": 5312896,
+  "F": 7138144,
+  "G": 7694423,
+  "H": 11269184,
+  "I": 5359200,
+  "J": 17006880,
+  "K": 19712649,
+  "L": 6375742,
+  "M": 9669999,
+  "N": 5570723,
+  "O": 12019446,
+  "P": 5015188,
+  "Q": 4454198,
+  "R": 5732753,
+  "S": 6132375
+ },
+ "rents": [
+  {
+   "district": "1726273",
+   "url": "https://hata.uz/listings/object/arenda-ofisa-510-m2-posle-remonta-mirabadskii-raion-7727821",
+   "title": "Аренда офиса 510 м² после ремонта — Мирабадский район",
+   "date": "2026-12-15",
+   "area": 510.0,
+   "usd": 10200.0,
+   "id": "7727821"
+  },
+  {
+   "district": "1726277",
+   "url": "https://hata.uz/listings/object/arenda-premialnogo-ofisa-88-m2-v-bts-sankt-peterburg-klass-a-prospekt-navoi-7639925",
+   "title": "Аренда премиального офиса 88 м² в БЦ «Санкт-Петербург» | Класс А | Проспект Навои",
+   "date": "2026-09-21",
+   "area": 88.0,
+   "usd": 3117.0,
+   "id": "7639925"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/arenda-ofisnykh-pomeshchenii-7718894",
+   "title": "Аренда офисных помещений",
+   "date": "2026-12-03",
+   "area": 60.0,
+   "usd": 775.14,
+   "id": "7718894"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/renda-kommercheskogo-pomeshcheniia-ot-rizo-mulk-otlichnaia-lokatsiia-dlia-razvitiia-vashego-biznesa-7726558",
+   "title": "РЕНДА КОММЕРЧЕСКОГО ПОМЕЩЕНИЯ ОТ Rizo Mulk Отличная локация для развития вашего бизнеса!",
+   "date": "2026-12-09",
+   "area": 76.0,
+   "usd": 1500.0,
+   "id": "7726558"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-ot-rizo-mulk-otlichnaia-lokatsiia-dlia-razvitiia-vashego-biznesa-7726426",
+   "title": "АРЕНДА КОММЕРЧЕСКОГО ПОМЕЩЕНИЯ ОТ Rizo Mulk Отличная локация для развития вашего бизнеса!",
+   "date": "2026-12-09",
+   "area": 58.0,
+   "usd": 1000.0,
+   "id": "7726426"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/sdaetsia-pomeshchenie-v-otdelno-stoiashchem-zdanie-1150m2-orn-ul-zavodskaia-7725192",
+   "title": "Сдаётся Помещение В отдельно стоящем здание 1150м2 Орн-ул.Заводская",
+   "date": "2026-12-08",
+   "area": 1150.0,
+   "usd": 23000.0,
+   "id": "7725192"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/sdaetsia-pomeshchenie-vtorostepennoi-glavnoi-linii-350m2-7723933",
+   "title": "Сдаётся Помещение Второстепенной главной линии 350м2",
+   "date": "2026-12-07",
+   "area": 350.0,
+   "usd": 5600.0,
+   "id": "7723933"
+  },
+  {
+   "district": "1726273",
+   "url": "https://hata.uz/listings/object/daetsia-pomeshchenie-na-ts-1-90-m2-pod-ofis-i-drugie-formaty-7703122",
+   "title": "даётся помещение на Ц-1, 90 м² — под офис и другие форматы",
+   "date": "2026-11-23",
+   "area": 90.0,
+   "usd": 1800.0,
+   "id": "7703122"
+  },
+  {
+   "district": "1726273",
+   "url": "https://hata.uz/listings/object/sdaetsia-v-arendu-pomeshchenie-v-zhk-parkwood-7703104",
+   "title": "Сдается в аренду Помещение в ЖК Parkwood",
+   "date": "2026-11-23",
+   "area": 323.0,
+   "usd": 8075.0,
+   "id": "7703104"
+  },
+  {
+   "district": "1726273",
+   "url": "https://hata.uz/listings/object/arenda-nezhilogo-pomeshcheniia-7689654",
+   "title": "аренда нежилого помещения",
+   "date": "2026-11-20",
+   "area": 33.0,
+   "usd": 500.0,
+   "id": "7689654"
+  },
+  {
+   "district": "1726290",
+   "url": "https://hata.uz/listings/object/sklad-150-kv-m-ul-muinak-7689511",
+   "title": "Склад 150 кв.м ул.Муйнак",
+   "date": "2026-11-20",
+   "area": 150.0,
+   "usd": 751.5,
+   "id": "7689511"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/ofis-v-arendu-7686549",
+   "title": "офис в аренду",
+   "date": "2026-11-18",
+   "area": 70.0,
+   "usd": 1000.0,
+   "id": "7686549"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/sdaetsia-kommercheskoe-zdanie-v-arendu-7682944",
+   "title": "сдается коммерческое здание в аренду",
+   "date": "2026-11-16",
+   "area": 650.0,
+   "usd": 6500.0,
+   "id": "7682944"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/kommertsiia-v-arendu-7577653",
+   "title": "Коммерция в аренду",
+   "date": "2026-09-03",
+   "area": 190.0,
+   "usd": 2701.0,
+   "id": "7577653"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/arenda-komercheskogo-pomeshcheniia-stadion-start-7727814",
+   "title": "Аренда комерческого помещения стадион старт",
+   "date": "2026-12-15",
+   "area": 75.0,
+   "usd": 2300.0,
+   "id": "7727814"
+  },
+  {
+   "district": "1726273",
+   "url": "https://hata.uz/listings/object/sdaetsia-pomeshchenie-1800m2-orn-g-rossiia-7726730",
+   "title": "Сдаётся Помещение 1800м2 Орн-Г.Россия",
+   "date": "2026-12-10",
+   "area": 1800.0,
+   "usd": 36000.0,
+   "id": "7726730"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/arenda-nezhilogo-pomeshcheniia-iunusabad-7726352",
+   "title": "аренда нежилого помещения юнусабад",
+   "date": "2026-12-09",
+   "area": 150.0,
+   "usd": 2000.0,
+   "id": "7726352"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/arenda-7726329",
+   "title": "Аренда",
+   "date": "2026-12-09",
+   "area": 105.0,
+   "usd": 800.0,
+   "id": "7726329"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-ot-rizo-mulk-otlichnaia-lokatsiia-dlia-razvitiia-vashego-biznesa-7725148",
+   "title": "АРЕНДА КОММЕРЧЕСКОГО ПОМЕЩЕНИЯ ОТ Rizo Mulk Отличная локация для развития вашего бизнеса!",
+   "date": "2026-12-08",
+   "area": 514.0,
+   "usd": 13878.0,
+   "id": "7725148"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-ot-rizo-mulk-otlichnaia-lokatsiia-dlia-razvitiia-vashego-biznesa-7725141",
+   "title": "АРЕНДА КОММЕРЧЕСКОГО ПОМЕЩЕНИЯ ОТ Rizo Mulk Отличная локация для развития вашего бизнеса!",
+   "date": "2026-12-08",
+   "area": 171.0,
+   "usd": 5130.0,
+   "id": "7725141"
+  },
+  {
+   "district": "1726290",
+   "url": "https://hata.uz/listings/object/arenda-nezhiloe-pomeshcheniia-pod-kliniku-7725138",
+   "title": "аренда нежилое помещения под клинику",
+   "date": "2026-12-08",
+   "area": 272.0,
+   "usd": 4000.0,
+   "id": "7725138"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/sdaetsia-v-arendu-pomeshchenie-iakkasaraskii-raion-7719070",
+   "title": "Сдаётся в аренду помещение  Яккасараский район",
+   "date": "2026-12-03",
+   "area": 60.0,
+   "usd": 2500.0,
+   "id": "7719070"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/sdaetsia-kommercheskoe-pomeshchenie-v-bts-seven-tower-7719067",
+   "title": "Сдаётся коммерческое помещение в БЦ Seven Tower",
+   "date": "2026-12-03",
+   "area": 200.0,
+   "usd": 5000.0,
+   "id": "7719067"
+  },
+  {
+   "district": "1726273",
+   "url": "https://hata.uz/listings/object/arenda-ofisnykh-pomeshchenii-v-biznes-tsentre-sapphire-7718905",
+   "title": "АРЕНДА ОФИСНЫХ ПОМЕЩЕНИЙ В БИЗНЕС-ЦЕНТРЕ SAPPHIRE",
+   "date": "2026-12-03",
+   "area": 84.06,
+   "usd": 2942.1,
+   "id": "7718905"
+  },
+  {
+   "district": "1726273",
+   "url": "https://hata.uz/listings/object/arenda-ofisnykh-pomeshchenii-v-biznes-tsentre-sapphire-7718897",
+   "title": "АРЕНДА ОФИСНЫХ ПОМЕЩЕНИЙ В БИЗНЕС-ЦЕНТРЕ SAPPHIRE",
+   "date": "2026-12-03",
+   "area": 105.35,
+   "usd": 3687.25,
+   "id": "7718897"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/arenda-7716225",
+   "title": "Аренда",
+   "date": "2026-12-01",
+   "area": 40.0,
+   "usd": 500.0,
+   "id": "7716225"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/sdaetsia-nezhiloe-pomeshchenie-ts-5-7714292",
+   "title": "СДАЁТСЯ НЕЖИЛОЕ ПОМЕЩЕНИЕ — Ц-5",
+   "date": "2026-11-30",
+   "area": 54.0,
+   "usd": 650.0,
+   "id": "7714292"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/sdaetsia-meblirovannoe-kommercheskoe-pomeshchenie-48-m2-7707898",
+   "title": "СДАЁТСЯ МЕБЛИРОВАННОЕ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ — 48 м²",
+   "date": "2026-11-26",
+   "area": 48.0,
+   "usd": 600.0,
+   "id": "7707898"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-7705940",
+   "title": "Аренда коммерческого помещения",
+   "date": "2026-11-25",
+   "area": 14.0,
+   "usd": 200.0,
+   "id": "7705940"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-7705929",
+   "title": "Аренда коммерческого помещения",
+   "date": "2026-11-25",
+   "area": 400.0,
+   "usd": 4800.0,
+   "id": "7705929"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-7704317",
+   "title": "Аренда коммерческого помещения",
+   "date": "2026-11-24",
+   "area": 313.0,
+   "usd": 5634.0,
+   "id": "7704317"
+  },
+  {
+   "district": "1726290",
+   "url": "https://hata.uz/listings/object/arenda-kafe-270-kv-m-iashnobadskii-raion-7689651",
+   "title": "Аренда кафе 270 кв.м Яшнобадский район",
+   "date": "2026-11-20",
+   "area": 270.0,
+   "usd": 4000.0,
+   "id": "7689651"
+  },
+  {
+   "district": "1726290",
+   "url": "https://hata.uz/listings/object/arenda-sklad-1500-kv-m-s-zh-d-vetkoi-7689507",
+   "title": "Аренда склад 1500 кв.м с Ж/Д веткой",
+   "date": "2026-11-20",
+   "area": 1500.0,
+   "usd": 7515.0,
+   "id": "7689507"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/kommercheskoe-pomeshchenie-v-arendu-shota-rustaveli-7654331",
+   "title": "Коммерческое помещение в аренду Шота Руставели",
+   "date": "2026-10-21",
+   "area": 200.0,
+   "usd": 3500.0,
+   "id": "7654331"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/kommercheskoe-pomeshchenie-v-iakkasaraiskom-raione-7652901",
+   "title": "коммерческое помещение в Яккасарайском районе",
+   "date": "2026-10-14",
+   "area": 200.0,
+   "usd": 3750.0,
+   "id": "7652901"
+  },
+  {
+   "district": "1726292",
+   "url": "https://hata.uz/listings/object/sklad-1653-sergeli-7649435",
+   "title": "склад 1653 сергели",
+   "date": "2026-10-05",
+   "area": 1653.0,
+   "usd": 8265.0,
+   "id": "7649435"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/sdaetsia-nezhiloe-pomeshchenie-ts-5-7714289",
+   "title": "СДАЁТСЯ НЕЖИЛОЕ ПОМЕЩЕНИЕ — Ц-5",
+   "date": "2026-11-30",
+   "area": 100.0,
+   "usd": 2200.0,
+   "id": "7714289"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/sdaetsia-kommercheskoe-pomeshchenie-v-akay-city-7707896",
+   "title": "СДАЁТСЯ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ В AKAY CITY",
+   "date": "2026-11-26",
+   "area": 75.0,
+   "usd": 1600.0,
+   "id": "7707896"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/sdaetsia-ofisnoe-pomeshchenie-v-tsentre-goroda-7707895",
+   "title": "СДАЁТСЯ ОФИСНОЕ ПОМЕЩЕНИЕ В ЦЕНТРЕ ГОРОДА",
+   "date": "2026-11-26",
+   "area": 72.0,
+   "usd": 1800.0,
+   "id": "7707895"
+  },
+  {
+   "district": "1726266",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-7705933",
+   "title": "Аренда коммерческого помещения",
+   "date": "2026-11-25",
+   "area": 114.0,
+   "usd": 2280.0,
+   "id": "7705933"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-7705928",
+   "title": "Аренда коммерческого помещения",
+   "date": "2026-11-25",
+   "area": 81.0,
+   "usd": 2025.0,
+   "id": "7705928"
+  },
+  {
+   "district": "1726280",
+   "url": "https://hata.uz/listings/object/sdaetsia-obekt-pod-restoran-7551286",
+   "title": "сдается объект под ресторан",
+   "date": "2026-08-28",
+   "area": 700.0,
+   "usd": 7000.0,
+   "id": "7551286"
+  },
+  {
+   "district": "1726273",
+   "url": "https://hata.uz/listings/object/arenda-bts-platforma-7726722",
+   "title": "Аренда БЦ Платформа",
+   "date": "2026-12-10",
+   "area": 290.0,
+   "usd": 1774.8,
+   "id": "7726722"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/arenda-kommercheskogo-pomeshcheniia-ot-rizo-mulk-otlichnaia-lokatsiia-dlia-razvitiia-vashego-biznesa-7726420",
+   "title": "АРЕНДА КОММЕРЧЕСКОГО ПОМЕЩЕНИЯ ОТ Rizo Mulk Отличная локация для развития вашего бизнеса!",
+   "date": "2026-12-09",
+   "area": 60.0,
+   "usd": 1300.0,
+   "id": "7726420"
+  },
+  {
+   "district": "1726290",
+   "url": "https://hata.uz/listings/object/komercheskoe-pomeshchenie-7720216",
+   "title": "Комерческое помещение",
+   "date": "2026-12-04",
+   "area": 76.0,
+   "usd": 1596.0,
+   "id": "7720216"
+  },
+  {
+   "district": "1726294",
+   "url": "https://hata.uz/listings/object/kommertsiia-pomeshcheniia-7577587",
+   "title": "Коммерция помещения",
+   "date": "2026-09-03",
+   "area": 230.0,
+   "usd": 4150.0,
+   "id": "7577587"
+  },
+  {
+   "district": "1726269",
+   "url": "https://hata.uz/listings/object/arenda-ts-1-7727850",
+   "title": "Аренда Ц-1",
+   "date": "2026-12-15",
+   "area": 104.0,
+   "usd": 2800.0,
+   "id": "7727850"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/sdaetsia-pomeshchenie-pod-ofis-468m2-orn-ul-zavadskaia-7725091",
+   "title": "Сдаётся Помещение под офис 468м2 Орн-ул.Завадская",
+   "date": "2026-12-08",
+   "area": 468.0,
+   "usd": 9360.0,
+   "id": "7725091"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/sdaetsia-ofis-v-piramit-tower-7714286",
+   "title": "СДАЁТСЯ ОФИС В PIRAMIT TOWER",
+   "date": "2026-11-30",
+   "area": 38.0,
+   "usd": 1900.0,
+   "id": "7714286"
+  },
+  {
+   "district": "1726287",
+   "url": "https://hata.uz/listings/object/arenda-ofisnykh-pomeshchenii-v-bts-saho-7714260",
+   "title": "Аренда офисных помещений в БЦ SAHO",
+   "date": "2026-11-30",
+   "area": 20.0,
+   "usd": 450.0,
+   "id": "7714260"
+  }
+ ]
+}

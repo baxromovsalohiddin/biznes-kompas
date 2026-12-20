@@ -777,6 +777,9 @@ export default function IdeaApp() {
             </p>
             <h1 className="hero-title">{t.title}</h1>
             <p className="hero-lede">{t.lede}</p>
+            <a href="?view=ifut" style={{display:"inline-block", marginBottom:20, color:"inherit"}}>
+              {lang === "uz" ? "O‘zbekiston bo‘yicha biznes turlari" : lang === "ru" ? "Виды деятельности Узбекистана" : "Business activities in Uzbekistan"} · IFUT-2 (UZ) →
+            </a>
             <form
               className="ir-search"
               onSubmit={(e) => {

@@ -1,0 +1,684 @@
+code,original,latin
+01.11.1,Донли экинлар (шолидан ташқари) етиштириш,Donli ekinlar (sholidan tashqari) yetishtirish
+01.11.2,Дуккакли экинлар етиштириш,Dukkakli ekinlar yetishtirish
+01.11.3,Мойли экинлар ва уларнинг уруғини етиштириш,Moyli ekinlar va ularning urug‘ini yetishtirish
+01.12.0,Шоли етиштириш,Sholi yetishtirish
+01.13.1,Сабзавотлар етиштириш,Sabzavotlar yetishtirish
+01.13.2,Полиз экинлари етиштириш,Poliz ekinlari yetishtirish
+01.13.3,Крахмал ва инулинга бой илдизмевали экинлар ва уларнинг уруғларини етиштириш,Kraxmal va inulinga boy ildizmevali ekinlar va ularning urug‘larini yetishtirish
+01.13.9,"Бошқа илдизмевали экинлар ва уларнинг уруғларини, қўзиқоринлар ва трюфелларни етиштириш","Boshqa ildizmevali ekinlar va ularning urug‘larini, qo‘ziqorinlar va tryufellarni yetishtirish"
+01.14.0,Шакарқамиш етиштириш,Shakarqamish yetishtirish
+01.15.0,Тамаки етиштириш,Tamaki yetishtirish
+01.16.1,Пахта етиштириш,Paxta yetishtirish
+01.16.2,Зиғир етиштириш,Zig‘ir yetishtirish
+01.16.9,Бошқа йигирилувчи (толали) экинларни етиштириш,Boshqa yigiriluvchi (tolali) ekinlarni yetishtirish
+01.19.1,Ем-хашак экинлари ва уларнинг уруғларини етиштириш,Yem-xashak ekinlari va ularning urug‘larini yetishtirish
+01.19.2,Гуллар ва уларнинг уруғларини етиштириш,Gullar va ularning urug‘larini yetishtirish
+01.19.9,Бошқа тоифаларга киритилмаган кўп йиллик бўлмаган экинларни етиштириш,Boshqa toifalarga kiritilmagan ko‘p yillik bo‘lmagan ekinlarni yetishtirish
+01.21.0,Узум етиштириш,Uzum yetishtirish
+01.22.0,Тропик ва субтропик мевалар етиштириш,Tropik va subtropik mevalar yetishtirish
+01.23.0,Цитрус мевалар етиштириш,Tsitrus mevalar yetishtirish
+01.24.0,Данакли ва пўчоқли уруғи бўлган мевалар етиштириш,Danakli va po‘choqli urug‘i bo‘lgan mevalar yetishtirish
+01.25.0,"Мевали дарахтлар, буталар ва ёнғоқларнинг бошқа турларини етиштириш","Mevali daraxtlar, butalar va yong‘oqlarning boshqa turlarini yetishtirish"
+01.26.0,Мойли мевалар етиштириш,Moyli mevalar yetishtirish
+01.27.0,Ичимлик ишлаб чиқариш учун экинлар етиштириш,Ichimlik ishlab chiqarish uchun ekinlar yetishtirish
+01.28.0,"Зираворлар, хушбўй, кучли наркотик ва фармацевтика экинларини етиштириш","Ziravorlar, xushbo‘y, kuchli narkotik va farmatsevtika ekinlarini yetishtirish"
+01.29.0,Бошқа кўп йиллик экинларни етиштириш,Boshqa ko‘p yillik ekinlarni yetishtirish
+01.30.0,Кўчатхона маҳсулотлари ишлаб чиқариш,Ko‘chatxona mahsulotlari ishlab chiqarish
+01.41.0,Йирик шохли қорамолларнинг сут берадиган зотларини кўпайтириш,Yirik shoxli qoramollarning sut beradigan zotlarini ko‘paytirish
+01.42.0,Йирик шохли қорамолларнинг бошқа зотларини ва буйволларни кўпайтириш,Yirik shoxli qoramollarning boshqa zotlarini va buyvollarni ko‘paytirish
+01.43.1,Отларни кўпайтириш,Otlarni ko‘paytirish
+01.43.2,"Эшаклар, хачирлар ва бошқа туёқли зотларни кўпайтириш","Eshaklar, xachirlar va boshqa tuyoqli zotlarni ko‘paytirish"
+01.44.0,Туялар ва туясимонларни кўпайтириш,Tuyalar va tuyasimonlarni ko‘paytirish
+01.45.1,Қоракўл зотли қўйларни кўпайтириш,Qorako‘l zotli qo‘ylarni ko‘paytirish
+01.45.2,Қоракўл зотлилардан ташқари қўйларни кўпайтириш,Qorako‘l zotlilardan tashqari qo‘ylarni ko‘paytirish
+01.45.3,Эчкиларни кўпайтириш,Echkilarni ko‘paytirish
+01.46.0,Чўчқалар ва чўчқа болаларини кўпайтириш,Cho‘chqalar va cho‘chqa bolalarini ko‘paytirish
+01.47.0,Паррандачилик,Parrandachilik
+01.49.1,Ипак қуртини кўпайтириш,Ipak qurtini ko‘paytirish
+01.49.2,Асалариларни кўпайтириш,Asalarilarni ko‘paytirish
+01.49.3,Қуёнлар ва бошқа мўйнали ҳайвонларни кўпайтириш,Quyonlar va boshqa mo‘ynali hayvonlarni ko‘paytirish
+01.49.9,Бошқа тоифаларга киритилмаган ҳайвонларни кўпайтириш,Boshqa toifalarga kiritilmagan hayvonlarni ko‘paytirish
+01.50.0,Аралаш қишлоқ хўжалиги,Aralash qishloq xo‘jaligi
+01.61.1,Қишлоқ хўжалик техникасини оператори ва техник ходими билан бериш,Qishloq xo‘jalik texnikasini operatori va texnik xodimi bilan berish
+01.61.2,"Ўсимликларни касаллик ва зараркунанда ҳашоратлардан, шунингдек кемирувчилардан ҳимоя қилиш","O‘simliklarni kasallik va zararkunanda hashoratlardan, shuningdek kemiruvchilardan himoya qilish"
+01.61.3,Қишлоқ хўжалик суғориш ускуналарига хизмат кўрсатиш,Qishloq xo‘jalik sug‘orish uskunalariga xizmat ko‘rsatish
+01.61.9,Деҳқончилик соҳасида бошқа хизматлар кўрсатиш,Dehqonchilik sohasida boshqa xizmatlar ko‘rsatish
+01.62.0,Ҳайвонларни кўпайтириш соҳасидаги ёрдамчи фаолият турлари,Hayvonlarni ko‘paytirish sohasidagi yordamchi faoliyat turlari
+01.63.0,Ҳосил йиғилгандан кейинги қишлоқ хўжалик фаолияти,Hosil yig‘ilgandan keyingi qishloq xo‘jalik faoliyati
+01.64.0,Уруғларга ишлов бериш ва экишга тайёрлаш,Urug‘larga ishlov berish va ekishga tayyorlash
+01.70.0,"Овчилик ва ёввойи ҳайвонларни тутиш, бу соҳаларда хизмат кўрсатиш","Ovchilik va yovvoyi hayvonlarni tutish, bu sohalarda xizmat ko‘rsatish"
+02.10.0,Ўрмончилик ва бошқа ўрмон хўжалиги фаолияти,O‘rmonchilik va boshqa o‘rmon xo‘jaligi faoliyati
+02.20.0,Ёғоч тайёрлаш,Yog‘och tayyorlash
+02.30.0,Ёғочдан ташқари ўрмон маҳсулотларини йиғиш,Yog‘ochdan tashqari o‘rmon mahsulotlarini yig‘ish
+02.40.0,Ўрмончилик соҳасидаги техник хизматлар,O‘rmonchilik sohasidagi texnik xizmatlar
+03.11.0,Денгизларда балиқ овлаш,Dengizlarda baliq ovlash
+03.12.0,Чучук сувларда балиқ овлаш,Chuchuk suvlarda baliq ovlash
+03.21.0,Денгиз аквакультураси,Dengiz akvakulturasi
+03.22.0,Чучук сув аквакультураси,Chuchuk suv akvakulturasi
+05.10.0,Тошкўмир қазиб олиш,Toshko‘mir qazib olish
+05.20.0,Лигнит қазиб олиш,Lignit qazib olish
+06.10.0,Хом нефт қазиб олиш,Xom neft qazib olish
+06.20.0,Табиий газ қазиб олиш,Tabiiy gaz qazib olish
+07.10.0,Темир рудасини қазиб олиш,Temir rudasini qazib olish
+07.21.0,Уран ва торий рудаларини қазиб олиш,Uran va toriy rudalarini qazib olish
+07.29.0,Бошқа рангли металл рудаларини қазиб олиш,Boshqa rangli metall rudalarini qazib olish
+08.11.0,"Қурилиш ва пардозлаш учун тош, оҳактош, гипс, бўр ва сланецлар қазиб олиш","Qurilish va pardozlash uchun tosh, ohaktosh, gips, bo‘r va slanetslar qazib olish"
+08.12.0,"Очиқ шағал ва қум конларини ишлаш, тупроқ ва каолин қазиб олиш","Ochiq shag‘al va qum konlarini ishlash, tuproq va kaolin qazib olish"
+08.91.0,Кимё саноати ва ўғитлар ишлаб чиқариш учун минерал хом ашёлар қазиб олиш,Kimyo sanoati va o‘g‘itlar ishlab chiqarish uchun mineral xom ashyolar qazib olish
+08.92.0,Торф қазиб олиш,Torf qazib olish
+08.93.0,Туз қазиб олиш,Tuz qazib olish
+08.99.0,Бошқа тоифаларга киритилмаган тоғ-кон саноати билан боғлиқ фаолият,Boshqa toifalarga kiritilmagan tog‘-kon sanoati bilan bog‘liq faoliyat
+09.10.0,Нефт ва табиий газ қазиб олиш соҳасидаги техник хизматлар,Neft va tabiiy gaz qazib olish sohasidagi texnik xizmatlar
+09.90.0,Тоғ-кон саноатининг бошқа соҳалари ва ёпиқ усулда қазишга техник ёрдам кўрсатиш,Tog‘-kon sanoatining boshqa sohalari va yopiq usulda qazishga texnik yordam ko‘rsatish
+10.11.1,"Қушхоналарда мол сўйиш, гўштга ишлов бериш ёки қадоқлаш","Qushxonalarda mol so‘yish, go‘shtga ishlov berish yoki qadoqlash"
+10.11.2,"Янги, совитилган ва музлатилган гўшт ишлаб чиқариш","Yangi, sovitilgan va muzlatilgan go‘sht ishlab chiqarish"
+10.11.9,Гўштни қайта ишлаш бўйича бошқа фаолият,Go‘shtni qayta ishlash bo‘yicha boshqa faoliyat
+10.12.0,Уй паррандалари гўштини қайта ишлаш,Uy parrandalari go‘shtini qayta ishlash
+10.13.1,"Тузланган, қуритилган ёки дудланган гўшт, парранда гўшти ва озуқавий субмаҳсулотлар ишлаб чиқариш","Tuzlangan, quritilgan yoki dudlangan go‘sht, parranda go‘shti va ozuqaviy submahsulotlar ishlab chiqarish"
+10.13.2,Колбаса маҳсулотлари ишлаб чиқариш,Kolbasa mahsulotlari ishlab chiqarish
+10.13.9,Бошқа тоифаларга киритилмаган гўшт маҳсулотлари ишлаб чиқариш,Boshqa toifalarga kiritilmagan go‘sht mahsulotlari ishlab chiqarish
+10.20.0,"Балиқ, қисқичбақасимонлар ва моллюскаларни қайта ишлаш ва консервалаш","Baliq, qisqichbaqasimonlar va mollyuskalarni qayta ishlash va konservalash"
+10.31.0,Картошкани қайта ишлаш ва консервалаш,Kartoshkani qayta ishlash va konservalash
+10.32.0,Мева ва сабзавот шарбатларини ишлаб чиқариш,Meva va sabzavot sharbatlarini ishlab chiqarish
+10.39.0,Мевалар ва сабзавотларни қайта ишлаш ва консервалашнинг бошқа турлари,Mevalar va sabzavotlarni qayta ishlash va konservalashning boshqa turlari
+10.41.0,Ўсимлик ва ҳайвонлар ёғлари ва мойларини ишлаб чиқариш,O‘simlik va hayvonlar yog‘lari va moylarini ishlab chiqarish
+10.42.0,Маргарин ва овқатга ишлатиладиган аралаш ёғлар ишлаб чиқариш,Margarin va ovqatga ishlatiladigan aralash yog‘lar ishlab chiqarish
+10.51.0,Сутни қайта ишлаш ва пишлоқ ишлаб чиқариш,Sutni qayta ishlash va pishloq ishlab chiqarish
+10.52.0,Музқаймоқ ишлаб чиқариш,Muzqaymoq ishlab chiqarish
+10.61.0,Тегирмон-ёрма саноати маҳсулотлари ишлаб чиқариш,Tegirmon-yorma sanoati mahsulotlari ishlab chiqarish
+10.62.0,Крахмал ва крахмалли маҳсулотлар ишлаб чиқариш,Kraxmal va kraxmalli mahsulotlar ishlab chiqarish
+10.71.0,"Нон, хамирдан янги тайёрланган қандолат маҳсулотлари, торт ва пирожное ишлаб чиқариш","Non, xamirdan yangi tayyorlangan qandolat mahsulotlari, tort va pirojnoye ishlab chiqarish"
+10.72.0,"Сухари ва печенье, хамирдан тайёрланган узоқ сақланадиган қандолат маҳсулотлари ишлаб чиқариш","Suxari va pechene, xamirdan tayyorlangan uzoq saqlanadigan qandolat mahsulotlari ishlab chiqarish"
+10.73.0,Макарон маҳсулотлари ва шунга ўхшаш унли маҳсулотлар ишлаб чиқариш,Makaron mahsulotlari va shunga o‘xshash unli mahsulotlar ishlab chiqarish
+10.81.0,Шакар ишлаб чиқариш,Shakar ishlab chiqarish
+10.82.0,"Какао, шоколад ва сершакар қандолат маҳсулотлари ишлаб чиқариш","Kakao, shokolad va sershakar qandolat mahsulotlari ishlab chiqarish"
+10.83.0,Чой ва қаҳва ишлаб чиқариш,Choy va qahva ishlab chiqarish
+10.84.0,Зиравор ва дориворлар ишлаб чиқариш,Ziravor va dorivorlar ishlab chiqarish
+10.85.0,Тайёр озиқ-овқат маҳсулотлари ишлаб чиқариш,Tayyor oziq-ovqat mahsulotlari ishlab chiqarish
+10.86.0,Болалар овқати ва парҳез озиқ-овқат маҳсулотлари ишлаб чиқариш,Bolalar ovqati va parhez oziq-ovqat mahsulotlari ishlab chiqarish
+10.89.0,Бошқа тоифаларга киритилмаган озиқ-овқат маҳсулотлари ишлаб чиқариш,Boshqa toifalarga kiritilmagan oziq-ovqat mahsulotlari ishlab chiqarish
+10.91.0,Фермаларда боқиладиган ҳайвонлар учун тайёр озуқа ишлаб чиқариш,Fermalarda boqiladigan hayvonlar uchun tayyor ozuqa ishlab chiqarish
+10.92.0,Уй ҳайвонлари учун тайёр озуқа ишлаб чиқариш,Uy hayvonlari uchun tayyor ozuqa ishlab chiqarish
+11.01.0,"Спиртли ичимликларни дистиллаш, тозалаш ва аралаштириш","Spirtli ichimliklarni distillash, tozalash va aralashtirish"
+11.02.0,Узумдан вино ишлаб чиқариш,Uzumdan vino ishlab chiqarish
+11.03.0,Сидр (олма виноси) ва бошқа мева винолари ишлаб чиқариш,Sidr (olma vinosi) va boshqa meva vinolari ishlab chiqarish
+11.04.0,Бошқа дистилланмаган ферментланган (бижғитилган) ичимликлар ишлаб чиқариш,Boshqa distillanmagan fermentlangan (bijg‘itilgan) ichimliklar ishlab chiqarish
+11.05.0,Пиво ишлаб чиқариш,Pivo ishlab chiqarish
+11.06.0,"Cолод (ундириб янчилган буғдой, арпа ва ш.к.) ишлаб чиқариш","Colod (undirib yanchilgan bug‘doy, arpa va sh.k.) ishlab chiqarish"
+11.07.0,Спиртсиз ичимликлар ишлаб чиқариш; бутилкада минерал сувлар ва бошқа сувлар ишлаб чиқариш,Spirtsiz ichimliklar ishlab chiqarish; butilkada mineral suvlar va boshqa suvlar ishlab chiqarish
+12.00.0,Тамаки маҳсулотлари ишлаб чиқариш,Tamaki mahsulotlari ishlab chiqarish
+13.10.1,Пахта толаларини тайёрлаш ва йигириш,Paxta tolalarini tayyorlash va yigirish
+13.10.2,Жун толаларни тайёрлаш ва йигириш,Jun tolalarni tayyorlash va yigirish
+13.10.3,Ипак толаларини тайёрлаш ва йигириш,Ipak tolalarini tayyorlash va yigirish
+13.10.9,Бошқа толаларни тайёрлаш ва йигириш,Boshqa tolalarni tayyorlash va yigirish
+13.20.1,Ип газлама ишлаб чиқариш,Ip gazlama ishlab chiqarish
+13.20.2,Жун газлама ишлаб чиқариш,Jun gazlama ishlab chiqarish
+13.20.3,Ипак газлама ишлаб чиқариш,Ipak gazlama ishlab chiqarish
+13.20.9,Бошқа газламалар ишлаб чиқариш,Boshqa gazlamalar ishlab chiqarish
+13.30.0,Тўқимачилик маҳсулотларини безаш,To‘qimachilik mahsulotlarini bezash
+13.91.0,Тўқилган ва трикотаж полотно ишлаб чиқариш,To‘qilgan va trikotaj polotno ishlab chiqarish
+13.92.0,Кийимдан ташқари тайёр тўқимачилик маҳсулотлари ишлаб чиқариш,Kiyimdan tashqari tayyor to‘qimachilik mahsulotlari ishlab chiqarish
+13.93.0,Гилам ва гилам маҳсулотлари ишлаб чиқариш,Gilam va gilam mahsulotlari ishlab chiqarish
+13.94.0,"Арқон, канат, чилвир, боғичлар ишлаб чиқариш ва тўр тўқиш","Arqon, kanat, chilvir, bog‘ichlar ishlab chiqarish va to‘r to‘qish"
+13.95.0,Кийимдан ташқари нотўқима маҳсулотлар ишлаб чиқариш,Kiyimdan tashqari noto‘qima mahsulotlar ishlab chiqarish
+13.96.0,Бошқа техник ва саноат тўқимачилик маҳсулотлари ишлаб чиқариш,Boshqa texnik va sanoat to‘qimachilik mahsulotlari ishlab chiqarish
+13.99.0,Бошқа тоифаларга киритилмаган тўқимачилик маҳсулотлари ишлаб чиқариш,Boshqa toifalarga kiritilmagan to‘qimachilik mahsulotlari ishlab chiqarish
+14.11.0,Чармдан кийимлар ишлаб чиқариш,Charmdan kiyimlar ishlab chiqarish
+14.12.0,Коржомалар ишлаб чиқариш,Korjomalar ishlab chiqarish
+14.13.0,Бошқа устки кийимлар ишлаб чиқариш,Boshqa ustki kiyimlar ishlab chiqarish
+14.14.0,Ички кийимлар ишлаб чиқариш,Ichki kiyimlar ishlab chiqarish
+14.19.0,Бошқа кийимлар ва аксессуарлар ишлаб чиқариш,Boshqa kiyimlar va aksessuarlar ishlab chiqarish
+14.20.0,Мўйнали маҳсулотлар ишлаб чиқариш,Mo‘ynali mahsulotlar ishlab chiqarish
+14.31.0,Тўқилган ва трикотаж пайпоқ-носки маҳсулотлари ишлаб чиқариш,To‘qilgan va trikotaj paypoq-noski mahsulotlari ishlab chiqarish
+14.39.0,Бошқа тўқилган ва трикотаж маҳсулотлар ишлаб чиқариш,Boshqa to‘qilgan va trikotaj mahsulotlar ishlab chiqarish
+15.11.0,Терини ошлаш ва ишлов бериш; мўйнага ишлов бериш ва бўяш,Terini oshlash va ishlov berish; mo‘ynaga ishlov berish va bo‘yash
+15.12.0,"Чемоданлар, аёллар сумкалари ва теридан бошқа буюмлар ишлаб чиқариш","Chemodanlar, ayollar sumkalari va teridan boshqa buyumlar ishlab chiqarish"
+15.20.0,Пойафзал ишлаб чиқариш,Poyafzal ishlab chiqarish
+16.10.0,Тахта тилиш ва рандалаш саноати,Taxta tilish va randalash sanoati
+16.21.0,"Шпон, фанер, ёғочдан плита ва панеллар ишлаб чиқариш","Shpon, faner, yog‘ochdan plita va panellar ishlab chiqarish"
+16.22.0,Йиғма паркет қопламалар ишлаб чиқариш,Yig‘ma parket qoplamalar ishlab chiqarish
+16.23.0,Бошқа ёғоч қурилиш конструкциялари ва дурадгорлик буюмлари ишлаб чиқариш,Boshqa yog‘och qurilish konstruktsiyalari va duradgorlik buyumlari ishlab chiqarish
+16.24.0,Ёғоч идишлар ишлаб чиқариш,Yog‘och idishlar ishlab chiqarish
+16.29.0,"Бошқа ёғоч буюмлар ишлаб чиқариш; пўкак, поҳол ва тўқиш учун материаллардан буюмлар ишлаб чиқариш","Boshqa yog‘och buyumlar ishlab chiqarish; po‘kak, pohol va to‘qish uchun materiallardan buyumlar ishlab chiqarish"
+17.11.0,Қоғоз массаси ва целлюлоза ишлаб чиқариш,Qog‘oz massasi va tsellyuloza ishlab chiqarish
+17.12.0,Қоғоз ва картон ишлаб чиқариш,Qog‘oz va karton ishlab chiqarish
+17.21.0,"Гофрировка қилинган қоғоз ва картон, қоғоз ва картон тара (идиш)лар ишлаб чиқариш","Gofrirovka qilingan qog‘oz va karton, qog‘oz va karton tara (idish)lar ishlab chiqarish"
+17.22.0,Хўжалик-маиший ва санитария-гигиенага мўлжалланган қоғоз буюмлар ишлаб чиқариш,Xo‘jalik-maishiy va sanitariya-gigiyenaga mo‘ljallangan qog‘oz buyumlar ishlab chiqarish
+17.23.0,Ёзув қоғози ишлаб чиқариш,Yozuv qog‘ozi ishlab chiqarish
+17.24.0,Гулқоғоз ишлаб чиқариш,Gulqog‘oz ishlab chiqarish
+17.29.0,Қоғоз ва картондан бошқа буюмлар ишлаб чиқариш,Qog‘oz va kartondan boshqa buyumlar ishlab chiqarish
+18.11.0,Газеталар нашр қилиш,Gazetalar nashr qilish
+18.12.0,Матбаа фаолиятининг бошқа турлари,Matbaa faoliyatining boshqa turlari
+18.13.0,Босма шаклларни тайёрлаш ва информацион фаолият,Bosma shakllarni tayyorlash va informatsion faoliyat
+18.14.0,Брошюралаш-муқовалаш ва пардозлаш фаолияти ва улар билан боғлиқ хизматлар,Broshyuralash-muqovalash va pardozlash faoliyati va ular bilan bog‘liq xizmatlar
+18.20.0,Ахборот тарқатувчилардаги ёзувларни акс эттириш,Axborot tarqatuvchilardagi yozuvlarni aks ettirish
+19.10.0,Кокс печлари маҳсулотлари ишлаб чиқариш,Koks pechlari mahsulotlari ishlab chiqarish
+19.20.0,Нефтни қайта ишлаш маҳсулотлари ишлаб чиқариш,Neftni qayta ishlash mahsulotlari ishlab chiqarish
+20.11.0,Саноат газлари ишлаб чиқариш,Sanoat gazlari ishlab chiqarish
+20.12.0,Бўёқ моддалар ва пигментлар ишлаб чиқариш,Bo‘yoq moddalar va pigmentlar ishlab chiqarish
+20.13.0,Бошқа асосий ноорганик кимёвий моддалар ишлаб чиқариш,Boshqa asosiy noorganik kimyoviy moddalar ishlab chiqarish
+20.14.0,Бошқа асосий органик кимёвий моддалар ишлаб чиқариш,Boshqa asosiy organik kimyoviy moddalar ishlab chiqarish
+20.15.1,Ўғитлар ишлаб чиқариш,O‘g‘itlar ishlab chiqarish
+20.15.2,Азотли бирикмалар ишлаб чиқариш,Azotli birikmalar ishlab chiqarish
+20.16.0,Бирламчи формаларда пластмасса ишлаб чиқариш,Birlamchi formalarda plastmassa ishlab chiqarish
+20.17.0,Бирламчи формаларда синтетик каучук ишлаб чиқариш,Birlamchi formalarda sintetik kauchuk ishlab chiqarish
+20.20.0,Пестицидлар ва бошқа агрокимёвий моддалар ишлаб чиқариш,Pestitsidlar va boshqa agrokimyoviy moddalar ishlab chiqarish
+20.30.0,"Бўёқлар, лаклар ва шу каби бўёвчи моддалар, босмахона бўёқлари ва мастикалар ишлаб чиқариш","Bo‘yoqlar, laklar va shu kabi bo‘yovchi moddalar, bosmaxona bo‘yoqlari va mastikalar ishlab chiqarish"
+20.41.0,"Совун ва ювиш воситалари, тозалаш ва сайқаллаш препаратлари ишлаб чиқариш","Sovun va yuvish vositalari, tozalash va sayqallash preparatlari ishlab chiqarish"
+20.42.0,Парфюмерия ва пардоз воситалари ишлаб чиқариш,Parfyumeriya va pardoz vositalari ishlab chiqarish
+20.51.0,Портловчи моддалар ишлаб чиқариш,Portlovchi moddalar ishlab chiqarish
+20.52.0,Елим ишлаб чиқариш,Yelim ishlab chiqarish
+20.53.0,Эфир мойлари ишлаб чиқариш,Efir moylari ishlab chiqarish
+20.59.0,Бошқа тоифаларга киритилмаган кимёвий моддалар ишлаб чиқариш,Boshqa toifalarga kiritilmagan kimyoviy moddalar ishlab chiqarish
+20.60.0,Сунъий толалар ишлаб чиқариш,Sun’iy tolalar ishlab chiqarish
+21.10.0,Асосий фармацевтика маҳсулотларини ишлаб чиқариш,Asosiy farmatsevtika mahsulotlarini ishlab chiqarish
+21.20.0,Фармацевтика препаратларини ишлаб чиқариш,Farmatsevtika preparatlarini ishlab chiqarish
+22.11.1,"Резина шина, покришка ва камералар ишлаб чиқариш","Rezina shina, pokrishka va kameralar ishlab chiqarish"
+22.11.2,Резина шина ва покришкаларни тиклаш,Rezina shina va pokrishkalarni tiklash
+22.19.0,Бошқа резина буюмлар ишлаб чиқариш,Boshqa rezina buyumlar ishlab chiqarish
+22.21.0,"Пластмасса плиталар, тасмалар, қувурлар ва профиллар ишлаб чиқариш","Plastmassa plitalar, tasmalar, quvurlar va profillar ishlab chiqarish"
+22.22.0,Товарлар учун пластик қадоқлаш маҳсулотлари ишлаб чиқариш,Tovarlar uchun plastik qadoqlash mahsulotlari ishlab chiqarish
+22.23.0,Қурилиш учун пластик буюмлар ишлаб чиқариш,Qurilish uchun plastik buyumlar ishlab chiqarish
+22.29.0,Бошқа пластмасса буюмлар ишлаб чиқариш,Boshqa plastmassa buyumlar ishlab chiqarish
+23.11.0,Листланган шиша ишлаб чиқариш,Listlangan shisha ishlab chiqarish
+23.12.0,Листланган шишани қолиплаш ва ишлов бериш,Listlangan shishani qoliplash va ishlov berish
+23.13.0,Ковак шиша буюмлар ишлаб чиқариш,Kovak shisha buyumlar ishlab chiqarish
+23.14.0,Шиша тола ишлаб чиқариш,Shisha tola ishlab chiqarish
+23.19.0,"Бошқа шиша буюмларни, жумладан техник буюмларни, ишлаб чиқариш ва ишлов бериш","Boshqa shisha buyumlarni, jumladan texnik buyumlarni, ishlab chiqarish va ishlov berish"
+23.20.0,Ўтга чидамли буюмлар ишлаб чиқариш,O‘tga chidamli buyumlar ishlab chiqarish
+23.31.0,Керамик қоплама ва плиталар ишлаб чиқариш,Keramik qoplama va plitalar ishlab chiqarish
+23.32.0,"Ғишт, черепица ва пиширилган лойдан бошқа қурилиш материаллари ишлаб чиқариш","G‘isht, cherepitsa va pishirilgan loydan boshqa qurilish materiallari ishlab chiqarish"
+23.41.0,Маиший ва декоратив керамик буюмлар ишлаб чиқариш,Maishiy va dekorativ keramik buyumlar ishlab chiqarish
+23.42.0,Керамикадан гигиеник санитария-техника буюмлари ишлаб чиқариш,Keramikadan gigiyenik sanitariya-texnika buyumlari ishlab chiqarish
+23.43.0,Керамик изоляцияловчи материаллар ва гарнитуралар ишлаб чиқариш,Keramik izolyatsiyalovchi materiallar va garnituralar ishlab chiqarish
+23.44.0,Бошқа техник керамик буюмлар ишлаб чиқариш,Boshqa texnik keramik buyumlar ishlab chiqarish
+23.49.0,Бошқа керамик буюмлар ишлаб чиқариш,Boshqa keramik buyumlar ishlab chiqarish
+23.51.0,Цемент ишлаб чиқариш,Tsement ishlab chiqarish
+23.52.0,Оҳак ва қурилиш учун гипс ишлаб чиқариш,Ohak va qurilish uchun gips ishlab chiqarish
+23.61.0,Бетондан қурилиш учун буюмлар ишлаб чиқариш,Betondan qurilish uchun buyumlar ishlab chiqarish
+23.62.0,Қурилиш мақсадларига мўлжалланган гипс буюмлар ишлаб чиқариш,Qurilish maqsadlariga mo‘ljallangan gips buyumlar ishlab chiqarish
+23.63.0,Тайёр бетон ишлаб чиқариш,Tayyor beton ishlab chiqarish
+23.64.0,Қуруқ бетон қоришмалари ишлаб чиқариш,Quruq beton qorishmalari ishlab chiqarish
+23.65.0,Толали цемент ишлаб чиқариш,Tolali tsement ishlab chiqarish
+23.69.0,"Бетон, қурилиш гипси ва цементдан бошқа буюмлар ишлаб чиқариш","Beton, qurilish gipsi va tsementdan boshqa buyumlar ishlab chiqarish"
+23.70.0,"Тошни кесиш, ишлов бериш ва пардозлаш","Toshni kesish, ishlov berish va pardozlash"
+23.91.0,Абразив буюмлар ишлаб чиқариш,Abraziv buyumlar ishlab chiqarish
+23.99.0,Бошқа тоифаларга киритилмаган нометалл минерал маҳсулотлар ишлаб чиқариш,Boshqa toifalarga kiritilmagan nometall mineral mahsulotlar ishlab chiqarish
+24.10.0,"Чўян, пўлат ва темир қотишмаларни ишлаб чиқариш","Cho‘yan, po‘lat va temir qotishmalarni ishlab chiqarish"
+24.20.0,"Пўлат қувур, қувурўтказгич, профил, фитинглар ишлаб чиқариш","Po‘lat quvur, quvuro‘tkazgich, profil, fitinglar ishlab chiqarish"
+24.31.0,Совуқ ҳолда чўзиш,Sovuq holda cho‘zish
+24.32.0,Тасма ва тор тасмаларни совуқ ҳолда прокатка қилиш (ёйиш),Tasma va tor tasmalarni sovuq holda prokatka qilish (yoyish)
+24.33.0,Совуқ ҳолда қолиплаш ва фальцовка қилиш,Sovuq holda qoliplash va faltsovka qilish
+24.34.0,Совуқ ҳолда чўзиб тортиш йўли билан сим ишлаб чиқариш,Sovuq holda cho‘zib tortish yo‘li bilan sim ishlab chiqarish
+24.41.0,Асл (қимматбаҳо) металлар ишлаб чиқариш,Asl (qimmatbaho) metallar ishlab chiqarish
+24.42.0,Алюминий ишлаб чиқариш,Alyuminiy ishlab chiqarish
+24.43.0,"Қўрғошин, рух, қалай ишлаб чиқариш","Qo‘rg‘oshin, rux, qalay ishlab chiqarish"
+24.44.0,Мис ишлаб чиқариш,Mis ishlab chiqarish
+24.45.0,Бошқа рангли металлар ишлаб чиқариш,Boshqa rangli metallar ishlab chiqarish
+24.46.0,Ядро ёнилғилари ишлаб чиқариш,Yadro yonilg‘ilari ishlab chiqarish
+24.51.0,Чўян қуйиш,Cho‘yan quyish
+24.52.0,Пўлат қуйиш,Po‘lat quyish
+24.53.0,Енгил металлар қуйиш,Yengil metallar quyish
+24.54.0,Бошқа рангли металлар қуйиш,Boshqa rangli metallar quyish
+25.11.0,Қурилиш металл конструкциялари ва буюмлари ишлаб чиқариш,Qurilish metall konstruktsiyalari va buyumlari ishlab chiqarish
+25.12.0,Металл эшик ва деразалар ишлаб чиқариш,Metall eshik va derazalar ishlab chiqarish
+25.21.0,Радиаторлар ва марказий иситиш қозонлари ишлаб чиқариш,Radiatorlar va markaziy isitish qozonlari ishlab chiqarish
+25.29.0,"Бошқа металл цистерна, резервуар ва контейнерлар ишлаб чиқариш","Boshqa metall tsisterna, rezervuar va konteynerlar ishlab chiqarish"
+25.30.0,Марказий иситиш қозонларидан ташқари буғ қозонлари ишлаб чиқариш,Markaziy isitish qozonlaridan tashqari bug‘ qozonlari ishlab chiqarish
+25.40.0,Қурол ва ўқ-дорилар ишлаб чиқариш,Qurol va o‘q-dorilar ishlab chiqarish
+25.50.0,"Листланган металлни болғалаш, исканжалаш, қолиплаш, роликли эгиш машиналарида листланган металлни профиллаш; порошок металлургия","Listlangan metallni bolg‘alash, iskanjalash, qoliplash, rolikli egish mashinalarida listlangan metallni profillash; poroshok metallurgiya"
+25.61.0,Металларга ишлов бериш ва металларни қопламалар билан қоплаш,Metallarga ishlov berish va metallarni qoplamalar bilan qoplash
+25.62.0,Машинасозликнинг асосий технологик жараёнлари,Mashinasozlikning asosiy texnologik jarayonlari
+25.71.0,Овқатланиш анжомлари ишлаб чиқариш,Ovqatlanish anjomlari ishlab chiqarish
+25.72.0,"Қулф, илмоқ ва ошиқ-мошиқлар ишлаб чиқариш","Qulf, ilmoq va oshiq-moshiqlar ishlab chiqarish"
+25.73.0,Асбоблар ишлаб чиқариш,Asboblar ishlab chiqarish
+25.91.0,Металл бочкалар ва шу каби идишлар ишлаб чиқариш,Metall bochkalar va shu kabi idishlar ishlab chiqarish
+25.92.0,Енгил металлардан упаковка материаллари ишлаб чиқариш,Yengil metallardan upakovka materiallari ishlab chiqarish
+25.93.0,"Симдан буюмлар, занжирлар ва пружиналар ишлаб чиқариш","Simdan buyumlar, zanjirlar va prujinalar ishlab chiqarish"
+25.94.0,Маҳкамлаш учун ва резбали буюмлар ишлаб чиқариш,Mahkamlash uchun va rezbali buyumlar ishlab chiqarish
+25.99.0,Бошқа тоифаларга киритилмаган тайёр металл буюмлар ишлаб чиқариш,Boshqa toifalarga kiritilmagan tayyor metall buyumlar ishlab chiqarish
+26.11.0,Электрон қисмлар ишлаб чиқариш,Elektron qismlar ishlab chiqarish
+26.12.0,Электрон юклаш панеллари ишлаб чиқариш,Elektron yuklash panellari ishlab chiqarish
+26.20.0,Компьютерлар ва периферик ускуналар ишлаб чиқариш,Kompyuterlar va periferik uskunalar ishlab chiqarish
+26.30.0,Коммуникация ускуналари ишлаб чиқариш,Kommunikatsiya uskunalari ishlab chiqarish
+26.40.0,Маиший электроника асбоблари ишлаб чиқариш,Maishiy elektronika asboblari ishlab chiqarish
+26.51.0,"Ўлчаш, назорат, синаш ва навигация учун асбоб-ускуналар ишлаб чиқариш","O‘lchash, nazorat, sinash va navigatsiya uchun asbob-uskunalar ishlab chiqarish"
+26.52.0,Соатлар ишлаб чиқариш,Soatlar ishlab chiqarish
+26.60.0,"Нурлантирувчи, электр медицина ва электр терапия ускуналари ишлаб чиқариш","Nurlantiruvchi, elektr meditsina va elektr terapiya uskunalari ishlab chiqarish"
+26.70.0,Оптика асбоблари ва фотография ускуналари ишлаб чиқариш,Optika asboblari va fotografiya uskunalari ishlab chiqarish
+26.80.0,Ахборот узатишнинг магнит ва оптик воситаларини ишлаб чиқариш,Axborot uzatishning magnit va optik vositalarini ishlab chiqarish
+27.11.0,"Электр двигателлар, генераторлар ва трансформаторлар ишлаб чиқариш","Elektr dvigatellar, generatorlar va transformatorlar ishlab chiqarish"
+27.12.0,Электр тақсимловчи ва бошқарув аппаратуралари ишлаб чиқариш,Elektr taqsimlovchi va boshqaruv apparaturalari ishlab chiqarish
+27.20.0,Батарея ва аккумуляторлар ишлаб чиқариш,Batareya va akkumulyatorlar ishlab chiqarish
+27.31.0,Оптик толали кабель ишлаб чиқариш,Optik tolali kabel ishlab chiqarish
+27.32.0,Электр симлари ва кабелнинг бошқа турларини ишлаб чиқариш,Elektr simlari va kabelning boshqa turlarini ishlab chiqarish
+27.33.0,Электр асбоблар ишлаб чиқариш,Elektr asboblar ishlab chiqarish
+27.40.0,Электр ёритиш ускуналари ишлаб чиқариш,Elektr yoritish uskunalari ishlab chiqarish
+27.51.0,Маиший электр асбоблар ишлаб чиқариш,Maishiy elektr asboblar ishlab chiqarish
+27.52.0,Маиший ноэлектр асбоблар ишлаб чиқариш,Maishiy noelektr asboblar ishlab chiqarish
+27.90.0,Бошқа электр асбоблар ишлаб чиқариш,Boshqa elektr asboblar ishlab chiqarish
+28.11.0,"Авиация учун мўлжалланганидан ташқари двигателлар ва турбиналар, автомобил ва мотоцикллар двигателлари ишлаб чиқариш","Aviatsiya uchun mo‘ljallanganidan tashqari dvigatellar va turbinalar, avtomobil va mototsikllar dvigatellari ishlab chiqarish"
+28.12.0,Гидравлик ва пневматик ускуналар ишлаб чиқариш,Gidravlik va pnevmatik uskunalar ishlab chiqarish
+28.13.0,Бошқа насос ва компрессорлар ишлаб чиқариш,Boshqa nasos va kompressorlar ishlab chiqarish
+28.14.0,Бошқа жўмрак ва вентиллар ишлаб чиқариш,Boshqa jo‘mrak va ventillar ishlab chiqarish
+28.15.0,"Подшипниклар, тишли ғилдираклар, тишли узатма ва юритмаларнинг элементларини ишлаб чиқариш","Podshipniklar, tishli g‘ildiraklar, tishli uzatma va yuritmalarning elementlarini ishlab chiqarish"
+28.21.0,"Плита, печка ва печка горелкалари ишлаб чиқариш","Plita, pechka va pechka gorelkalari ishlab chiqarish"
+28.22.0,Кўтарма-транспорт ускуналари ишлаб чиқариш,Ko‘tarma-transport uskunalari ishlab chiqarish
+28.23.0,Офис техникаси ва жиҳозлари ишлаб чиқариш (компьютерлар ва периферик ускуналардан ташқари),Ofis texnikasi va jihozlari ishlab chiqarish (kompyuterlar va periferik uskunalardan tashqari)
+28.24.0,Қўл электр асбоблари ишлаб чиқариш,Qo‘l elektr asboblari ishlab chiqarish
+28.25.0,Саноат совитиш ва вентиляция ускуналари ишлаб чиқариш,Sanoat sovitish va ventilyatsiya uskunalari ishlab chiqarish
+28.29.0,Бошқа тоифаларга киритилмаган умумий фойдаланишга мўлжалланган машина ва ускуналарни ишлаб чиқариш,Boshqa toifalarga kiritilmagan umumiy foydalanishga mo‘ljallangan mashina va uskunalarni ishlab chiqarish
+28.30.0,Қишлоқ хўжалиги ва ўрмон хўжалиги техникаларини ишлаб чиқариш,Qishloq xo‘jaligi va o‘rmon xo‘jaligi texnikalarini ishlab chiqarish
+28.41.0,Босим остида металларга ишлов бериш учун ускуналар ишлаб чиқариш,Bosim ostida metallarga ishlov berish uchun uskunalar ishlab chiqarish
+28.49.0,Бошқа металлга ишлов берадиган дастгоҳлар ишлаб чиқариш,Boshqa metallga ishlov beradigan dastgohlar ishlab chiqarish
+28.91.0,Металлургия учун машина ва ускуналар ишлаб чиқариш,Metallurgiya uchun mashina va uskunalar ishlab chiqarish
+28.92.0,Тоғ-кон саноати ва ерости конлари учун техника ишлаб чиқариш,Tog‘-kon sanoati va yerosti konlari uchun texnika ishlab chiqarish
+28.93.0,"Озиқ-овқат маҳсулотлари, ичимликлар ва тамаки маҳсулотларини ишлаб чиқариш ва қайта ишлаш учун ускуналар ишлаб чиқариш","Oziq-ovqat mahsulotlari, ichimliklar va tamaki mahsulotlarini ishlab chiqarish va qayta ishlash uchun uskunalar ishlab chiqarish"
+28.94.0,"Тўқимачилик, тикувчилик, мўйнали ва чарм буюмларни тайёрлаш учун машина ва ускуналар ишлаб чиқариш","To‘qimachilik, tikuvchilik, mo‘ynali va charm buyumlarni tayyorlash uchun mashina va uskunalar ishlab chiqarish"
+28.95.0,Қоғоз ва картон тайёрлаш учун машина ва ускуналар ишлаб чиқариш,Qog‘oz va karton tayyorlash uchun mashina va uskunalar ishlab chiqarish
+28.96.0,Пластмасса ва резинани қайта ишлаш учун ускуналар ишлаб чиқариш,Plastmassa va rezinani qayta ishlash uchun uskunalar ishlab chiqarish
+28.99.0,"Бошқа тоифаларга киритилмаган, махсус вазифаларга мўлжалланган бошқа машина ва ускуналар ишлаб чиқариш","Boshqa toifalarga kiritilmagan, maxsus vazifalarga mo‘ljallangan boshqa mashina va uskunalar ishlab chiqarish"
+29.10.0,Моторли транспорт воситалари ишлаб чиқариш,Motorli transport vositalari ishlab chiqarish
+29.20.0,Автотранспорт воситалари учун кузовлар ишлаб чиқариш; трейлерлар ва ярим прицеплар ишлаб чиқариш,Avtotransport vositalari uchun kuzovlar ishlab chiqarish; treylerlar va yarim pritseplar ishlab chiqarish
+29.31.0,Автотранспорт воситалари учун электр ва электрон бутловчи қисмлар ишлаб чиқариш,Avtotransport vositalari uchun elektr va elektron butlovchi qismlar ishlab chiqarish
+29.32.0,Автотранспорт воситалари учун бошқа бутловчи қисмлар ва аксессуарлар ишлаб чиқариш,Avtotransport vositalari uchun boshqa butlovchi qismlar va aksessuarlar ishlab chiqarish
+30.11.0,Кемалар ва сузувчи конструкциялар қуриш,Kemalar va suzuvchi konstruktsiyalar qurish
+30.12.0,Сайр ва спорт қайиқлари қуриш,Sayr va sport qayiqlari qurish
+30.20.0,Темир йўл локомотивлари ва ҳаракатдаги составлар ишлаб чиқариш,Temir yo‘l lokomotivlari va harakatdagi sostavlar ishlab chiqarish
+30.30.0,"Учиш аппаратлари, жумладан космик аппаратлар, ишлаб чиқариш","Uchish apparatlari, jumladan kosmik apparatlar, ishlab chiqarish"
+30.40.0,Ҳарбий жанговор транспорт воситалари ишлаб чиқариш,Harbiy jangovor transport vositalari ishlab chiqarish
+30.91.0,Мотоцикллар ишлаб чиқариш,Mototsikllar ishlab chiqarish
+30.92.0,Велосипедлар ва ногиронлар аравачалари/креслолари ишлаб чиқариш,Velosipedlar va nogironlar aravachalari/kreslolari ishlab chiqarish
+30.99.0,Бошқа тоифаларга киритилмаган бошқа транспорт воситалари ва ускуналари ишлаб чиқариш,Boshqa toifalarga kiritilmagan boshqa transport vositalari va uskunalari ishlab chiqarish
+31.01.0,Офис ва магазинлар учун мебел ишлаб чиқариш,Ofis va magazinlar uchun mebel ishlab chiqarish
+31.02.0,Ошхона учун мебел ишлаб чиқариш,Oshxona uchun mebel ishlab chiqarish
+31.03.0,Тўшаклар ишлаб чиқариш,To‘shaklar ishlab chiqarish
+31.09.0,Бошқа мебеллар ишлаб чиқариш,Boshqa mebellar ishlab chiqarish
+32.11.0,Танга зарб қилиш,Tanga zarb qilish
+32.12.0,Заргарлик буюмлари ва шу каби буюмлар ишлаб чиқариш,Zargarlik buyumlari va shu kabi buyumlar ishlab chiqarish
+32.13.0,Бижутерия ва шу каби буюмлар ишлаб чиқариш,Bijuteriya va shu kabi buyumlar ishlab chiqarish
+32.20.0,Мусиқа асбоблари ишлаб чиқариш,Musiqa asboblari ishlab chiqarish
+32.30.0,Спорт товарлари ишлаб чиқариш,Sport tovarlari ishlab chiqarish
+32.40.0,Ўйин ва ўйинчоқлар ишлаб чиқариш,O‘yin va o‘yinchoqlar ishlab chiqarish
+32.50.0,Медицина ва стоматология асбоблари ва жиҳозлари ишлаб чиқариш,Meditsina va stomatologiya asboblari va jihozlari ishlab chiqarish
+32.91.0,Супурги ва чўткалар ишлаб чиқариш,Supurgi va cho‘tkalar ishlab chiqarish
+32.99.0,Бошқа тоифаларга киритилмаган бошқа маҳсулотлар ишлаб чиқариш,Boshqa toifalarga kiritilmagan boshqa mahsulotlar ishlab chiqarish
+33.11.0,Тайёр металл буюмларни таъмирлаш,Tayyor metall buyumlarni ta’mirlash
+33.12.0,Машина ва ускуналарни таъмирлаш,Mashina va uskunalarni ta’mirlash
+33.13.0,Электрон ва оптик ускуналарни таъмирлаш,Elektron va optik uskunalarni ta’mirlash
+33.14.0,Электр ускуналарни таъмирлаш,Elektr uskunalarni ta’mirlash
+33.15.0,"Кемалар ва қайиқларни таъмирлаш, техник хизмат кўрсатиш","Kemalar va qayiqlarni ta’mirlash, texnik xizmat ko‘rsatish"
+33.16.0,"Ҳаво кемалари ва космик кемаларни таъмирлаш, техник хизмат кўрсатиш","Havo kemalari va kosmik kemalarni ta’mirlash, texnik xizmat ko‘rsatish"
+33.17.1,"Темир йўл локомотивлари ва ҳаракатдаги составлар, жумладан трамвайлар, метро вагонлари ва троллейбусларни таъмирлаш, техник хизмат кўрсатиш","Temir yo‘l lokomotivlari va harakatdagi sostavlar, jumladan tramvaylar, metro vagonlari va trolleybuslarni ta’mirlash, texnik xizmat ko‘rsatish"
+33.17.9,Бошқа тоифаларга киритилмаган транспорт ускуналарининг бошқа турларини таъмирлаш ва техник хизмат кўрсатиш,Boshqa toifalarga kiritilmagan transport uskunalarining boshqa turlarini ta’mirlash va texnik xizmat ko‘rsatish
+33.19.0,Бошқа ускуналарни таъмирлаш,Boshqa uskunalarni ta’mirlash
+33.20.0,Саноат техника ва ускуналарини монтаж қилиш (йиғиш),Sanoat texnika va uskunalarini montaj qilish (yig‘ish)
+35.11.1,Иссиқлик электр станциялари томонидан электр энергияси ишлаб чиқариш,Issiqlik elektr stantsiyalari tomonidan elektr energiyasi ishlab chiqarish
+35.11.2,Гидро электр станциялари томонидан электр энергияси ишлаб чиқариш,Gidro elektr stantsiyalari tomonidan elektr energiyasi ishlab chiqarish
+35.11.9,Бошқа электр станциялари томонидан электр энергияси ишлаб чиқариш,Boshqa elektr stantsiyalari tomonidan elektr energiyasi ishlab chiqarish
+35.12.0,Электр энергиясини узатиш,Elektr energiyasini uzatish
+35.13.0,Электр энергиясини тақсимлаш,Elektr energiyasini taqsimlash
+35.14.0,Электр энергиясини сотиш,Elektr energiyasini sotish
+35.21.0,Газ ишлаб чиқариш,Gaz ishlab chiqarish
+35.22.0,Газ билан таъминлаш тизими орқали газсимон ёқилғини тақсимлаш,Gaz bilan ta’minlash tizimi orqali gazsimon yoqilg‘ini taqsimlash
+35.23.0,Узатиш қувурлари орқали газсимон ёқилғини сотиш,Uzatish quvurlari orqali gazsimon yoqilg‘ini sotish
+35.30.0,Буғ узатиш ва ҳавони кондициялаш тизимлари,Bug‘ uzatish va havoni konditsiyalash tizimlari
+36.00.0,"Сувни йиғиш, қайта ишлаш ва тақсимлаш","Suvni yig‘ish, qayta ishlash va taqsimlash"
+37.00.0,Канализация тизими,Kanalizatsiya tizimi
+38.11.0,Зарарсиз чиқиндиларни йиғиш,Zararsiz chiqindilarni yig‘ish
+38.12.0,Зарарли чиқиндиларни йиғиш,Zararli chiqindilarni yig‘ish
+38.21.0,Зарарсиз чиқиндиларга ишлов бериш ва йўқотиш,Zararsiz chiqindilarga ishlov berish va yo‘qotish
+38.22.0,Зарарли чиқиндиларга ишлов бериш ва йўқотиш,Zararli chiqindilarga ishlov berish va yo‘qotish
+38.31.0,Синиқ бўлакларни йўқотиш,Siniq bo‘laklarni yo‘qotish
+38.32.1,Иккиламчи хом ашё олиш учун металл чиқиндиларни саралаш ва қайта ишлаш,Ikkilamchi xom ashyo olish uchun metall chiqindilarni saralash va qayta ishlash
+38.32.2,Иккиламчи хом ашё олиш учун нометалл чиқиндиларни саралаш ва қайта ишлаш,Ikkilamchi xom ashyo olish uchun nometall chiqindilarni saralash va qayta ishlash
+39.00.0,Тиклаш ва чиқиндиларни йўқотиш соҳасидаги бошқа хизматлар,Tiklash va chiqindilarni yo‘qotish sohasidagi boshqa xizmatlar
+41.10.0,Қурилиш лойиҳаларини ишлаб чиқиш,Qurilish loyihalarini ishlab chiqish
+41.20.1,Турар жой биноларини қуриш,Turar joy binolarini qurish
+41.20.2,Яшаш учун мўлжалланмаган бинолар қуриш,Yashash uchun mo‘ljallanmagan binolar qurish
+42.11.0,Йўллар ва шосселар қуриш,Yo‘llar va shosselar qurish
+42.12.0,Темир йўллар ва метро линиялари қуриш,Temir yo‘llar va metro liniyalari qurish
+42.13.0,Кўприклар ва туннеллар қуриш,Ko‘priklar va tunnellar qurish
+42.21.0,Тақсимловчи муҳандислик объектлари қуриш,Taqsimlovchi muhandislik ob’yektlari qurish
+42.22.0,Электр энергияси ва телекоммуникация билан таъминлаш учун тақсимловчи объектлар қуриш,Elektr energiyasi va telekommunikatsiya bilan ta’minlash uchun taqsimlovchi ob’yektlar qurish
+42.91.0,Сув иншоотлари қуриш,Suv inshootlari qurish
+42.99.0,Бошқа тоифаларга киритилмаган бошқа муҳандислик иншоотлари қуриш,Boshqa toifalarga kiritilmagan boshqa muhandislik inshootlari qurish
+43.11.0,Биноларни қисмларга ажратиш ва бузиш,Binolarni qismlarga ajratish va buzish
+43.12.0,Қурилиш майдончаларидаги тайёргарлик ишлари,Qurilish maydonchalaridagi tayyorgarlik ishlari
+43.13.0,Қидирув бурғулаш,Qidiruv burg‘ulash
+43.21.0,Электротехник ва монтаж ишлари,Elektrotexnik va montaj ishlari
+43.22.0,"Сув билан таъминлаш, иситиш ва ҳавони кондициялаш тизимларини монтаж қилиш","Suv bilan ta’minlash, isitish va havoni konditsiyalash tizimlarini montaj qilish"
+43.29.1,Изоляциялаш ишлари,Izolyatsiyalash ishlari
+43.29.9,Бошқа тоифаларга киритилмаган қурилиш-монтаж ишлари,Boshqa toifalarga kiritilmagan qurilish-montaj ishlari
+43.31.0,Сувоқ ишлари,Suvoq ishlari
+43.32.0,Дурадгорлик ишлари,Duradgorlik ishlari
+43.33.0,Полларни қоплаш ва девор сиртини қоплаш,Pollarni qoplash va devor sirtini qoplash
+43.34.0,Бўёқчилик ва ойна солиш ишлари,Bo‘yoqchilik va oyna solish ishlari
+43.39.0,Бошқа пардозлаш ишлари,Boshqa pardozlash ishlari
+43.91.0,Том ёпиш ишлари,Tom yopish ishlari
+43.99.0,Бошқа тоифаларга киритилмаган бошқа ихтисослаштирилган қурилиш ишлари,Boshqa toifalarga kiritilmagan boshqa ixtisoslashtirilgan qurilish ishlari
+45.11.1,Автомобиллар ва енгил моторли транспорт воситаларининг улгуржи савдоси,Avtomobillar va yengil motorli transport vositalarining ulgurji savdosi
+45.11.2,Автомобиллар ва енгил моторли транспорт воситаларининг чакана савдоси,Avtomobillar va yengil motorli transport vositalarining chakana savdosi
+45.19.1,Бошқа моторли транспорт воситаларининг улгуржи савдоси,Boshqa motorli transport vositalarining ulgurji savdosi
+45.19.2,Бошқа моторли транспорт воситаларининг чакана савдоси,Boshqa motorli transport vositalarining chakana savdosi
+45.20.1,Енгил автомобилларга техник хизмат кўрсатиш ва таъмирлаш,Yengil avtomobillarga texnik xizmat ko‘rsatish va ta’mirlash
+45.20.2,Бошқа автомобилларга техник хизмат кўрсатиш ва таъмирлаш,Boshqa avtomobillarga texnik xizmat ko‘rsatish va ta’mirlash
+45.20.3,"Автомобилларни ювиш, сайқаллаш ва шу каби фаолият","Avtomobillarni yuvish, sayqallash va shu kabi faoliyat"
+45.20.9,"Бошқа тоифаларга киритилмаган, моторли транспорт воситаларига техник хизмат кўрсатиш ва таъмирлаш турлари","Boshqa toifalarga kiritilmagan, motorli transport vositalariga texnik xizmat ko‘rsatish va ta’mirlash turlari"
+45.31.0,"Автомобил деталлари, узеллари ва жиҳозларининг улгуржи савдоси","Avtomobil detallari, uzellari va jihozlarining ulgurji savdosi"
+45.32.0,"Автомобил деталлари, узеллари ва жиҳозларининг чакана савдоси","Avtomobil detallari, uzellari va jihozlarining chakana savdosi"
+45.40.1,"Мотоцикллар, уларнинг деталлари, узеллари ва жиҳозларининг улгуржи савдоси","Mototsikllar, ularning detallari, uzellari va jihozlarining ulgurji savdosi"
+45.40.2,"Мотоцикллар, уларнинг деталлари, узеллари ва жиҳозларининг чакана савдоси","Mototsikllar, ularning detallari, uzellari va jihozlarining chakana savdosi"
+45.40.3,Мотоциклларга техник хизмат кўрсатиш ва таъмирлаш,Mototsikllarga texnik xizmat ko‘rsatish va ta’mirlash
+46.11.0,"Қишлоқ хўжалик хом ашёси, тирик ҳайвонлар, тўқимачилик хом ашёси ва ярим фабрикатлар улгуржи савдоси бўйича агентлар фаолияти","Qishloq xo‘jalik xom ashyosi, tirik hayvonlar, to‘qimachilik xom ashyosi va yarim fabrikatlar ulgurji savdosi bo‘yicha agentlar faoliyati"
+46.12.0,"Ёқилғи, рудалар, металлар ва кимёвий моддалар улгуржи савдоси бўйича агентлар фаолияти","Yoqilg‘i, rudalar, metallar va kimyoviy moddalar ulgurji savdosi bo‘yicha agentlar faoliyati"
+46.13.0,Ёғоч ва қурилиш материаллари улгуржи савдоси бўйича агентлар фаолияти,Yog‘och va qurilish materiallari ulgurji savdosi bo‘yicha agentlar faoliyati
+46.14.0,"Машиналар, ускуналар, саноат ускуналари, сув кемалари ва ҳаво кемалари улгуржи савдоси бўйича агентлар фаолияти","Mashinalar, uskunalar, sanoat uskunalari, suv kemalari va havo kemalari ulgurji savdosi bo‘yicha agentlar faoliyati"
+46.15.0,"Мебель, маиший товарлар, темир-металл буюмлар ва бошқа металл буюмлар улгуржи савдоси бўйича агентлар фаолияти","Mebel, maishiy tovarlar, temir-metall buyumlar va boshqa metall buyumlar ulgurji savdosi bo‘yicha agentlar faoliyati"
+46.16.0,"Тўқимачилик маҳсулотлари, кийим-кечак, пойафзал, мўйнали ва чарм буюмлар улгуржи савдоси бўйича агентлар фаолияти","To‘qimachilik mahsulotlari, kiyim-kechak, poyafzal, mo‘ynali va charm buyumlar ulgurji savdosi bo‘yicha agentlar faoliyati"
+46.17.0,"Озиқ-овқат маҳсулотлари, жумладан ичимликлар, ва тамаки маҳсулотлари улгуржи савдоси бўйича агентлар фаолияти","Oziq-ovqat mahsulotlari, jumladan ichimliklar, va tamaki mahsulotlari ulgurji savdosi bo‘yicha agentlar faoliyati"
+46.18.0,"Бошқа тоифаларга киритилмаган, товарларнинг алоҳида турлари ёки бир гуруҳ товарлар улгуржи савдосига ихтисослашган агентлар фаолияти","Boshqa toifalarga kiritilmagan, tovarlarning alohida turlari yoki bir guruh tovarlar ulgurji savdosiga ixtisoslashgan agentlar faoliyati"
+46.19.0,Кенг ассортиментдаги товарлар улгуржи савдоси бўйича агентлар фаолияти,Keng assortimentdagi tovarlar ulgurji savdosi bo‘yicha agentlar faoliyati
+46.21.1,"Ғалла, уруғлар ва ҳайвонлар учун озуқаларнинг улгуржи савдоси","G‘alla, urug‘lar va hayvonlar uchun ozuqalarning ulgurji savdosi"
+46.21.2,Ишлов берилмаган тамакининг улгуржи савдоси,Ishlov berilmagan tamakining ulgurji savdosi
+46.22.0,Гуллар ва бошқа ўсимликларнинг улгуржи савдоси,Gullar va boshqa o‘simliklarning ulgurji savdosi
+46.23.0,Тирик ҳайвонлар улгуржи савдоси,Tirik hayvonlar ulgurji savdosi
+46.24.0,Тери ва чармларнинг улгуржи савдоси,Teri va charmlarning ulgurji savdosi
+46.31.0,Мевалар ва сабзавотлар улгуржи савдоси,Mevalar va sabzavotlar ulgurji savdosi
+46.32.0,Гўшт ва гўшт маҳсулотлари улгуржи савдоси,Go‘sht va go‘sht mahsulotlari ulgurji savdosi
+46.33.0,"Сут маҳсулотлари, тухум, овқатга ишлатиладиган ёғ ва мойлар улгуржи савдоси","Sut mahsulotlari, tuxum, ovqatga ishlatiladigan yog‘ va moylar ulgurji savdosi"
+46.34.1,Спиртли ичимликлар улгуржи савдоси,Spirtli ichimliklar ulgurji savdosi
+46.34.2,Спиртсиз ичимликлар ва пивонинг улгуржи савдоси,Spirtsiz ichimliklar va pivoning ulgurji savdosi
+46.35.0,Тамаки маҳсулотлари улгуржи савдоси,Tamaki mahsulotlari ulgurji savdosi
+46.36.0,"Шакар, шоколад ва шакарли қандолат маҳсулотлари улгуржи савдоси","Shakar, shokolad va shakarli qandolat mahsulotlari ulgurji savdosi"
+46.37.0,"Қаҳва, чой, какао ва зираворлар улгуржи савдоси","Qahva, choy, kakao va ziravorlar ulgurji savdosi"
+46.38.0,"Бошқа озиқ-овқат маҳсулотлари, жумладан балиқ, қисқичбақасимонлар ва моллюскалар улгуржи савдоси","Boshqa oziq-ovqat mahsulotlari, jumladan baliq, qisqichbaqasimonlar va mollyuskalar ulgurji savdosi"
+46.39.0,"Озиқ-овқат маҳсулотлари, жумладан ичимликлар, ва тамаки маҳсулотлари ихтисослашмаган улгуржи савдоси","Oziq-ovqat mahsulotlari, jumladan ichimliklar, va tamaki mahsulotlari ixtisoslashmagan ulgurji savdosi"
+46.41.0,Тўқимачилик товарлари улгуржи савдоси,To‘qimachilik tovarlari ulgurji savdosi
+46.42.1,Кийимлар улгуржи савдоси,Kiyimlar ulgurji savdosi
+46.42.2,Пойафзаллар улгуржи савдоси,Poyafzallar ulgurji savdosi
+46.43.1,Маиший радио- ва телеаппаратуралар улгуржи савдоси,Maishiy radio- va teleapparaturalar ulgurji savdosi
+46.43.2,"Аудио ва видео тасмалар, ёзувли СD ва DVD дисклари улгуржи савдоси","Audio va video tasmalar, yozuvli sd va dvd disklari ulgurji savdosi"
+46.43.9,Бошқа маиший электр товарлар улгуржи савдоси,Boshqa maishiy elektr tovarlar ulgurji savdosi
+46.44.0,"Чинни буюмлар, шиша идишлар ва тозалаш воситалари улгуржи савдоси","Chinni buyumlar, shisha idishlar va tozalash vositalari ulgurji savdosi"
+46.45.0,Парфюмерия ва пардоз товарлари улгуржи савдоси,Parfyumeriya va pardoz tovarlari ulgurji savdosi
+46.46.0,Фармацевтика товарлари улгуржи савдоси,Farmatsevtika tovarlari ulgurji savdosi
+46.47.1,Маиший мебеллар ва гиламлар улгуржи савдоси,Maishiy mebellar va gilamlar ulgurji savdosi
+46.47.2,Ёритиш ускуналари улгуржи савдоси,Yoritish uskunalari ulgurji savdosi
+46.48.0,Соатлар ва заргарлик буюмлари улгуржи савдоси,Soatlar va zargarlik buyumlari ulgurji savdosi
+46.49.0,Бошқа маиший товарлар улгуржи савдоси,Boshqa maishiy tovarlar ulgurji savdosi
+46.51.0,"Компьютерлар, компьютер периферик ускуналари ва дастурий таъминот улгуржи савдоси","Kompyuterlar, kompyuter periferik uskunalari va dasturiy ta’minot ulgurji savdosi"
+46.52.0,Электрон ва телекоммуникацион ускуналар ва уларнинг эҳтиёт қисмлари улгуржи савдоси,Elektron va telekommunikatsion uskunalar va ularning ehtiyot qismlari ulgurji savdosi
+46.61.0,"Қишлоқ хўжалиги техникалари, ускуналари ва эҳтиёт қисмлари улгуржи савдоси","Qishloq xo‘jaligi texnikalari, uskunalari va ehtiyot qismlari ulgurji savdosi"
+46.62.0,Механик дастгоҳлар улгуржи савдоси,Mexanik dastgohlar ulgurji savdosi
+46.63.0,Тоғ-кон саноати ва фуқаролик қурилиши учун техникалар улгуржи савдоси,Tog‘-kon sanoati va fuqarolik qurilishi uchun texnikalar ulgurji savdosi
+46.64.0,"Тўқимачилик, тикувчилик ва трикотаж саноати учун техникалар улгуржи савдоси","To‘qimachilik, tikuvchilik va trikotaj sanoati uchun texnikalar ulgurji savdosi"
+46.65.0,Офис мебеллари улгуржи савдоси,Ofis mebellari ulgurji savdosi
+46.66.0,Бошқа офис техникаси ва ускуналари улгуржи савдоси,Boshqa ofis texnikasi va uskunalari ulgurji savdosi
+46.69.0,Бошқа техника ва ускуналар улгуржи савдоси,Boshqa texnika va uskunalar ulgurji savdosi
+46.71.0,"Қаттиқ, суюқ ва газсимон ёқилғи ва шу каби маҳсулотлар улгуржи савдоси","Qattiq, suyuq va gazsimon yoqilg‘i va shu kabi mahsulotlar ulgurji savdosi"
+46.72.0,Металл ва металл рудалари улгуржи савдоси,Metall va metall rudalari ulgurji savdosi
+46.73.0,"Ёғоч, қурилиш материаллари ва санитария-техник ускуналар улгуржи савдоси","Yog‘och, qurilish materiallari va sanitariya-texnik uskunalar ulgurji savdosi"
+46.74.0,"Металл буюмлар, сув қувурлари ва иситиш ускуналари ва инвентарлари улгуржи савдоси","Metall buyumlar, suv quvurlari va isitish uskunalari va inventarlari ulgurji savdosi"
+46.75.0,Кимёвий маҳсулотлар улгуржи савдоси,Kimyoviy mahsulotlar ulgurji savdosi
+46.76.0,Бошқа оралиқ маҳсулотлар улгуржи савдоси,Boshqa oraliq mahsulotlar ulgurji savdosi
+46.77.0,Чиқинди ва синиқ парчалар улгуржи савдоси,Chiqindi va siniq parchalar ulgurji savdosi
+46.90.0,Ихтисослашмаган улгуржи савдо,Ixtisoslashmagan ulgurji savdo
+47.11.0,"Ихтисослашмаган дўконларда асосан озиқ-овқат маҳсулотлари, жумладан ичимликлар, ва тамаки маҳсулотлари чакана савдоси","Ixtisoslashmagan do‘konlarda asosan oziq-ovqat mahsulotlari, jumladan ichimliklar, va tamaki mahsulotlari chakana savdosi"
+47.19.0,Ихтисослашмаган дўконларда бошқа товарлар чакана савдоси,Ixtisoslashmagan do‘konlarda boshqa tovarlar chakana savdosi
+47.21.0,Ихтисослашган дўконларда мевалар ва сабзавотлар чакана савдоси,Ixtisoslashgan do‘konlarda mevalar va sabzavotlar chakana savdosi
+47.22.0,Ихтисослашган дўконларда гўшт ва гўшт маҳсулотлари чакана савдоси,Ixtisoslashgan do‘konlarda go‘sht va go‘sht mahsulotlari chakana savdosi
+47.23.0,"Ихтисослашган дўконларда балиқ, қисқичбақасимонлар ва моллюскалар чакана савдоси","Ixtisoslashgan do‘konlarda baliq, qisqichbaqasimonlar va mollyuskalar chakana savdosi"
+47.24.0,"Ихтисослашган дўконларда нон маҳсулотлари, ундан тайёрланган ва шакарли қандолат маҳсулотлари чакана савдоси","Ixtisoslashgan do‘konlarda non mahsulotlari, undan tayyorlangan va shakarli qandolat mahsulotlari chakana savdosi"
+47.25.1,Спиртли ичимликлар чакана савдоси,Spirtli ichimliklar chakana savdosi
+47.25.2,Спиртсиз ичимликлар ва пивонинг чакана савдоси,Spirtsiz ichimliklar va pivoning chakana savdosi
+47.26.0,Ихтисослашган дўконларда тамаки маҳсулотлари чакана савдоси,Ixtisoslashgan do‘konlarda tamaki mahsulotlari chakana savdosi
+47.29.0,Ихтисослашган дўконларда бошқа озиқ-овқат маҳсулотлари чакана савдоси,Ixtisoslashgan do‘konlarda boshqa oziq-ovqat mahsulotlari chakana savdosi
+47.30.0,Ихтисослашган дўконларда мотор ёқилғиси чакана савдоси,Ixtisoslashgan do‘konlarda motor yoqilg‘isi chakana savdosi
+47.41.0,"Ихтисослашган дўконларда компьютерлар, периферик ускуналар ва дастурий таъминот чакана савдоси","Ixtisoslashgan do‘konlarda kompyuterlar, periferik uskunalar va dasturiy ta’minot chakana savdosi"
+47.42.0,Ихтисослашган дўконларда телекоммуникация ускуналари чакана савдоси,Ixtisoslashgan do‘konlarda telekommunikatsiya uskunalari chakana savdosi
+47.43.0,Ихтисослашган дўконларда аудио- ва видеоаппаратуралар чакана савдоси,Ixtisoslashgan do‘konlarda audio- va videoapparaturalar chakana savdosi
+47.51.0,Ихтисослашган дўконларда тўқимачилик буюмлари чакана савдоси,Ixtisoslashgan do‘konlarda to‘qimachilik buyumlari chakana savdosi
+47.52.0,"Ихтисослашган дўконларда майда-чуйда металл буюмлар, лок-бўёқ материаллари ва шишалар чакана савдоси","Ixtisoslashgan do‘konlarda mayda-chuyda metall buyumlar, lok-bo‘yoq materiallari va shishalar chakana savdosi"
+47.53.1,Ихтисослашган дўконларда гиламлар ва гилам маҳсулотлари чакана савдоси,Ixtisoslashgan do‘konlarda gilamlar va gilam mahsulotlari chakana savdosi
+47.53.9,Ихтисослашган дўконларда бошқа девор ва пол қопламалари чакана савдоси,Ixtisoslashgan do‘konlarda boshqa devor va pol qoplamalari chakana savdosi
+47.54.0,Ихтисослашган дўконларда маиший электр товарлари чакана савдоси,Ixtisoslashgan do‘konlarda maishiy elektr tovarlari chakana savdosi
+47.59.1,Ихтисослашган дўконларда мебеллар чакана савдоси,Ixtisoslashgan do‘konlarda mebellar chakana savdosi
+47.59.9,Ихтисослашган дўконларда ёритиш ускуналари ва бошқа маиший жиҳозлар чакана савдоси,Ixtisoslashgan do‘konlarda yoritish uskunalari va boshqa maishiy jihozlar chakana savdosi
+47.61.0,Ихтисослашган дўконларда китоблар чакана савдоси,Ixtisoslashgan do‘konlarda kitoblar chakana savdosi
+47.62.0,"Ихтисослашган дўконларда газеталар, журналлар ва канцелярия товарлари чакана савдоси","Ixtisoslashgan do‘konlarda gazetalar, jurnallar va kantselyariya tovarlari chakana savdosi"
+47.63.0,Ихтисослашган дўконларда видео ва аудио ёзувлар чакана савдоси,Ixtisoslashgan do‘konlarda video va audio yozuvlar chakana savdosi
+47.64.0,Ихтисослашган дўконларда спорт товарлари чакана савдоси,Ixtisoslashgan do‘konlarda sport tovarlari chakana savdosi
+47.65.0,Ихтисослашган дўконларда ўйин ва ўйинчоқлар чакана савдоси,Ixtisoslashgan do‘konlarda o‘yin va o‘yinchoqlar chakana savdosi
+47.71.1,Ихтисослашган дўконларда трикотаж ва пайпоқ-носки буюмлари чакана савдоси,Ixtisoslashgan do‘konlarda trikotaj va paypoq-noski buyumlari chakana savdosi
+47.71.2,Ихтисослашган дўконларда кийимлар чакана савдоси (трикотаж ва пайпоқ-носки буюмларидан ташқари),Ixtisoslashgan do‘konlarda kiyimlar chakana savdosi (trikotaj va paypoq-noski buyumlaridan tashqari)
+47.72.1,Ихтисослашган дўконларда пойафзал чакана савдоси,Ixtisoslashgan do‘konlarda poyafzal chakana savdosi
+47.72.2,Ихтисослашган дўконларда чарм буюмлар чакана савдоси,Ixtisoslashgan do‘konlarda charm buyumlar chakana savdosi
+47.73.0,Ихтисослашган дўконларда фармацевтика товарлари чакана савдоси,Ixtisoslashgan do‘konlarda farmatsevtika tovarlari chakana savdosi
+47.74.0,Ихтисослашган дўконларда медицина ва ортопедик товарлар чакана савдоси,Ixtisoslashgan do‘konlarda meditsina va ortopedik tovarlar chakana savdosi
+47.75.0,Ихтисослашган дўконларда пардоз товарлари ва гигиена предметлари чакана савдоси,Ixtisoslashgan do‘konlarda pardoz tovarlari va gigiyena predmetlari chakana savdosi
+47.76.0,"Ихтисослашган дўконларда гуллар ва бошқа ўсимликлар, уруғлар, ўғитлар, уй ҳайвонлари ва улар учун озуқалар чакана савдоси","Ixtisoslashgan do‘konlarda gullar va boshqa o‘simliklar, urug‘lar, o‘g‘itlar, uy hayvonlari va ular uchun ozuqalar chakana savdosi"
+47.77.0,Ихтисослашган дўконларда соатлар ва заргарлик буюмлари чакана савдоси,Ixtisoslashgan do‘konlarda soatlar va zargarlik buyumlari chakana savdosi
+47.78.0,Ихтисослашган дўконларда бошқа янги товарлар чакана савдоси,Ixtisoslashgan do‘konlarda boshqa yangi tovarlar chakana savdosi
+47.79.0,Илгари истеъмолда бўлган товарлар чакана савдоси,Ilgari iste’molda bo‘lgan tovarlar chakana savdosi
+47.81.0,"Чодирлар ва бозорларда озиқ-овқат маҳсулотлари, ичимликлар ва тамаки маҳсулотлари чакана савдоси","Chodirlar va bozorlarda oziq-ovqat mahsulotlari, ichimliklar va tamaki mahsulotlari chakana savdosi"
+47.82.0,"Чодирлар ва бозорларда тўқимачилик маҳсулотлари, кийим ва пойафзаллар чакана савдоси","Chodirlar va bozorlarda to‘qimachilik mahsulotlari, kiyim va poyafzallar chakana savdosi"
+47.89.0,Чодирлар ва бозорларда бошқа товарлар чакана савдоси,Chodirlar va bozorlarda boshqa tovarlar chakana savdosi
+47.91.0,Почта ва Интернет орқали чакана савдо,Pochta va internet orqali chakana savdo
+47.99.0,"Дўконлар, чодирлар ва бозорлардан ташқаридаги бошқа чакана савдо","Do‘konlar, chodirlar va bozorlardan tashqaridagi boshqa chakana savdo"
+49.10.0,"Темир йўл йўловчи транспорти, шаҳарлараро","Temir yo‘l yo‘lovchi transporti, shaharlararo"
+49.20.0,Темир йўл юк транспорти,Temir yo‘l yuk transporti
+49.31.0,Шаҳар ва шаҳар атрофига қатнайдиган қуруқликдаги йўловчи транспорти,Shahar va shahar atrofiga qatnaydigan quruqlikdagi yo‘lovchi transporti
+49.32.0,Такси фаолияти,Taksi faoliyati
+49.39.0,Бошқа тоифаларга киритилмаган қуруқликдаги йўловчи ташишнинг бошқа турлари,Boshqa toifalarga kiritilmagan quruqlikdagi yo‘lovchi tashishning boshqa turlari
+49.41.0,Автомобил транспортида юк ташиш,Avtomobil transportida yuk tashish
+49.42.0,Кўчиш бўйича хизмат кўрсатиш,Ko‘chish bo‘yicha xizmat ko‘rsatish
+49.50.0,Қувурлар орқали юк ташиш,Quvurlar orqali yuk tashish
+50.10.0,Денгиз ва қирғоқбўйи йўловчи транспорти,Dengiz va qirg‘oqbo‘yi yo‘lovchi transporti
+50.20.0,Денгиз ва қирғоқбўйи юк транспорти,Dengiz va qirg‘oqbo‘yi yuk transporti
+50.30.0,Дарё йўловчи транспорти,Daryo yo‘lovchi transporti
+50.40.0,Дарё юк транспорти,Daryo yuk transporti
+51.10.0,Ҳаво йўловчи транспорти,Havo yo‘lovchi transporti
+51.21.0,Ҳаво юк транспорти,Havo yuk transporti
+51.22.0,Космик транспорт тизими,Kosmik transport tizimi
+52.10.0,Омборларга жойлаш ва сақлаш,Omborlarga joylash va saqlash
+52.21.0,Қуруқлик транспорти соҳасидаги хизматлар,Quruqlik transporti sohasidagi xizmatlar
+52.22.0,Сув транспорти соҳасидаги хизматлар,Suv transporti sohasidagi xizmatlar
+52.23.0,Ҳаво транспорти соҳасидаги хизматлар,Havo transporti sohasidagi xizmatlar
+52.24.0,Юкларга ишлов бериш,Yuklarga ishlov berish
+52.29.1,"Темир йўл, автотранспорт, денгиз ёки ҳаво орқали транспортда ташишни ташкил қилиш","Temir yo‘l, avtotransport, dengiz yoki havo orqali transportda tashishni tashkil qilish"
+52.29.2,Божхона агентларининг хизматлари,Bojxona agentlarining xizmatlari
+52.29.9,"Бошқа тоифаларга киритилмаган, ташиш жараёнидаги бошқа кузатиб бориш хизматлари","Boshqa toifalarga kiritilmagan, tashish jarayonidagi boshqa kuzatib borish xizmatlari"
+53.10.0,Оммавий қамров зонасида хизмат кўрсатиш бўйича мажбуриятлар асосидаги почта хизмати,Ommaviy qamrov zonasida xizmat ko‘rsatish bo‘yicha majburiyatlar asosidagi pochta xizmati
+53.20.0,Бошқа почта ва курьерлик фаолияти,Boshqa pochta va kurerlik faoliyati
+55.10.0,Меҳмонхоналар ва шунга ўхшаш яшаш жойлари,Mehmonxonalar va shunga o‘xshash yashash joylari
+55.20.0,Дам олиш кунларида ва бошқа қисқа яшаш муддатларида турар жой билан таъминлаш,Dam olish kunlarida va boshqa qisqa yashash muddatlarida turar joy bilan ta’minlash
+55.30.0,"Туристик оромгоҳлар, дам олиш ва кўнгилочар парклар ва шаҳарчалар","Turistik oromgohlar, dam olish va ko‘ngilochar parklar va shaharchalar"
+55.90.0,Яшаш учун бошқа жойлар хизматлари,Yashash uchun boshqa joylar xizmatlari
+56.10.0,Ресторанлар ва озиқ-овқат маҳсулотлари етказиш бўйича хизматлар,Restoranlar va oziq-ovqat mahsulotlari yetkazish bo‘yicha xizmatlar
+56.21.0,Буюртма бўйича овқат етказиб бериш,Buyurtma bo‘yicha ovqat yetkazib berish
+56.29.0,Овқатланишни ташкил қилишнинг бошқа турлари,Ovqatlanishni tashkil qilishning boshqa turlari
+56.30.0,Ичимлик етказиш,Ichimlik yetkazish
+58.11.0,Китоблар нашр қилиш,Kitoblar nashr qilish
+58.12.0,Маълумотнома ва рўйхатлар нашр қилиш,Ma’lumotnoma va ro‘yxatlar nashr qilish
+58.13.0,Газеталар нашр қилиш,Gazetalar nashr qilish
+58.14.0,Журналлар ва даврий нашрлар нашр қилиш,Jurnallar va davriy nashrlar nashr qilish
+58.19.0,Нашриётчилик фаолиятининг бошқа турлари,Nashriyotchilik faoliyatining boshqa turlari
+58.21.0,Компьютер ўйинларини чиқариш,Kompyuter o‘yinlarini chiqarish
+58.29.0,Бошқа дастурий таъминотларни чиқариш,Boshqa dasturiy ta’minotlarni chiqarish
+59.11.0,Кино- видеофильмлар ва телевизион дастурлар ишлаб чиқариш,Kino- videofilmlar va televizion dasturlar ishlab chiqarish
+59.12.0,Кино- видеофильмлар ва телевизион дастурларни ишлаб чиқаришдан кейинги босқич,Kino- videofilmlar va televizion dasturlarni ishlab chiqarishdan keyingi bosqich
+59.13.0,"Кинофильмлар, видео ва телевизион дастурларни тарқатиш","Kinofilmlar, video va televizion dasturlarni tarqatish"
+59.14.0,Кинофильмлар намойиш қилиш,Kinofilmlar namoyish qilish
+59.20.0,Фонограммалар ва мусиқали ёзувларни нашр қилиш бўйича фаолият,Fonogrammalar va musiqali yozuvlarni nashr qilish bo‘yicha faoliyat
+60.10.0,Радиоэшиттириш,Radioeshittirish
+60.20.0,Телевизион дастурларни яратиш ва намойиш қилиш бўйича фаолият,Televizion dasturlarni yaratish va namoyish qilish bo‘yicha faoliyat
+61.10.0,Симли алоқа хизматлари кўрсатиш,Simli aloqa xizmatlari ko‘rsatish
+61.20.0,Симсиз алоқа хизматлари кўрсатиш,Simsiz aloqa xizmatlari ko‘rsatish
+61.30.0,Йўлдош воситасидаги алоқа хизматлари кўрсатиш,Yo‘ldosh vositasidagi aloqa xizmatlari ko‘rsatish
+61.90.0,Бошқа телекоммуникация хизматлари кўрсатиш,Boshqa telekommunikatsiya xizmatlari ko‘rsatish
+62.01.0,Компьютер дастурлаштириш соҳасидаги фаолият,Kompyuter dasturlashtirish sohasidagi faoliyat
+62.02.0,Компьютер технологиялари соҳасидаги маслаҳат хизматлари,Kompyuter texnologiyalari sohasidagi maslahat xizmatlari
+62.03.0,Компьютер ускуналарини бошқариш бўйича фаолият,Kompyuter uskunalarini boshqarish bo‘yicha faoliyat
+62.09.0,Ахборот технологиялари ва компьютер тизимлари соҳасидаги бошқа фаолият турлари,Axborot texnologiyalari va kompyuter tizimlari sohasidagi boshqa faoliyat turlari
+63.11.0,Маълумотларни жойлаштириш ва ишлов бериш бўйича хизматлар,Ma’lumotlarni joylashtirish va ishlov berish bo‘yicha xizmatlar
+63.12.0,Web-порталлар,Web-portallar
+63.91.0,Ахборот агентликлари фаолияти,Axborot agentliklari faoliyati
+63.99.0,"Бошқа тоифаларга киритилмаган, ахборот хизмати кўрсатиш бўйича бошқа фаолият","Boshqa toifalarga kiritilmagan, axborot xizmati ko‘rsatish bo‘yicha boshqa faoliyat"
+64.11.0,Марказий банк фаолияти,Markaziy bank faoliyati
+64.19.0,Пул-кредит воситачилигининг бошқа турлари,Pul-kredit vositachiligining boshqa turlari
+64.20.0,Ҳолдинг компаниялари фаолияти,Holding kompaniyalari faoliyati
+64.30.0,"Трестлар, жамғармалар ва шу каби молиявий ташкилотлар","Trestlar, jamg‘armalar va shu kabi moliyaviy tashkilotlar"
+64.91.0,Молиявий лизинг,Moliyaviy lizing
+64.92.0,Кредит беришнинг бошқа турлари,Kredit berishning boshqa turlari
+64.99.0,"Бошқа тоифаларга киритилмаган, суғурталаш ва нафақа жамғармалари хизматларидан ташқари молиявий хизматларнинг бошқа турлари","Boshqa toifalarga kiritilmagan, sug‘urtalash va nafaqa jamg‘armalari xizmatlaridan tashqari moliyaviy xizmatlarning boshqa turlari"
+65.11.0,Ҳаётни суғурталаш,Hayotni sug‘urtalash
+65.12.0,Ҳаётни суғурталашдан ташқари суғурталаш,Hayotni sug‘urtalashdan tashqari sug‘urtalash
+65.20.0,Қайта суғурталаш,Qayta sug‘urtalash
+65.30.0,Нафақа жамғармалари фаолияти,Nafaqa jamg‘armalari faoliyati
+66.11.0,Молиявий бозорларни бошқариш,Moliyaviy bozorlarni boshqarish
+66.12.0,Қимматли қоғозлар ва товарларга шартномалар бўйича брокерлик хизмати,Qimmatli qog‘ozlar va tovarlarga shartnomalar bo‘yicha brokerlik xizmati
+66.19.0,Суғурталаш ва нафақа таъминотидан ташқари молиявий хизматлар кўрсатиш бўйича бошқа ёрдамчи фаолият,Sug‘urtalash va nafaqa ta’minotidan tashqari moliyaviy xizmatlar ko‘rsatish bo‘yicha boshqa yordamchi faoliyat
+66.21.0,Суғурта таваккали ва зарарини баҳолаш бўйича фаолият,Sug‘urta tavakkali va zararini baholash bo‘yicha faoliyat
+66.22.0,Суғурта агентлари ва брокерлар фаолияти,Sug‘urta agentlari va brokerlar faoliyati
+66.29.0,Суғурталаш ва нафақа таъминоти соҳасидаги бошқа ёрдамчи фаолият,Sug‘urtalash va nafaqa ta’minoti sohasidagi boshqa yordamchi faoliyat
+66.30.0,Жамғармаларни бошқариш,Jamg‘armalarni boshqarish
+68.10.0,Кўчмас мулкни сотиб олиш ва сотиш,Ko‘chmas mulkni sotib olish va sotish
+68.20.1,Савдони ташкил қилиш учун майдонларни ижарага бериш ва бошқариш,Savdoni tashkil qilish uchun maydonlarni ijaraga berish va boshqarish
+68.20.2,Яшашга яроқсиз жойларни ижарага бериш ва бошқариш,Yashashga yaroqsiz joylarni ijaraga berish va boshqarish
+68.20.3,Кўп квартирали уйлар ва турар жойларни ижарага бериш ва бошқариш,Ko‘p kvartirali uylar va turar joylarni ijaraga berish va boshqarish
+68.20.4,Ерни ижарага бериш ва бошқариш,Yerni ijaraga berish va boshqarish
+68.31.0,Кўчмас мулк билан операциялар бўйича агентликлар фаолияти,Ko‘chmas mulk bilan operatsiyalar bo‘yicha agentliklar faoliyati
+68.32.1,Ишлаб чиқариш мақсадларига мўлжалланган ёки мўлжалланмаган яшашга яроқсиз кўчмас мулкни бошқариш,Ishlab chiqarish maqsadlariga mo‘ljallangan yoki mo‘ljallanmagan yashashga yaroqsiz ko‘chmas mulkni boshqarish
+68.32.2,Хусусий уй-жой мулкдорлари ширкатлари фаолияти,Xususiy uy-joy mulkdorlari shirkatlari faoliyati
+68.32.9,Бошқа тоифаларга киритилмаган кўчмас мулкни бошқариш бўйича хизматлар,Boshqa toifalarga kiritilmagan ko‘chmas mulkni boshqarish bo‘yicha xizmatlar
+69.10.1,Адвокатлар тузилмаларининг фаолияти,Advokatlar tuzilmalarining faoliyati
+69.10.2,Нотариуслар фаолияти,Notariuslar faoliyati
+69.10.9,Бошқа юридик хизматлар,Boshqa yuridik xizmatlar
+69.20.1,Бухгалтерлик ҳисоби соҳасидаги фаолият,Buxgalterlik hisobi sohasidagi faoliyat
+69.20.2,Аудиторлик фаолияти,Auditorlik faoliyati
+69.20.3,Солиқ солиш масалалари бўйича маслаҳатчилар хизмати,Soliq solish masalalari bo‘yicha maslahatchilar xizmati
+70.10.0,Бош компаниялар фаолияти,Bosh kompaniyalar faoliyati
+70.21.0,Жамоатчилик билан ўзаро муносабатлар ва алоқалар бўйича фаолият,Jamoatchilik bilan o‘zaro munosabatlar va aloqalar bo‘yicha faoliyat
+70.22.0,Тижорат фаолияти ва бошқарув масалалари бўйича маслаҳат бериш,Tijorat faoliyati va boshqaruv masalalari bo‘yicha maslahat berish
+71.11.0,Меъморчилик соҳасидаги фаолият,Me’morchilik sohasidagi faoliyat
+71.12.0,Муҳандислик изланишлари соҳасидаги фаолият ва бу соҳаларда техник маслаҳатлар бериш,Muhandislik izlanishlari sohasidagi faoliyat va bu sohalarda texnik maslahatlar berish
+71.20.0,Техник синовлар ва таҳлиллар,Texnik sinovlar va tahlillar
+72.11.0,Биотехнологиялар соҳасидаги илмий тадқиқотлар ва экспериментал ишланмалар,Biotexnologiyalar sohasidagi ilmiy tadqiqotlar va eksperimental ishlanmalar
+72.19.0,Табиий фанлар ва инженерия соҳасидаги бошқа тадқиқотлар ва ишланмалар,Tabiiy fanlar va injeneriya sohasidagi boshqa tadqiqotlar va ishlanmalar
+72.20.0,Ижтимоий ва гуманитар фанлар соҳасидаги тадқиқотлар ва экспериментал ишланмалар,Ijtimoiy va gumanitar fanlar sohasidagi tadqiqotlar va eksperimental ishlanmalar
+73.11.0,Реклама агентликлари,Reklama agentliklari
+73.12.0,Оммавий ахборот воситаларида реклама бериш,Ommaviy axborot vositalarida reklama berish
+73.20.0,Бозор конъюнктурасини тадқиқ қилиш ва жамоатчилик фикрини ўрганиш,Bozor kon’yunkturasini tadqiq qilish va jamoatchilik fikrini o‘rganish
+74.10.0,Ихтисослашган дизайнерлик фаолияти,Ixtisoslashgan dizaynerlik faoliyati
+74.20.0,Фотография соҳасидаги фаолият,Fotografiya sohasidagi faoliyat
+74.30.0,Ёзма ва оғзаки таржима,Yozma va og‘zaki tarjima
+74.90.0,"Бошқа тоифаларга киритилмаган профессионал, илмий ва техник фаолият","Boshqa toifalarga kiritilmagan professional, ilmiy va texnik faoliyat"
+75.00.0,Ветеринария фаолияти,Veterinariya faoliyati
+77.11.0,Енгил автомобиллар ва енгил моторли транспорт воситалари ижараси ва лизинги,Yengil avtomobillar va yengil motorli transport vositalari ijarasi va lizingi
+77.12.0,Юк ташувчи транспорт воситалари ижараси ва лизинги,Yuk tashuvchi transport vositalari ijarasi va lizingi
+77.21.0,Кўнгил очиш ва спорт учун жиҳозлар ижараси ва лизинги,Ko‘ngil ochish va sport uchun jihozlar ijarasi va lizingi
+77.22.0,Видеоёзувлар ва дисклар прокати,Videoyozuvlar va disklar prokati
+77.29.0,Бошқа шахсий фойдаланиш буюмлари ва маиший товарлар ижараси ва лизинги,Boshqa shaxsiy foydalanish buyumlari va maishiy tovarlar ijarasi va lizingi
+77.31.0,Қишлоқ хўжалик техникаси ва ускуналари ижараси ва лизинги,Qishloq xo‘jalik texnikasi va uskunalari ijarasi va lizingi
+77.32.0,Фуқаролик объектлари қуриш учун мўлжалланган қурилиш техникаси ва ускуналари ижараси ва лизинги,Fuqarolik ob’yektlari qurish uchun mo‘ljallangan qurilish texnikasi va uskunalari ijarasi va lizingi
+77.33.0,"Офис машиналари ва ускуналари, жумладан ҳисоблаш техникаси, ижараси ва лизинги","Ofis mashinalari va uskunalari, jumladan hisoblash texnikasi, ijarasi va lizingi"
+77.34.0,Сув транспорти воситалари ва ускуналари ижараси ва лизинги,Suv transporti vositalari va uskunalari ijarasi va lizingi
+77.35.0,Ҳаво транспорти воситалари ва ускуналари ижараси ва лизинги,Havo transporti vositalari va uskunalari ijarasi va lizingi
+77.39.0,"Бошқа тоифаларга киритилмаган, бошқа машина, ускуна ва моддий маблағлар ижараси ва лизинги","Boshqa toifalarga kiritilmagan, boshqa mashina, uskuna va moddiy mablag‘lar ijarasi va lizingi"
+77.40.0,"Муаллифлик ҳуқуқи ҳимояланган ишлардан ташқари, интеллектуал мулк ва шу каби маҳсулотлар ижараси ва лизинги","Mualliflik huquqi himoyalangan ishlardan tashqari, intellektual mulk va shu kabi mahsulotlar ijarasi va lizingi"
+78.10.0,Ишга жойлаштириш бўйича агентликлар фаолияти,Ishga joylashtirish bo‘yicha agentliklar faoliyati
+78.20.0,Вақтинча ишга жойлаштириш бўйича агентликлар фаолияти,Vaqtincha ishga joylashtirish bo‘yicha agentliklar faoliyati
+78.30.0,Ходимлар билан ишлаш бўйича бошқа ташкилотлар фаолияти,Xodimlar bilan ishlash bo‘yicha boshqa tashkilotlar faoliyati
+79.11.0,Туристик агентликлар фаолияти,Turistik agentliklar faoliyati
+79.12.0,Туроператорлар фаолияти,Turoperatorlar faoliyati
+79.90.0,Жой бронь қилиш бўйича хизматларнинг бошқа турлари ва улар билан боғлиқ хизматлар,Joy bron qilish bo‘yicha xizmatlarning boshqa turlari va ular bilan bog‘liq xizmatlar
+80.10.0,Хусусий соқчилар хизмати фаолияти,Xususiy soqchilar xizmati faoliyati
+80.20.0,Қўриқлаш тизимлари соҳасидаги фаолият,Qo‘riqlash tizimlari sohasidagi faoliyat
+80.30.0,Суриштирув ўтказиш,Surishtiruv o‘tkazish
+81.10.0,Объектларга комплекс хизмат кўрсатиш,Ob’yektlarga kompleks xizmat ko‘rsatish
+81.21.0,Биноларни умумий йиғиштириш,Binolarni umumiy yig‘ishtirish
+81.22.0,Биноларни ва саноат объектларини йиғиштириш бўйича бошқа фаолият,Binolarni va sanoat ob’yektlarini yig‘ishtirish bo‘yicha boshqa faoliyat
+81.29.0,Йиғиштириш бўйича хизматларнинг бошқа турлари,Yig‘ishtirish bo‘yicha xizmatlarning boshqa turlari
+81.30.0,Ободонлаштириш бўйича фаолият; ландшафтни режалаштириш,Obodonlashtirish bo‘yicha faoliyat; landshaftni rejalashtirish
+82.11.0,Комплекс маъмурий-бошқарув хизмати кўрсатиш,Kompleks ma’muriy-boshqaruv xizmati ko‘rsatish
+82.19.0,"Суратлардан нусха кўчириш ишлари, хужжатлар тайёрлаш ва ихтисослашган идора хизматининг бошқа турлари","Suratlardan nusxa ko‘chirish ishlari, xujjatlar tayyorlash va ixtisoslashgan idora xizmatining boshqa turlari"
+82.20.0,Ахборот-маълумотнома хизмати фаолияти,Axborot-ma’lumotnoma xizmati faoliyati
+82.30.0,Конференциялар ва савдо кўргазмалари ташкил қилиш,Konferentsiyalar va savdo ko‘rgazmalari tashkil qilish
+82.91.0,Тўловларни йиғиш бўйича агентликлар ва кредит бюролари фаолияти,To‘lovlarni yig‘ish bo‘yicha agentliklar va kredit byurolari faoliyati
+82.92.0,Ўраш-жойлаштириш фаолияти,O‘rash-joylashtirish faoliyati
+82.99.0,"Бошқа тоифаларга киритилмаган, хўжалик фаолиятига ёрдамчи хизмат кўрсатишнинг бошқа турлари","Boshqa toifalarga kiritilmagan, xo‘jalik faoliyatiga yordamchi xizmat ko‘rsatishning boshqa turlari"
+84.11.1,Давлат ҳокимияти ва бошқарувининг республика идоралари фаолияти,Davlat hokimiyati va boshqaruvining respublika idoralari faoliyati
+84.11.2,Давлат ҳокимияти ва бошқарувининг ҳудудий идоралари фаолияти,Davlat hokimiyati va boshqaruvining hududiy idoralari faoliyati
+84.11.3,Маҳаллий бошқарув идоралари фаолияти,Mahalliy boshqaruv idoralari faoliyati
+84.11.9,Бошқа тоифаларга киритилмаган давлат хизматларини бошқариш,Boshqa toifalarga kiritilmagan davlat xizmatlarini boshqarish
+84.12.0,"Медицина ва маданий хизматлар кўрсатишни таъминловчи муассасалар фаолиятини бошқариш, ижтимоий таъминотдан ташқари бошқа ижтимоий хизматлар","Meditsina va madaniy xizmatlar ko‘rsatishni ta’minlovchi muassasalar faoliyatini boshqarish, ijtimoiy ta’minotdan tashqari boshqa ijtimoiy xizmatlar"
+84.13.0,Иқтисодий фаолиятни самарали олиб боришга кўмаклашиш ва бошқариш,Iqtisodiy faoliyatni samarali olib borishga ko‘maklashish va boshqarish
+84.21.0,Халқаро фаолият,Xalqaro faoliyat
+84.22.0,Мудофаа фаолияти,Mudofaa faoliyati
+84.23.0,Адлия ва суд соҳасидаги фаолият,Adliya va sud sohasidagi faoliyat
+84.24.0,Жамоат тартиби ва хавфсизлигини таъминлаш соҳасидаги фаолият,Jamoat tartibi va xavfsizligini ta’minlash sohasidagi faoliyat
+84.25.0,Фавқулодда вазиятларда хавфсизликни таъминлаш бўйича фаолият,Favqulodda vaziyatlarda xavfsizlikni ta’minlash bo‘yicha faoliyat
+84.30.0,Мажбурий ижтимоий таъминот соҳасидаги фаолият,Majburiy ijtimoiy ta’minot sohasidagi faoliyat
+85.10.0,Мактабгача таълим,Maktabgacha ta’lim
+85.20.0,Бошланғич таълим,Boshlang‘ich ta’lim
+85.31.0,Умумий ўрта таълим,Umumiy o‘rta ta’lim
+85.32.0,Техник ва профессионал ўрта таълим,Texnik va professional o‘rta ta’lim
+85.41.0,Ўрта таълимдан кейинги таълим,O‘rta ta’limdan keyingi ta’lim
+85.42.0,Олий таълим,Oliy ta’lim
+85.51.0,"Спорт таълими, жумладан кўнгил очиш мақсадидаги таълим","Sport ta’limi, jumladan ko‘ngil ochish maqsadidagi ta’lim"
+85.52.0,Маданият соҳасидаги таълим,Madaniyat sohasidagi ta’lim
+85.53.0,Транспорт воситалари хайдовчиларини тайёрлаш мактаблари фаолияти,Transport vositalari xaydovchilarini tayyorlash maktablari faoliyati
+85.59.0,Бошқа тоифаларга киритилмаган таълимнинг бошқа турлари,Boshqa toifalarga kiritilmagan ta’limning boshqa turlari
+85.60.0,Таълим соҳасидаги ёрдамчи фаолият,Ta’lim sohasidagi yordamchi faoliyat
+86.10.0,Шифохона муассасалари фаолияти,Shifoxona muassasalari faoliyati
+86.21.0,Умумий шифокорлик амалиёти соҳасидаги фаолият,Umumiy shifokorlik amaliyoti sohasidagi faoliyat
+86.22.0,Махсус шифокорлик амалиёти соҳасидаги фаолият,Maxsus shifokorlik amaliyoti sohasidagi faoliyat
+86.23.0,Стоматология соҳасидаги фаолият,Stomatologiya sohasidagi faoliyat
+86.90.0,Соғлиқни сақлаш соҳасидаги бошқа фаолият,Sog‘liqni saqlash sohasidagi boshqa faoliyat
+87.10.0,Яшаш учун жой билан таъминлаган ҳолда медицина хизмати кўрсатиш,Yashash uchun joy bilan ta’minlagan holda meditsina xizmati ko‘rsatish
+87.20.0,"Ақлий ва жисмоний нуқсонли, руҳий ва наркологик касаллиги бўлган шахсларнинг яшаши билан боғлиқ фаолият","Aqliy va jismoniy nuqsonli, ruhiy va narkologik kasalligi bo‘lgan shaxslarning yashashi bilan bog‘liq faoliyat"
+87.30.0,Яшаш учун жой билан таъминлаган ҳолда кекса ёшдагилар ва ногиронларни парваришлаш бўйича фаолият,Yashash uchun joy bilan ta’minlagan holda keksa yoshdagilar va nogironlarni parvarishlash bo‘yicha faoliyat
+87.90.0,Яшаш учун жой билан таъминлаган ҳолда парваришлаш фаолиятининг бошқа турлари,Yashash uchun joy bilan ta’minlagan holda parvarishlash faoliyatining boshqa turlari
+88.10.0,Яшаш учун жой билан таъминламаган ҳолда кекса ёшдагилар ва ногиронларга ижтимоий хизматлар кўрсатиш,Yashash uchun joy bilan ta’minlamagan holda keksa yoshdagilar va nogironlarga ijtimoiy xizmatlar ko‘rsatish
+88.91.0,Болаларни кундузги парваришлаш,Bolalarni kunduzgi parvarishlash
+88.99.0,"Бошқа тоифаларга киритилмаган, яшаш учун жой билан таъминламаган ҳолда бошқа ижтимоий хизматлар кўрсатиш","Boshqa toifalarga kiritilmagan, yashash uchun joy bilan ta’minlamagan holda boshqa ijtimoiy xizmatlar ko‘rsatish"
+90.01.0,Театрлар фаолияти,Teatrlar faoliyati
+90.02.0,Спектакллар намойишини техник жиҳатдан қўллаб-қувватлаш,Spektakllar namoyishini texnik jihatdan qo‘llab-quvvatlash
+90.03.0,Санъат соҳасидаги фаолият,San’at sohasidagi faoliyat
+90.04.0,Театр ва концерт заллари фаолияти,Teatr va kontsert zallari faoliyati
+91.01.0,Кутубхоналар ва архивлар фаолияти,Kutubxonalar va arxivlar faoliyati
+91.02.0,Музейлар фаолияти,Muzeylar faoliyati
+91.03.0,"Тарихий жойлар ва биноларни, маданият ёдгорликларини асраш бўйича фаолият","Tarixiy joylar va binolarni, madaniyat yodgorliklarini asrash bo‘yicha faoliyat"
+91.04.0,"Ботаника боғлари, ҳайвонот боғлари ва қўриқхоналар фаолияти","Botanika bog‘lari, hayvonot bog‘lari va qo‘riqxonalar faoliyati"
+92.00.0,Азартли ўйинларни ташкил қилиш ва гаров тузиш бўйича хизматлар,Azartli o‘yinlarni tashkil qilish va garov tuzish bo‘yicha xizmatlar
+93.11.0,Спорт объектлари фаолияти,Sport ob’yektlari faoliyati
+93.12.0,Спорт клублари фаолияти,Sport klublari faoliyati
+93.13.0,Фитнесс-клублар фаолияти,Fitness-klublar faoliyati
+93.19.0,Спорт соҳасидаги бошқа фаолият,Sport sohasidagi boshqa faoliyat
+93.21.0,Истироҳат боғлари ва тематик боғлар фаолияти,Istirohat bog‘lari va tematik bog‘lar faoliyati
+93.29.0,Дам олиш ва кўнгил очишни ташкил этиш бўйича бошқа фаолият,Dam olish va ko‘ngil ochishni tashkil etish bo‘yicha boshqa faoliyat
+94.11.0,Тижорат ва тадбиркорлик аъзолик ташкилотлари фаолияти,Tijorat va tadbirkorlik a’zolik tashkilotlari faoliyati
+94.12.0,Профессионал аъзолик ташкилотлари фаолияти,Professional a’zolik tashkilotlari faoliyati
+94.20.0,Касаба уюшмалари фаолияти,Kasaba uyushmalari faoliyati
+94.91.0,Диний ташкилотлар фаолияти,Diniy tashkilotlar faoliyati
+94.92.0,Сиёсий ташкилотлар фаолияти,Siyosiy tashkilotlar faoliyati
+94.99.0,Бошқа тоифаларга киритилмаган аъзолик ташкилотлари фаолияти,Boshqa toifalarga kiritilmagan a’zolik tashkilotlari faoliyati
+95.11.0,Компьютерлар ва периферик ускуналарни таъмирлаш,Kompyuterlar va periferik uskunalarni ta’mirlash
+95.12.0,Коммуникация ускуналарини таъмирлаш,Kommunikatsiya uskunalarini ta’mirlash
+95.21.0,Маиший электроника жиҳозларини таъмирлаш,Maishiy elektronika jihozlarini ta’mirlash
+95.22.0,"Маиший товарлар, уй ва боғ инвентарларини таъмирлаш","Maishiy tovarlar, uy va bog‘ inventarlarini ta’mirlash"
+95.23.0,Пойафзал ва чарм буюмларни таъмирлаш,Poyafzal va charm buyumlarni ta’mirlash
+95.24.0,Мебеллар ва уй-рўзғор анжомларини таъмирлаш,Mebellar va uy-ro‘zg‘or anjomlarini ta’mirlash
+95.25.0,Соатлар ва заргарлик буюмларини таъмирлаш,Soatlar va zargarlik buyumlarini ta’mirlash
+95.29.0,Бошқа шахсий фойдаланиш буюмлари ва маиший товарларни таъмирлаш,Boshqa shaxsiy foydalanish buyumlari va maishiy tovarlarni ta’mirlash
+96.01.0,Тўқимачилик буюмлари ва мўйнали буюмларни ювиш ва кимёвий тозалаш,To‘qimachilik buyumlari va mo‘ynali buyumlarni yuvish va kimyoviy tozalash
+96.02.0,Сартарошхоналар ва гўзаллик салонлари хизматлари,Sartaroshxonalar va go‘zallik salonlari xizmatlari
+96.03.0,Дафн маросимларини ташкил қилиш ва шу билан боғлиқ фаолият,Dafn marosimlarini tashkil qilish va shu bilan bog‘liq faoliyat
+96.04.0,Жисмоний комфортни таъминлаш бўйича фаолият,Jismoniy komfortni ta’minlash bo‘yicha faoliyat
+96.09.0,Бошқа тоифаларга киритилмаган шахсий хизматлар,Boshqa toifalarga kiritilmagan shaxsiy xizmatlar
+97.00.0,Уй хизматчилари ёлловчи уй хўжаликлари фаолияти,Uy xizmatchilari yollovchi uy xo‘jaliklari faoliyati
+98.10.0,Уй хўжаликлари томонидан ўз истеъмоли учун турли товарлар ишлаб чиқариш,Uy xo‘jaliklari tomonidan o‘z iste’moli uchun turli tovarlar ishlab chiqarish
+98.20.0,Уй хўжаликлари томонидан ўз истеъмоли учун турли хизматлар ишлаб чиқариш,Uy xo‘jaliklari tomonidan o‘z iste’moli uchun turli xizmatlar ishlab chiqarish
+99.00.0,Экстерриториал ташкилотлар фаолияти,Eksterritorial tashkilotlar faoliyati
