@@ -1,0 +1,449 @@
+{
+ "note": "Uzbek and Russian versions of the English measure summaries in ifut.json support, translated by Claude on 20 Dec 2026. Not official text: the linked document is the source.",
+ "measures": {
+  "Turnover-tax ceiling raised": {
+   "uz": [
+    "Aylanmadan olinadigan soliq chegarasi oshirildi",
+    "Aylanmadan olinadigan soliq to'lovchi kichik biznes",
+    "Yiliga 12000 x BHM (BHM 440000 bo'lganda 5,28 mlrd so'm - hisob)"
+   ],
+   "ru": [
+    "Повышен порог налога с оборота",
+    "Малый бизнес на налоге с оборота",
+    "12000 x БРВ в год (5,28 млрд сумов при БРВ 440000 - расчёт)"
+   ]
+  },
+  "Optional simplified VAT": {
+   "uz": [
+    "Ixtiyoriy soddalashtirilgan QQS",
+    "Asosan umumiy ovqatlanish, savdo yoki xizmat ko'rsatuvchi biznes (davlat ulushi 50% dan kam, yirik soliq to'lovchi emas)",
+    "Aylanmadan 6% QQS; foyda solig'i 0%; kirim QQSi hisobga olinmaydi; soliq hisoboti topshirilmaydi"
+   ],
+   "ru": [
+    "Добровольный упрощённый НДС",
+    "Бизнес в основном в общепите, торговле или услугах (доля государства менее 50%, не крупный налогоплательщик)",
+    "НДС 6% с оборота; налог на прибыль 0%; входящий НДС не зачитывается; без налоговой отчётности"
+   ]
+  },
+  "Rent for land next to catering/trade/service premises": {
+   "uz": [
+    "Ovqatlanish, savdo va xizmat binolari yonidagi yer ijarasi",
+    "Umumiy ovqatlanish, savdo va xizmat ko'rsatish biznesi",
+    "Ijara = tutash hudud uchun 1 x yer solig'i"
+   ],
+   "ru": [
+    "Аренда земли рядом с объектами общепита, торговли и услуг",
+    "Бизнес в общепите, торговле и услугах",
+    "Аренда = 1 x земельный налог за прилегающую территорию"
+   ]
+  },
+  "Catering VAT refund": {
+   "uz": [
+    "Umumiy ovqatlanishda QQSni qaytarish",
+    "Umumiy ovqatlanish korxonalari",
+    "To'langan QQSning 40% i naqd pulsiz tushum ulushidan qat'i nazar qaytariladi"
+   ],
+   "ru": [
+    "Возврат НДС в общепите",
+    "Предприятия общественного питания",
+    "Возврат 40% уплаченного НДС независимо от доли безналичной выручки"
+   ]
+  },
+  "Alcohol fees consolidated": {
+   "uz": [
+    "Alkogol yig'imlari birlashtirildi",
+    "Alkogol chakana sotuvchilar va alkogol sotadigan ovqatlanish joylari",
+    "BHMning 10% i"
+   ],
+   "ru": [
+    "Сборы за алкоголь объединены",
+    "Розничные продавцы алкоголя и общепит, продающий алкоголь",
+    "10% БРВ"
+   ]
+  },
+  "Double deduction of accounting and tax-adviser fees": {
+   "uz": [
+    "Buxgalteriya va soliq maslahatchisi xizmatlarini ikki baravar chegirish",
+    "Kichik biznes",
+    "To'langan haqning 2 barobari chegiriladi"
+   ],
+   "ru": [
+    "Двойной вычет расходов на бухгалтера и налогового консультанта",
+    "Малый бизнес",
+    "Вычитается 2x уплаченной суммы"
+   ]
+  },
+  "No tax audit for low risk": {
+   "uz": [
+    "Past xavfda soliq tekshiruvi yo'q",
+    "Kichik biznes",
+    "Xavf 500 mln so'mgacha bo'lsa tekshiruv yo'q; 100 mln so'mgacha bo'lsa joyiga chiqib tekshirish yo'q"
+   ],
+   "ru": [
+    "Нет налоговой проверки при низком риске",
+    "Малый бизнес",
+    "Нет проверки при риске до 500 млн сумов; нет выездной проверки при риске до 100 млн сумов"
+   ]
+  },
+  "Automatic small VAT refunds": {
+   "uz": [
+    "Kichik QQS summalarini avtomatik qaytarish",
+    "QQS to'lovchilar",
+    "10 mln so'mgacha manfiy QQS farqi avtomatik qaytariladi"
+   ],
+   "ru": [
+    "Автоматический возврат небольших сумм НДС",
+    "Плательщики НДС",
+    "Отрицательная разница по НДС до 10 млн сумов возвращается автоматически"
+   ]
+  },
+  "Inspection moratorium": {
+   "uz": [
+    "Tekshiruvlarga moratoriy",
+    "Kichik biznes",
+    "3 yil; istisnolar: jinoyat ishlari, sog'liq, mehnat qonunchiligi, shikoyatlar, QQS qaytarish, tugatish"
+   ],
+   "ru": [
+    "Мораторий на проверки",
+    "Малый бизнес",
+    "3 года; исключения: уголовные дела, здоровье, трудовое право, жалобы, возврат НДС, ликвидация"
+   ]
+  },
+  "First-offence warning instead of fine": {
+   "uz": [
+    "Birinchi qoidabuzarlikda jarima o'rniga ogohlantirish",
+    "Barcha biznes",
+    "Birinchi zararsiz qoidabuzarlikni tuzatish uchun 10 kun"
+   ],
+   "ru": [
+    "Предупреждение вместо штрафа за первое нарушение",
+    "Весь бизнес",
+    "10 дней на исправление первого безвредного нарушения"
+   ]
+  },
+  "Second Chance tax amnesty": {
+   "uz": [
+    "«Ikkinchi imkoniyat» soliq amnistiyasi",
+    "Kichik va o'rta biznes",
+    "Soliq qarzi to'liq to'lansa, penyalar hisobdan chiqariladi"
+   ],
+   "ru": [
+    "Налоговая амнистия «Второй шанс»",
+    "Малый и средний бизнес",
+    "Пени списываются при полной уплате налогового долга"
+   ]
+  },
+  "Utility prepayment cut": {
+   "uz": [
+    "Kommunal oldindan to'lov kamaytirildi",
+    "Masofadan o'qiladigan elektr/gaz hisoblagichi bor biznes",
+    "Oylik iste'molning 15% i oldindan to'lanadi"
+   ],
+   "ru": [
+    "Снижена предоплата за коммунальные услуги",
+    "Бизнес с дистанционными счётчиками электроэнергии и газа",
+    "Предоплата 15% месячного потребления"
+   ]
+  },
+  "Cash settlement cap raised": {
+   "uz": [
+    "Naqd hisob-kitob chegarasi oshirildi",
+    "Biznes",
+    "Har bir hisob-kitobda 400 x BHM (BHM 440000 bo'lganda 176 mln so'm - hisob)"
+   ],
+   "ru": [
+    "Повышен лимит расчётов наличными",
+    "Бизнес",
+    "400 x БРВ за один расчёт (176 млн сумов при БРВ 440000 - расчёт)"
+   ]
+  },
+  "Loan guarantees (Entrepreneurship Development Company)": {
+   "uz": [
+    "Kredit kafilliklari (Tadbirkorlikni rivojlantirish kompaniyasi)",
+    "Biznes",
+    "Kredit/lizing/kafillikning 75% igacha; eng ko'pi 10 mlrd so'm"
+   ],
+   "ru": [
+    "Гарантии по кредитам (Компания развития предпринимательства)",
+    "Бизнес",
+    "До 75% кредита/лизинга/гарантии; не более 10 млрд сумов"
+   ]
+  },
+  "Preferential loans for disciplined businesses": {
+   "uz": [
+    "Intizomli biznes uchun imtiyozli kreditlar",
+    "Soliq va kredit intizomi yaxshi biznes",
+    "5 mlrd so'mgacha; asosiy stavka minus 2 p.p. (asosiy 14% da 12% - hisob); 120 oygacha"
+   ],
+   "ru": [
+    "Льготные кредиты для дисциплинированного бизнеса",
+    "Бизнес с хорошей налоговой и кредитной дисциплиной",
+    "До 5 млрд сумов; основная ставка минус 2 п.п. (12% при основной 14% - расчёт); до 120 месяцев"
+   ]
+  },
+  "Kelajak tadbirkori startup fund (UzVC)": {
+   "uz": [
+    "«Kelajak tadbirkori» startap fondi (UzVC)",
+    "8 ta ustuvor yo'nalishdagi startaplar",
+    "30 tagacha startap x 5 mlrd so'm; foizsiz qarz yoki SAFE; davlat ulushi 49% gacha"
+   ],
+   "ru": [
+    "Стартап-фонд «Kelajak tadbirkori» (UzVC)",
+    "Стартапы в 8 приоритетных направлениях",
+    "До 30 стартапов x 5 млрд сумов; беспроцентный заём или SAFE; доля государства до 49%"
+   ]
+  },
+  "Refinancing of micro-project loans": {
+   "uz": [
+    "Mikroloyiha kreditlarini qayta moliyalash",
+    "Kamida 1 yil ishlayotgan, kamida 2 xodimli, kamida 5 ish o'rni yaratadigan firmalar",
+    "500 mln so'mgacha; stavka 6% va asosiy + 4 p.p. dan oshmaydi deb ko'rsatilgan"
+   ],
+   "ru": [
+    "Рефинансирование кредитов на микропроекты",
+    "Фирмы, работающие от 1 года, от 2 сотрудников, создающие от 5 рабочих мест",
+    "До 500 млн сумов; ставка указана как 6% и не выше основной + 4 п.п."
+   ]
+  },
+  "Loans for \"champion\" entrepreneurs": {
+   "uz": [
+    "«Chempion» tadbirkorlar uchun kreditlar",
+    "Tanlangan tadbirkorlar",
+    "Tijorat banklari kreditlari 10 mlrd so'mgacha"
+   ],
+   "ru": [
+    "Кредиты для предпринимателей-«чемпионов»",
+    "Отобранные предприниматели",
+    "Кредиты коммерческих банков до 10 млрд сумов"
+   ]
+  },
+  "Lower refinancing rate for hiring Social Register family members": {
+   "uz": [
+    "Ijtimoiy reyestrdagi oila a'zolarini ishga olganda qayta moliyalash stavkasi pasayadi",
+    "Ijtimoiy reyestrdan ishga oladigan biznes",
+    "2% gacha (5 xodim), 4% (10), 6% (20)"
+   ],
+   "ru": [
+    "Сниженная ставка рефинансирования при найме членов семей из Социального реестра",
+    "Бизнес, нанимающий из Социального реестра",
+    "До 2% (5 сотрудников), 4% (10), 6% (20)"
+   ]
+  },
+  "Youth Business microloans (Aloqabank)": {
+   "uz": [
+    "«Yoshlar biznesi» mikroqarzlari (Aloqabank)",
+    "31 yoshgacha bo'lganlar",
+    "100 mln so'mgacha (sug'urta/kafil) yoki 300 mln (garov); asosiy + 4 p.p. (asosiy 14% da 18% - hisob); 7 yilgacha; asosiy qarz bo'yicha 1 yil imtiyoz"
+   ],
+   "ru": [
+    "Микрозаймы «Молодёжный бизнес» (Алокабанк)",
+    "Лица до 31 года",
+    "До 100 млн сумов (страховка/поручитель) или 300 млн (залог); основная + 4 п.п. (18% при основной 14% - расчёт); до 7 лет; льготный период по основному долгу 1 год"
+   ]
+  },
+  "Youth Jobs loans": {
+   "uz": [
+    "Yoshlar bandligi kreditlari",
+    "Ishsiz yoshlarni ishga oladigan biznes",
+    "YaTT 2 mlrd so'mgacha (kamida 2 ta yoshlar ish o'rni); yuridik shaxslar 10 mlrd gacha (har 1 mlrd ga 2 yosh); asosiy + 4 p.p.; 7 yil; 2 yil imtiyoz"
+   ],
+   "ru": [
+    "Кредиты на занятость молодёжи",
+    "Бизнес, нанимающий безработную молодёжь",
+    "ИП до 2 млрд сумов (от 2 рабочих мест для молодёжи); юрлица до 10 млрд (2 молодых на 1 млрд); основная + 4 п.п.; 7 лет; 2 года льготы"
+   ]
+  },
+  "Kelajakka qadam (Uzmilliybank)": {
+   "uz": [
+    "«Kelajakka qadam» (O'zmilliybank)",
+    "31 yoshgacha talabalar va bitiruvchilar",
+    "Garovsiz 20 mln so'mgacha (18 oy); 300 mln gacha (5 yil) yoki 2 mlrd (7 yil); asosiy + 1 p.p. (15% - hisob)"
+   ],
+   "ru": [
+    "«Kelajakka qadam» (Узнацбанк)",
+    "Студенты и выпускники до 31 года",
+    "Без залога до 20 млн сумов (18 месяцев); до 300 млн (5 лет) или 2 млрд (7 лет); основная + 1 п.п. (15% - расчёт)"
+   ]
+  },
+  "Youth business incubator in Tashkent city": {
+   "uz": [
+    "Toshkent shahrida yoshlar biznes-inkubatori",
+    "Yosh tadbirkorlar",
+    "Inkubator 2026-yil oxirigacha tashkil etiladi"
+   ],
+   "ru": [
+    "Молодёжный бизнес-инкубатор в Ташкенте",
+    "Молодые предприниматели",
+    "Инкубатор создаётся до конца 2026 года"
+   ]
+  },
+  "Youth Entrepreneurship Fund loans": {
+   "uz": [
+    "Yoshlar tadbirkorligi jamg'armasi kreditlari",
+    "Sertifikatli yoshlar (dastur eng yaxshi bitiruvchilari)",
+    "500 x BHM gacha (220 mln so'm - hisob); asosiy stavkaning 50% i (7% - hisob); 3 yil; 6 oy imtiyoz"
+   ],
+   "ru": [
+    "Кредиты Фонда молодёжного предпринимательства",
+    "Сертифицированная молодёжь (лучшие выпускники программы)",
+    "До 500 x БРВ (220 млн сумов - расчёт); 50% основной ставки (7% - расчёт); 3 года; 6 месяцев льготы"
+   ]
+  },
+  "Utility connection costs covered": {
+   "uz": [
+    "Kommunal tarmoqlarga ulanish xarajatlari qoplanadi",
+    "Ro'yxatdan o'tganiga 6 oygacha bo'lgan, rahbari 30 yoshgacha, ta'sischi ulushi kamida 50% bo'lgan yoshlar firmalari",
+    "Elektr/suv/kanalizatsiyaga ulanish uchun 10 x BHM gacha (4,4 mln so'm - hisob)"
+   ],
+   "ru": [
+    "Покрытие расходов на подключение к коммунальным сетям",
+    "Молодёжные фирмы, зарегистрированные до 6 месяцев, руководитель до 30 лет, доля учредителя от 50%",
+    "До 10 x БРВ (4,4 млн сумов - расчёт) на подключение электричества, воды и канализации"
+   ]
+  },
+  "Industrial Development Fund loans to buy space in multi-storey industrial buildings": {
+   "uz": [
+    "Ko'p qavatli sanoat binolaridan joy sotib olish uchun Sanoatni rivojlantirish jamg'armasi kreditlari",
+    "Toshkentda ko'p qavatli sanoat ob'ektlaridan 1000 m² gacha joy sotib oladigan biznes",
+    "7 yil, 2 yilgacha imtiyoz, so'mda yillik 10%, bank marjasi 4%"
+   ],
+   "ru": [
+    "Кредиты Фонда промышленного развития на покупку площадей в многоэтажных промзданиях",
+    "Бизнес в Ташкенте, покупающий до 1000 м² в многоэтажных промышленных объектах",
+    "7 лет, до 2 лет льготы, 10% годовых в сумах, маржа банка 4%"
+   ]
+  },
+  "Vacant space in social facilities for private use": {
+   "uz": [
+    "Ijtimoiy ob'ektlardagi bo'sh joylar xususiy foydalanishga",
+    "Toshkentdagi xususiy biznes",
+    "5 yilgacha foydalanish"
+   ],
+   "ru": [
+    "Пустующие площади в социальных объектах для частного использования",
+    "Частный бизнес в Ташкенте",
+    "Пользование до 5 лет"
+   ]
+  },
+  "Free use of technical-school buildings": {
+   "uz": [
+    "Texnikum binolaridan bepul foydalanish",
+    "Toshkentda dual ta'lim orqali yiliga 3000+ kishini o'qitadigan biznes",
+    "Bepul foydalanish"
+   ],
+   "ru": [
+    "Бесплатное пользование зданиями техникумов",
+    "Бизнес в Ташкенте, обучающий 3000+ человек в год по дуальной системе",
+    "Бесплатное пользование"
+   ]
+  },
+  "Tourist streets programme": {
+   "uz": [
+    "Turistik ko'chalar dasturi",
+    "Toshkentdagi turistik ko'chalar (ulardagi xizmat biznesi bilvosita)",
+    "175 mlrd so'm"
+   ],
+   "ru": [
+    "Программа туристических улиц",
+    "Туристические улицы Ташкента (сервисный бизнес на них косвенно)",
+    "175 млрд сумов"
+   ]
+  },
+  "Credit lines for women's projects via Xalq banki, Mikrokreditbank and Hamroh": {
+   "uz": [
+    "Xalq banki, Mikrokreditbank va Hamroh orqali ayollar loyihalari uchun kredit liniyalari",
+    "Ayol tadbirkorlar (hamkor banklar orqali)",
+    "Tiklanish va taraqqiyot jamg'armasidan 100 mln AQSh dollari: 7 yil, 3 yil imtiyoz, banklarga MB asosiy stavkasida; Hamroh asosiy + 2 p.p. da beradi (hozirgi asosiy 14% da 16%, hisob)"
+   ],
+   "ru": [
+    "Кредитные линии на женские проекты через Халк банк, Микрокредитбанк и Hamroh",
+    "Женщины-предприниматели (через банки-партнёры)",
+    "100 млн долларов США из Фонда реконструкции и развития: 7 лет, 3 года льготы, банкам по основной ставке ЦБ; Hamroh выдаёт под основную + 2 п.п. (16% при нынешней основной 14%, расчёт)"
+   ]
+  },
+  "Free tax reporting for new businesses": {
+   "uz": [
+    "Yangi biznes uchun bepul soliq hisoboti",
+    "Yangi ro'yxatdan o'tgan biznes (ixtiyoriy)",
+    "Soliq-servis dastlabki 6 oy soliq va moliyaviy hisobotlarni bepul topshiradi"
+   ],
+   "ru": [
+    "Бесплатная налоговая отчётность для нового бизнеса",
+    "Новый зарегистрированный бизнес (по желанию)",
+    "Soliq-servis бесплатно сдаёт налоговую и финансовую отчётность первые 6 месяцев"
+   ]
+  },
+  "No audit if medium risks fixed": {
+   "uz": [
+    "O'rta xavflar bartaraf etilsa tekshiruv yo'q",
+    "O'rta soliq xavfi bo'lgan soliq to'lovchilar",
+    "Xavflar haqida xabarnoma; 1 oy ichida bartaraf etilsa tekshiruv yo'q"
+   ],
+   "ru": [
+    "Нет проверки, если средние риски устранены",
+    "Налогоплательщики со средним налоговым риском",
+    "Уведомление о рисках; без проверки при устранении в течение 1 месяца"
+   ]
+  },
+  "Fast VAT refunds for low-risk taxpayers": {
+   "uz": [
+    "Past xavfli soliq to'lovchilarga QQSni tez qaytarish",
+    "Past xavfli QQS to'lovchilar",
+    "Manfiy QQS 3 kun ichida avtomatik qaytariladi"
+   ],
+   "ru": [
+    "Быстрый возврат НДС для налогоплательщиков с низким риском",
+    "Плательщики НДС с низким риском",
+    "Автоматический возврат отрицательного НДС в течение 3 дней"
+   ]
+  },
+  "State-owned market space leased only by e-auction": {
+   "uz": [
+    "Davlatga tegishli bozor joylari faqat elektron auksion orqali ijaraga beriladi",
+    "Davlat ulushi 50%+ bo'lgan dehqon bozorlari va savdo majmualari ijarachilari",
+    "Ijara faqat E-auksion orqali"
+   ],
+   "ru": [
+    "Государственные торговые площади сдаются только через электронный аукцион",
+    "Арендаторы дехканских рынков и торговых комплексов с долей государства 50%+",
+    "Аренда только через E-auksion"
+   ]
+  },
+  "Online registration, automatic tax, e-wallet instead of bank account": {
+   "uz": [
+    "Onlayn ro'yxatdan o'tish, avtomatik soliq, bank hisobi o'rniga elektron hamyon",
+    "YaTT va o'zini o'zi band qilganlar",
+    "Raqamli platformadagi elektron hamyon bank hisobi hisoblanadi; bank hisobi ixtiyoriy; 2025-yil 1-noyabrdan masofaviy biometrik ro'yxatdan o'tish; 2026-yil 1-yanvardan chakana savdoda raqamli to'lov uchun QR kod majburiy"
+   ],
+   "ru": [
+    "Онлайн-регистрация, автоматический налог, электронный кошелёк вместо банковского счёта",
+    "ИП и самозанятые",
+    "Электронный кошелёк на цифровой платформе считается банковским счётом; банковский счёт по желанию; дистанционная биометрическая регистрация с 1 ноября 2025 года; QR-код для цифровой оплаты обязателен в рознице с 1 января 2026 года"
+   ]
+  },
+  "Women-led SME loans": {
+   "uz": [
+    "Ayollar boshqaradigan KOB uchun kreditlar",
+    "Ta'sischilar ulushining 50%+ i ayollarga tegishli va/yoki ayol rahbarlik qiladigan, loyiha kamida 10 ish o'rni yaratadigan KOB",
+    "25 000 x BHM gacha (BHM 440000 da 11 mlrd so'm, hisob), MB asosiy + 10 p.p. gacha; kreditning 70% igacha kafillik"
+   ],
+   "ru": [
+    "Кредиты МСБ под руководством женщин",
+    "МСБ, где женщинам принадлежит 50%+ долей учредителей и/или руководит женщина, а проект создаёт не менее 10 рабочих мест",
+    "До 25 000 x БРВ (11 млрд сумов при БРВ 440000, расчёт) под основную ставку ЦБ + до 10 п.п.; гарантия до 70% кредита"
+   ]
+  },
+  "Interest compensation on commercial bank loans ('2+3' rule)": {
+   "uz": [
+    "Tijorat banki kreditlari bo'yicha foizlarni qoplash («2+3» qoidasi)",
+    "Barqarorlik reytingidan qat'i nazar barcha toifadagi tadbirkorlik sub'ektlari",
+    "So'mdagi kreditlar: stavkaning asosiy + 4 p.p. dan yuqori qismi, 10 p.p. gacha qoplanadi (asosiy 14% da 18% dan yuqori stavka, hisob). Valyuta kreditlari: 8% dan yuqori qismi, 4 p.p. gacha. Aylanma mablag' kreditlari: 3 mlrd so'mgacha, 18 oygacha, 6 oygacha imtiyoz. Loyiha kreditlari: 5 mlrd so'mgacha, 84 oygacha, 24 oygacha imtiyoz; dastlabki 2 yil qoplanadi, keyingi 3 yil faqat savdo yiliga 15%+ o'ssa. Kreditning 50% igacha kafillik, eng ko'pi 10 mlrd so'm"
+   ],
+   "ru": [
+    "Компенсация процентов по кредитам коммерческих банков (правило «2+3»)",
+    "Все категории субъектов предпринимательства независимо от рейтинга устойчивости",
+    "Кредиты в сумах: компенсируется часть ставки выше основной + 4 п.п., до 10 п.п. (ставка выше 18% при основной 14%, расчёт). Валютные кредиты: часть выше 8%, до 4 п.п. Кредиты на оборотные средства: до 3 млрд сумов, до 18 месяцев, до 6 месяцев льготы. Проектные кредиты: до 5 млрд сумов, до 84 месяцев, до 24 месяцев льготы; первые 2 года компенсируются, следующие 3 года только при росте продаж на 15%+ в год. Гарантия до 50% кредита, не более 10 млрд сумов"
+   ]
+  }
+ }
+}

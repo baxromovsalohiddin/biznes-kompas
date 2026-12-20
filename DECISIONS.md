@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-20 · State-support section follows the site language
+- **Decision:** The "Davlat ko‘magi" section in the activity catalog (`Catalog.tsx`) follows the uz/ru/en switch: headings and notes in each language; the measure summaries come from `support_i18n.json` (Uzbek and Russian translations by Claude of the English summaries in `ifut.json`, labelled on the page as not official text); lex.uz links open the document under the chosen language prefix (`lex.uz/uz/…`, `lex.uz/ru/…`, `lex.uz/en/…`). The rest of the catalog is still Uzbek.
+- **Why:** Zareph: "there's a tab for davlat ko'magi can you make it adapt to the website language, if it is uzbek switch to uzbek files if russian to russian etc".
+- **Who:** Claude, per Zareph (20 Dec 2026).
+
 ## 2026-12-20 · Main page: narrower search box, tidier hero
 - **Decision:** The hero is one 720 px column; the budget/search box is at most 520 px with a smaller font; the title and intro text are smaller; the print button shows only once there is a result; the empty band under the hero is gone; on phones the header stays on one row. CSS in `idea.css` plus the print-button condition in `IdeaApp.tsx`; the budget logic (`budget.ts`, `BudgetResult.tsx`, `budget.css`) is untouched.
 - **Why:** Zareph: "make search input in the main page a bit smaller it is too wide and tidy up other informations".

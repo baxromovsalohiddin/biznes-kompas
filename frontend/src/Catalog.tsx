@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import data from './ifut.json'
+import supportI18n from './support_i18n.json'
 import './catalog.css'
 
 const activities: Record<string,string[]> = data.activities
@@ -12,6 +13,32 @@ const categories: Record<string,string> = {'01':'agriculture','02':'agriculture'
 const fmt = (n:number) => n.toLocaleString('ru-RU')
 const dots: Record<string,string> = {'7689651':'41.29095079,69.34209843','7551286':'41.354343,69.223349'}
 const hh = 'https://tashkent.hh.uz/vacancies/'
+
+/* The state-support section follows the site language. Measure summaries exist in English
+   (ifut.json); Uzbek and Russian versions are Claude's translations (support_i18n.json) and say so.
+   lex.uz links open the document in the chosen language where lex.uz has it. */
+type Lang = 'uz'|'ru'|'en'
+const measuresI18n = supportI18n.measures as Record<string,{uz:string[];ru:string[]}>
+const SUPPORT = {
+  uz:{title:'Davlat ko‘magi',
+    vat:<>Umumiy ovqatlanishda tegishli shartlar bajarilsa, to‘langan QQSning 40 foizi qaytarilishi mumkin. Soddalashtirilgan 6 foizlik QQS tartibida qaytarish qo‘llanmaydi. <a href="https://lex.uz/uz/docs/8237126">PF-100, 3–6-bandlar</a></>,
+    intro:'Hudud va keng soha bo‘yicha tekshirish uchun hujjatlar. Korxona shakli, muddati va ariza shartlarini manbada tekshiring. Imtiyozlar hisobga avtomatik qo‘shilmaydi.',
+    docs:(n:number)=>`Hujjatlar (${n})`, from:'amal qiladi:',
+    machine:'Qisqacha mazmun ingliz tilidan Claude tomonidan tarjima qilingan, rasmiy matn emas. Aniq shartlar havoladagi hujjatda.'},
+  ru:{title:'Господдержка',
+    vat:<>В общепите при выполнении условий можно вернуть 40% уплаченного НДС. При упрощённом НДС 6% возврат не применяется. <a href="https://lex.uz/ru/docs/8237126">УП-100, пункты 3–6</a></>,
+    intro:'Документы для проверки по региону и широкой отрасли. Проверьте в источнике форму предприятия, сроки и условия заявки. Льготы не добавляются в расчёт автоматически.',
+    docs:(n:number)=>`Документы (${n})`, from:'действует:',
+    machine:'Краткое содержание переведено Claude с английского, это не официальный текст. Точные условия в документе по ссылке.'},
+  en:{title:'State support',
+    vat:<>In public catering, 40% of VAT paid can be refunded if the conditions are met. The refund does not apply under the simplified 6% VAT. <a href="https://lex.uz/en/docs/8237126">PF-100, items 3–6</a></>,
+    intro:'Documents to check for this region and broad sector. Check the business form, dates and application conditions in the source. Benefits are not added to the calculation automatically.',
+    docs:(n:number)=>`Documents (${n})`, from:'in force:',
+    machine:'Summaries written in English from the source documents. Exact conditions are in the linked document.'},
+}
+function lexLink(url:string,lang:Lang){
+  return url.replace(/^https:\/\/(www\.)?lex\.uz\/(?:(?:en|ru|uz)\/)?(docs|acts)\//,`https://lex.uz/${lang}/$2/`)
+}
 
 function Payroll({staff}:{staff:string}) {
   const [entries,set] = useState<Record<string,string>>({})
@@ -44,7 +71,8 @@ function Payroll({staff}:{staff:string}) {
   </>
 }
 
-export default function Catalog({code,region,district,automatic=false,detailed=false}:{automatic?:boolean;detailed?:boolean;code:string;region:string;district:string}){
+export default function Catalog({code,region,district,automatic=false,detailed=false,lang='uz'}:{automatic?:boolean;detailed?:boolean;code:string;region:string;district:string;lang?:Lang}){
+  const sp=SUPPORT[lang]||SUPPORT.uz
   const [scopes,loadScopes]=useState<Record<string,string>|null>(null)
   const [failed,setFailed]=useState(false)
   const [selected,compare]=useState<string[]>([])
@@ -89,11 +117,16 @@ export default function Catalog({code,region,district,automatic=false,detailed=f
         if(panel) panel.open=true
       }}>Hisobotda xodimlar soni va oyligini o‘zgartirish</a></p>:<Payroll key={code+local} staff={staff}/>}
     </section>
-    <section><h2>Davlat ko‘magi</h2>
-      {group==='56'&&<p>Umumiy ovqatlanishda tegishli shartlar bajarilsa, to‘langan QQSning 40 foizi qaytarilishi mumkin. Soddalashtirilgan 6 foizlik QQS tartibida qaytarish qo‘llanmaydi. <a href="https://lex.uz/docs/8237126">PF-100, 3–6-bandlar</a></p>}
-      <p>Hudud va keng soha bo‘yicha tekshirish uchun hujjatlar. Korxona shakli, muddati va ariza shartlarini manbada tekshiring. Imtiyozlar hisobga avtomatik qo‘shilmaydi.</p>
-      <details><summary>Hujjatlar ({programs.length}) · inglizcha</summary>
-        {programs.map((r,i)=><p key={i}><a href={r.source_url}>{r.measure}</a> · {r.effective_from}<br/>{r.applies_to} · {r.figures}</p>)}</details>
+    <section lang={lang}><h2>{sp.title}</h2>
+      {group==='56'&&<p>{sp.vat}</p>}
+      <p>{sp.intro}</p>
+      <details><summary>{sp.docs(programs.length)}</summary>
+        <p className="support-note">{sp.machine}</p>
+        {programs.map((r,i)=>{
+          const tr=lang==='en'?null:measuresI18n[r.measure]?.[lang]
+          const [measure,applies,figures]=tr??[r.measure,r.applies_to,r.figures]
+          return <p key={i}><a href={lexLink(r.source_url,lang)}>{measure}</a> · {sp.from} {r.effective_from.replace(' to ',' – ')}<br/>{applies} · {figures}</p>
+        })}</details>
     </section>
     <section><h2>Ijara · {places[local][0]}</h2>
       <p>Hududda barcha sohalar bo‘yicha {fmt(Number(places[local][2]))} ta faol biznes subyekti bor. <a href="https://siat.stat.uz/data/2044/">SIAT, 2026</a>. Bu bevosita raqiblar sonini ko‘rsatmaydi.</p>

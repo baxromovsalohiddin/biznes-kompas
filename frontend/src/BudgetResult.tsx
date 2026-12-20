@@ -4,7 +4,7 @@ import {comparePlans, estimate} from './budget'
 import Catalog from './Catalog'
 import './budget.css'
 
-type Request = {budget:number;code:string;region:string;district:string}
+type Request = {budget:number;code:string;region:string;district:string;lang?:'uz'|'ru'|'en'}
 const fmt=(n:number)=>n.toLocaleString('ru-RU')+' so‘m'
 
 function Lines({items}:{items:[string,number][]}){
@@ -13,12 +13,12 @@ function Lines({items}:{items:[string,number][]}){
   )}</dl>
 }
 
-export default function BudgetResult({budget,code,region,district}:Request){
+export default function BudgetResult({budget,code,region,district,lang}:Request){
   const location=district||region
   const plans=comparePlans(budget,location)
   const [choice,choose]=useState(code||plans[0].code)
   const plan=estimate(choice,budget,location)
-  const guide=<Catalog automatic key={choice} code={choice} region={region} district={district}/>
+  const guide=<Catalog automatic key={choice} code={choice} region={region} district={district} lang={lang}/>
   if(!plan) return <><p>Bu faoliyat uchun kichik biznes xarajatlarini avtomatik baholashga asos yetarli emas.</p>{guide}</>
   const p=plan
   const covered=plans.filter(x=>x.balance>=0).length
