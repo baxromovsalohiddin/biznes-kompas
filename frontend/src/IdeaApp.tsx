@@ -23,6 +23,7 @@ import {
 import { GirihField } from "./components/Girih";
 import mark from "./assets/bk-mark-reversed.svg";
 import "./idea.css";
+import { NearbyMap, type MapConfig } from "./NearbyMap";
 import { ComparePanel, Pricing, SavedList, loadSaved, removeSaved, saveReport, type Saved } from "./ProFeatures";
 
 /* ---------- Types (mirror backend/api/idea_report.py) ---------- */
@@ -45,8 +46,8 @@ type Section = {
   summary: string;
   items: Item[];
   warnings?: string[];
-  unknowns?: string[];
   note?: string;
+  map?: MapConfig;
 };
 type Post = { title: string; at_once: number; wage?: number | null };
 type Inputs = Record<string, number | string | Post[] | undefined>;
@@ -91,7 +92,7 @@ const T = {
   en: {
     kicker: "Tashkent city · data snapshot 19 Dec 2026",
     title: "Type a business. Get the full report.",
-    lede: "District, rivals, rent, utilities, staff, startup budget, tax, registration, licences and support measures. Every number shows where it comes from, and what we don't know stays blank.",
+    lede: "District, similar places nearby on a map, rent, utilities, staff, startup budget, tax, registration, licences and support measures. Every number shows where it comes from, and what we don't know stays blank.",
     placeholder: "e.g. Coffee shop in Chilanzar",
     go: "Get report",
     try: "Try",
@@ -130,7 +131,7 @@ const T = {
   uz: {
     kicker: "Toshkent shahri · ma'lumotlar 2026-yil 19-dekabr holatiga",
     title: "Biznesingizni yozing. To'liq hisobot oling.",
-    lede: "Tuman, raqobatchilar, ijara, kommunal, xodimlar, boshlang'ich budjet, soliq, ro'yxatdan o'tish, litsenziya va davlat yordami. Har bir raqam manbasini ko'rsatadi; noma'lum narsa bo'sh qoladi.",
+    lede: "Tuman, xaritada yaqin atrofdagi o'xshash joylar, ijara, kommunal, xodimlar, boshlang'ich budjet, soliq, ro'yxatdan o'tish, litsenziya va davlat yordami. Har bir raqam manbasini ko'rsatadi; noma'lum narsa bo'sh qoladi.",
     placeholder: "masalan: Chilonzorda qahvaxona",
     go: "Hisobot",
     try: "Misollar",
@@ -169,7 +170,7 @@ const T = {
   ru: {
     kicker: "Ташкент · данные на 19 декабря 2026",
     title: "Напишите бизнес. Получите полный отчёт.",
-    lede: "Район, конкуренты, аренда, коммунальные, персонал, стартовый бюджет, налоги, регистрация, лицензии и меры поддержки. У каждого числа указан источник, а неизвестное остаётся пустым.",
+    lede: "Район, похожие места рядом на карте, аренда, коммунальные, персонал, стартовый бюджет, налоги, регистрация, лицензии и меры поддержки. У каждого числа указан источник, а неизвестное остаётся пустым.",
     placeholder: "например: кофейня в Чиланзаре",
     go: "Отчёт",
     try: "Примеры",
@@ -319,7 +320,7 @@ function ItemRow({ it, lang }: { it: Item; lang: Lang }) {
 }
 
 function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number }) {
-  const long = s.id === "support" || s.id === "warnings";
+  const long = s.id === "support";
   const [open, setOpen] = useState(false);
   const shown = long && !open ? s.items.slice(0, 8) : s.items;
   const title = s.title;
@@ -346,27 +347,8 @@ function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number
             <li key={it.label}>{String(it.value)}</li>
           ))}
         </ol>
-      ) : s.id === "warnings" ? (
-        <>
-          <ul className="ir-warn-list">
-            {shown.map((it) => (
-              <li key={it.label}>
-                {it.label} <span className="ir-source">({String(it.value)})</span>
-              </li>
-            ))}
-          </ul>
-          {s.unknowns && s.unknowns.length > 0 && (
-            <div className="ir-unknowns">
-              <h3>{W[lang].left}</h3>
-              <ul>
-                {s.unknowns.map((u) => (
-                  <li key={u}>{u}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </>
-      ) : (
+      ) : s.id === "nearby" && s.map ? (
+        <NearbyMap cfg={s.map} lang={lang} />      ) : (
         <div className="ir-items">
           {shown.map((it, i) => (
             <ItemRow key={it.label + i} it={it} lang={lang} />
@@ -878,21 +860,6 @@ export default function IdeaApp() {
                   <strong>{ok.headline.measures}</strong>
                   <em>{W[lang].fit}</em>
                 </div>
-                <div className="ir-card ir-card-unknown">
-                  <span>{t.unknowns}</span>
-                  <strong>{ok.headline.unknowns}</strong>
-                  <em>{W[lang].notGuessed}</em>
-                </div>
-              </div>
-
-              <div className="ir-tagbar">
-                {(["cited", "derived", "assumption", "user", "unknown"] as Tag[]).map((k) =>
-                  ok.tag_counts?.[k] ? (
-                    <span key={k}>
-                      <TagBadge tag={k} lang={lang} /> {ok.tag_counts[k]}
-                    </span>
-                  ) : null,
-                )}
               </div>
 
               <div className="ir-tabs" role="tablist">

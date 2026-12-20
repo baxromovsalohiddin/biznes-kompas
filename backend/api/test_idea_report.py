@@ -13,7 +13,7 @@ class IdeaReportTests(SimpleTestCase):
         r = build_report("coffee shop in Chilanzar")
         self.assertEqual(r["status"], "ok")
         ids = [s["id"] for s in r["sections"]]
-        for want in ("district", "rivals", "rent", "utilities", "staff", "budget", "tax", "registration", "licences", "support", "next", "warnings"):
+        for want in ("district", "nearby", "rent", "utilities", "staff", "budget", "tax", "registration", "licences", "support", "next"):
             self.assertIn(want, ids)
         for s in r["sections"]:
             for i in s["items"]:
