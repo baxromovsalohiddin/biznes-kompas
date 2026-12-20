@@ -932,9 +932,11 @@ export default function IdeaApp() {
             <button className="theme-toggle" aria-label="Theme" onClick={() => setLight(!light)}>
               {light ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <button className="theme-toggle" aria-label={t.print} title={t.print} disabled={!ok&&!profile&&!plan} onClick={() => window.print()}>
-              <Printer size={16} />
-            </button>
+            {(ok || profile || plan) && (
+              <button className="theme-toggle" aria-label={t.print} title={t.print} onClick={() => window.print()}>
+                <Printer size={16} />
+              </button>
+            )}
           </div>
         </div>
       </header>

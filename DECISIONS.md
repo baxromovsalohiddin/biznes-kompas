@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-20 · Main page: narrower search box, tidier hero
+- **Decision:** The hero is one 720 px column; the budget/search box is at most 520 px with a smaller font; the title and intro text are smaller; the print button shows only once there is a result; the empty band under the hero is gone; on phones the header stays on one row. CSS in `idea.css` plus the print-button condition in `IdeaApp.tsx`; the budget logic (`budget.ts`, `BudgetResult.tsx`, `budget.css`) is untouched.
+- **Why:** Zareph: "make search input in the main page a bit smaller it is too wide and tidy up other informations".
+- **Who:** Claude, per Zareph (20 Dec 2026).
+
 ## 2026-12-20 · Product: amounts in soum or USD; saved map of similar places
 - **Decision:** (1) "Your numbers" and the rent question get a soum/USD switch. Switching converts the amounts already typed; USD amounts are sent to the report as soum at the Central Bank official rate the report returns (`fx`, with its date and source), and the headline cards and hook sentence then show the USD equivalent next to soum. No exchange-rate field to fill in. (2) The "Similar places nearby" map reads a dated snapshot saved in the site (`frontend/public/places/tashkent.json`, built by `scripts/collect_osm_places.py` from Nominatim and Overpass, ODbL), so it works when public Overpass servers are down. Live Overpass is only the fallback if the file is missing, and now treats "success with an error remark" answers as failures. Each place is assigned to the district whose outline contains it.
 - **Why:** Zareph: let the user type in USD or UZS and have the site convert at the rate; mentors said we may use data from websites freely; polish, then deploy. On 20 Dec 2026 all four public Overpass servers failed (missing database, busy or no answer), so live lookups could not be relied on for the demo.
