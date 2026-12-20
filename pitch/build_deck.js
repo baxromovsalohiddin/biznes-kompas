@@ -79,7 +79,6 @@ function point(s, x, y, w, head, body, kind) { // kind optional
   T(s, "Team Newgen", { x: 0.6, y: 5.55, w: 6, h: 0.5, fontFace: "Arial", fontSize: 22, bold: true, color: C.gold });
   T(s, "Open Data Challenge Hackathon 2026–2027 · 20-dekabr 2026", { x: 0.6, y: 6.05, w: 7, h: 0.4, fontSize: 14, color: C.mute });
   T(s, URL, { x: 0.6, y: 6.4, w: 7, h: 0.4, fontSize: 14, color: C.gold });
-  s.addNotes("0:00–0:20. Salom! Tasavvur qiling, siz Chilonzorda kichik kafe ochmoqchisiz. Birinchi savol: bu menga qanchaga tushadi? Ijara qancha, nechta odam kerak, qanaqa soliq, davlat qanday yordam beradi? Biz, Team Newgen, shu savolga bitta sahifada javob beradigan Biznes Kompasni qildik.");
 }
 
 // ---------- 2. Problem ----------
@@ -92,7 +91,6 @@ function point(s, x, y, w, head, body, kind) { // kind optional
   point(s, 8.9, y, w, "Ish haqi va statistika", "Statistika portalida, jadval va seriyalar koʻrinishida.");
   s.addShape(pres.shapes.RECTANGLE, { x: 0.6, y: 4.9, w: 12.1, h: 1.5, fill: { color: C.panel }, line: { color: C.bronze } });
   T(s, "Biznes Kompas bularni bitta hisobotga yigʻadi: har bir raqam yonida qayerdan olingani va qachonligi yoziladi.", { x: 0.9, y: 5.1, w: 11.5, h: 1.1, fontSize: 20, bold: true, color: C.gold, valign: "middle" });
-  s.addNotes("0:20–0:45. Bunga javob aslida bor, lekin hammasi har xil joyda. Ijara narxi eʼlonlarda, soliq va imtiyozlar oʻnlab farmon va qarorlarda, ish haqi statistika portalida. Odam bularning hammasini oʻzi qidirib, oʻzi yigʻishi kerak. Biznes Kompas shularni bitta hisobotga yigʻadi, va har bir raqamning yonida manbasi turadi.");
 }
 
 // ---------- 3. Demo: the report ----------
@@ -110,7 +108,6 @@ function point(s, x, y, w, head, body, kind) { // kind optional
   T(s, "Har bir raqam belgisi bilan:", { x: tx, y: ty, w: 2.6, h: 0.3, fontSize: 14, color: C.mute });
   tx += 2.6;
   for (const k of ["manba", "hosila", "faraz"]) tx += tag(s, k, tx, ty) + 0.15;
-  s.addNotes("0:45–1:25. Mana sayt. «Chilonzorda kafe» deb yozaman, va birinchi gapning oʻzida javob: kamida 23,2 million soʻm boshlangʻich pul va oyiga 47,4 million soʻm xarajat. Sayt soʻraydi: ijara narxingiz bormi? Bor boʻlsa kiritasiz, boʻlmasa oʻrtacha narx bilan hisoblaydi. Pastda 11 ta boʻlim: ijara, xodimlar, soliq, litsenziya va hokazo. Har bir raqamning yonida belgi bor: manbadan olinganmi yoki hisoblanganmi. Shuning uchun raqamga ishonsa boʻladi.");
 }
 
 // ---------- 4. Map ----------
@@ -123,7 +120,6 @@ function point(s, x, y, w, head, body, kind) { // kind optional
   T(s, "ta kafe va fastfud Chilonzor xaritasida", { x, y: 2.75, w, h: 0.5, fontSize: 20, bold: true });
   T(s, "Manba: OpenStreetMap, 20-dekabr 2026", { x, y: 3.25, w, h: 0.4, fontSize: 13, color: C.mute });
   T(s, "Butun tuman boʻyicha koʻrasiz yoki joyingizni xaritada belgilaysiz: 500 m, 1 km yoki 2 km ichidagi eng yaqinlari masofasi bilan chiqadi.", { x, y: 4.1, w, h: 1.3, fontSize: 16, color: C.mute });
-  s.addNotes("1:25–1:50. Keyingi savol: atrofda shu ish bilan kim shugʻullanyapti? Xaritada Chilonzorda 210 ta kafe va fastfud koʻrinyapti, OpenStreetMap maʼlumoti boʻyicha. Joyingizni bilsangiz, xaritaga bosasiz va eng yaqinlarini masofasi bilan koʻrasiz.");
 }
 
 // ---------- 5. Benefits ----------
@@ -136,7 +132,6 @@ function point(s, x, y, w, head, body, kind) { // kind optional
   T(s, "ta imtiyoz Toshkentdagi kafe uchun mos", { x, y: 2.6, w, h: 0.9, fontSize: 18, bold: true });
   T(s, "Har birida: kim uchun, qayerda amal qiladi, aniq shartlar va lex.uz havolasi.", { x, y: 3.5, w, h: 1.0, fontSize: 15, color: C.mute });
   T(s, "Toʻliq roʻyxat: 99 ta chora, filtrlar bilan. Oʻzbek, rus, ingliz tilida.", { x, y: 4.6, w, h: 0.9, fontSize: 15, color: C.mute });
-  s.addNotes("1:50–2:15. Endi eng koʻp beriladigan savol: davlat qanday yordam beradi? Kafe uchun Toshkentda 34 ta mos imtiyozni koʻrsatadi. Har birida kim uchun, qayerda, qanday shart bilan va lex.uz dagi havolasi. Toʻliq roʻyxatda 99 ta chora bor.");
 }
 
 // ---------- 6. Budget, districts, open data ----------
@@ -156,7 +151,6 @@ function point(s, x, y, w, head, body, kind) { // kind optional
     { text: "\nTexnologiya: ", options: { bold: true, color: C.gold } },
     { text: "React + Django, avtomatik testlar bilan.", options: {} },
   ], { x: 0.85, y: y + 0.12, w: 11.6, h: 0.95, fontSize: 15, valign: "middle" });
-  s.addNotes("2:15–2:35. Agar sizda faqat budjet boʻlsa, masalan 100 million, sayt 13 ta variantni solishtirib, qaysilari sigʻishini koʻrsatadi. Yoki bitta biznesni 12 tumanda yonma-yon koʻrasiz. Hammasi ochiq maʼlumotda: SIAT, lex.uz, OpenStreetMap.");
 }
 
 // ---------- 7. Close ----------
@@ -182,7 +176,6 @@ function point(s, x, y, w, head, body, kind) { // kind optional
   s.addImage({ path: ASSET("qr-live-site.png"), x: 0.85, y: 4.85, w: 1.6, h: 1.6, altText: "QR code to the live site" });
   T(s, "Bepul, roʻyxatdan oʻtish shart emas. Hoziroq sinab koʻring:", { x: 2.8, y: 5.05, w: 9.6, h: 0.5, fontSize: 19, bold: true });
   T(s, URL, { x: 2.8, y: 5.65, w: 9.6, h: 0.5, fontSize: 22, color: C.gold, bold: true });
-  s.addNotes("2:35–3:00. Bugun sayt Toshkentning 12 tumani uchun ishlaydi: hisobot, xarita, imtiyozlar, budjet. Keyingi qadamimiz: tadbirkorlar bilan pilot va boshqa shaharlarga kengayish. Sayt bepul, roʻyxatdan oʻtish shart emas. QR kodni skanerlang va hoziroq sinab koʻring. Rahmat!");
 }
 
 pres.writeFile({ fileName: OUT }).then((f) => console.log("wrote", f));

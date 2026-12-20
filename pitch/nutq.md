@@ -1,6 +1,6 @@
 # Biznes Kompas: 3 daqiqalik nutq (Team Newgen, 20-dekabr 2026)
 
-Oddiy, gaplashayotgandek ayting, qogʻozdan oʻqimang. Qavs ichidagi vaqt: shu qism tugashi kerak boʻlgan payt. Jami 3:00. Har slayd ostidagi izohda ham shu matn bor.
+Oddiy, gaplashayotgandek ayting, qogʻozdan oʻqimang. Qavs ichidagi vaqt: shu qism tugashi kerak boʻlgan payt. Jami 3:00.
 
 Sahnaga chiqishdan oldin saytni ochib qoʻying: https://bk-preview-uz7k.pages.dev/?q=Chilonzorda+kafe
 
