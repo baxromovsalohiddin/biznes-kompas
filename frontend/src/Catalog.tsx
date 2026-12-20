@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import data from './ifut.json'
 import supportI18n from './support_i18n.json'
+import { SupportSummary } from './supportSummary'
 import './catalog.css'
 
 const activities: Record<string,string[]> = data.activities
@@ -84,8 +85,11 @@ export default function Catalog({code,region,district,automatic=false,detailed=f
   const local=district||region
   const rents=data.rents.filter(r=>r.district.startsWith(local))
     .sort((a,b)=>Number(!!dots[b.id])-Number(!!dots[a.id])||a.usd/a.area-b.usd/b.area)
-  const programs=data.support.filter(r=>['national',region==='1726'?'tashkent_city':'outside_tashkent'].includes(r.where)
+  const here=['national',region==='1726'?'tashkent_city':'outside_tashkent']
+  const programs=data.support.filter(r=>here.includes(r.where)
     && r.business_types.split(';').some(t=>t==='all'||t===category))
+  // Programmes for young people and women apply to the founder, not the activity, so the summary includes them.
+  const forPeople=data.support.filter(r=>here.includes(r.where) && r.business_types.split(';').some(t=>t==='youth'||t==='women'))
   const compared=data.rents.filter(r=>selected.includes(r.id)).sort((a,b)=>a.usd-b.usd)
   return <div id="activity-detail" className="catalog" lang="uz">
         <section>
@@ -119,6 +123,7 @@ export default function Catalog({code,region,district,automatic=false,detailed=f
     </section>
     <section lang={lang}><h2>{sp.title}</h2>
       {group==='56'&&<p>{sp.vat}</p>}
+      <SupportSummary rows={[...programs,...forPeople]} lang={lang} link={u=>lexLink(u,lang)}/>
       <p>{sp.intro}</p>
       <details><summary>{sp.docs(programs.length)}</summary>
         <p className="support-note">{sp.machine}</p>

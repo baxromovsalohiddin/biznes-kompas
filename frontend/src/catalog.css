@@ -36,3 +36,10 @@
   .catalog, .catalog section, .catalog input { color:black; background:white }
 }
 .catalog .support-note {font-size:.85rem;opacity:.75}
+.catalog .support-summary {margin:8px 0 18px}
+.catalog .support-summary h3 {margin:0 0 10px}
+.catalog .support-themes {display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.catalog .support-themes article {border:1px solid var(--hairline);border-radius:6px;padding:12px 14px;background:var(--lapis-soft)}
+.catalog .support-themes article b {display:block;color:var(--gold-bright);margin-bottom:6px}
+.catalog .support-themes article p {margin:0 0 8px;font-size:.92rem;line-height:1.5}
+.catalog .support-themes article small {font-size:.8rem;opacity:.75}
