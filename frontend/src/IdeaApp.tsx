@@ -736,6 +736,7 @@ export default function IdeaApp() {
     }).catch(()=>{})
   },[])
   useEffect(()=>{localStorage.setItem("bk-cur",siteCur)},[siteCur])
+  const [plan,setPlan]=useState<{budget:number;code:string;region:string;district:string}|null>(null)
   // Switching to USD and straight back restores the exact soum amounts typed (no rounding drift).
   const back=useRef<{amount:string;usdAmount:string;inputs:Inputs;usdInputs:Inputs}|null>(null)
   const switchCur=(k:Cur)=>{
@@ -746,12 +747,14 @@ export default function IdeaApp() {
     const b=back.current
     if(k==="UZS"&&b&&b.usdAmount===amount&&JSON.stringify(b.usdInputs)===JSON.stringify(inputs)){
       setInputs(b.inputs);setAmount(b.amount)
+      // A plan calculated from the USD amount goes back to the exact soum budget typed before.
+      const usdBudget=Math.round(Number(amount)*fx.rate)
+      setPlan(p=>p&&p.budget===usdBudget?{...p,budget:Number(b.amount)}:p)
     } else {setInputs(nextInputs);setAmount(nextAmount)}
     back.current=k==="USD"?{amount,usdAmount:nextAmount,inputs,usdInputs:nextInputs}:null
     setSiteCur(k)
   }
   const budgetSoum=(a:string)=>siteCur==="USD"&&fx?Math.round(Number(a)*fx.rate):Number(a)
-  const [plan,setPlan]=useState<{budget:number;code:string;region:string;district:string}|null>(null)
   const copy={
     uz:["Budjetimga mos biznes topish","Biznesimni hisoblash","Budjetingiz, so‘m","Hisoblash","Hududni o‘zgartirish","Budjetni kiriting. Biznes Kompas 13 ta variantni solishtiradi yoki tanlagan biznesingiz uchun kimni yollash, qancha maosh ajratish va pulingiz necha oyga yetishini hisoblaydi.","Budjetsiz ma’lumot olish"],
     ru:["Подобрать бизнес","Рассчитать мой бизнес","Бюджет, сум","Рассчитать","Изменить регион","Введите бюджет. Сравните 13 вариантов или выберите деятельность для оценки затрат, зарплат и запаса денег. Расчёт на узбекском.","Справка без бюджета"],
