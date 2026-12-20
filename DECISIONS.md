@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-20 · Product: whole-district map, location question, fewer inputs
+- **Decision:** (1) The map searches the whole district (Overpass area from the district's OSM relation via Nominatim) for the business type's tags by default. (2) A question "Do you know your exact location?" switches to spot mode: the visitor clicks where they plan to open and sees places within 500 m, 1 km or 2 km with distances. (3) The map shows a loading overlay with a spinner, and after 6 s says the free servers can take up to half a minute. (4) Removed inputs: rent in USD per m² (from the rent question and the panel), soum-per-USD rate, deposit months, land-tax zone, reserve months, electricity, gas, water and waste meters. Backend defaults still apply (CBU rate, 2-month deposit); utilities stay unknown. (5) Removed the Plans/Pro pricing section and the PRO badge on Compare districts.
+- **Why:** Zareph: "add loading to the map, ... show matching businesses across the whole district, add a 'do you know your location' question, remove unneeded features, remove places where the user has to write extra, for example the UZS to USD converter".
+- **Who:** Claude, per Zareph (20 Dec 2026).
+
 ## 2026-12-20 · Report: full benefits list with who and where
 - **Decision:** Every row of `government_measures.csv` gets a `kind` (tax, loan, interest, guarantee, grant, space, rules, obligation, info, other) and a `where` (national, tashkent_city, outside_tashkent, district categories, rural_remote, special_zones, listed_areas, by_location). The report's support section is renamed "Benefits and support that fit", groups measures by kind, and shows for each: business types, place, whether it applies in Tashkent, exact conditions (source text) and source link. New duties and cost rises stay listed but apart, labelled "not benefits". A full-list view shows all 99 rows with filters. 15 new rows added, all `reported` until read on lex.uz.
 - **Why:** Zareph: "legota va shunga o'xshash hamma narsani qo'sh qayerda nma bizneslar uchunligi qisqasi hammasi" (add benefits and everything similar: where, for which businesses, everything). Kind and place labels are our judgement from each row's text and say so on the page.

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, Check, Bookmark, Trash2, FileDown, Columns3, Lock } from "lucide-react";
+import { ArrowDown, ArrowUp, Bookmark, Trash2, Columns3 } from "lucide-react";
 
 export type Lang = "en" | "uz" | "ru";
 
@@ -306,44 +306,3 @@ export function SavedList({ items, lang, onOpen, onRemove }: { items: Saved[]; l
   );
 }
 
-export function Pricing({ lang, onCompare }: { lang: Lang; onCompare?: () => void }) {
-  const t = P[lang];
-  return (
-    <section className="pricing" id="plans">
-      <h2>{t.pricingTitle}</h2>
-      <p className="pricing-lede">{t.pricingLede}</p>
-      <div className="pricing-grid">
-        <article className="plan">
-          <h3>{t.free}</h3>
-          <p className="plan-price">{t.freePrice}</p>
-          <ul>
-            {t.freeList.map((x) => (
-              <li key={x}>
-                <Check size={14} /> {x}
-              </li>
-            ))}
-          </ul>
-        </article>
-        <article className="plan plan-pro">
-          <h3>
-            {t.pro} <span className="pro-pill">PRO</span>
-          </h3>
-          <p className="plan-price">{t.proPrice}</p>
-          <p className="plan-pilot">{t.pilot}</p>
-          <ul>
-            {t.proList.map((x, i) => (
-              <li key={x} className={i === 3 ? "planned" : ""}>
-                {i === 3 ? <Lock size={14} /> : i === 2 ? <FileDown size={14} /> : <Check size={14} />} {x}
-              </li>
-            ))}
-          </ul>
-          {onCompare && (
-            <button className="ir-btn" onClick={onCompare}>
-              <Columns3 size={16} /> {t.tryCompare}
-            </button>
-          )}
-        </article>
-      </div>
-    </section>
-  );
-}
