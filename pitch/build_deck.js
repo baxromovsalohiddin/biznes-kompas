@@ -73,15 +73,12 @@ function point(s, x, y, w, head, body, kind) { // kind optional
 // ---------- 1. Title ----------
 {
   const s = pres.addSlide({ masterName: "BK" });
-  s.addImage({ path: ASSET("bk-lockup-reversed.png"), x: 0.6, y: 0.75, w: 3.2, h: 0.84, sizing: { type: "contain", w: 3.2, h: 0.84 }, altText: "Biznes Kompas logo" });
-  T(s, "Biznesingiz qancha turishini bir soʻm sarflashdan oldin biling", { x: 0.6, y: 2.0, w: 8.0, h: 2.0, fontFace: "Arial", fontSize: 38, bold: true });
-  T(s, "Toshkent uchun hisobot: ijara, xodimlar, soliq, imtiyozlar va yaqin atrofdagi oʻxshash joylar. Har bir raqam manbasi bilan.", { x: 0.6, y: 4.15, w: 7.6, h: 1.0, fontSize: 18, color: C.mute });
+  s.addImage({ path: ASSET("bk-lockup-reversed.png"), x: 0.6, y: 0.8, w: 4.2, h: 4.2 * 64 / 337, altText: "Biznes Kompas logo" }); // final logo, 337x64 viewBox, kept at its own ratio
+  T(s, "Biznesingiz qancha turishini bir soʻm sarflashdan oldin biling", { x: 0.6, y: 2.0, w: 11.0, h: 2.0, fontFace: "Arial", fontSize: 44, bold: true });
+  T(s, "Toshkent uchun hisobot: ijara, xodimlar, soliq, imtiyozlar va yaqin atrofdagi oʻxshash joylar. Har bir raqam manbasi bilan.", { x: 0.6, y: 4.15, w: 10.0, h: 1.0, fontSize: 20, color: C.mute });
   T(s, "Team Newgen", { x: 0.6, y: 5.55, w: 6, h: 0.5, fontFace: "Arial", fontSize: 22, bold: true, color: C.gold });
   T(s, "Open Data Challenge Hackathon 2026–2027 · 20-dekabr 2026", { x: 0.6, y: 6.05, w: 7, h: 0.4, fontSize: 14, color: C.mute });
-  s.addShape(pres.shapes.RECTANGLE, { x: 9.15, y: 1.6, w: 3.6, h: 4.5, fill: { color: C.panel }, line: { color: C.line } });
-  s.addImage({ path: ASSET("qr-live-site.png"), x: 9.45, y: 1.9, w: 3.0, h: 3.0, altText: "QR code to the live site" });
-  T(s, "Hoziroq sinab koʻring", { x: 9.15, y: 5.05, w: 3.6, h: 0.4, fontSize: 16, bold: true, align: "center" });
-  T(s, URL, { x: 9.15, y: 5.45, w: 3.6, h: 0.4, fontSize: 14, color: C.gold, align: "center" });
+  T(s, URL, { x: 0.6, y: 6.4, w: 7, h: 0.4, fontSize: 14, color: C.gold });
   s.addNotes("0:00–0:20. Salom! Tasavvur qiling, siz Chilonzorda kichik kafe ochmoqchisiz. Birinchi savol: bu menga qanchaga tushadi? Ijara qancha, nechta odam kerak, qanaqa soliq, davlat qanday yordam beradi? Biz, Team Newgen, shu savolga bitta sahifada javob beradigan Biznes Kompasni qildik.");
 }
 

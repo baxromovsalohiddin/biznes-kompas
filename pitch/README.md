@@ -2,7 +2,7 @@
 
 The event rules: PPTX, no embedded video, 3 minutes of pitch plus 2 minutes of questions, in Uzbek or Russian.
 
-- `biznes-kompas-taqdimot.pptx`: 7 slides in Uzbek (Latin), dark site colours, speaker notes timed to 3:00. Live URL and QR code on slides 1 and 7.
+- `biznes-kompas-taqdimot.pptx`: 7 slides in Uzbek (Latin), dark site colours, speaker notes timed to 3:00. Live URL on slide 1, QR code on slide 7. The logo is rendered from `logos/final/bk-lockup-inline-latin-reversed.svg` at its own 337:64 ratio.
 - `nutq.md`: the speech, word for word, conversational Uzbek with timings, plus a short Russian version.
 - `hakamlar-savol-javob.md`: likely jury questions with short honest answers in Uzbek, kept apart from the deck.
 - `screenshots-2026-12-20/`: screenshots of the live site https://bk-preview-uz7k.pages.dev/ taken 20 Dec 2026 (Uzbek, "Chilonzorda kafe", budget 100 mln soum).
