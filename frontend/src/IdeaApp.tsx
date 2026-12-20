@@ -284,6 +284,8 @@ function fmtValue(it: Item, lang: Lang): string {
     if (unit === "%" || unit.startsWith("% ")) return `${nf.format(it.value)}${unit}`;
     return unit ? `${nf.format(it.value)} ${unit}` : nf.format(it.value);
   }
+  if (usdOn() && it.unit && /^soum\b/.test(it.unit) && /^[\d,]+( – [\d,]+)?$/.test(it.value))
+    return `${it.value.replace(/[\d,]+/g, (n) => Math.round(Number(n.replace(/,/g, "")) / FX_RATE!).toLocaleString("en-US"))} ${it.unit.replace(/^soum/, "USD")}`;
   return it.unit ? `${it.value} ${it.unit}` : String(it.value);
 }
 function soum(n: number | null | undefined, lang: Lang = "en") {
@@ -347,6 +349,16 @@ function TagBadge({ tag, lang }: { tag: Tag; lang: Lang }) {
   );
 }
 
+/** In USD mode, soum amounts written inside our own calculated sentences are shown in USD too.
+    Used only on derived/user text and the cost sections' summaries; amounts set by law stay in soum. */
+function curText(text: string): string {
+  if (!usdOn()) return text;
+  return text.replace(/(\d{1,3}(?:,\d{3})+|\d{4,})\s(soum|so['ʻ‘’]m|сум)/g, (_m, n: string) =>
+    `${Math.round(Number(n.replace(/,/g, "")) / FX_RATE!).toLocaleString("en-US")} USD`);
+}
+const OWN_TAGS = new Set(["derived", "user"]);
+const COST_SECTIONS = new Set(["rent", "budget", "staff", "utilities"]);
+
 function ItemRow({ it, lang, extra }: { it: Item; lang: Lang; extra?: ReactNode }) {
   return (
     <div className={`ir-item ir-item-${it.tag}${it.average ? " ir-item-average" : ""}`}>
@@ -367,7 +379,7 @@ function ItemRow({ it, lang, extra }: { it: Item; lang: Lang; extra?: ReactNode 
         )}
       </div>
       {extra}
-      {it.note && <p className="ir-note">{it.note}</p>}
+      {it.note && <p className="ir-note">{OWN_TAGS.has(it.tag) ? curText(it.note) : it.note}</p>}
     </div>
   );
 }
@@ -380,7 +392,7 @@ function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number
         <span className="ir-section-index">{String(index + 1).padStart(2, "0")}</span>
         <div>
           <h2>{title}</h2>
-          <p className="ir-summary">{s.summary}</p>
+          <p className="ir-summary">{COST_SECTIONS.has(s.id) ? curText(s.summary) : s.summary}</p>
           {s.note && <p className="ir-section-note">{s.note}</p>}
         </div>
       </header>
@@ -721,10 +733,18 @@ export default function IdeaApp() {
     }).catch(()=>{})
   },[])
   useEffect(()=>{localStorage.setItem("bk-cur",siteCur)},[siteCur])
+  // Switching to USD and straight back restores the exact soum amounts typed (no rounding drift).
+  const back=useRef<{amount:string;usdAmount:string;inputs:Inputs;usdInputs:Inputs}|null>(null)
   const switchCur=(k:Cur)=>{
     if(k===siteCur||!fx) return
-    setInputs(prev=>convertInputs(prev,k,fx.rate))
-    setAmount(a=>a?String(Math.round(k==="USD"?Number(a)/fx.rate:Number(a)*fx.rate)):a)
+    const conv=(a:string)=>a?String(Math.round(k==="USD"?Number(a)/fx.rate:Number(a)*fx.rate)):a
+    const nextInputs=convertInputs(inputs,k,fx.rate)
+    const nextAmount=conv(amount)
+    const b=back.current
+    if(k==="UZS"&&b&&b.usdAmount===amount&&JSON.stringify(b.usdInputs)===JSON.stringify(inputs)){
+      setInputs(b.inputs);setAmount(b.amount)
+    } else {setInputs(nextInputs);setAmount(nextAmount)}
+    back.current=k==="USD"?{amount,usdAmount:nextAmount,inputs,usdInputs:nextInputs}:null
     setSiteCur(k)
   }
   const budgetSoum=(a:string)=>siteCur==="USD"&&fx?Math.round(Number(a)*fx.rate):Number(a)
