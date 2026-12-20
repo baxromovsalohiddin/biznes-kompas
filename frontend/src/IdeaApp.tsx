@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MotionConfig, motion } from "motion/react";
 import {
   ArrowRight,
@@ -26,6 +26,7 @@ import { GirihField } from "./components/Girih";
 import mark from "./assets/bk-mark-reversed.svg";
 import "./idea.css";
 import { NearbyMap, type MapConfig } from "./NearbyMap";
+import { SupportBody } from "./Benefits";
 import { ComparePanel, Pricing, SavedList, loadSaved, removeSaved, saveReport, type Saved } from "./ProFeatures";
 
 /* ---------- Types (mirror backend/api/idea_report.py) ---------- */
@@ -41,6 +42,13 @@ type Item = {
   url?: string;
   source_lang?: string;
   average?: boolean;
+  kind?: string;
+  where?: string;
+  types?: string[];
+  who?: string;
+  when?: string;
+  check?: boolean;
+  tashkent_fit?: string;
 };
 type Section = {
   id: string;
@@ -50,6 +58,7 @@ type Section = {
   warnings?: string[];
   note?: string;
   map?: MapConfig;
+  catalog_total?: number;
 };
 type Post = { title: string; at_once: number; wage?: number | null };
 type Inputs = Record<string, number | string | Post[] | undefined>;
@@ -117,7 +126,7 @@ const T = {
     startupPartial: "known parts only",
     breakEven: "Break-even sales a month",
     breakEvenNeed: "enter margin",
-    measures: "Support measures that fit",
+    measures: "Benefits and support that fit",
     unknowns: "Values left unknown",
     yourNumbers: "Your numbers",
     yourNumbersHint: "Blank fields use the tagged starting values or stay unknown. Amounts in soum.",
@@ -157,7 +166,7 @@ const T = {
     startupPartial: "faqat ma'lum qismlar",
     breakEven: "Zararsizlik nuqtasi (oylik savdo)",
     breakEvenNeed: "marjani kiriting",
-    measures: "Mos davlat yordami",
+    measures: "Mos imtiyozlar va davlat yordami",
     unknowns: "Noma'lum qiymatlar",
     yourNumbers: "Sizning raqamlaringiz",
     yourNumbersHint: "Bo'sh maydonlar belgilangan boshlang'ich qiymatni oladi yoki noma'lum qoladi. Summalar so'mda.",
@@ -197,7 +206,7 @@ const T = {
     startupPartial: "только известные части",
     breakEven: "Безубыточность, продажи в месяц",
     breakEvenNeed: "введите маржу",
-    measures: "Подходящие меры поддержки",
+    measures: "Подходящие льготы и меры поддержки",
     unknowns: "Неизвестных значений",
     yourNumbers: "Ваши числа",
     yourNumbersHint: "Пустые поля берут отмеченные начальные значения или остаются неизвестными. Суммы в сумах.",
@@ -302,7 +311,7 @@ function TagBadge({ tag, lang }: { tag: Tag; lang: Lang }) {
   );
 }
 
-function ItemRow({ it, lang }: { it: Item; lang: Lang }) {
+function ItemRow({ it, lang, extra }: { it: Item; lang: Lang; extra?: ReactNode }) {
   return (
     <div className={`ir-item ir-item-${it.tag}${it.average ? " ir-item-average" : ""}`}>
       <div className="ir-item-main">
@@ -321,15 +330,13 @@ function ItemRow({ it, lang }: { it: Item; lang: Lang }) {
           </a>
         )}
       </div>
+      {extra}
       {it.note && <p className="ir-note">{it.note}</p>}
     </div>
   );
 }
 
 function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number }) {
-  const long = s.id === "support";
-  const [open, setOpen] = useState(false);
-  const shown = long && !open ? s.items.slice(0, 8) : s.items;
   const title = s.title;
   return (
     <section className="ir-section" id={`s-${s.id}`}>
@@ -354,18 +361,15 @@ function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number
             <li key={it.label}>{String(it.value)}</li>
           ))}
         </ol>
+      ) : s.id === "support" ? (
+        <SupportBody items={s.items} lang={lang} total={s.catalog_total} renderItem={(it, extra) => <ItemRow it={it as Item} lang={lang} extra={extra} />} />
       ) : s.id === "nearby" && s.map ? (
         <NearbyMap cfg={s.map} lang={lang} />      ) : (
         <div className="ir-items">
-          {shown.map((it, i) => (
+          {s.items.map((it, i) => (
             <ItemRow key={it.label + i} it={it} lang={lang} />
           ))}
         </div>
-      )}
-      {long && s.items.length > 8 && (
-        <button className="ir-more" onClick={() => setOpen(!open)}>
-          {open ? T[lang].showLess : `${T[lang].showAll} (${s.items.length})`} <ChevronDown size={14} className={open ? "flip" : ""} />
-        </button>
       )}
     </section>
   );

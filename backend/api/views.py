@@ -203,6 +203,12 @@ def idea_options(request):
     return JsonResponse(options())
 
 
+def idea_benefits_view(request):
+    from .idea_report import benefits
+    lang = request.GET.get("lang")
+    return JsonResponse(benefits(lang if lang in ("en", "uz", "ru") else "en"))
+
+
 def idea_report_view(request):
     from .idea_report import build_report
     if request.method != "POST":

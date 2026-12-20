@@ -97,6 +97,7 @@ EXACT = {
     "Registration steps and fees": ("Ro'yxatdan o'tish va yig'imlar", "Регистрация и сборы"),
     "Licences and rules": ("Litsenziya va qoidalar", "Лицензии и правила"),
     "Support measures that fit": ("Mos davlat yordami", "Подходящие меры поддержки"),
+    "Benefits and support that fit": ("Mos imtiyozlar va davlat yordami", "Подходящие льготы и меры поддержки"),
     "Next steps": ("Keyingi qadamlar", "Следующие шаги"),
     "Data warnings and what is unknown": ("Ma'lumot ogohlantirishlari va noma'lum qiymatlar", "Предупреждения о данных и неизвестное"),
     # messages
@@ -116,9 +117,10 @@ EXACT = {
     "Sole proprietor pays 1% turnover tax up to 1 bn soum a year; an LLC pays 4% up to 5.28 bn soum.": (
         "YaTT yiliga 1 mlrd so'mgacha 1% aylanma soliq to'laydi; MChJ 5,28 mlrd so'mgacha 4% to'laydi.",
         "ИП платит 1% с оборота до 1 млрд сум в год; ООО — 4% до 5,28 млрд сум."),
-    "Matching by business type is our own judgement from each measure's text, not a source.": (
-        "Biznes turi bo'yicha moslash har bir chora matnidan qilingan o'z bahoimiz, manba emas.",
-        "Соответствие виду бизнеса — наша оценка по тексту каждой меры, а не источник."),
+    "Matching by business type and place is our own judgement from each measure's text, not a source.": (
+        "Biznes turi va joy bo'yicha moslash har bir chora matnidan qilingan o'z bahoimiz, manba emas.",
+        "Соответствие виду бизнеса и месту — наша оценка по тексту каждой меры, а не источник."),
+    "All benefits and support measures": ("Barcha imtiyozlar va davlat yordami", "Все льготы и меры поддержки"),
     # labels
     "Share of Tashkent's population": ("Toshkent aholisidagi ulushi", "Доля в населении Ташкента"),
     "Wage compared with the Tashkent average": ("Ish haqi Toshkent o'rtachasiga nisbatan", "Зарплата к среднему по Ташкенту"),
@@ -404,9 +406,12 @@ PATTERNS = [
      "{f} sifatida ro'yxatdan o'tish davlat boji {s} so'm (1 × BHM).", "Регистрация как {f} стоит {s} сум госпошлины (1 × БРВ)."),
     (r"(?P<n>\d+) sourced rules found for this activity; gaps are listed as unknown\.", "Bu faoliyat uchun manbali {n} ta qoida topildi; bo'shliqlar noma'lum deb ko'rsatilgan.",
      "Найдено правил с источниками: {n}; пробелы отмечены как неизвестные."),
-    (r"(?P<a>\d+) measures fit this activity in Tashkent \((?P<b>\d+) confirmed on lex\.uz\); (?P<c>\d+) more may not apply and are marked 'check first'\. Rural and remote-district schemes are left out\.",
-     "Toshkentda bu faoliyatga {a} ta chora mos ({b} tasi lex.uz da tasdiqlangan); yana {c} tasi mos kelmasligi mumkin va «avval tekshiring» deb belgilangan. Qishloq va chekka tumanlar dasturlari kiritilmagan.",
-     "Подходят мер: {a} ({b} подтверждены на lex.uz); ещё {c} могут не применяться и помечены «сначала проверьте». Программы для сёл и отдалённых районов исключены."),
+    (r"(?P<a>\d+) benefits fit this activity in Tashkent \((?P<b>\d+) confirmed on lex\.uz\), plus (?P<d>\d+) rule or cost changes to know; (?P<c>\d+) more may not apply and are marked 'check first'\.",
+     "Toshkentda bu faoliyatga {a} ta imtiyoz mos ({b} tasi lex.uz da tasdiqlangan), yana {d} ta qoida yoki xarajat o'zgarishini bilish kerak; yana {c} tasi mos kelmasligi mumkin va «avval tekshiring» deb belgilangan.",
+     "Подходят льгот: {a} ({b} подтверждены на lex.uz), плюс изменений правил и расходов: {d}; ещё {c} могут не применяться и помечены «сначала проверьте»."),
+    (r"(?P<a>\d+) benefits and (?P<b>\d+) rule or cost changes, each with who it is for, where it applies and its source\.",
+     "{a} ta imtiyoz va {b} ta qoida yoki xarajat o'zgarishi: har biri kim uchun, qayerda amal qilishi va manbasi bilan.",
+     "Льгот: {a}, изменений правил и расходов: {b}; у каждой указано, для кого, где действует и источник."),
     (r"CHECK FIRST: may not apply in Tashkent\. (?P<r>.*)", "AVVAL TEKSHIRING: Toshkentga tegishli bo'lmasligi mumkin. {r}", "СНАЧАЛА ПРОВЕРЬТЕ: может не действовать в Ташкенте. {r}"),
     (r"Cash reserve \((?P<n>[\d.]+) months of counted costs\)", "Pul zaxirasi (hisoblangan xarajatning {n} oyi)", "Денежный резерв ({n} мес. посчитанных расходов)"),
     (r"Missing: (?P<l>.+)\. The real total is higher\.", "Yetishmaydi: {l}. Haqiqiy jami yuqoriroq.", "Не хватает: {l}. Реальная сумма выше."),
@@ -506,7 +511,7 @@ def translate_report(report: dict, lang: str) -> dict:
                 if isinstance(it.get(k), str):
                     it[k] = tr(it[k], lang)
             # Text copied from laws and data files stays in English; flag it so the page can say so.
-            if any(isinstance(it.get(k), str) and _EN.search(it[k]) for k in ("label", "value", "note")):
+            if any(isinstance(it.get(k), str) and _EN.search(it[k]) for k in ("label", "value", "note", "who")):
                 it["source_lang"] = "en"
             if it.get("unit"):
                 it["unit"] = tr_unit(it["unit"], lang)
