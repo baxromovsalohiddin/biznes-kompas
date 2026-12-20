@@ -32,8 +32,8 @@ TAGS = ("cited", "derived", "assumption", "user", "unknown")
 SIAT = "https://siat.stat.uz/data/{}/?lang=en"
 
 # CBU official rate, 18 Dec 2026, as recorded in backend/api/planner.py. The user can change it.
-USD_TO_SOUM = {"value": 12168.34, "source": "Central Bank of Uzbekistan official rate, 18 Dec 2026 (as used in planner.py); change it to the rate on your day",
-               "status": "reported", "date": "2026-12-18"}
+USD_TO_SOUM = {"value": 12118.67, "source": "Central Bank of Uzbekistan official rate dated 19.12.2026, https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/ (read 20 Dec 2026)",
+               "status": "reported", "date": "2026-12-19"}
 
 
 # ---------------------------------------------------------------------------

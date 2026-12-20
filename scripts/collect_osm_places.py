@@ -59,15 +59,14 @@ def get_json(url: str, data: bytes | None = None, timeout: int = 60):
 
 
 def outline(query: str) -> dict:
-    q = urllib.parse.urlencode({"format": "jsonv2", "limit": 1, "polygon_geojson": 1, "polygon_threshold": 0.0003,
+    q = urllib.parse.urlencode({"format": "jsonv2", "limit": 10, "polygon_geojson": 1, "polygon_threshold": 0.0003,
                                 "countrycodes": "uz", "q": query})
     rows = get_json(f"{NOMINATIM}?{q}")
     time.sleep(1.1)  # Nominatim policy: at most one request a second
-    if not rows:
-        raise SystemExit(f"Nominatim found nothing for {query!r}")
-    row = rows[0]
-    if row.get("osm_type") != "relation":
-        raise SystemExit(f"Nominatim answer for {query!r} is not a relation: {row.get('osm_type')}")
+    # The first hit can be a street named after the district (seen for Bektemir): take the boundary relation.
+    row = next((r for r in rows if r.get("osm_type") == "relation" and r.get("category") == "boundary"), None)
+    if row is None:
+        raise SystemExit(f"Nominatim found no district boundary for {query!r}")
     gj = row["geojson"]
     if gj["type"] not in ("Polygon", "MultiPolygon"):
         raise SystemExit(f"No polygon for {query!r}")
