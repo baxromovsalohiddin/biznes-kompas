@@ -222,23 +222,18 @@ export function NearbyMap({ cfg, lang }: { cfg: MapConfig; lang: Lang }) {
     };
   }, []);
 
-  // Tiles follow the site theme.
+  // OpenStreetMap's own tiles: no API key (CARTO's free tiles now show an "API key required" watermark).
+  // Dark theme is done with a CSS filter on the tile pane (see .nm-map in idea.css).
   useEffect(() => {
     const m = map.current;
     if (!m) return;
-    const apply = () => {
-      const light = document.documentElement.dataset.theme === "light";
+    tiles.current = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(m);
+    return () => {
       tiles.current?.remove();
-      tiles.current = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${light ? "light_all" : "dark_all"}/{z}/{x}/{y}{r}.png`, {
-        maxZoom: 19,
-        subdomains: "abcd",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      }).addTo(m);
     };
-    apply();
-    const obs = new MutationObserver(apply);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => obs.disconnect();
   }, []);
 
   // Find the district: outline + starting spot.
