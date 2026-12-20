@@ -76,6 +76,9 @@ README.md          short project readme
 data/              SIAT catalog, snapshots, tidy CSVs, definition log
 scripts/           fetch, build, checks, page template
 backend/           Django JSON API over data/
+frontend/          React + Vite site (idea report, IT planner)
+research/data/     Tashkent data and formulas for the idea report
+pitch/             presentation deck and its build script
 site/              built static page
 logos/final/       final logo files (SVG; redrawn 19 Dec 2026 in the site colours and Unbounded)
 ```
