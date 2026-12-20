@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-20 · One currency switch for the whole site
+- **Decision:** A soum/USD switch sits in the header next to the language buttons and sets the currency everywhere: report values with soum units, hook sentence, headline cards, rent question, "Your numbers", homepage budget field and presets, budget results and catalog wages. Inside, amounts stay in soum; USD is shown and typed at the Central Bank rate from `/api/idea/options` (12,118.67, dated 19 Dec 2026). Flipping the switch converts what has been typed. The per-panel switches are gone. Catalog payroll inputs stay in soum (their totals follow the switch).
+- **Why:** Zareph: "I also want the website to choose usd and uzs at the top right and the full website switches currency".
+- **Who:** Claude, per Zareph (20 Dec 2026).
+
 ## 2026-12-20 · State support: short summary on top
 - **Decision:** The "Davlat ko‘magi" section opens with a "Qisqacha / Коротко / In short" block: up to seven themes (lower taxes, fewer inspections, loans and guarantees, easier start, premises in Tashkent, young people, women), each a few plain sentences in uz/ru/en with the count of measures and links to the lex.uz documents. A theme shows only if one of its measures applies to the chosen activity and place; youth and women programmes are always considered because they depend on the founder. Every figure comes from the `figures` column of `ifut.json` support; the block says it is our summary, not official text (`frontend/src/supportSummary.tsx`).
 - **Why:** Zareph: "keep the davlat ko'magi tab but fetch some information and add summarized part".

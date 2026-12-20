@@ -29,6 +29,7 @@ import { GirihField } from "./components/Girih";
 import mark from "./assets/bk-mark-reversed.svg";
 import "./idea.css";
 import { NearbyMap, longDate, type MapConfig } from "./NearbyMap";
+import { CurrencyContext } from "./currency";
 import { SupportBody } from "./Benefits";
 import { ComparePanel, SavedList, loadSaved, removeSaved, saveReport, type Saved } from "./ProFeatures";
 
@@ -270,10 +271,16 @@ const GROUPS: Record<string, { en: string; uz: string; ru: string }> = {
 
 /* ---------- Helpers ---------- */
 const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+// The site-wide currency (header switch). Set on every render of IdeaApp, which re-renders the report.
+let SITE_CUR = "UZS" as "UZS" | "USD";
+const usdOn = () => SITE_CUR === "USD" && !!FX_RATE;
 function fmtValue(it: Item, lang: Lang): string {
   if (it.value === null || it.value === undefined) return W[lang].unknown;
   if (typeof it.value === "number") {
     const unit = it.unit ?? "";
+    // Soum amounts from the report are shown in USD at the official rate when the visitor picked USD.
+    if (usdOn() && /^soum\b/.test(unit) && !/per USD/.test(unit))
+      return `${nf.format(Math.round(it.value / FX_RATE!))} ${unit.replace(/^soum/, "USD")}`;
     if (unit === "%" || unit.startsWith("% ")) return `${nf.format(it.value)}${unit}`;
     return unit ? `${nf.format(it.value)} ${unit}` : nf.format(it.value);
   }
@@ -281,6 +288,7 @@ function fmtValue(it: Item, lang: Lang): string {
 }
 function soum(n: number | null | undefined, lang: Lang = "en") {
   if (n === null || n === undefined) return "—";
+  if (usdOn()) return Math.round(n / FX_RATE!).toLocaleString("en-US");
   if (Math.abs(n) >= 1e9) return `${(n / 1e9).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${W[lang].bn}`;
   if (Math.abs(n) >= 1e6) return `${(n / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1 })} ${W[lang].mn}`;
   return n.toLocaleString("en-US");
@@ -298,7 +306,8 @@ const CUR = {
   ru: { enterIn: "Суммы в", uzs: "сумах", rate: (r: string, d: string) => `1 USD = ${r} сум, официальный курс Центрального банка Узбекистана${d ? `, ${d}` : ""}. Суммы в USD переводятся в сумы по этому курсу.`, approx: (v: string) => `≈ ${v} сум` },
 } as const;
 function curOf(inputs: Inputs): Cur {
-  return inputs.currency === "USD" ? "USD" : "UZS";
+  // Inputs without a currency tag were typed in the site currency.
+  return inputs.currency === "USD" || inputs.currency === "UZS" ? (inputs.currency as Cur) : SITE_CUR;
 }
 function convertAmount(v: number, to: Cur, rate: number) {
   return to === "USD" ? Math.round((v / rate) * 100) / 100 : Math.round(v * rate);
@@ -315,33 +324,8 @@ function convertInputs(inputs: Inputs, to: Cur, rate: number): Inputs {
     next.posts = (inputs.posts as Post[]).map((p) => ({ ...p, wage: p.wage === null || p.wage === undefined ? p.wage : convertAmount(Number(p.wage), to, rate) }));
   return next;
 }
-function fxDate(r: Report, lang: Lang) {
-  const d = r.fx?.date;
-  if (!d) return "";
-  return longDate(d, lang);
-}
-function usd(n: number) {
-  return "$" + Math.round(n / (FX_RATE ?? 1)).toLocaleString("en-US");
-}
-
-function CurrencySwitch({ report, inputs, setInputs, lang }: { report: Report; inputs: Inputs; setInputs: (v: Inputs) => void; lang: Lang }) {
-  const rate = report.fx?.usd_to_soum;
-  if (!rate) return null;
-  const cur = curOf(inputs);
-  const c = CUR[lang];
-  return (
-    <div className="ir-cur">
-      <span>{c.enterIn}</span>
-      <div className="ir-cur-btns" role="group" aria-label={c.enterIn}>
-        {(["UZS", "USD"] as Cur[]).map((k) => (
-          <button key={k} type="button" className={cur === k ? "on" : ""} aria-pressed={cur === k} onClick={() => setInputs(convertInputs(inputs, k, rate))}>
-            {k === "UZS" ? c.uzs : "USD"}
-          </button>
-        ))}
-      </div>
-      <small title={report.fx?.source}>{c.rate(nf.format(rate), fxDate(report, lang))}</small>
-    </div>
-  );
+function curWord(lang: Lang) {
+  return usdOn() ? "USD" : W[lang].soum;
 }
 
 async function fetchReport(body: object): Promise<Report> {
@@ -429,10 +413,10 @@ function SectionCard({ s, lang, index }: { s: Section; lang: Lang; index: number
 
 
 /* ---------- Hook line and rent question ---------- */
-function hookLine(r: Report, ty: { en: string; uz: string; ru: string }, lang: Lang, showUsd = false): string {
+function hookLine(r: Report, ty: { en: string; uz: string; ru: string }, lang: Lang): string {
   const h = r.headline!;
   const d = r.district![lang];
-  const amt = (n: number) => `${soum(n, lang)} ${W[lang].soum}${showUsd ? ` (${usd(n)})` : ""}`;
+  const amt = (n: number) => `${soum(n, lang)} ${curWord(lang)}`;
   const up = amt(h.startup_known);
   const mo = amt(h.monthly_known);
   const least = !h.startup_complete;
@@ -447,39 +431,39 @@ const RA = {
   en: {
     q: "Do you already have a rent price?",
     avg: (where: string, rate: string, month: string, area: string) =>
-      `Until you tell us, we use the ${where} average asking rent: ${rate} USD per m², so ${month} soum a month for ${area} m². It is not your rent.`,
+      `Until you tell us, we use the ${where} average asking rent: ${rate} USD per m², so ${month} a month for ${area} m². It is not your rent.`,
     city: "Tashkent",
     yes: "Yes, I have a price",
     no: "No, keep the average",
     month: "Monthly rent",
     apply: "Use my price",
-    yours: (month: string) => `Using your rent: ${month} soum a month.`,
+    yours: (month: string) => `Using your rent: ${month} a month.`,
     change: "Change",
     kept: "Using the average rent. You can enter your price any time.",
   },
   uz: {
     q: "Ijara narxingiz bormi?",
     avg: (where: string, rate: string, month: string, area: string) =>
-      `Narxni kiritmaguningizcha ${where} bo'yicha o'rtacha so'ralayotgan ijara ishlatiladi: 1 m² uchun ${rate} USD, ya'ni ${area} m² uchun oyiga ${month} so'm. Bu sizning ijarangiz emas.`,
+      `Narxni kiritmaguningizcha ${where} bo'yicha o'rtacha so'ralayotgan ijara ishlatiladi: 1 m² uchun ${rate} USD, ya'ni ${area} m² uchun oyiga ${month}. Bu sizning ijarangiz emas.`,
     city: "Toshkent",
     yes: "Ha, narxim bor",
     no: "Yo'q, o'rtacha qolsin",
     month: "Oylik ijara",
     apply: "Narximni qo'llash",
-    yours: (month: string) => `Sizning ijarangiz: oyiga ${month} so'm.`,
+    yours: (month: string) => `Sizning ijarangiz: oyiga ${month}.`,
     change: "O'zgartirish",
     kept: "O'rtacha ijara ishlatilmoqda. Narxingizni istalgan vaqtda kiritishingiz mumkin.",
   },
   ru: {
     q: "У вас уже есть цена аренды?",
     avg: (where: string, rate: string, month: string, area: string) =>
-      `Пока вы её не ввели, мы берём среднюю запрашиваемую аренду (${where}): ${rate} USD за м², то есть ${month} сум в месяц за ${area} м². Это не ваша аренда.`,
+      `Пока вы её не ввели, мы берём среднюю запрашиваемую аренду (${where}): ${rate} USD за м², то есть ${month} в месяц за ${area} м². Это не ваша аренда.`,
     city: "Ташкент",
     yes: "Да, есть цена",
     no: "Нет, оставить среднюю",
     month: "Аренда в месяц",
     apply: "Применить мою цену",
-    yours: (month: string) => `Ваша аренда: ${month} сум в месяц.`,
+    yours: (month: string) => `Ваша аренда: ${month} в месяц.`,
     change: "Изменить",
     kept: "Используется средняя аренда. Свою цену можно ввести в любой момент.",
   },
@@ -490,13 +474,13 @@ function RentAsk({ report, inputs, lang, busy, onApply }: { report: Report; inpu
   const c = RA[lang];
   const [mode, setMode] = useState<"ask" | "form" | "kept">("ask");
   const [month, setMonth] = useState("");
-  const [cur, setCur] = useState<Cur>(curOf(inputs));
+  const cur = curOf(inputs);
   const rate = report.fx?.usd_to_soum;
   const isAvg = h.rent_basis.startsWith("average");
   if (!isAvg) {
     return (
       <div className="ir-rent ir-rent-done">
-        <Check size={16} /> <span>{c.yours(nf.format(h.rent_month))}</span>
+        <Check size={16} /> <span>{c.yours(`${soum(h.rent_month, lang)} ${curWord(lang)}`)}</span>
         <button className="ir-linkbtn" onClick={() => onApply({ ...inputs, rent_month: undefined, rent_usd_m2: undefined })}>
           {c.change}
         </button>
@@ -518,7 +502,7 @@ function RentAsk({ report, inputs, lang, busy, onApply }: { report: Report; inpu
     <div className="ir-rent">
       <div className="ir-rent-q">
         <strong>{c.q}</strong>
-        <p>{c.avg(where, nf.format(h.rent_usd_m2 ?? 0), nf.format(h.rent_month), nf.format(h.area_m2 ?? 0))}</p>
+        <p>{c.avg(where, nf.format(h.rent_usd_m2 ?? 0), `${soum(h.rent_month, lang)} ${curWord(lang)}`, nf.format(h.area_m2 ?? 0))}</p>
       </div>
       {mode === "ask" ? (
         <div className="ir-rent-actions">
@@ -551,24 +535,6 @@ function RentAsk({ report, inputs, lang, busy, onApply }: { report: Report; inpu
             <input type="number" inputMode="decimal" min={0} value={month} autoFocus onChange={(e) => setMonth(e.target.value)} />
             {cur === "USD" && rate && month !== "" && <em className="ir-approx">{CUR[lang].approx(soum(convertAmount(Number(month), "UZS", rate), lang))}</em>}
           </label>
-          {rate && (
-            <div className="ir-cur-btns ir-cur-mini" role="group" aria-label={CUR[lang].enterIn}>
-              {(["UZS", "USD"] as Cur[]).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className={cur === k ? "on" : ""}
-                  aria-pressed={cur === k}
-                  onClick={() => {
-                    if (k !== cur && month !== "") setMonth(String(convertAmount(Number(month), k, rate)));
-                    setCur(k);
-                  }}
-                >
-                  {k === "UZS" ? CUR[lang].uzs : "USD"}
-                </button>
-              ))}
-            </div>
-          )}
           <button type="submit" className="ir-btn" disabled={busy || !month}>
             {c.apply}
           </button>
@@ -628,7 +594,6 @@ function NumbersPanel({
       }}
     >
       <p className="ir-panel-hint">{T[lang].yourNumbersHint}</p>
-      <CurrencySwitch report={report} inputs={inputs} setInputs={setInputs} lang={lang} />
       <label className="ir-field">
         <span>{W[lang].legal}</span>
         <select value={(inputs.legal_form as string) ?? ""} onChange={(e) => setField("legal_form", e.target.value)}>
@@ -745,6 +710,24 @@ export default function IdeaApp() {
   const [light, setLight] = useState(() => localStorage.getItem("bk-theme") === "light");
   const [manual,setManual]=useState(false)
   const [amount,setAmount]=useState("")
+  // Site-wide currency: amounts are kept in soum and shown in USD at the official rate when chosen.
+  const [siteCur,setSiteCur]=useState<Cur>(()=>localStorage.getItem("bk-cur")==="USD"?"USD":"UZS")
+  const [fx,setFx]=useState<{rate:number;date:string;source:string}|null>(null)
+  SITE_CUR=siteCur
+  useEffect(()=>{
+    fetch("/api/idea/options").then(r=>r.json()).then(o=>{
+      const u=o?.usd_to_soum
+      if(u?.value){FX_RATE=u.value;setFx({rate:u.value,date:u.date??"",source:u.source??""})}
+    }).catch(()=>{})
+  },[])
+  useEffect(()=>{localStorage.setItem("bk-cur",siteCur)},[siteCur])
+  const switchCur=(k:Cur)=>{
+    if(k===siteCur||!fx) return
+    setInputs(prev=>convertInputs(prev,k,fx.rate))
+    setAmount(a=>a?String(Math.round(k==="USD"?Number(a)/fx.rate:Number(a)*fx.rate)):a)
+    setSiteCur(k)
+  }
+  const budgetSoum=(a:string)=>siteCur==="USD"&&fx?Math.round(Number(a)*fx.rate):Number(a)
   const [plan,setPlan]=useState<{budget:number;code:string;region:string;district:string}|null>(null)
   const copy={
     uz:["Budjetimga mos biznes topish","Biznesimni hisoblash","Budjetingiz, so‘m","Hisoblash","Hududni o‘zgartirish","Budjetni kiriting. Biznes Kompas 13 ta variantni solishtiradi yoki tanlagan biznesingiz uchun kimni yollash, qancha maosh ajratish va pulingiz necha oyga yetishini hisoblaydi.","Budjetsiz ma’lumot olish"],
@@ -892,7 +875,6 @@ export default function IdeaApp() {
 
   const ok = report?.status === "ok" ? report : null;
   const typeObj = ok && typeof ok.type === "object" ? ok.type : null;
-  const showUsd = curOf(inputs) === "USD" && !!FX_RATE;
   function calculate(){
     if(!Number(amount)) return
     const selected=manual?code||inferCode(query):""
@@ -908,12 +890,13 @@ export default function IdeaApp() {
     setReport(null)
     setProfile(null)
     setError(null)
-    setPlan({budget:Number(amount),code:selected,region:area,district:sub})
+    setPlan({budget:budgetSoum(amount),code:selected,region:area,district:sub})
     window.history.replaceState(null,"",window.location.pathname)
     setTimeout(()=>reportRef.current?.scrollIntoView({behavior:"smooth",block:"start"}),60)
   }
 
   return (
+    <CurrencyContext.Provider value={{ cur: siteCur, rate: fx?.rate ?? null }}>
     <MotionConfig reducedMotion="user">
       <header className="site-header">
         <div className="wrap header-row">
@@ -922,6 +905,14 @@ export default function IdeaApp() {
             <span className="brand-name">Biznes Kompas</span>
           </a>
           <div className="header-controls">
+            <div className="ir-lang" role="group" aria-label="Currency"
+              title={fx ? `1 USD = ${nf.format(fx.rate)} ${W[lang].soum}${fx.date ? ` · ${longDate(fx.date, lang)}` : ""} · ${fx.source}` : undefined}>
+              {(["UZS", "USD"] as Cur[]).map((k) => (
+                <button key={k} className={k === siteCur ? "on" : ""} aria-pressed={k === siteCur} disabled={!fx && k === "USD"} onClick={() => switchCur(k)}>
+                  {k === "UZS" ? (lang === "ru" ? "СУМ" : lang === "uz" ? "SO‘M" : "UZS") : "USD"}
+                </button>
+              ))}
+            </div>
             <div className="ir-lang" role="group" aria-label="Language">
               {(["uz", "ru", "en"] as Lang[]).map((l) => (
                 <button key={l} className={l === lang ? "on" : ""} onClick={() => setLang(l)}>
@@ -978,15 +969,16 @@ export default function IdeaApp() {
                   </label>
                 </div>
               </>}
-              <label htmlFor="budget">{copy[2]}</label>
+              <label htmlFor="budget">{siteCur==="USD"&&fx?copy[2].replace(/so‘m|сум|UZS/,"USD"):copy[2]}</label>
               <div className="ir-search">
-                <input id="budget" inputMode="numeric" placeholder="100 000 000" autoComplete="off"
+                <input id="budget" inputMode="numeric" placeholder={siteCur==="USD"&&fx?String(Math.round(1e8/fx.rate)).replace(/\B(?=(\d{3})+(?!\d))/g," "):"100 000 000"} autoComplete="off"
                   value={amount.replace(/\B(?=(\d{3})+(?!\d))/g," ")}
                   onChange={e=>setAmount(e.target.value.replace(/\D/g,"").replace(/^0+/,"").slice(0,14))}/>
                 <button type="submit" className="ir-btn" disabled={!Number(amount)}>{copy[3]} <ArrowRight size={16}/></button>
               </div>
               <div className="budget-presets">{[30,100,300,500].map(n=>
-                <button key={n} type="button" onClick={()=>setAmount(String(n*1000000))}>{n} mln</button>)}</div>
+                <button key={n} type="button" onClick={()=>setAmount(String(siteCur==="USD"&&fx?Math.round(n*1e6/fx.rate):n*1e6))}>
+                  {siteCur==="USD"&&fx?"$"+Math.round(n*1e6/fx.rate).toLocaleString("en-US"):n+" mln"}</button>)}</div>
               <details>
                 <summary>{places[district||region][0]} · {copy[4]}</summary>
                 <div className="activity-filters" style={{gridTemplateColumns:"1fr 1fr"}}>
@@ -1007,12 +999,13 @@ export default function IdeaApp() {
               {error&&!busy&&<p className="ir-error" role="alert">{error}</p>}
             </form>
             <p className="ir-trust"><ShieldCheck size={14}/> {t.trust}</p>
+            {siteCur==="USD"&&fx&&<p className="ir-trust">{CUR[lang].rate(nf.format(fx.rate), fx.date?longDate(fx.date,lang):"")}</p>}
             <SavedList
               items={saved}
               lang={lang}
               onOpen={(sv) => {
                 setQuery(sv.query);
-                setInputs(sv.inputs as Inputs);
+                setInputs(fx ? convertInputs({ ...(sv.inputs as Inputs), currency: "UZS" }, siteCur, fx.rate) : (sv.inputs as Inputs));
                 setView("report");
                 run(sv.query, { type: sv.type, district: sv.district }, sv.inputs as Inputs, true);
               }}
@@ -1155,7 +1148,7 @@ export default function IdeaApp() {
                 </div>
               </div>
 
-              <p className="ir-hook">{hookLine(ok, typeObj, lang, showUsd)}</p>
+              <p className="ir-hook">{hookLine(ok, typeObj, lang)}</p>
               <RentAsk key={`${ok.query}-${pick.type}-${pick.district}`} report={ok} inputs={inputs} lang={lang} busy={busy}
                 onApply={(v) => { setInputs(v); run(ok.query, pick, v); }} />
 
@@ -1164,8 +1157,7 @@ export default function IdeaApp() {
                   <span>{t.monthly}</span>
                   <strong>{soum(ok.headline.monthly_known, lang)}</strong>
                   <em>
-                    {W[lang].soum}
-                    {showUsd && ` · ${usd(ok.headline.monthly_known)}`}
+                    {curWord(lang)}
                     {!ok.headline.monthly_includes_utilities && ` · ${t.monthlyNoUtil}`}
                     {ok.headline.rent_basis.startsWith("average") && <b className="ir-avg"> {W[lang].rentAvg}</b>}
                   </em>
@@ -1173,12 +1165,12 @@ export default function IdeaApp() {
                 <div className="ir-card">
                   <span>{t.startup}</span>
                   <strong>{soum(ok.headline.startup_known, lang)}</strong>
-                  <em>{W[lang].soum}{showUsd && ` · ${usd(ok.headline.startup_known)}`}{!ok.headline.startup_complete && ` · ${t.startupPartial}`}</em>
+                  <em>{curWord(lang)}{!ok.headline.startup_complete && ` · ${t.startupPartial}`}</em>
                 </div>
                 <div className="ir-card">
                   <span>{t.breakEven}</span>
                   <strong>{ok.headline.break_even ? soum(ok.headline.break_even, lang) : W[lang].unknown}</strong>
-                  <em>{ok.headline.break_even ? `${W[lang].soum}${showUsd ? ` · ${usd(ok.headline.break_even)}` : ""}` : t.breakEvenNeed}</em>
+                  <em>{ok.headline.break_even ? curWord(lang) : t.breakEvenNeed}</em>
                 </div>
                 <div className="ir-card">
                   <span>{t.measures}</span>
@@ -1268,6 +1260,7 @@ export default function IdeaApp() {
         </div>
       </footer>
     </MotionConfig>
+    </CurrencyContext.Provider>
   );
 }
 

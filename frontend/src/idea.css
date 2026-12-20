@@ -429,3 +429,8 @@
   .ir-hero .budget-form .ir-search { padding: 6px; }
   .ir-hero .budget-form .ir-search input { padding-left: 10px; }
 }
+@media (max-width: 480px) {
+  .header-row .brand-name { display: none; }
+  .header-controls { gap: 6px; }
+  .ir-lang button { padding-inline: 7px; }
+}
