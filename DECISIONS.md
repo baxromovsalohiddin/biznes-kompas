@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, what was decided, why, who. If a decision changes a rule or the status, update CLAUDE.md in the same commit.
 
+## 2026-12-20 · Product: shorter report, map of similar places nearby
+- **Decision:** (1) The report drops what a founder does not act on: the "Rivals and firms" section's national counts (SIAT 697, 3374, 3375, 2143, 2803, 2117), the district profile's quarterly population, population share, registered firms and rental-services volume (the wage-vs-city rank moves into the wage note), the tag-count bar, the "Values left unknown" card and the "Data warnings and what is unknown" section. Unknown values still show as blank in their own sections. (2) Section 2 is now "Similar places nearby" (uz "Yaqin atrofdagi o'xshash joylar", ru "Похожие места рядом"): a Leaflet map with CARTO tiles, the district outline from Nominatim and places with the type's OSM tags from the Overpass API, fetched live in the visitor's browser. The visitor clicks to move their spot and picks 500 m, 1 km or 2 km. The count is tagged observed with OpenStreetMap (ODbL) as source and a note that OSM misses places. The word "rivals" is not used in the page.
+- **Why:** Zareph: "remove unnecessary information after entering business name, add maps and flag other rivals (do not use this word but keep the meaning of it)". SIAT has no district count by activity, so a map of mapped places is the only local signal we can source.
+- **Who:** Claude, per Zareph (20 Dec 2026).
+
 ## 2026-12-19 · Brand: the logo is redrawn to fit the site
 - **Decision:** The final logo (logos/final) keeps its chart-bezel mark (compass ring, north marker, trend line, needle) but takes the site's look. Colours: ink `#0e0e10`, bone `#f4f1ea`, needle gold `#c9a86a` on dark and bronze `#8c6a43` on light (the site's dark and light accents). The name lockups are set in Unbounded, the site's display face ("Biznes" bold, "Kompas" regular), converted to outlines, in Latin and Cyrillic. Same 13 file names, so every page that loads them picks up the new logo (favicon, header mark, pitch). The website itself is not restyled. The pitch deck's colours move from teal to the same ink, bone and gold.
 - **Why:** Zareph: "just remake the logo", then chose "Remake logo to fit the site" over restyling the site to the old teal logo.

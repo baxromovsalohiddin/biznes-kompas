@@ -89,7 +89,7 @@ UNITS = {
 # Exact strings
 EXACT = {
     # section titles
-    "Rivals and firms": ("Raqobatchilar va firmalar", "Конкуренты и фирмы"),
+    "Similar places nearby": ("Yaqin atrofdagi o'xshash joylar", "Похожие места рядом"),
     "Rent": ("Ijara", "Аренда"), "Utilities": ("Kommunal xizmatlar", "Коммунальные услуги"),
     "Staff and wages": ("Xodimlar va ish haqi", "Персонал и зарплаты"),
     "Startup budget and runway": ("Boshlang'ich budjet va zaxira", "Стартовый бюджет и запас денег"),
@@ -241,6 +241,9 @@ EXACT = {
     "Enter usage in the Utilities inputs.": ("Iste'molni kommunal maydonlariga kiriting.", "Введите потребление в полях «Коммунальные»."),
     "Enter your gross margin (share of each sale left after cost of goods).": (
         "Yalpi marjani kiriting (tovar tannarxidan keyin har bir savdodan qoladigan ulush).", "Введите валовую маржу (доля продажи после себестоимости товара)."),
+    "OpenStreetMap is filled in by volunteers and misses places, so a low count is not proof of a gap. No official count of firms by activity per district exists (SIAT activity series are national only).": (
+        "OpenStreetMap ko'ngillilar tomonidan to'ldiriladi va ba'zi joylar tushib qoladi, shuning uchun kam son bo'sh o'rin borligini isbotlamaydi. Tuman bo'yicha faoliyat turlari kesimida rasmiy son yo'q (SIAT faoliyat qatorlari faqat respublika bo'yicha).",
+        "OpenStreetMap заполняют волонтёры, и часть мест пропущена, поэтому малое число не доказывает свободную нишу. Официального подсчёта фирм по видам деятельности в районах нет (ряды SIAT по видам деятельности только по республике)."),
     "Excludes small businesses and farms (SIAT note). A proxy for local spending power, not a wage for your staff.": (
         "Kichik biznes va fermer xo'jaliklari kirmaydi (SIAT izohi). Mahalliy xarid qobiliyatining ko'rsatkichi, xodimlaringiz ish haqi emas.",
         "Без малого бизнеса и фермерств (примечание SIAT). Показатель местной покупательной способности, а не зарплата ваших сотрудников."),
@@ -329,6 +332,15 @@ PATTERNS = [
     (r"Population of (?P<d>.+), 1 Jan 2026", "{d} aholisi, 2026-yil 1-yanvar", "Население: {d}, 1 янв. 2026"),
     (r"Population, (?P<q>\d{4}-Q\d)", "Aholi, {q}", "Население, {q}"),
     (r"Average monthly wage, (?P<d>.+), Jan–Sep 2026", "O'rtacha oylik ish haqi, {d}, 2026-yil yanvar–sentabr", "Средняя зарплата, {d}, янв.–сент. 2026"),
+    (r"(?P<p>\d+)% of the Tashkent average, rank (?P<n>\d+) of 12\. Excludes small businesses and farms \(SIAT note\)\. A proxy for local spending power, not a wage for your staff\.",
+     "Toshkent o'rtachasining {p}%, 12 tumandan {n}-o'rin. Kichik biznes va fermer xo'jaliklari kirmaydi (SIAT izohi). Mahalliy xarid qobiliyati ko'rsatkichi, xodimlaringiz maoshi emas.",
+     "{p}% от среднего по Ташкенту, {n}-е место из 12. Без малого бизнеса и фермерских хозяйств (примечание SIAT). Показатель местной покупательной способности, а не зарплата ваших сотрудников."),
+    (r"Places already doing this in (?P<d>.+), as mapped on OpenStreetMap\. Click the map to move your spot\.",
+     "{d}da shu ish bilan shug'ullanayotgan joylar, OpenStreetMap xaritasi bo'yicha. Joyingizni o'zgartirish uchun xaritani bosing.",
+     "Места, которые уже этим занимаются ({d}), по данным OpenStreetMap. Нажмите на карту, чтобы сдвинуть свою точку."),
+    (r"Walk past the places marked on the map in (?P<d>.+) and note what they charge; the map misses some places\.",
+     "{d}da xaritada belgilangan joylarni aylanib chiqing va narxlarini yozib oling; xaritada ba'zi joylar yo'q.",
+     "Обойдите отмеченные на карте места ({d}) и запишите их цены; на карте отмечены не все места."),
     (r"Rank (?P<n>\d+) of 12 districts by average wage\.", "O'rtacha ish haqi bo'yicha 12 tumandan {n}-o'rin.", "{n}-е место из 12 районов по средней зарплате."),
     (r"Tashkent average (?P<a>[\d.]+)\. Rank (?P<n>\d+) of 12 \(1 = most businesses per resident\)\. Counts where firms are registered, not where they trade\.",
      "Toshkent o'rtachasi {a}. 12 tumandan {n}-o'rin (1 = aholiga eng ko'p korxona). Firmalar ro'yxatdan o'tgan joy bo'yicha, savdo qiladigan joy bo'yicha emas.",
